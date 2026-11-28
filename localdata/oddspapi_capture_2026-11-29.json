@@ -1,0 +1,368 @@
+{
+  "added": 9690,
+  "attempted": 1,
+  "attempted_fixtures": [
+    {
+      "away": "CF Monterrey",
+      "fixture_id": "id1002746477109000",
+      "home": "CF America"
+    }
+  ],
+  "budget": {
+    "day": "2026-11-29",
+    "keys": 3,
+    "month_budget": 750,
+    "month_spent": 711,
+    "remaining_today": 15,
+    "spent_today": 9
+  },
+  "budget_deferred": 37,
+  "captured_at": "2026-11-28T22:40:52+00:00",
+  "date": "2026-11-29",
+  "errors": [],
+  "excluded_nonprematch_fixtures": 0,
+  "excluded_srl_fixtures": 30,
+  "excluded_wrong_sport_fixtures": 0,
+  "fixtures": 810,
+  "future_slate_fixtures": 16,
+  "keys": 3,
+  "market_census": "oddspapi_market_census_2026-11.json",
+  "market_census_distinct": 652,
+  "markets": {
+    "1x2": 802,
+    "btts": 471,
+    "dc": 724,
+    "dnb": 433,
+    "ou_0.5": 364,
+    "ou_0.75": 30,
+    "ou_1": 44,
+    "ou_1.25": 30,
+    "ou_1.5": 418,
+    "ou_1.75": 42,
+    "ou_2": 132,
+    "ou_2.25": 216,
+    "ou_2.5": 466,
+    "ou_2.75": 244,
+    "ou_3": 260,
+    "ou_3.25": 216,
+    "ou_3.5": 428,
+    "ou_3.75": 148,
+    "ou_4": 98,
+    "ou_4.25": 30,
+    "ou_4.5": 388,
+    "ou_4.75": 14,
+    "ou_5": 41,
+    "ou_5.25": 14,
+    "ou_5.5": 265,
+    "ou_5.75": 14,
+    "ou_6": 10,
+    "ou_6.25": 10,
+    "ou_6.5": 161,
+    "ou_6.75": 5,
+    "ou_7": 5,
+    "ou_7.25": 5,
+    "ou_7.5": 49,
+    "ou_7.75": 5,
+    "ou_8": 5,
+    "ou_8.25": 5,
+    "ou_8.5": 13,
+    "tt_away_0.5": 363,
+    "tt_away_0.75": 20,
+    "tt_away_1": 34,
+    "tt_away_1.25": 26,
+    "tt_away_1.5": 388,
+    "tt_away_1.75": 20,
+    "tt_away_2": 26,
+    "tt_away_2.25": 20,
+    "tt_away_2.5": 342,
+    "tt_away_2.75": 20,
+    "tt_away_3": 1,
+    "tt_away_3.5": 155,
+    "tt_away_4": 1,
+    "tt_away_4.5": 17,
+    "tt_away_5.5": 2,
+    "tt_away_6.5": 1,
+    "tt_home_0.5": 336,
+    "tt_home_0.75": 20,
+    "tt_home_1": 26,
+    "tt_home_1.25": 26,
+    "tt_home_1.5": 392,
+    "tt_home_1.75": 26,
+    "tt_home_2": 26,
+    "tt_home_2.25": 20,
+    "tt_home_2.5": 364,
+    "tt_home_2.75": 4,
+    "tt_home_3": 24,
+    "tt_home_3.25": 4,
+    "tt_home_3.5": 239,
+    "tt_home_3.75": 4,
+    "tt_home_4": 1,
+    "tt_home_4.5": 125,
+    "tt_home_5.5": 11,
+    "tt_home_6.5": 1
+  },
+  "markets_source": "fetch",
+  "matched": 1,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "alt_line_skipped": 10,
+    "market_inactive": 36,
+    "market_unsupported_cards": 860,
+    "market_unsupported_clean_sheet": 162,
+    "market_unsupported_corners": 2850,
+    "market_unsupported_correct_score": 534,
+    "market_unsupported_early_payout": 41,
+    "market_unsupported_handicap": 2639,
+    "market_unsupported_market_type": 1893,
+    "market_unsupported_non_goal": 879,
+    "market_unsupported_odd_even": 536,
+    "market_unsupported_period": 10908,
+    "market_unsupported_player_prop": 41,
+    "market_unsupported_win_to_nil": 324,
+    "outcome_inactive": 298
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "alt_line_skipped": 10,
+      "market_inactive": 36,
+      "outcome_inactive": 298
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_cards": 860,
+      "market_unsupported_clean_sheet": 162,
+      "market_unsupported_corners": 2850,
+      "market_unsupported_correct_score": 534,
+      "market_unsupported_early_payout": 41,
+      "market_unsupported_handicap": 2639,
+      "market_unsupported_market_type": 1893,
+      "market_unsupported_non_goal": 879,
+      "market_unsupported_odd_even": 536,
+      "market_unsupported_period": 10908,
+      "market_unsupported_player_prop": 41,
+      "market_unsupported_win_to_nil": 324
+    }
+  },
+  "pending_fixtures": 38,
+  "quoted_fixtures": [
+    {
+      "away": "CF Monterrey",
+      "fixture_id": "id1002746477109000",
+      "home": "CF America"
+    }
+  ],
+  "reserved_requests": 16,
+  "rows": 9690,
+  "schema": 1,
+  "slate_candidate_fixtures": 51,
+  "slate_match_mode": "exact_normalized_pair",
+  "slate_priority_fixtures": 1,
+  "slate_provider_overlap_fixtures": 17,
+  "slate_unmatched_fixtures": [
+    {
+      "away": "Ban\u00edk Ostrava",
+      "home": "Slavia Praha",
+      "league": "Chance Liga",
+      "normalized_pair": "banik ostrava|slavia praha"
+    },
+    {
+      "away": "Erzurumspor FK",
+      "home": "Fenerbah\u00e7e",
+      "league": "Trendyol Super Lig",
+      "normalized_pair": "erzurumspor|fenerbahce"
+    },
+    {
+      "away": "Hammarby IF",
+      "home": "V\u00e4ster\u00e5s SK",
+      "league": "Allsvenskan",
+      "normalized_pair": "hammarby|vasteras"
+    },
+    {
+      "away": "V\u00e5lerenga",
+      "home": "Viking",
+      "league": "Eliteserien",
+      "normalized_pair": "valerenga|viking"
+    },
+    {
+      "away": "Kickers Emden",
+      "home": "Ph\u00f6nix L\u00fcbeck",
+      "league": "Germany Regionalliga - Nord",
+      "normalized_pair": "kickers emden|phonix lubeck"
+    },
+    {
+      "away": "Horoya",
+      "home": "Al-Hilal Omdurman",
+      "league": "CAF Champions League",
+      "normalized_pair": "al-hilal omdurman|horoya"
+    },
+    {
+      "away": "Al Bataeh",
+      "home": "Al Urooba",
+      "league": "United-Arab-Emirates Division 1",
+      "normalized_pair": "al bataeh|al urooba"
+    },
+    {
+      "away": "Pro Vercelli",
+      "home": "Cittadella",
+      "league": "Serie C, Girone A",
+      "normalized_pair": "cittadella|pro vercelli"
+    },
+    {
+      "away": "Pineto",
+      "home": "Spezia",
+      "league": "Serie C: Girone B",
+      "normalized_pair": "pineto|spezia"
+    },
+    {
+      "away": "Fortuna K\u00f6ln",
+      "home": "Viktoria K\u00f6ln",
+      "league": "3. Liga",
+      "normalized_pair": "fortuna koln|viktoria koln"
+    },
+    {
+      "away": "Pogo\u0144 Szczecin",
+      "home": "Lech Pozna\u0144",
+      "league": "Ekstraklasa",
+      "normalized_pair": "lech poznan|pogon szczecin"
+    },
+    {
+      "away": "Fredericia",
+      "home": "Hobro",
+      "league": "First Division",
+      "normalized_pair": "fredericia|hobro"
+    },
+    {
+      "away": "Sparta Praha",
+      "home": "Zl\u00edn",
+      "league": "Chance Liga",
+      "normalized_pair": "sparta praha|zlin"
+    },
+    {
+      "away": "Gent",
+      "home": "Union Saint-Gilloise",
+      "league": "Pro League",
+      "normalized_pair": "gent|union saint-gilloise"
+    },
+    {
+      "away": "Panathinaikos",
+      "home": "Atromitos",
+      "league": "Super League",
+      "normalized_pair": "atromitos|panathinaikos"
+    },
+    {
+      "away": "FC Eindhoven",
+      "home": "FC Volendam",
+      "league": "Eerste Divisie",
+      "normalized_pair": "eindhoven|volendam"
+    },
+    {
+      "away": "PAOK",
+      "home": "AEK ATHENS",
+      "league": "GR1",
+      "normalized_pair": "aek athens|paok"
+    },
+    {
+      "away": "Newcastle",
+      "home": "Brighton",
+      "league": "England Premier League",
+      "normalized_pair": "brighton|newcastle"
+    },
+    {
+      "away": "NAPOLI",
+      "home": "SASSUOLO",
+      "league": "IT1",
+      "normalized_pair": "napoli|sassuolo"
+    },
+    {
+      "away": "FLAMENGO",
+      "home": "CORITIBA",
+      "league": "BR1",
+      "normalized_pair": "coritiba|flamengo"
+    },
+    {
+      "away": "AALESUND",
+      "home": "FREDRIKSTAD",
+      "league": "NO1",
+      "normalized_pair": "aalesund|fredrikstad"
+    },
+    {
+      "away": "SEVILLA",
+      "home": "REAL SOCIEDAD",
+      "league": "ES1",
+      "normalized_pair": "real sociedad|sevilla"
+    },
+    {
+      "away": "BRAGANTINO",
+      "home": "INTERNACIONAL",
+      "league": "BR1",
+      "normalized_pair": "bragantino|internacional"
+    },
+    {
+      "away": "GREMIO",
+      "home": "CORINTHIANS",
+      "league": "BR1",
+      "normalized_pair": "corinthians|gremio"
+    },
+    {
+      "away": "OSASUNA",
+      "home": "VALENCIA",
+      "league": "ES1",
+      "normalized_pair": "osasuna|valencia"
+    },
+    {
+      "away": "CASTELLON",
+      "home": "MALLORCA",
+      "league": "ES2",
+      "normalized_pair": "castellon|mallorca"
+    },
+    {
+      "away": "KAYSERISPOR",
+      "home": "KECIORENGUCU",
+      "league": "TR2",
+      "normalized_pair": "kayserispor|keciorengucu"
+    },
+    {
+      "away": "ST GALLEN",
+      "home": "THUN",
+      "league": "CH1",
+      "normalized_pair": "st gallen|thun"
+    },
+    {
+      "away": "HACKEN",
+      "home": "DJURGARDEN",
+      "league": "SE1",
+      "normalized_pair": "djurgarden|hacken"
+    },
+    {
+      "away": "TOTTENHAM",
+      "home": "SUNDERLAND",
+      "league": "ENP",
+      "normalized_pair": "sunderland|tottenham"
+    },
+    {
+      "away": "ORGRYTE",
+      "home": "DEGERFORS",
+      "league": "SE1",
+      "normalized_pair": "degerfors|orgryte"
+    },
+    {
+      "away": "CD TOLUCA",
+      "home": "ATLAS",
+      "league": "MX1",
+      "normalized_pair": "atlas|cd toluca"
+    },
+    {
+      "away": "FIORENTINA",
+      "home": "UDINESE",
+      "league": "IT1",
+      "normalized_pair": "fiorentina|udinese"
+    },
+    {
+      "away": "TROMSO",
+      "home": "SANDEFJORD",
+      "league": "NO1",
+      "normalized_pair": "sandefjord|tromso"
+    }
+  ],
+  "source": "oddspapi_odds",
+  "status": "reserved"
+}

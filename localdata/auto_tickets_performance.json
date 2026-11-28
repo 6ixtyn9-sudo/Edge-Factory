@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-11-28T21:52:18",
+  "generated_at": "2026-11-29T01:08:53",
   "lane": "main",
   "unit": "percent_of_capital",
   "base_pct": 100.0,
-  "bank_pct": 248.47743399999993,
-  "multiple": 2.4847743399999995,
+  "bank_pct": 242.76253999999992,
+  "multiple": 2.4276253999999993,
   "cycle_base_pct": 456.154568,
   "next_take_profit_pct": 912.31,
-  "bet_days": 85,
+  "bet_days": 86,
   "accas": {
-    "wins": 95,
-    "losses": 91
+    "wins": 97,
+    "losses": 93
   },
   "open_slips": [
     {
       "date": "2026-11-28",
-      "staked_pct": 62.1194
+      "staked_pct": 12.4239
     }
   ],
   "events": [
@@ -3999,6 +3999,159 @@
       ],
       "bank_pct": 248.4774,
       "close_pct": 248.4774
+    },
+    {
+      "date": "2026-11-28",
+      "staked_pct": 49.6955,
+      "returned_pct": 43.9806,
+      "accas": [
+        {
+          "odds": 1.83,
+          "won": true,
+          "stake_pct": 12.4239,
+          "returned_pct": 22.7357,
+          "legs": [
+            {
+              "match": "FCSB vs Csikszereda",
+              "pick": "HOME",
+              "odds": 1.2717,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-11-28",
+                "FCSB",
+                "Csikszereda"
+              ]
+            },
+            {
+              "match": "Hertha BSC vs Karlsruher SC",
+              "pick": "HOME",
+              "odds": 1.4386,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-11-28",
+                "Hertha BSC",
+                "Karlsruher SC"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 1.8,
+          "won": false,
+          "stake_pct": 12.4239,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Crusaders vs Linfield",
+              "pick": "AWAY",
+              "odds": 1.2825,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-11-28",
+                "Crusaders",
+                "Linfield"
+              ]
+            },
+            {
+              "match": "Stockport County vs Leyton Orient",
+              "pick": "HOME",
+              "odds": 1.4,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-11-28",
+                "Stockport County",
+                "Leyton Orient"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 1.71,
+          "won": true,
+          "stake_pct": 12.4239,
+          "returned_pct": 21.2449,
+          "legs": [
+            {
+              "match": "Rasi Salai United vs Buriram United",
+              "pick": "AWAY",
+              "odds": 1.2577,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-11-28",
+                "Rasi Salai United",
+                "Buriram United"
+              ]
+            },
+            {
+              "match": "PARTIZAN vs RADNICKI NIS",
+              "pick": "HOME",
+              "odds": 1.36,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-11-28",
+                "PARTIZAN",
+                "RADNICKI NIS"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 2.01,
+          "won": false,
+          "stake_pct": 12.4238,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "HERTHA BERLIN vs KARLSRUHER",
+              "pick": "HOME",
+              "odds": 1.43,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-11-28",
+                "HERTHA BERLIN",
+                "KARLSRUHER"
+              ]
+            },
+            {
+              "match": "Buxton vs Spennymoor Town",
+              "pick": "HOME",
+              "odds": 1.4049,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-11-28",
+                "Buxton",
+                "Spennymoor Town"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 242.7625,
+      "close_pct": 242.7625
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "base_pct": 100.0,
-  "bank": 22.277846,
+  "bank": 23.131836,
   "cycle_base": 100.0,
   "history": [
     {
@@ -14607,24 +14607,35 @@
       ],
       "bank_pct": 22.2778,
       "close_pct": 22.2778
-    }
-  ],
-  "events": [],
-  "open_slips": [
+    },
     {
       "date": "2026-11-28",
+      "staked_pct": 5.5695,
+      "returned_pct": 6.4235,
       "accas": [
         {
+          "odds": 1.64,
+          "won": false,
+          "stake_pct": 1.8565,
+          "returned_pct": 0.0,
           "legs": [
             {
               "match": "Hertha BSC vs Karlsruher SC",
               "pick": "home",
-              "prob": 0.8293,
               "odds": 1.29,
-              "result": null,
+              "result": "loss",
+              "label": "Home Team Under 3.5 Goals",
               "market": "home_under_35",
               "price_book": "betano",
               "price_source": "oddspapi",
+              "price_at": "2026-11-28T07:23:26.124985+00:00",
+              "price_provenance": null,
+              "fixture_key": [
+                "2026-11-28",
+                "Hertha BSC",
+                "Karlsruher SC"
+              ],
+              "prob": 0.8293,
               "cohort_evidence": {
                 "rate": 0.8293,
                 "n": 1646,
@@ -14649,61 +14660,24 @@
               "ml_rank_probability": 0.6966999547082863,
               "ml_model_key": "6abcab06770eeec28aa2a5ecfaf0f30ba455d3ff992c6224fb66de5962afb950",
               "ml_model_schema": "enh_score_logit_v2",
-              "label": "Home Team Under 3.5 Goals",
+              "ranking_basis": "cohort",
+              "ml_ordering_active": false,
               "floor": 1.9664,
               "floor_basis": "pick_evidence",
               "league": "2. Bundesliga",
-              "price_at": "2026-11-28T07:23:26.124985+00:00",
-              "price_kickoff": "2026-11-28T12:00:00.000Z",
-              "price_provenance": null,
               "shadow": true,
-              "ml_ordering_active": false,
-              "ranking_basis": "cohort",
-              "fixture_key": [
-                "2026-11-28",
-                "Hertha BSC",
-                "Karlsruher SC"
-              ]
+              "price_kickoff": "2026-11-28T12:00:00.000Z"
             },
             {
               "match": "SAMSUNSPOR vs GENCLERBIRLIGI",
               "pick": "over",
-              "prob": 0.8,
               "odds": 1.27,
-              "result": null,
+              "result": "win",
+              "label": "Match Over 1.5 Goals",
               "market": "match_over_15",
               "price_book": "betano",
               "price_source": "oddspapi",
-              "cohort_evidence": {
-                "rate": 0.8,
-                "n": 450,
-                "contract_id": "pfc_31a651bb4038b2a2acf7a954",
-                "as_of_exclusive": "2026-11-28",
-                "market": "match_over_15",
-                "basis": "cohort_payout_bound",
-                "cohort_min_hits": 360,
-                "cohort_lower_bound": 0.7605725078479408,
-                "price_context": {
-                  "contract_id": "pfc_31a651bb4038b2a2acf7a954",
-                  "selection": "home",
-                  "league": "TR1",
-                  "book": "betano",
-                  "source": "oddspapi",
-                  "price": 1.27,
-                  "captured_at": "2026-11-28T07:23:40.421969+00:00",
-                  "decision_at": "2026-11-28T09:25:04+02:00",
-                  "kickoff": "2026-11-28T13:00:00+00:00"
-                }
-              },
-              "ml_rank_probability": 0.9292450345958434,
-              "ml_model_key": "29f77b1797b4eecef2292efdecb930af2db219fd1a4e1a966fa030f79e197f93",
-              "ml_model_schema": "enh_score_logit_v2",
-              "label": "Match Over 1.5 Goals",
-              "floor": 1.635041182651783,
-              "floor_basis": "market",
-              "league": "TR1",
               "price_at": "2026-11-28T07:23:40.421969+00:00",
-              "price_kickoff": "2026-11-28T13:00:00.000Z",
               "price_provenance": {
                 "archive": "oddspapi_odds_2026-11.csv.gz",
                 "evidence_scope": "normalized_archive_row_not_native_provider_payload",
@@ -14736,65 +14710,62 @@
                 "row_sha256": "b70728a2d5207426d47d0f9a825f55cb21631ef8ecbae62e59419f2f11af519e",
                 "schema": "normalized_odds_quote_v1"
               },
-              "shadow": false,
-              "ml_ordering_active": false,
-              "ranking_basis": "cohort",
               "fixture_key": [
                 "2026-11-28",
                 "SAMSUNSPOR",
                 "GENCLERBIRLIGI"
-              ]
+              ],
+              "prob": 0.8,
+              "cohort_evidence": {
+                "rate": 0.8,
+                "n": 450,
+                "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                "as_of_exclusive": "2026-11-28",
+                "market": "match_over_15",
+                "basis": "cohort_payout_bound",
+                "cohort_min_hits": 360,
+                "cohort_lower_bound": 0.7605725078479408,
+                "price_context": {
+                  "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                  "selection": "home",
+                  "league": "TR1",
+                  "book": "betano",
+                  "source": "oddspapi",
+                  "price": 1.27,
+                  "captured_at": "2026-11-28T07:23:40.421969+00:00",
+                  "decision_at": "2026-11-28T09:25:04+02:00",
+                  "kickoff": "2026-11-28T13:00:00+00:00"
+                }
+              },
+              "ml_rank_probability": 0.9292450345958434,
+              "ml_model_key": "29f77b1797b4eecef2292efdecb930af2db219fd1a4e1a966fa030f79e197f93",
+              "ml_model_schema": "enh_score_logit_v2",
+              "ranking_basis": "cohort",
+              "ml_ordering_active": false,
+              "floor": 1.635041182651783,
+              "floor_basis": "market",
+              "league": "TR1",
+              "shadow": false,
+              "price_kickoff": "2026-11-28T13:00:00.000Z"
             }
-          ],
-          "odds": 1.64,
-          "stake_pct": 1.8565,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
+          ]
         },
         {
+          "odds": 1.76,
+          "won": true,
+          "stake_pct": 1.8565,
+          "returned_pct": 3.2674,
           "legs": [
             {
               "match": "MACCABI TEL AVIV vs HAPOEL PETAH TIKVA",
               "pick": "under",
-              "prob": 0.8089,
               "odds": 1.41,
-              "result": null,
+              "result": "win",
+              "label": "Match Under 4.5 Goals",
               "market": "match_under_45",
               "price_book": "BetMGM.us",
               "price_source": "betexplorer",
-              "cohort_evidence": {
-                "rate": 0.8089,
-                "n": 450,
-                "contract_id": "pfc_31a651bb4038b2a2acf7a954",
-                "as_of_exclusive": "2026-11-28",
-                "market": "match_under_45",
-                "basis": "cohort_payout_bound",
-                "cohort_min_hits": 364,
-                "cohort_lower_bound": 0.7700070832754586,
-                "price_context": {
-                  "contract_id": "pfc_31a651bb4038b2a2acf7a954",
-                  "selection": "home",
-                  "league": "IL1",
-                  "book": "BetMGM.us",
-                  "source": "betexplorer",
-                  "price": 1.41,
-                  "captured_at": "2026-11-27T22:41:38.776006+00:00",
-                  "decision_at": "2026-11-28T09:25:04+02:00",
-                  "kickoff": "2026-11-28T17:00:00+00:00"
-                }
-              },
-              "ml_rank_probability": 0.9432270974197382,
-              "ml_model_key": "29f77b1797b4eecef2292efdecb930af2db219fd1a4e1a966fa030f79e197f93",
-              "ml_model_schema": "enh_score_logit_v2",
-              "label": "Match Under 4.5 Goals",
-              "floor": null,
-              "floor_basis": "inherited",
-              "league": "IL1",
               "price_at": "2026-11-27T22:41:38.776006+00:00",
-              "price_kickoff": "2026-11-28T17:00:00+00:00",
               "price_provenance": {
                 "away": "Hapoel Petah Tikva",
                 "bookmaker": "BetMGM.us",
@@ -14981,54 +14952,54 @@
                 "selection": "under",
                 "site_best": true
               },
-              "shadow": false,
-              "ml_ordering_active": false,
-              "ranking_basis": "cohort",
               "fixture_key": [
                 "2026-11-28",
                 "MACCABI TEL AVIV",
                 "HAPOEL PETAH TIKVA"
-              ]
+              ],
+              "prob": 0.8089,
+              "cohort_evidence": {
+                "rate": 0.8089,
+                "n": 450,
+                "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                "as_of_exclusive": "2026-11-28",
+                "market": "match_under_45",
+                "basis": "cohort_payout_bound",
+                "cohort_min_hits": 364,
+                "cohort_lower_bound": 0.7700070832754586,
+                "price_context": {
+                  "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                  "selection": "home",
+                  "league": "IL1",
+                  "book": "BetMGM.us",
+                  "source": "betexplorer",
+                  "price": 1.41,
+                  "captured_at": "2026-11-27T22:41:38.776006+00:00",
+                  "decision_at": "2026-11-28T09:25:04+02:00",
+                  "kickoff": "2026-11-28T17:00:00+00:00"
+                }
+              },
+              "ml_rank_probability": 0.9432270974197382,
+              "ml_model_key": "29f77b1797b4eecef2292efdecb930af2db219fd1a4e1a966fa030f79e197f93",
+              "ml_model_schema": "enh_score_logit_v2",
+              "ranking_basis": "cohort",
+              "ml_ordering_active": false,
+              "floor": null,
+              "floor_basis": "inherited",
+              "league": "IL1",
+              "shadow": false,
+              "price_kickoff": "2026-11-28T17:00:00+00:00"
             },
             {
               "match": "Stockport County vs Leyton Orient",
               "pick": "under",
-              "prob": 0.7916,
               "odds": 1.25,
-              "result": null,
+              "result": "win",
+              "label": "Match Under 4.5 Goals",
               "market": "match_under_45",
               "price_book": "BetMGM.us",
               "price_source": "betexplorer",
-              "cohort_evidence": {
-                "rate": 0.7916,
-                "n": 1646,
-                "contract_id": "pfc_923a18ea5d5bae05913c3df3",
-                "as_of_exclusive": "2026-11-28",
-                "market": "match_under_45",
-                "basis": "cohort_payout_bound",
-                "cohort_min_hits": 1303,
-                "cohort_lower_bound": 0.7713270765377521,
-                "price_context": {
-                  "contract_id": "pfc_923a18ea5d5bae05913c3df3",
-                  "selection": "home",
-                  "league": "League One",
-                  "book": "BetMGM.us",
-                  "source": "betexplorer",
-                  "price": 1.25,
-                  "captured_at": "2026-11-27T22:43:13.320413+00:00",
-                  "decision_at": "2026-11-28T09:25:04+02:00",
-                  "kickoff": "2026-11-28T15:00:00+00:00"
-                }
-              },
-              "ml_rank_probability": 0.7475009277978236,
-              "ml_model_key": "6abcab06770eeec28aa2a5ecfaf0f30ba455d3ff992c6224fb66de5962afb950",
-              "ml_model_schema": "enh_score_logit_v2",
-              "label": "Match Under 4.5 Goals",
-              "floor": null,
-              "floor_basis": "inherited",
-              "league": "League One",
               "price_at": "2026-11-27T22:43:13.320413+00:00",
-              "price_kickoff": "2026-11-28T15:00:00+00:00",
               "price_provenance": {
                 "away": "Leyton Orient",
                 "bookmaker": "BetMGM.us",
@@ -15215,65 +15186,62 @@
                 "selection": "under",
                 "site_best": true
               },
-              "shadow": true,
-              "ml_ordering_active": false,
-              "ranking_basis": "cohort",
               "fixture_key": [
                 "2026-11-28",
                 "Stockport County",
                 "Leyton Orient"
-              ]
-            }
-          ],
-          "odds": 1.76,
-          "stake_pct": 1.8565,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        },
-        {
-          "legs": [
-            {
-              "match": "RANGERS FC vs FALKIRK",
-              "pick": "under",
-              "prob": 0.8089,
-              "odds": 1.36,
-              "result": null,
-              "market": "match_under_45",
-              "price_book": "bet365.us",
-              "price_source": "betexplorer",
+              ],
+              "prob": 0.7916,
               "cohort_evidence": {
-                "rate": 0.8089,
-                "n": 450,
-                "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                "rate": 0.7916,
+                "n": 1646,
+                "contract_id": "pfc_923a18ea5d5bae05913c3df3",
                 "as_of_exclusive": "2026-11-28",
                 "market": "match_under_45",
                 "basis": "cohort_payout_bound",
-                "cohort_min_hits": 364,
-                "cohort_lower_bound": 0.7700070832754586,
+                "cohort_min_hits": 1303,
+                "cohort_lower_bound": 0.7713270765377521,
                 "price_context": {
-                  "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                  "contract_id": "pfc_923a18ea5d5bae05913c3df3",
                   "selection": "home",
-                  "league": "SCP",
-                  "book": "bet365.us",
+                  "league": "League One",
+                  "book": "BetMGM.us",
                   "source": "betexplorer",
-                  "price": 1.36,
-                  "captured_at": "2026-11-27T22:39:27.376204+00:00",
+                  "price": 1.25,
+                  "captured_at": "2026-11-27T22:43:13.320413+00:00",
                   "decision_at": "2026-11-28T09:25:04+02:00",
                   "kickoff": "2026-11-28T15:00:00+00:00"
                 }
               },
-              "ml_rank_probability": 0.82955582457495,
-              "ml_model_key": "29f77b1797b4eecef2292efdecb930af2db219fd1a4e1a966fa030f79e197f93",
+              "ml_rank_probability": 0.7475009277978236,
+              "ml_model_key": "6abcab06770eeec28aa2a5ecfaf0f30ba455d3ff992c6224fb66de5962afb950",
               "ml_model_schema": "enh_score_logit_v2",
-              "label": "Match Under 4.5 Goals",
+              "ranking_basis": "cohort",
+              "ml_ordering_active": false,
               "floor": null,
               "floor_basis": "inherited",
-              "league": "SCP",
+              "league": "League One",
+              "shadow": true,
+              "price_kickoff": "2026-11-28T15:00:00+00:00"
+            }
+          ]
+        },
+        {
+          "odds": 1.7,
+          "won": true,
+          "stake_pct": 1.8565,
+          "returned_pct": 3.1561,
+          "legs": [
+            {
+              "match": "RANGERS FC vs FALKIRK",
+              "pick": "under",
+              "odds": 1.36,
+              "result": "win",
+              "label": "Match Under 4.5 Goals",
+              "market": "match_under_45",
+              "price_book": "bet365.us",
+              "price_source": "betexplorer",
               "price_at": "2026-11-27T22:39:27.376204+00:00",
-              "price_kickoff": "2026-11-28T15:00:00+00:00",
               "price_provenance": {
                 "away": "Falkirk",
                 "bookmaker": "bet365.us",
@@ -15460,24 +15428,12 @@
                 "selection": "under",
                 "site_best": true
               },
-              "shadow": true,
-              "ml_ordering_active": false,
-              "ranking_basis": "cohort",
               "fixture_key": [
                 "2026-11-28",
                 "RANGERS FC",
                 "FALKIRK"
-              ]
-            },
-            {
-              "match": "INTER MILAN vs GENOA",
-              "pick": "under",
+              ],
               "prob": 0.8089,
-              "odds": 1.25,
-              "result": null,
-              "market": "match_under_45",
-              "price_book": "bet365.us",
-              "price_source": "betexplorer",
               "cohort_evidence": {
                 "rate": 0.8089,
                 "n": 450,
@@ -15490,24 +15446,36 @@
                 "price_context": {
                   "contract_id": "pfc_31a651bb4038b2a2acf7a954",
                   "selection": "home",
-                  "league": "IT1",
+                  "league": "SCP",
                   "book": "bet365.us",
                   "source": "betexplorer",
-                  "price": 1.25,
-                  "captured_at": "2026-11-27T22:40:35.807410+00:00",
+                  "price": 1.36,
+                  "captured_at": "2026-11-27T22:39:27.376204+00:00",
                   "decision_at": "2026-11-28T09:25:04+02:00",
-                  "kickoff": "2026-11-28T19:45:00+00:00"
+                  "kickoff": "2026-11-28T15:00:00+00:00"
                 }
               },
-              "ml_rank_probability": 0.8118387826458597,
+              "ml_rank_probability": 0.82955582457495,
               "ml_model_key": "29f77b1797b4eecef2292efdecb930af2db219fd1a4e1a966fa030f79e197f93",
               "ml_model_schema": "enh_score_logit_v2",
-              "label": "Match Under 4.5 Goals",
+              "ranking_basis": "cohort",
+              "ml_ordering_active": false,
               "floor": null,
               "floor_basis": "inherited",
-              "league": "IT1",
+              "league": "SCP",
+              "shadow": true,
+              "price_kickoff": "2026-11-28T15:00:00+00:00"
+            },
+            {
+              "match": "INTER MILAN vs GENOA",
+              "pick": "under",
+              "odds": 1.25,
+              "result": "win",
+              "label": "Match Under 4.5 Goals",
+              "market": "match_under_45",
+              "price_book": "bet365.us",
+              "price_source": "betexplorer",
               "price_at": "2026-11-27T22:40:35.807410+00:00",
-              "price_kickoff": "2026-11-28T19:45:00+00:00",
               "price_provenance": {
                 "away": "Genoa",
                 "bookmaker": "bet365.us",
@@ -15629,28 +15597,53 @@
                 "selection": "under",
                 "site_best": true
               },
-              "shadow": false,
-              "ml_ordering_active": false,
-              "ranking_basis": "cohort",
               "fixture_key": [
                 "2026-11-28",
                 "INTER MILAN",
                 "GENOA"
-              ]
+              ],
+              "prob": 0.8089,
+              "cohort_evidence": {
+                "rate": 0.8089,
+                "n": 450,
+                "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                "as_of_exclusive": "2026-11-28",
+                "market": "match_under_45",
+                "basis": "cohort_payout_bound",
+                "cohort_min_hits": 364,
+                "cohort_lower_bound": 0.7700070832754586,
+                "price_context": {
+                  "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                  "selection": "home",
+                  "league": "IT1",
+                  "book": "bet365.us",
+                  "source": "betexplorer",
+                  "price": 1.25,
+                  "captured_at": "2026-11-27T22:40:35.807410+00:00",
+                  "decision_at": "2026-11-28T09:25:04+02:00",
+                  "kickoff": "2026-11-28T19:45:00+00:00"
+                }
+              },
+              "ml_rank_probability": 0.8118387826458597,
+              "ml_model_key": "29f77b1797b4eecef2292efdecb930af2db219fd1a4e1a966fa030f79e197f93",
+              "ml_model_schema": "enh_score_logit_v2",
+              "ranking_basis": "cohort",
+              "ml_ordering_active": false,
+              "floor": null,
+              "floor_basis": "inherited",
+              "league": "IT1",
+              "shadow": false,
+              "price_kickoff": "2026-11-28T19:45:00+00:00"
             }
-          ],
-          "odds": 1.7,
-          "stake_pct": 1.8565,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
+          ]
         }
       ],
-      "staked_pct": 5.5695
+      "bank_pct": 23.1318,
+      "close_pct": 23.1318
     }
   ],
+  "events": [],
+  "open_slips": [],
   "frozen_by_date": {
     "2026-10-14": {
       "frozen_at": null,
