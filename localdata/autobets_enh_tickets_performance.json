@@ -1,23 +1,18 @@
 {
-  "generated_at": "2026-11-28T21:55:46",
+  "generated_at": "2026-11-29T01:13:21",
   "lane": "enh",
   "unit": "percent_of_capital",
   "base_pct": 100.0,
-  "bank_pct": 22.277846,
-  "multiple": 0.22277846,
+  "bank_pct": 23.131836,
+  "multiple": 0.23131836,
   "cycle_base_pct": 100.0,
   "next_take_profit_pct": 200.0,
-  "bet_days": 39,
+  "bet_days": 40,
   "accas": {
-    "wins": 34,
-    "losses": 43
+    "wins": 36,
+    "losses": 44
   },
-  "open_slips": [
-    {
-      "date": "2026-11-28",
-      "staked_pct": 5.5695
-    }
-  ],
+  "open_slips": [],
   "events": [],
   "history": [
     {
@@ -14624,6 +14619,1039 @@
       ],
       "bank_pct": 22.2778,
       "close_pct": 22.2778
+    },
+    {
+      "date": "2026-11-28",
+      "staked_pct": 5.5695,
+      "returned_pct": 6.4235,
+      "accas": [
+        {
+          "odds": 1.64,
+          "won": false,
+          "stake_pct": 1.8565,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Hertha BSC vs Karlsruher SC",
+              "pick": "home",
+              "odds": 1.29,
+              "result": "loss",
+              "label": "Home Team Under 3.5 Goals",
+              "market": "home_under_35",
+              "price_book": "betano",
+              "price_source": "oddspapi",
+              "price_at": "2026-11-28T07:23:26.124985+00:00",
+              "price_provenance": null,
+              "fixture_key": [
+                "2026-11-28",
+                "Hertha BSC",
+                "Karlsruher SC"
+              ],
+              "prob": 0.8293,
+              "cohort_evidence": {
+                "rate": 0.8293,
+                "n": 1646,
+                "contract_id": "pfc_923a18ea5d5bae05913c3df3",
+                "as_of_exclusive": "2026-11-28",
+                "market": "home_under_35",
+                "basis": "cohort_payout_bound",
+                "cohort_min_hits": 1365,
+                "cohort_lower_bound": 0.8103443808875284,
+                "price_context": {
+                  "contract_id": "pfc_923a18ea5d5bae05913c3df3",
+                  "selection": "home",
+                  "league": "2. Bundesliga",
+                  "book": "betano",
+                  "source": "oddspapi",
+                  "price": 1.29,
+                  "captured_at": "2026-11-28T07:23:26.124985+00:00",
+                  "decision_at": "2026-11-28T09:25:04+02:00",
+                  "kickoff": "2026-11-28T12:00:00+00:00"
+                }
+              },
+              "ml_rank_probability": 0.6966999547082863,
+              "ml_model_key": "6abcab06770eeec28aa2a5ecfaf0f30ba455d3ff992c6224fb66de5962afb950",
+              "ml_model_schema": "enh_score_logit_v2",
+              "ranking_basis": "cohort",
+              "ml_ordering_active": false,
+              "floor": 1.9664,
+              "floor_basis": "pick_evidence",
+              "league": "2. Bundesliga",
+              "shadow": true,
+              "price_kickoff": "2026-11-28T12:00:00.000Z"
+            },
+            {
+              "match": "SAMSUNSPOR vs GENCLERBIRLIGI",
+              "pick": "over",
+              "odds": 1.27,
+              "result": "win",
+              "label": "Match Over 1.5 Goals",
+              "market": "match_over_15",
+              "price_book": "betano",
+              "price_source": "oddspapi",
+              "price_at": "2026-11-28T07:23:40.421969+00:00",
+              "price_provenance": {
+                "archive": "oddspapi_odds_2026-11.csv.gz",
+                "evidence_scope": "normalized_archive_row_not_native_provider_payload",
+                "row": {
+                  "away": "Genclerbirligi SK",
+                  "bookmaker": "betano",
+                  "bookmaker_market_id": "3077472451",
+                  "captured_at": "2026-11-28T07:23:40.421969+00:00",
+                  "date": "2026-11-28",
+                  "home": "Samsunspor",
+                  "kickoff": "2026-11-28T13:00:00.000Z",
+                  "league": "",
+                  "market": "ou_1.5",
+                  "odds": "1.27",
+                  "outcome_key": "108",
+                  "provider_changed_at": "2026-11-28T05:09:13.966Z",
+                  "provider_fixture_id": "id1000005272723356",
+                  "provider_market_id": "108",
+                  "provider_market_name": "Over Under Full Time",
+                  "provider_market_type": "totals",
+                  "provider_period": "fulltime",
+                  "provider_sport_id": "10",
+                  "published_at": "",
+                  "schema_version": "4",
+                  "selection": "over",
+                  "source": "oddspapi",
+                  "source_type": "odds",
+                  "sport": "soccer"
+                },
+                "row_sha256": "b70728a2d5207426d47d0f9a825f55cb21631ef8ecbae62e59419f2f11af519e",
+                "schema": "normalized_odds_quote_v1"
+              },
+              "fixture_key": [
+                "2026-11-28",
+                "SAMSUNSPOR",
+                "GENCLERBIRLIGI"
+              ],
+              "prob": 0.8,
+              "cohort_evidence": {
+                "rate": 0.8,
+                "n": 450,
+                "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                "as_of_exclusive": "2026-11-28",
+                "market": "match_over_15",
+                "basis": "cohort_payout_bound",
+                "cohort_min_hits": 360,
+                "cohort_lower_bound": 0.7605725078479408,
+                "price_context": {
+                  "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                  "selection": "home",
+                  "league": "TR1",
+                  "book": "betano",
+                  "source": "oddspapi",
+                  "price": 1.27,
+                  "captured_at": "2026-11-28T07:23:40.421969+00:00",
+                  "decision_at": "2026-11-28T09:25:04+02:00",
+                  "kickoff": "2026-11-28T13:00:00+00:00"
+                }
+              },
+              "ml_rank_probability": 0.9292450345958434,
+              "ml_model_key": "29f77b1797b4eecef2292efdecb930af2db219fd1a4e1a966fa030f79e197f93",
+              "ml_model_schema": "enh_score_logit_v2",
+              "ranking_basis": "cohort",
+              "ml_ordering_active": false,
+              "floor": 1.635041182651783,
+              "floor_basis": "market",
+              "league": "TR1",
+              "shadow": false,
+              "price_kickoff": "2026-11-28T13:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "odds": 1.76,
+          "won": true,
+          "stake_pct": 1.8565,
+          "returned_pct": 3.2674,
+          "legs": [
+            {
+              "match": "MACCABI TEL AVIV vs HAPOEL PETAH TIKVA",
+              "pick": "under",
+              "odds": 1.41,
+              "result": "win",
+              "label": "Match Under 4.5 Goals",
+              "market": "match_under_45",
+              "price_book": "BetMGM.us",
+              "price_source": "betexplorer",
+              "price_at": "2026-11-27T22:41:38.776006+00:00",
+              "price_provenance": {
+                "away": "Hapoel Petah Tikva",
+                "bookmaker": "BetMGM.us",
+                "captured_at": "2026-11-27T22:41:38.776006+00:00",
+                "data_dt": [
+                  28,
+                  11,
+                  2026,
+                  18,
+                  0
+                ],
+                "decision_cutoff_utc": "2026-11-28T07:00:00+00:00",
+                "decision_day": "2026-11-28",
+                "home": "Maccabi Tel Aviv",
+                "kickoff_utc": "2026-11-28T17:00:00+00:00",
+                "kind": "betexplorer_pre_cutoff_v1",
+                "ledger_file": "betexplorer_match_detail_2026-11-28.json",
+                "ledger_sha256": "9b03f211938faad8cddda81860fe19815d8a393c6ac3fbd9b54116075a83c780",
+                "market": "ou_4.5",
+                "price": 1.41,
+                "quote_evidence": {
+                  "column_index": 1,
+                  "columns": [
+                    "Over",
+                    "Under"
+                  ],
+                  "market_slug": "ou",
+                  "row": {
+                    "best": true,
+                    "bookmaker": "BetMGM.us",
+                    "bookmaker_id": "1105",
+                    "created": [
+                      "2026-11-25T18:48",
+                      "2026-11-26T03:13"
+                    ],
+                    "line": "4.50",
+                    "movement": [
+                      "down",
+                      "up"
+                    ],
+                    "odds": [
+                      2.7,
+                      1.41
+                    ],
+                    "pos": [
+                      "1",
+                      "2"
+                    ],
+                    "source": "all"
+                  },
+                  "row_index": 15,
+                  "row_sha256": "72b0ee0ace20e6ddd3459139fabc808d65635dbf1cab02a43ad082355a8c0c87"
+                },
+                "raw_kickoff": "18:00",
+                "resolution": {
+                  "interpretations": [
+                    "inferred_europe_prague",
+                    "inferred_fixed_utc_plus_1"
+                  ],
+                  "kickoff_utc": "2026-11-28T17:00:00+00:00",
+                  "late_witness_records": 1,
+                  "provenance": "witness_corroborated_aware_iso",
+                  "reason": "independent_pre_cutoff_schedule_witness",
+                  "status": "corroborated",
+                  "witnesses": [
+                    {
+                      "away": "Hapoel Petah Tikva",
+                      "csv_data_row": 3360,
+                      "file": "scoutingstats_2026-11.csv.gz",
+                      "file_sha256": "48caf039fee000fa4a9abe5ee274ee20ff37dd4f11e67168604217513506e8ed",
+                      "fixture_identity_origin": "provider_participants",
+                      "home": "Maccabi Tel Aviv",
+                      "kickoff_origin": "provider_explicit_offset",
+                      "kickoff_utc": "2026-11-28T17:00:00+00:00",
+                      "league": "Ligat ha'Al",
+                      "observed_at_utc": "2026-11-27T22:15:21+00:00",
+                      "provider_commence_time": null,
+                      "provider_event_id": null,
+                      "row_sha256": "295779b5cec7a7b76bb759e36806ad846de9a52ce15049296128b32220e45c5c",
+                      "schedule_row": {
+                        "away": "Hapoel Petah Tikva",
+                        "captured_at": "2026-11-27T22:15:21+00:00",
+                        "country": "Israel",
+                        "date": "2026-11-28",
+                        "fixture_identity_origin": "provider_participants",
+                        "gs": "",
+                        "home": "Maccabi Tel Aviv",
+                        "hs": "",
+                        "kickoff": "2026-11-28T17:00:00Z",
+                        "kickoff_origin": "provider_explicit_offset",
+                        "league": "Ligat ha'Al",
+                        "odd1": "1.16",
+                        "odd2": "12.0",
+                        "odd_gg": "1.83",
+                        "odd_ng": "1.83",
+                        "odd_o15": "1.08",
+                        "odd_o25": "1.33",
+                        "odd_o35": "1.8",
+                        "odd_u15": "8.0",
+                        "odd_u25": "3.4",
+                        "odd_u35": "1.9",
+                        "oddx": "6.5",
+                        "p1": "78.34109801772175",
+                        "p2": "7.60939070064858",
+                        "p_gg": "50.0",
+                        "p_ng": "50.0",
+                        "p_o15": "88.10572687224669",
+                        "p_o25": "71.8816067653277",
+                        "p_o35": "51.35135135135135",
+                        "px": "14.04951128162967",
+                        "schedule_history": "[]",
+                        "source": "scoutingstats",
+                        "status": "17:00"
+                      },
+                      "source": "scoutingstats"
+                    },
+                    {
+                      "away": "Hapoel Petah Tikva FC",
+                      "csv_data_row": 12950,
+                      "file": "vitibet_2026-11.csv.gz",
+                      "file_sha256": "c3e93d9a0b386995cf8059cf05665cb7f65fdec1199853c5093f3e2548a587f7",
+                      "fixture_identity_origin": "provider_participants",
+                      "home": "Maccabi Tel Aviv FC",
+                      "kickoff_origin": "provider_explicit_offset",
+                      "kickoff_utc": "2026-11-28T17:00:00+00:00",
+                      "league": "Israel: Ligat Ha&#039;al",
+                      "observed_at_utc": "2026-11-27T22:14:48+00:00",
+                      "provider_commence_time": null,
+                      "provider_event_id": null,
+                      "row_sha256": "1b340ff1bbcb26f463650c43d5fc0ac71e802a7835525a6cae1fe12f9423d3f9",
+                      "schedule_row": {
+                        "away": "Hapoel Petah Tikva FC",
+                        "captured_at": "2026-11-27T22:14:48+00:00",
+                        "date": "2026-11-28",
+                        "fixture_identity_origin": "provider_participants",
+                        "gs": "",
+                        "home": "Maccabi Tel Aviv FC",
+                        "hs": "",
+                        "index": "4.34",
+                        "kickoff": "2026-11-28T18:00:00+01:00",
+                        "kickoff_origin": "provider_explicit_offset",
+                        "league": "Israel: Ligat Ha&#039;al",
+                        "p1": "83.0",
+                        "p2": "6.0",
+                        "pred_gs": "",
+                        "pred_hs": "",
+                        "px": "11.0",
+                        "schedule_history": "[{\"away\": \"Hapoel Petah Tikva FC\", \"captured_at\": \"2026-11-26T22:10:36+00:00\", \"date\": \"2026-11-28\", \"fixture_identity_origin\": \"provider_participants\", \"home\": \"Maccabi Tel Aviv FC\", \"kickoff\": \"2026-11-28T18:00:00+01:00\", \"kickoff_origin\": \"provider_explicit_offset\", \"source\": \"vitibet\"}]",
+                        "source": "vitibet",
+                        "status": "scheduled",
+                        "tip": "1"
+                      },
+                      "source": "vitibet"
+                    },
+                    {
+                      "away": "Hapoel Petah Tikva FC",
+                      "csv_data_row": 12950,
+                      "csv_history_index": 0,
+                      "file": "vitibet_2026-11.csv.gz",
+                      "file_sha256": "c3e93d9a0b386995cf8059cf05665cb7f65fdec1199853c5093f3e2548a587f7",
+                      "fixture_identity_origin": "provider_participants",
+                      "home": "Maccabi Tel Aviv FC",
+                      "kickoff_origin": "provider_explicit_offset",
+                      "kickoff_utc": "2026-11-28T17:00:00+00:00",
+                      "league": null,
+                      "observed_at_utc": "2026-11-26T22:10:36+00:00",
+                      "provider_commence_time": null,
+                      "provider_event_id": null,
+                      "row_sha256": "b71e9825a11ace9d3ecbc128a8a950f1de2f98dba5b0f02368e63dd131ea3e41",
+                      "schedule_row": {
+                        "away": "Hapoel Petah Tikva FC",
+                        "captured_at": "2026-11-26T22:10:36+00:00",
+                        "date": "2026-11-28",
+                        "fixture_identity_origin": "provider_participants",
+                        "home": "Maccabi Tel Aviv FC",
+                        "kickoff": "2026-11-28T18:00:00+01:00",
+                        "kickoff_origin": "provider_explicit_offset",
+                        "source": "vitibet"
+                      },
+                      "source": "vitibet"
+                    }
+                  ]
+                },
+                "selection": "under",
+                "site_best": true
+              },
+              "fixture_key": [
+                "2026-11-28",
+                "MACCABI TEL AVIV",
+                "HAPOEL PETAH TIKVA"
+              ],
+              "prob": 0.8089,
+              "cohort_evidence": {
+                "rate": 0.8089,
+                "n": 450,
+                "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                "as_of_exclusive": "2026-11-28",
+                "market": "match_under_45",
+                "basis": "cohort_payout_bound",
+                "cohort_min_hits": 364,
+                "cohort_lower_bound": 0.7700070832754586,
+                "price_context": {
+                  "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                  "selection": "home",
+                  "league": "IL1",
+                  "book": "BetMGM.us",
+                  "source": "betexplorer",
+                  "price": 1.41,
+                  "captured_at": "2026-11-27T22:41:38.776006+00:00",
+                  "decision_at": "2026-11-28T09:25:04+02:00",
+                  "kickoff": "2026-11-28T17:00:00+00:00"
+                }
+              },
+              "ml_rank_probability": 0.9432270974197382,
+              "ml_model_key": "29f77b1797b4eecef2292efdecb930af2db219fd1a4e1a966fa030f79e197f93",
+              "ml_model_schema": "enh_score_logit_v2",
+              "ranking_basis": "cohort",
+              "ml_ordering_active": false,
+              "floor": null,
+              "floor_basis": "inherited",
+              "league": "IL1",
+              "shadow": false,
+              "price_kickoff": "2026-11-28T17:00:00+00:00"
+            },
+            {
+              "match": "Stockport County vs Leyton Orient",
+              "pick": "under",
+              "odds": 1.25,
+              "result": "win",
+              "label": "Match Under 4.5 Goals",
+              "market": "match_under_45",
+              "price_book": "BetMGM.us",
+              "price_source": "betexplorer",
+              "price_at": "2026-11-27T22:43:13.320413+00:00",
+              "price_provenance": {
+                "away": "Leyton Orient",
+                "bookmaker": "BetMGM.us",
+                "captured_at": "2026-11-27T22:43:13.320413+00:00",
+                "data_dt": [
+                  28,
+                  11,
+                  2026,
+                  16,
+                  0
+                ],
+                "decision_cutoff_utc": "2026-11-28T07:00:00+00:00",
+                "decision_day": "2026-11-28",
+                "home": "Stockport County",
+                "kickoff_utc": "2026-11-28T15:00:00+00:00",
+                "kind": "betexplorer_pre_cutoff_v1",
+                "ledger_file": "betexplorer_match_detail_2026-11-28.json",
+                "ledger_sha256": "9b03f211938faad8cddda81860fe19815d8a393c6ac3fbd9b54116075a83c780",
+                "market": "ou_4.5",
+                "price": 1.25,
+                "quote_evidence": {
+                  "column_index": 1,
+                  "columns": [
+                    "Over",
+                    "Under"
+                  ],
+                  "market_slug": "ou",
+                  "row": {
+                    "best": true,
+                    "bookmaker": "BetMGM.us",
+                    "bookmaker_id": "1105",
+                    "created": [
+                      "2026-11-25T09:15",
+                      "2026-11-27T23:29"
+                    ],
+                    "line": "4.50",
+                    "movement": [
+                      "up",
+                      "down"
+                    ],
+                    "odds": [
+                      3.6,
+                      1.25
+                    ],
+                    "pos": [
+                      "1",
+                      "2"
+                    ],
+                    "source": "all"
+                  },
+                  "row_index": 18,
+                  "row_sha256": "ec235bf5525095adf773ae8e5177650b88c3570732d5120d0b4c6da5eedd6b8d"
+                },
+                "raw_kickoff": "16:00",
+                "resolution": {
+                  "interpretations": [
+                    "inferred_europe_prague",
+                    "inferred_fixed_utc_plus_1"
+                  ],
+                  "kickoff_utc": "2026-11-28T15:00:00+00:00",
+                  "late_witness_records": 0,
+                  "provenance": "witness_corroborated_aware_iso",
+                  "reason": "independent_pre_cutoff_schedule_witness",
+                  "status": "corroborated",
+                  "witnesses": [
+                    {
+                      "away": "Leyton Orient",
+                      "csv_data_row": 3465,
+                      "file": "scoutingstats_2026-11.csv.gz",
+                      "file_sha256": "48caf039fee000fa4a9abe5ee274ee20ff37dd4f11e67168604217513506e8ed",
+                      "fixture_identity_origin": "provider_participants",
+                      "home": "Stockport County",
+                      "kickoff_origin": "provider_explicit_offset",
+                      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+                      "league": "League One",
+                      "observed_at_utc": "2026-11-27T22:15:21+00:00",
+                      "provider_commence_time": null,
+                      "provider_event_id": null,
+                      "row_sha256": "84098ac8f2b80173b036af32399720e8ceef9add42f313d78cb105e6dfcb0569",
+                      "schedule_row": {
+                        "away": "Leyton Orient",
+                        "captured_at": "2026-11-27T22:15:21+00:00",
+                        "country": "England",
+                        "date": "2026-11-28",
+                        "fixture_identity_origin": "provider_participants",
+                        "gs": "",
+                        "home": "Stockport County",
+                        "hs": "",
+                        "kickoff": "2026-11-28T15:00:00Z",
+                        "kickoff_origin": "provider_explicit_offset",
+                        "league": "League One",
+                        "odd1": "1.4",
+                        "odd2": "7.0",
+                        "odd_gg": "1.7",
+                        "odd_ng": "2.05",
+                        "odd_o15": "1.14",
+                        "odd_o25": "1.5",
+                        "odd_o35": "2.2",
+                        "odd_u15": "5.5",
+                        "odd_u25": "2.5",
+                        "odd_u35": "1.61",
+                        "oddx": "4.5",
+                        "p1": "66.1756531406337",
+                        "p2": "13.238836390587364",
+                        "p_gg": "54.666666666666664",
+                        "p_ng": "45.33333333333333",
+                        "p_o15": "82.83132530120481",
+                        "p_o25": "62.5",
+                        "p_o35": "42.257217847769034",
+                        "px": "20.58551046877895",
+                        "schedule_history": "[]",
+                        "source": "scoutingstats",
+                        "status": "15:00"
+                      },
+                      "source": "scoutingstats"
+                    },
+                    {
+                      "away": "Leyton Orient FC",
+                      "csv_data_row": 13341,
+                      "file": "vitibet_2026-11.csv.gz",
+                      "file_sha256": "c3e93d9a0b386995cf8059cf05665cb7f65fdec1199853c5093f3e2548a587f7",
+                      "fixture_identity_origin": "provider_participants",
+                      "home": "Stockport County FC",
+                      "kickoff_origin": "provider_explicit_offset",
+                      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+                      "league": "England: League One",
+                      "observed_at_utc": "2026-11-27T22:14:48+00:00",
+                      "provider_commence_time": null,
+                      "provider_event_id": null,
+                      "row_sha256": "7b402e87250c8100724b49094e9326debf0213ad093d6e74de849ce738daa089",
+                      "schedule_row": {
+                        "away": "Leyton Orient FC",
+                        "captured_at": "2026-11-27T22:14:48+00:00",
+                        "date": "2026-11-28",
+                        "fixture_identity_origin": "provider_participants",
+                        "gs": "",
+                        "home": "Stockport County FC",
+                        "hs": "",
+                        "index": "2.52",
+                        "kickoff": "2026-11-28T16:00:00+01:00",
+                        "kickoff_origin": "provider_explicit_offset",
+                        "league": "England: League One",
+                        "p1": "67.0",
+                        "p2": "13.0",
+                        "pred_gs": "",
+                        "pred_hs": "",
+                        "px": "20.0",
+                        "schedule_history": "[{\"away\": \"Leyton Orient FC\", \"captured_at\": \"2026-11-26T22:10:36+00:00\", \"date\": \"2026-11-28\", \"fixture_identity_origin\": \"provider_participants\", \"home\": \"Stockport County FC\", \"kickoff\": \"2026-11-28T16:00:00+01:00\", \"kickoff_origin\": \"provider_explicit_offset\", \"source\": \"vitibet\"}]",
+                        "source": "vitibet",
+                        "status": "scheduled",
+                        "tip": "1"
+                      },
+                      "source": "vitibet"
+                    },
+                    {
+                      "away": "Leyton Orient FC",
+                      "csv_data_row": 13341,
+                      "csv_history_index": 0,
+                      "file": "vitibet_2026-11.csv.gz",
+                      "file_sha256": "c3e93d9a0b386995cf8059cf05665cb7f65fdec1199853c5093f3e2548a587f7",
+                      "fixture_identity_origin": "provider_participants",
+                      "home": "Stockport County FC",
+                      "kickoff_origin": "provider_explicit_offset",
+                      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+                      "league": null,
+                      "observed_at_utc": "2026-11-26T22:10:36+00:00",
+                      "provider_commence_time": null,
+                      "provider_event_id": null,
+                      "row_sha256": "ee9175ee5332bea0a6ce02fcd6d1f104f0c517674a57375b526e094d3d911a72",
+                      "schedule_row": {
+                        "away": "Leyton Orient FC",
+                        "captured_at": "2026-11-26T22:10:36+00:00",
+                        "date": "2026-11-28",
+                        "fixture_identity_origin": "provider_participants",
+                        "home": "Stockport County FC",
+                        "kickoff": "2026-11-28T16:00:00+01:00",
+                        "kickoff_origin": "provider_explicit_offset",
+                        "source": "vitibet"
+                      },
+                      "source": "vitibet"
+                    }
+                  ]
+                },
+                "selection": "under",
+                "site_best": true
+              },
+              "fixture_key": [
+                "2026-11-28",
+                "Stockport County",
+                "Leyton Orient"
+              ],
+              "prob": 0.7916,
+              "cohort_evidence": {
+                "rate": 0.7916,
+                "n": 1646,
+                "contract_id": "pfc_923a18ea5d5bae05913c3df3",
+                "as_of_exclusive": "2026-11-28",
+                "market": "match_under_45",
+                "basis": "cohort_payout_bound",
+                "cohort_min_hits": 1303,
+                "cohort_lower_bound": 0.7713270765377521,
+                "price_context": {
+                  "contract_id": "pfc_923a18ea5d5bae05913c3df3",
+                  "selection": "home",
+                  "league": "League One",
+                  "book": "BetMGM.us",
+                  "source": "betexplorer",
+                  "price": 1.25,
+                  "captured_at": "2026-11-27T22:43:13.320413+00:00",
+                  "decision_at": "2026-11-28T09:25:04+02:00",
+                  "kickoff": "2026-11-28T15:00:00+00:00"
+                }
+              },
+              "ml_rank_probability": 0.7475009277978236,
+              "ml_model_key": "6abcab06770eeec28aa2a5ecfaf0f30ba455d3ff992c6224fb66de5962afb950",
+              "ml_model_schema": "enh_score_logit_v2",
+              "ranking_basis": "cohort",
+              "ml_ordering_active": false,
+              "floor": null,
+              "floor_basis": "inherited",
+              "league": "League One",
+              "shadow": true,
+              "price_kickoff": "2026-11-28T15:00:00+00:00"
+            }
+          ]
+        },
+        {
+          "odds": 1.7,
+          "won": true,
+          "stake_pct": 1.8565,
+          "returned_pct": 3.1561,
+          "legs": [
+            {
+              "match": "RANGERS FC vs FALKIRK",
+              "pick": "under",
+              "odds": 1.36,
+              "result": "win",
+              "label": "Match Under 4.5 Goals",
+              "market": "match_under_45",
+              "price_book": "bet365.us",
+              "price_source": "betexplorer",
+              "price_at": "2026-11-27T22:39:27.376204+00:00",
+              "price_provenance": {
+                "away": "Falkirk",
+                "bookmaker": "bet365.us",
+                "captured_at": "2026-11-27T22:39:27.376204+00:00",
+                "data_dt": [
+                  28,
+                  11,
+                  2026,
+                  16,
+                  0
+                ],
+                "decision_cutoff_utc": "2026-11-28T07:00:00+00:00",
+                "decision_day": "2026-11-28",
+                "home": "Rangers",
+                "kickoff_utc": "2026-11-28T15:00:00+00:00",
+                "kind": "betexplorer_pre_cutoff_v1",
+                "ledger_file": "betexplorer_match_detail_2026-11-28.json",
+                "ledger_sha256": "9b03f211938faad8cddda81860fe19815d8a393c6ac3fbd9b54116075a83c780",
+                "market": "ou_4.5",
+                "price": 1.36,
+                "quote_evidence": {
+                  "column_index": 1,
+                  "columns": [
+                    "Over",
+                    "Under"
+                  ],
+                  "market_slug": "ou",
+                  "row": {
+                    "best": true,
+                    "bookmaker": "bet365.us",
+                    "bookmaker_id": "1105",
+                    "created": [
+                      "2026-11-25T00:28",
+                      "2026-11-25T00:28"
+                    ],
+                    "line": "4.50",
+                    "movement": [
+                      "down",
+                      "up"
+                    ],
+                    "odds": [
+                      3.2,
+                      1.36
+                    ],
+                    "pos": [
+                      "1",
+                      "2"
+                    ],
+                    "source": "all"
+                  },
+                  "row_index": 16,
+                  "row_sha256": "95d50ab2d1bba554758f34757e1ba151412faaa0ba66159ff123c848b9633f99"
+                },
+                "raw_kickoff": "16:00",
+                "resolution": {
+                  "interpretations": [
+                    "inferred_europe_prague",
+                    "inferred_fixed_utc_plus_1"
+                  ],
+                  "kickoff_utc": "2026-11-28T15:00:00+00:00",
+                  "late_witness_records": 0,
+                  "provenance": "witness_corroborated_aware_iso",
+                  "reason": "independent_pre_cutoff_schedule_witness",
+                  "status": "corroborated",
+                  "witnesses": [
+                    {
+                      "away": "Falkirk",
+                      "csv_data_row": 3418,
+                      "file": "scoutingstats_2026-11.csv.gz",
+                      "file_sha256": "48caf039fee000fa4a9abe5ee274ee20ff37dd4f11e67168604217513506e8ed",
+                      "fixture_identity_origin": "provider_participants",
+                      "home": "Rangers",
+                      "kickoff_origin": "provider_explicit_offset",
+                      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+                      "league": "Premiership",
+                      "observed_at_utc": "2026-11-27T22:15:21+00:00",
+                      "provider_commence_time": null,
+                      "provider_event_id": null,
+                      "row_sha256": "615ece7cb79b6b3aec023e0e8c35a16e0d5c4085617b9162382f9ff00ea20305",
+                      "schedule_row": {
+                        "away": "Falkirk",
+                        "captured_at": "2026-11-27T22:15:21+00:00",
+                        "country": "Scotland",
+                        "date": "2026-11-28",
+                        "fixture_identity_origin": "provider_participants",
+                        "gs": "",
+                        "home": "Rangers",
+                        "hs": "",
+                        "kickoff": "2026-11-28T15:00:00Z",
+                        "kickoff_origin": "provider_explicit_offset",
+                        "league": "Premiership",
+                        "odd1": "1.22",
+                        "odd2": "11.0",
+                        "odd_gg": "1.75",
+                        "odd_ng": "2.0",
+                        "odd_o15": "1.11",
+                        "odd_o25": "1.36",
+                        "odd_o35": "1.9",
+                        "odd_u15": "6.5",
+                        "odd_u25": "3.2",
+                        "odd_u35": "1.9",
+                        "oddx": "6.5",
+                        "p1": "76.98024459078081",
+                        "p2": "8.551269990592662",
+                        "p_gg": "53.333333333333336",
+                        "p_ng": "46.666666666666664",
+                        "p_o15": "85.41392904073587",
+                        "p_o25": "70.17543859649122",
+                        "p_o35": "50.0",
+                        "px": "14.468485418626532",
+                        "schedule_history": "[]",
+                        "source": "scoutingstats",
+                        "status": "15:00"
+                      },
+                      "source": "scoutingstats"
+                    },
+                    {
+                      "away": "Falkirk",
+                      "csv_data_row": 13186,
+                      "file": "vitibet_2026-11.csv.gz",
+                      "file_sha256": "c3e93d9a0b386995cf8059cf05665cb7f65fdec1199853c5093f3e2548a587f7",
+                      "fixture_identity_origin": "provider_participants",
+                      "home": "Rangers",
+                      "kickoff_origin": "provider_explicit_offset",
+                      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+                      "league": "Scotland: Premiership",
+                      "observed_at_utc": "2026-11-27T22:14:48+00:00",
+                      "provider_commence_time": null,
+                      "provider_event_id": null,
+                      "row_sha256": "d3af4fb8113cf6744a34ca5aa584af0610e575e53d06fe58c307b7921ad31596",
+                      "schedule_row": {
+                        "away": "Falkirk",
+                        "captured_at": "2026-11-27T22:14:48+00:00",
+                        "date": "2026-11-28",
+                        "fixture_identity_origin": "provider_participants",
+                        "gs": "",
+                        "home": "Rangers",
+                        "hs": "",
+                        "index": "3.23",
+                        "kickoff": "2026-11-28T16:00:00+01:00",
+                        "kickoff_origin": "provider_explicit_offset",
+                        "league": "Scotland: Premiership",
+                        "p1": "74.0",
+                        "p2": "10.0",
+                        "pred_gs": "",
+                        "pred_hs": "",
+                        "px": "16.0",
+                        "schedule_history": "[{\"away\": \"Falkirk\", \"captured_at\": \"2026-11-26T22:10:36+00:00\", \"date\": \"2026-11-28\", \"fixture_identity_origin\": \"provider_participants\", \"home\": \"Rangers\", \"kickoff\": \"2026-11-28T16:00:00+01:00\", \"kickoff_origin\": \"provider_explicit_offset\", \"source\": \"vitibet\"}]",
+                        "source": "vitibet",
+                        "status": "scheduled",
+                        "tip": "1"
+                      },
+                      "source": "vitibet"
+                    },
+                    {
+                      "away": "Falkirk",
+                      "csv_data_row": 13186,
+                      "csv_history_index": 0,
+                      "file": "vitibet_2026-11.csv.gz",
+                      "file_sha256": "c3e93d9a0b386995cf8059cf05665cb7f65fdec1199853c5093f3e2548a587f7",
+                      "fixture_identity_origin": "provider_participants",
+                      "home": "Rangers",
+                      "kickoff_origin": "provider_explicit_offset",
+                      "kickoff_utc": "2026-11-28T15:00:00+00:00",
+                      "league": null,
+                      "observed_at_utc": "2026-11-26T22:10:36+00:00",
+                      "provider_commence_time": null,
+                      "provider_event_id": null,
+                      "row_sha256": "39a2e173a842822d4cc7e042effae881544e631b1225a581095ebc1c89fdc760",
+                      "schedule_row": {
+                        "away": "Falkirk",
+                        "captured_at": "2026-11-26T22:10:36+00:00",
+                        "date": "2026-11-28",
+                        "fixture_identity_origin": "provider_participants",
+                        "home": "Rangers",
+                        "kickoff": "2026-11-28T16:00:00+01:00",
+                        "kickoff_origin": "provider_explicit_offset",
+                        "source": "vitibet"
+                      },
+                      "source": "vitibet"
+                    }
+                  ]
+                },
+                "selection": "under",
+                "site_best": true
+              },
+              "fixture_key": [
+                "2026-11-28",
+                "RANGERS FC",
+                "FALKIRK"
+              ],
+              "prob": 0.8089,
+              "cohort_evidence": {
+                "rate": 0.8089,
+                "n": 450,
+                "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                "as_of_exclusive": "2026-11-28",
+                "market": "match_under_45",
+                "basis": "cohort_payout_bound",
+                "cohort_min_hits": 364,
+                "cohort_lower_bound": 0.7700070832754586,
+                "price_context": {
+                  "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                  "selection": "home",
+                  "league": "SCP",
+                  "book": "bet365.us",
+                  "source": "betexplorer",
+                  "price": 1.36,
+                  "captured_at": "2026-11-27T22:39:27.376204+00:00",
+                  "decision_at": "2026-11-28T09:25:04+02:00",
+                  "kickoff": "2026-11-28T15:00:00+00:00"
+                }
+              },
+              "ml_rank_probability": 0.82955582457495,
+              "ml_model_key": "29f77b1797b4eecef2292efdecb930af2db219fd1a4e1a966fa030f79e197f93",
+              "ml_model_schema": "enh_score_logit_v2",
+              "ranking_basis": "cohort",
+              "ml_ordering_active": false,
+              "floor": null,
+              "floor_basis": "inherited",
+              "league": "SCP",
+              "shadow": true,
+              "price_kickoff": "2026-11-28T15:00:00+00:00"
+            },
+            {
+              "match": "INTER MILAN vs GENOA",
+              "pick": "under",
+              "odds": 1.25,
+              "result": "win",
+              "label": "Match Under 4.5 Goals",
+              "market": "match_under_45",
+              "price_book": "bet365.us",
+              "price_source": "betexplorer",
+              "price_at": "2026-11-27T22:40:35.807410+00:00",
+              "price_provenance": {
+                "away": "Genoa",
+                "bookmaker": "bet365.us",
+                "captured_at": "2026-11-27T22:40:35.807410+00:00",
+                "data_dt": [
+                  28,
+                  11,
+                  2026,
+                  20,
+                  45
+                ],
+                "decision_cutoff_utc": "2026-11-28T07:00:00+00:00",
+                "decision_day": "2026-11-28",
+                "home": "Inter",
+                "kickoff_utc": "2026-11-28T19:45:00+00:00",
+                "kind": "betexplorer_pre_cutoff_v1",
+                "ledger_file": "betexplorer_match_detail_2026-11-28.json",
+                "ledger_sha256": "9b03f211938faad8cddda81860fe19815d8a393c6ac3fbd9b54116075a83c780",
+                "market": "ou_4.5",
+                "price": 1.25,
+                "quote_evidence": {
+                  "column_index": 1,
+                  "columns": [
+                    "Over",
+                    "Under"
+                  ],
+                  "market_slug": "ou",
+                  "row": {
+                    "best": true,
+                    "bookmaker": "bet365.us",
+                    "bookmaker_id": "1105",
+                    "created": [
+                      "2026-11-25T07:34",
+                      "2026-11-25T07:34"
+                    ],
+                    "line": "4.50",
+                    "movement": [
+                      "up",
+                      "down"
+                    ],
+                    "odds": [
+                      4.0,
+                      1.25
+                    ],
+                    "pos": [
+                      "1",
+                      "2"
+                    ],
+                    "source": "all"
+                  },
+                  "row_index": 19,
+                  "row_sha256": "877c8fef3f2f9c9443d9c02a2cd95f73ae889d331b847b82c9f5123d080a5381"
+                },
+                "raw_kickoff": "20:45",
+                "resolution": {
+                  "interpretations": [
+                    "inferred_europe_prague",
+                    "inferred_fixed_utc_plus_1"
+                  ],
+                  "kickoff_utc": "2026-11-28T19:45:00+00:00",
+                  "late_witness_records": 0,
+                  "provenance": "witness_corroborated_aware_iso",
+                  "reason": "independent_pre_cutoff_schedule_witness",
+                  "status": "corroborated",
+                  "witnesses": [
+                    {
+                      "away": "Genoa",
+                      "csv_data_row": 3321,
+                      "file": "scoutingstats_2026-11.csv.gz",
+                      "file_sha256": "48caf039fee000fa4a9abe5ee274ee20ff37dd4f11e67168604217513506e8ed",
+                      "fixture_identity_origin": "provider_participants",
+                      "home": "Inter",
+                      "kickoff_origin": "provider_explicit_offset",
+                      "kickoff_utc": "2026-11-28T19:45:00+00:00",
+                      "league": "Serie A",
+                      "observed_at_utc": "2026-11-27T22:15:21+00:00",
+                      "provider_commence_time": null,
+                      "provider_event_id": null,
+                      "row_sha256": "ff49ad465a4dd14468764cc095d8e07c362182a2521912dfc7d8e5f1e664707a",
+                      "schedule_row": {
+                        "away": "Genoa",
+                        "captured_at": "2026-11-27T22:15:21+00:00",
+                        "country": "Italy",
+                        "date": "2026-11-28",
+                        "fixture_identity_origin": "provider_participants",
+                        "gs": "",
+                        "home": "Inter",
+                        "hs": "",
+                        "kickoff": "2026-11-28T19:45:00Z",
+                        "kickoff_origin": "provider_explicit_offset",
+                        "league": "Serie A",
+                        "odd1": "1.3",
+                        "odd2": "10.0",
+                        "odd_gg": "1.95",
+                        "odd_ng": "1.8",
+                        "odd_o15": "1.16",
+                        "odd_o25": "1.53",
+                        "odd_o35": "2.3",
+                        "odd_u15": "5.0",
+                        "odd_u25": "2.5",
+                        "odd_u35": "1.61",
+                        "oddx": "5.25",
+                        "p1": "72.58658110786071",
+                        "p2": "9.436633009342268",
+                        "p_gg": "48.00000000000001",
+                        "p_ng": "52.0",
+                        "p_o15": "81.16883116883116",
+                        "p_o25": "62.03473945409429",
+                        "p_o35": "41.17647058823529",
+                        "px": "17.97678588279702",
+                        "schedule_history": "[]",
+                        "source": "scoutingstats",
+                        "status": "19:45"
+                      },
+                      "source": "scoutingstats"
+                    }
+                  ]
+                },
+                "selection": "under",
+                "site_best": true
+              },
+              "fixture_key": [
+                "2026-11-28",
+                "INTER MILAN",
+                "GENOA"
+              ],
+              "prob": 0.8089,
+              "cohort_evidence": {
+                "rate": 0.8089,
+                "n": 450,
+                "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                "as_of_exclusive": "2026-11-28",
+                "market": "match_under_45",
+                "basis": "cohort_payout_bound",
+                "cohort_min_hits": 364,
+                "cohort_lower_bound": 0.7700070832754586,
+                "price_context": {
+                  "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+                  "selection": "home",
+                  "league": "IT1",
+                  "book": "bet365.us",
+                  "source": "betexplorer",
+                  "price": 1.25,
+                  "captured_at": "2026-11-27T22:40:35.807410+00:00",
+                  "decision_at": "2026-11-28T09:25:04+02:00",
+                  "kickoff": "2026-11-28T19:45:00+00:00"
+                }
+              },
+              "ml_rank_probability": 0.8118387826458597,
+              "ml_model_key": "29f77b1797b4eecef2292efdecb930af2db219fd1a4e1a966fa030f79e197f93",
+              "ml_model_schema": "enh_score_logit_v2",
+              "ranking_basis": "cohort",
+              "ml_ordering_active": false,
+              "floor": null,
+              "floor_basis": "inherited",
+              "league": "IT1",
+              "shadow": false,
+              "price_kickoff": "2026-11-28T19:45:00+00:00"
+            }
+          ]
+        }
+      ],
+      "bank_pct": 23.1318,
+      "close_pct": 23.1318
     }
   ]
 }
