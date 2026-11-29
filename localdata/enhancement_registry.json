@@ -1,13 +1,13 @@
 {
  "evidence_schema_version": 1,
- "generated_at": "2026-11-29",
+ "generated_at": "2026-11-30",
  "integrity_reviewed_at": "2026-10-21",
  "markets": {
   "away_over_05@v1": {
-   "hits": 20,
-   "inv_price_sum": 19.408931814165246,
+   "hits": 21,
+   "inv_price_sum": 20.113157166277922,
    "multi_n": 0,
-   "n": 30,
+   "n": 31,
    "processed": [
     "2026-08-04|Newport County vs Roma|away_over_05@v1",
     "2026-08-06|Valur Reykjavik vs FC Nordsjaelland|away_over_05@v1",
@@ -90,9 +90,10 @@
     "2026-11-17|RUSSIA vs VENEZUELA|away_over_05@v1",
     "2026-11-19|Gr\u00eamio vs Bahia|away_over_05@v1",
     "2026-11-19|Corinthians vs Botafogo|away_over_05@v1",
-    "2026-11-27|CF Pachuca vs Guadalajara Chivas|away_over_05@v1"
+    "2026-11-27|CF Pachuca vs Guadalajara Chivas|away_over_05@v1",
+    "2026-11-29|CLUB AMERICA vs MONTERREY|away_over_05@v1"
    ],
-   "profit": -0.415,
+   "profit": 0.005,
    "records": [
     {
      "away": "Mixco",
@@ -951,6 +952,35 @@
      "rule": "pfc_1607fec83282d02c5254c2bf",
      "source": "oddspapi",
      "stated": null
+    },
+    {
+     "away": "MONTERREY",
+     "away_key": "monterrey",
+     "bucket": "SKIPPED_VETO",
+     "cohort_rate": 0.6102,
+     "date": "2026-11-29",
+     "hit": true,
+     "home": "CLUB AMERICA",
+     "home_key": "america",
+     "league": "MX1",
+     "match": "CLUB AMERICA vs MONTERREY",
+     "multi_source": false,
+     "price": 1.42,
+     "price_context": {
+      "book": "duel",
+      "captured_at": "2026-11-28T22:40:35.576073+00:00",
+      "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+      "decision_at": "2026-11-29T00:41:29+02:00",
+      "kickoff": "2026-11-29T03:10:00+00:00",
+      "league": "MX1",
+      "price": 1.42,
+      "selection": "home",
+      "source": "oddspapi"
+     },
+     "recorded_at": "2026-11-29T22:41:14.889231+00:00",
+     "rule": "pfc_31a651bb4038b2a2acf7a954",
+     "source": "oddspapi",
+     "stated": null
     }
    ],
    "records_truncated": false,
@@ -1318,9 +1348,9 @@
   },
   "away_under_15@v1": {
    "hits": 24,
-   "inv_price_sum": 17.039927381740394,
+   "inv_price_sum": 17.680953022766037,
    "multi_n": 0,
-   "n": 31,
+   "n": 32,
    "processed": [
     "2026-10-15|Nashville SC vs Sporting Kansas City|away_under_15@v1",
     "2026-10-16|Heerenveen vs Excelsior|away_under_15@v1",
@@ -1352,9 +1382,10 @@
     "2026-11-19|Gr\u00eamio vs Bahia|away_under_15@v1",
     "2026-11-19|Corinthians vs Botafogo|away_under_15@v1",
     "2026-11-20|Orlando City SC vs FC Cincinnati|away_under_15@v1",
-    "2026-11-26|Atletico Nacional vs Independiente Medellin|away_under_15@v1"
+    "2026-11-26|Atletico Nacional vs Independiente Medellin|away_under_15@v1",
+    "2026-11-29|CLUB AMERICA vs MONTERREY|away_under_15@v1"
    ],
-   "profit": 25.674,
+   "profit": 24.674,
    "records": [
     {
      "away": "Sporting Kansas City",
@@ -2194,11 +2225,40 @@
      "rule": "pfc_1607fec83282d02c5254c2bf",
      "source": "oddspapi",
      "stated": null
+    },
+    {
+     "away": "MONTERREY",
+     "away_key": "monterrey",
+     "bucket": "SKIPPED_VETO",
+     "cohort_rate": 0.7542,
+     "date": "2026-11-29",
+     "hit": false,
+     "home": "CLUB AMERICA",
+     "home_key": "america",
+     "league": "MX1",
+     "match": "CLUB AMERICA vs MONTERREY",
+     "multi_source": false,
+     "price": 1.56,
+     "price_context": {
+      "book": "hth",
+      "captured_at": "2026-11-28T22:40:35.576073+00:00",
+      "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+      "decision_at": "2026-11-29T00:41:29+02:00",
+      "kickoff": "2026-11-29T03:10:00+00:00",
+      "league": "MX1",
+      "price": 1.56,
+      "selection": "home",
+      "source": "oddspapi"
+     },
+     "recorded_at": "2026-11-29T22:41:14.880855+00:00",
+     "rule": "pfc_31a651bb4038b2a2acf7a954",
+     "source": "oddspapi",
+     "stated": null
     }
    ],
    "records_truncated": false,
    "status": "PAPER",
-   "status_reason": "n=31 wilsonLB95=0.6019 >= mean breakeven 0.5497 but multi-source verification 0/8 not met",
+   "status_reason": "n=32 wilsonLB95=0.5789 >= mean breakeven 0.5525 but multi-source verification 0/8 not met",
    "status_since": "2026-10-16"
   },
   "away_under_25@v1": {
@@ -4044,9 +4104,9 @@
   },
   "home_over_15@v1": {
    "hits": 17,
-   "inv_price_sum": 17.440022465755693,
+   "inv_price_sum": 17.916212941946167,
    "multi_n": 0,
-   "n": 29,
+   "n": 30,
    "processed": [
     "2026-10-23|Atletico Nacional vs Deportivo Pasto|home_over_15@v1",
     "2026-10-23|Flamengo vs Estudiantes|home_over_15@v1",
@@ -4076,9 +4136,10 @@
     "2026-11-18|El Salvador vs Saint Martin|home_over_15@v1",
     "2026-11-19|Corinthians vs Botafogo|home_over_15@v1",
     "2026-11-20|Orlando City SC vs FC Cincinnati|home_over_15@v1",
-    "2026-11-26|Atletico Nacional vs Independiente Medellin|home_over_15@v1"
+    "2026-11-26|Atletico Nacional vs Independiente Medellin|home_over_15@v1",
+    "2026-11-29|CLUB AMERICA vs MONTERREY|home_over_15@v1"
    ],
-   "profit": -0.531,
+   "profit": -1.531,
    "records": [
     {
      "away": "Deportivo Pasto",
@@ -4920,6 +4981,35 @@
      "rule": "pfc_1607fec83282d02c5254c2bf",
      "source": "oddspapi",
      "stated": null
+    },
+    {
+     "away": "MONTERREY",
+     "away_key": "monterrey",
+     "bucket": "SKIPPED_VETO",
+     "cohort_rate": 0.6208,
+     "date": "2026-11-29",
+     "hit": false,
+     "home": "CLUB AMERICA",
+     "home_key": "america",
+     "league": "MX1",
+     "match": "CLUB AMERICA vs MONTERREY",
+     "multi_source": false,
+     "price": 2.1,
+     "price_context": {
+      "book": "pamestoixima.gr",
+      "captured_at": "2026-11-28T22:40:35.576073+00:00",
+      "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+      "decision_at": "2026-11-29T00:41:29+02:00",
+      "kickoff": "2026-11-29T03:10:00+00:00",
+      "league": "MX1",
+      "price": 2.1,
+      "selection": "home",
+      "source": "oddspapi"
+     },
+     "recorded_at": "2026-11-29T22:41:14.906249+00:00",
+     "rule": "pfc_31a651bb4038b2a2acf7a954",
+     "source": "oddspapi",
+     "stated": null
     }
    ],
    "status": "PAPER",
@@ -5472,10 +5562,10 @@
    "status_since": "2026-10-15"
   },
   "home_under_25@v1": {
-   "hits": 24,
-   "inv_price_sum": 24.359706777357314,
+   "hits": 25,
+   "inv_price_sum": 25.119585196810203,
    "multi_n": 0,
-   "n": 37,
+   "n": 38,
    "processed": [
     "2026-08-13|Shelbourne FC vs Ajax|home_under_25@v1",
     "2026-08-13|Dinamo Minsk vs Sporting Braga|home_under_25@v1",
@@ -5553,9 +5643,10 @@
     "2026-11-19|Gr\u00eamio vs Bahia|home_under_25@v1",
     "2026-11-19|Corinthians vs Botafogo|home_under_25@v1",
     "2026-11-20|Orlando City SC vs FC Cincinnati|home_under_25@v1",
-    "2026-11-26|Atletico Nacional vs Independiente Medellin|home_under_25@v1"
+    "2026-11-26|Atletico Nacional vs Independiente Medellin|home_under_25@v1",
+    "2026-11-29|CLUB AMERICA vs MONTERREY|home_under_25@v1"
    ],
-   "profit": -1.138,
+   "profit": -0.822,
    "records": [
     {
      "away": "Slovan Bratislava",
@@ -6615,6 +6706,35 @@
      },
      "recorded_at": "2026-11-26T22:34:01.929473+00:00",
      "rule": "pfc_1607fec83282d02c5254c2bf",
+     "source": "oddspapi",
+     "stated": null
+    },
+    {
+     "away": "MONTERREY",
+     "away_key": "monterrey",
+     "bucket": "SKIPPED_VETO",
+     "cohort_rate": 0.6801,
+     "date": "2026-11-29",
+     "hit": true,
+     "home": "CLUB AMERICA",
+     "home_key": "america",
+     "league": "MX1",
+     "match": "CLUB AMERICA vs MONTERREY",
+     "multi_source": false,
+     "price": 1.316,
+     "price_context": {
+      "book": "kalshi",
+      "captured_at": "2026-11-28T22:40:35.576073+00:00",
+      "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+      "decision_at": "2026-11-29T00:41:29+02:00",
+      "kickoff": "2026-11-29T03:10:00+00:00",
+      "league": "MX1",
+      "price": 1.316,
+      "selection": "home",
+      "source": "oddspapi"
+     },
+     "recorded_at": "2026-11-29T22:41:14.861471+00:00",
+     "rule": "pfc_31a651bb4038b2a2acf7a954",
      "source": "oddspapi",
      "stated": null
     }
@@ -8206,9 +8326,9 @@
   "match_over_25@v1": {
    "hits": 380,
    "integrity_recovery": "47 retained records recovered from published historical registry snapshots; all cumulative counters independently match",
-   "inv_price_sum": 379.9946837828529,
+   "inv_price_sum": 380.54023751989604,
    "multi_n": 107,
-   "n": 587,
+   "n": 588,
    "processed": [
     "2026-08-01|Cruzeiro W vs Botafogo W|match_over_25@v1",
     "2026-08-02|Ludogorets vs Botev Vratsa|match_over_25@v1",
@@ -9040,9 +9160,10 @@
     "2026-11-28|Stockport County vs Leyton Orient|match_over_25@v1",
     "2026-11-28|RANGERS FC vs FALKIRK|match_over_25@v1",
     "2026-11-28|INTER MILAN vs GENOA|match_over_25@v1",
-    "2026-11-28|MACCABI TEL AVIV vs HAPOEL PETAH TIKVA|match_over_25@v1"
+    "2026-11-28|MACCABI TEL AVIV vs HAPOEL PETAH TIKVA|match_over_25@v1",
+    "2026-11-29|CLUB AMERICA vs MONTERREY|match_over_25@v1"
    ],
-   "profit": 0.516,
+   "profit": -0.484,
    "records": [
     {
      "away": "Spartak Varna",
@@ -18994,6 +19115,35 @@
      "rule": "pfc_31a651bb4038b2a2acf7a954",
      "source": "betexplorer",
      "stated": null
+    },
+    {
+     "away": "MONTERREY",
+     "away_key": "monterrey",
+     "bucket": "SKIPPED_VETO",
+     "cohort_rate": 0.6081,
+     "date": "2026-11-29",
+     "hit": false,
+     "home": "CLUB AMERICA",
+     "home_key": "america",
+     "league": "MX1",
+     "match": "CLUB AMERICA vs MONTERREY",
+     "multi_source": false,
+     "price": 1.833,
+     "price_context": {
+      "book": "betus",
+      "captured_at": "2026-11-28T22:40:35.576073+00:00",
+      "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+      "decision_at": "2026-11-29T00:41:29+02:00",
+      "kickoff": "2026-11-29T03:10:00+00:00",
+      "league": "MX1",
+      "price": 1.833,
+      "selection": "home",
+      "source": "oddspapi"
+     },
+     "recorded_at": "2026-11-29T22:41:14.897791+00:00",
+     "rule": "pfc_31a651bb4038b2a2acf7a954",
+     "source": "oddspapi",
+     "stated": null
     }
    ],
    "records_truncated": false,
@@ -20064,10 +20214,10 @@
    "status_since": "2026-10-24"
   },
   "match_under_35@v1": {
-   "hits": 22,
-   "inv_price_sum": 26.29001277845884,
+   "hits": 23,
+   "inv_price_sum": 26.96982243175592,
    "multi_n": 0,
-   "n": 44,
+   "n": 45,
    "processed": [
     "2026-10-23|Shamrock Rovers vs Sligo Rovers|match_under_35@v1",
     "2026-10-23|Al Faisaly vs Al Nassr|match_under_35@v1",
@@ -20112,9 +20262,10 @@
     "2026-11-28|RANGERS FC vs FALKIRK|match_under_35@v1",
     "2026-11-28|INTER MILAN vs GENOA|match_under_35@v1",
     "2026-11-28|Al Wasl vs Al Dhafra|match_under_35@v1",
-    "2026-11-28|MACCABI TEL AVIV vs HAPOEL PETAH TIKVA|match_under_35@v1"
+    "2026-11-28|MACCABI TEL AVIV vs HAPOEL PETAH TIKVA|match_under_35@v1",
+    "2026-11-29|CLUB AMERICA vs MONTERREY|match_under_35@v1"
    ],
-   "profit": -4.701,
+   "profit": -4.23,
    "records": [
     {
      "away": "Sligo Rovers",
@@ -21390,6 +21541,35 @@
      "recorded_at": "2026-11-28T23:04:31.410592+00:00",
      "rule": "pfc_31a651bb4038b2a2acf7a954",
      "source": "betexplorer",
+     "stated": null
+    },
+    {
+     "away": "MONTERREY",
+     "away_key": "monterrey",
+     "bucket": "SKIPPED_VETO",
+     "cohort_rate": 0.6419,
+     "date": "2026-11-29",
+     "hit": true,
+     "home": "CLUB AMERICA",
+     "home_key": "america",
+     "league": "MX1",
+     "match": "CLUB AMERICA vs MONTERREY",
+     "multi_source": false,
+     "price": 1.471,
+     "price_context": {
+      "book": "kalshi",
+      "captured_at": "2026-11-28T22:40:35.576073+00:00",
+      "contract_id": "pfc_31a651bb4038b2a2acf7a954",
+      "decision_at": "2026-11-29T00:41:29+02:00",
+      "kickoff": "2026-11-29T03:10:00+00:00",
+      "league": "MX1",
+      "price": 1.471,
+      "selection": "home",
+      "source": "oddspapi"
+     },
+     "recorded_at": "2026-11-29T22:41:14.872187+00:00",
+     "rule": "pfc_31a651bb4038b2a2acf7a954",
+     "source": "oddspapi",
      "stated": null
     }
    ],

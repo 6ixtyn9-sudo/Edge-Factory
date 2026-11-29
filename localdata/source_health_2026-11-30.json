@@ -32,18 +32,18 @@
       "status": "cache_only"
     },
     "betclan": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
+      "blocker": null,
+      "can_fetch_today": true,
       "can_price": false,
-      "can_vote": false,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     },
     "betexplorer": {
       "be_matched": 0,
-      "be_raw": 0,
+      "be_raw": 3,
       "be_usable": 0,
       "blocker": "no pre-build BetExplorer rows",
       "can_fetch_today": false,
@@ -54,7 +54,7 @@
       "join_matched_rows": 0,
       "join_miss_counts": {},
       "reason": null,
-      "status": "absent"
+      "status": "empty"
     },
     "betminer": {
       "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
@@ -142,19 +142,22 @@
       "status": null
     },
     "oddspapi_odds": {
-      "blocker": "no pre-build OddsPAPI rows",
+      "blocker": "cache-only pre-build snapshot; selection does not fetch provider",
       "can_fetch_today": false,
-      "can_price": false,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
       "join_matched_rows": 0,
-      "join_miss_counts": {},
+      "join_miss_counts": {
+        "fixture_key_miss": 14548,
+        "market_unsupported": 6190
+      },
       "op_matched": 0,
-      "op_raw": 0,
-      "op_usable": 0,
-      "reason": "http_200_zero_rows_after_parse",
-      "status": "empty"
+      "op_raw": 20738,
+      "op_usable": 20738,
+      "reason": null,
+      "status": "cache_only"
     },
     "pinnapi_odds": {
       "auth_attempts": [],
@@ -171,11 +174,12 @@
       "coherence_withheld_fixtures": 6,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 0,
+      "join_matched_rows": 6,
       "join_miss_counts": {
-        "out_of_window": 15816
+        "fixture_key_miss": 15708,
+        "no_pick_for_fixture": 102
       },
-      "pa_matched": 0,
+      "pa_matched": 4,
       "pa_raw": 15816,
       "pa_scored": 15816,
       "reason": null,
@@ -215,47 +219,47 @@
       "status": null
     },
     "scoutingstats": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
-      "can_price": false,
-      "can_vote": false,
+      "blocker": null,
+      "can_fetch_today": true,
+      "can_price": true,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     },
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 7,
+        "board_fixtures": 8,
         "board_league_count": 4,
         "board_leagues": {
-          "belgium_-_challenger_pro_league": 46,
-          "belgium_-_jupiler_pro_league": 74,
-          "portugal_-_primeira_liga": 45,
-          "romania_-_liga_i": 35
+          "bolivia_-_primera_division": 48,
+          "brazil_-_serie_a": 43,
+          "chile_-_primera_division": 99,
+          "portugal_-_primeira_liga": 10
         },
         "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
         "board_team_count": 13,
         "board_team_names": {
-          "Botosani": 35,
-          "Club Brugge": 64,
-          "Estoril": 45,
-          "FC Liege": 11,
-          "Gent": 10,
-          "Gil Vicente": 45,
-          "KSK Hasselt": 35,
-          "RFC Liege": 35,
-          "Rapid Bucharest": 35,
-          "Saint Gilloise": 10,
-          "Sporting Hasselt": 11,
-          "Standard": 6,
-          "Standard Liege": 58
+          "Always Ready": 48,
+          "Atl Paranaense": 43,
+          "Bolivar": 30,
+          "Club Bolivar": 18,
+          "Deportes Concepcion": 32,
+          "Huachipato": 67,
+          "Mirassol": 43,
+          "Porto": 10,
+          "Sporting Lisbon": 10,
+          "Uni De Chile": 12,
+          "Univ Catolica (Chile)": 62,
+          "Universidad Catolica": 5,
+          "Universidad de Chile": 20
         },
         "board_truncated": false,
-        "card_fixture_count": 0,
+        "card_fixture_count": 6,
         "card_fixtures_on_board": 0,
         "card_fixtures_reversed": 0,
         "card_priced_rows": 0,
@@ -270,7 +274,7 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "reason": "all_rows_live_or_stale",
+      "reason": "card_fixtures_unmatched_on_board",
       "sa_matched": 0,
       "sa_raw": 0,
       "sa_scored": 0,
@@ -299,12 +303,12 @@
       "status": null
     },
     "statarea": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
+      "blocker": null,
+      "can_fetch_today": true,
       "can_price": false,
-      "can_vote": false,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     },

@@ -1,22 +1,22 @@
-O2.5 TRACKER — graded 718/1008 listed overs (window 2026-07-31..2026-11-28)
+O2.5 TRACKER — graded 694/1008 listed overs (window 2026-07-31..2026-11-28)
 
 cut                                   n    hit      stated  p_n     ROI
-ALL priced                          492    64%         56%  383   -2.3%
-band 50-60%                         107    60%         54%  107  -11.0%
-band <50%                           157    66%         47%  157   +1.6%
-band >=60%                          119    66%         68%  119   -3.2%
-SHARP-priced (theoddsapi/betexpl)   133    62%         56%   64   -4.1%
-SOFT-priced (scoutingstats)         214    64%         50%  214   -2.3%
+ALL priced                          479    64%         56%  370   -2.1%
+band 50-60%                         104    61%         54%  104   -9.9%
+band <50%                           149    65%         47%  149   +1.1%
+band >=60%                          117    67%         68%  117   -2.6%
+SHARP-priced (theoddsapi/betexpl)   132    61%         56%   63   -4.5%
+SOFT-priced (scoutingstats)         204    65%         51%  204   -1.9%
 
 --- goals surface by rule ---
 rule 2way-unanimous avg_p>=60        17    76%         47%   17  +27.2%
-rule 2way-unanimous avg_p>=70        33    67%         51%   33   -5.4%
-rule ml-meta avg_p>=55              109    63%         48%  109   -2.2%
+rule 2way-unanimous avg_p>=70        31    65%         51%   31   -9.4%
+rule ml-meta avg_p>=55              103    63%         48%  103   -2.2%
 rule ml-meta avg_p>=60               71    63%         59%   71   -2.3%
 rule ml-meta avg_p>=65                9    67%         48%    9  -11.4%
-rule ml-meta avg_p>=70                5    80%         49%    5  +11.0%
+rule ml-meta avg_p>=70                4   100%         48%    4  +38.8%
 rule ml-meta avg_p>=80                3    67%         47%    3  -17.3%
-rule ou25-unanimous-2way-sa avg_p>=70   34    59%         60%   34  -20.4%
+rule ou25-unanimous-2way-sa avg_p>=70   30    60%         60%   30  -18.5%
 rule pfc_0ad08cd1b2e75a2c9051189e     1   100%         57%    1  +66.0%
 rule pfc_0b290b623e2a54ea7df3006c     1     0%         62%    1 -100.0%
 rule pfc_0bce35ee539ba203bd9da447     1   100% unavailable    0  +31.0%
@@ -57,18 +57,18 @@ rule unanimous[vitibet+zulubet] avg_p>=    1     0%         74%    1 -100.0%
 --- goals surface by bucket ---
 bucket CAUTION                       65    71%         64%   35   +8.2%
 bucket CERTIFIED_CLEAN               32    50%         55%   20  -24.4%
-bucket SKIPPED_VETO                 293    63%         55%  232   -3.2%
-bucket WATCHLIST_NO_ODDS              5    60%         54%    4  -12.2%
+bucket SKIPPED_VETO                 285    63%         55%  224   -3.6%
+bucket WATCHLIST_NO_ODDS              4    75%         54%    3   +9.8%
 bucket WATCHLIST_SUSPECT_PRICE       20    80%         58%   18  +12.8%
-bucket WATCHLIST_UNCORROBORATED_PRICE   72    64%         53%   72   -2.3%
+bucket WATCHLIST_UNCORROBORATED_PRICE   68    65%         53%   68   -0.4%
 bucket WATCHLIST_UNKNOWN_CTX          5    60%         51%    2   +0.6%
-GATE cut: 50-60% AND sharp           21    57%         55%   21  -11.8%
+GATE cut: 50-60% AND sharp           20    55%         55%   20  -14.7%
 
 CHECKPOINT 3 GATE (50-60% band, priced):
-   band 50-60% priced               107    60%         54%  107  -11.0%
-   STATUS: PENDING — hit 60% < 70%, ROI -11.0% <= 0
+   band 50-60% priced               104    61%         54%  104   -9.9%
+   STATUS: PENDING — hit 61% < 70%, ROI -9.9% <= 0
 
-pending priced overs (results not yet filed): 115
+pending priced overs (results not yet filed): 128
    2026-09-22 45% @ 2.37 (scoutingstats)
    2026-10-11 52% @ 1.37 (theoddsapi)
    2026-10-25 unavailable @ 1.44 (theoddsapi)
