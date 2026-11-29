@@ -74,11 +74,11 @@
               "match": "BRANN vs KRISTIANSUND",
               "pick": "HOME",
               "prob": 0.645101633620152,
-              "odds": 1.5882,
+              "odds": 1.6,
               "result": null,
               "market": "1x2",
-              "price_book": "Pinnacle",
-              "price_source": "pinnapi_odds",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
               "fixture_key": [
                 "2026-11-29",
                 "BRANN",
@@ -86,8 +86,13 @@
               ]
             }
           ],
-          "odds": 2.1,
-          "stake_pct": 11.5169
+          "odds": 2.12,
+          "stake_pct": 11.5169,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         },
         {
           "legs": [
@@ -123,7 +128,12 @@
             }
           ],
           "odds": 1.86,
-          "stake_pct": 11.5169
+          "stake_pct": 11.5169,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         },
         {
           "legs": [
@@ -159,7 +169,12 @@
             }
           ],
           "odds": 2.2,
-          "stake_pct": 11.5169
+          "stake_pct": 11.5169,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         },
         {
           "legs": [
@@ -195,7 +210,12 @@
             }
           ],
           "odds": 2.16,
-          "stake_pct": 11.5169
+          "stake_pct": 11.5169,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         },
         {
           "legs": [
@@ -231,7 +251,12 @@
             }
           ],
           "odds": 2.79,
-          "stake_pct": 11.5169
+          "stake_pct": 11.5169,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         }
       ],
       "staked_pct": 57.5845
@@ -4621,6 +4646,11 @@
     },
     "2026-11-28": {
       "frozen_at": "2026-11-28T09:42:56+02:00",
+      "final": true,
+      "lock_source": "state"
+    },
+    "2026-11-29": {
+      "frozen_at": "2026-11-29T09:42:50+02:00",
       "final": true,
       "lock_source": "state"
     }

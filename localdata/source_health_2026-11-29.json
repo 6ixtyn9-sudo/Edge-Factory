@@ -43,18 +43,18 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 7,
-      "be_raw": 6,
-      "be_usable": 6,
+      "be_matched": 15,
+      "be_raw": 12,
+      "be_usable": 12,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 2,
+      "join_matched_rows": 4,
       "join_miss_counts": {
-        "no_pick_for_fixture": 4
+        "no_pick_for_fixture": 8
       },
       "reason": null,
       "status": "cache_only"
@@ -151,15 +151,15 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 374,
+      "join_matched_rows": 356,
       "join_miss_counts": {
-        "fixture_key_miss": 6605,
-        "market_unsupported": 5779,
-        "no_pick_for_fixture": 7071
+        "fixture_key_miss": 12415,
+        "market_unsupported": 7801,
+        "no_pick_for_fixture": 6330
       },
-      "op_matched": 7,
-      "op_raw": 19829,
-      "op_usable": 19829,
+      "op_matched": 5,
+      "op_raw": 26902,
+      "op_usable": 26902,
       "reason": null,
       "status": "cache_only"
     },
@@ -178,12 +178,12 @@
       "coherence_withheld_fixtures": 5,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 49,
+      "join_matched_rows": 46,
       "join_miss_counts": {
-        "fixture_key_miss": 19557,
-        "no_pick_for_fixture": 857
+        "fixture_key_miss": 19608,
+        "no_pick_for_fixture": 809
       },
-      "pa_matched": 126,
+      "pa_matched": 118,
       "pa_raw": 20463,
       "pa_scored": 20463,
       "reason": null,
@@ -235,44 +235,40 @@
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 7,
-        "board_league_count": 4,
+        "board_fixtures": 8,
+        "board_league_count": 3,
         "board_leagues": {
-          "japan_-_j2_league": 20,
-          "mexico_-_liga_de_expansion_mx": 32,
-          "mexico_-_liga_mx": 112,
-          "world_-_international_friendlies_women": 36
+          "hong_kong_-_premier_league": 36,
+          "japan_-_j1_league": 118,
+          "japan_-_j2_league": 46
         },
         "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
-        "board_team_count": 12,
+        "board_team_count": 13,
         "board_team_names": {
-          "Atletico Morelia": 6,
-          "CF America": 60,
-          "Club America": 52,
-          "Club Atletico La Paz": 32,
-          "Club Atletico Morelia": 26,
-          "Fujieda MYFC": 20,
-          "Monterrey": 112,
-          "New Zealand (W)": 32,
-          "New Zealand [W]": 4,
-          "Philippines (W)": 32,
-          "Philippines [W]": 4,
-          "Vanraure Hachinohe": 20
+          "Avispa Fukuoka": 12,
+          "Consadole Sapporo": 7,
+          "Eastern District SA": 36,
+          "Fukuoka": 62,
+          "G-Osaka": 37,
+          "Gamba Osaka": 7,
+          "Iwaki SC": 46,
+          "Kawasaki": 37,
+          "Kawasaki Frontale": 7,
+          "Kowloon City": 6,
+          "Kowloon City FC": 30,
+          "Nagoya": 74,
+          "Sapporo": 39
         },
         "board_truncated": false,
-        "card_fixture_count": 62,
-        "card_fixtures_on_board": 1,
+        "card_fixture_count": 61,
+        "card_fixtures_on_board": 0,
         "card_fixtures_reversed": 0,
-        "card_prematch_drop_reasons": {
-          "live_price": 52
-        },
         "card_priced_rows": 0,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
-          "live_price": 196,
-          "player_prop": 4
+          "live_price": 200
         },
         "requested_limit": 1000
       },
@@ -281,7 +277,7 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "reason": "all_rows_live_or_stale",
+      "reason": "card_fixtures_unmatched_on_board",
       "sa_matched": 0,
       "sa_raw": 0,
       "sa_scored": 0,
