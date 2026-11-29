@@ -1,24 +1,12 @@
 {
   "added": 0,
-  "attempted": 1,
-  "attempted_fixtures": [
-    {
-      "away": "V\u00e5lerenga",
-      "date": "2026-11-29",
-      "home": "Viking",
-      "kickoff": "2026-11-29T18:15:00Z",
-      "league": "Eliteserien"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 57,
-  "captured_at": "2026-11-29T16:44:18+00:00",
+  "captured_at": "2026-11-29T19:36:52+00:00",
   "date": "2026-11-29",
-  "due_reasons": {
-    "first_at": 1
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -35,7 +23,7 @@
   "schema": 1,
   "skip_reasons": {
     "kickoff_already_passed": 3,
-    "retry_cooldown": 53
+    "retry_cooldown": 54
   },
   "skipped": [
     "Slavia Praha|Ban\u00edk Ostrava (retry cooldown (6h after failed attempt))",
@@ -47,6 +35,7 @@
     "Fenerbah\u00e7e|Erzurumspor FK (retry cooldown (6h after failed attempt))",
     "Sampdoria|Cremonese (retry cooldown (6h after failed attempt))",
     "V\u00e4ster\u00e5s SK|Hammarby IF (retry cooldown (6h after failed attempt))",
+    "Viking|V\u00e5lerenga (retry cooldown (6h after failed attempt))",
     "Boluspor|Esenler Erokspor (retry cooldown (6h after failed attempt))",
     "Ph\u00f6nix L\u00fcbeck|Kickers Emden (kickoff already passed)",
     "Septemvri Sofia|Levski Sofia (retry cooldown (6h after failed attempt))",
@@ -96,6 +85,6 @@
     "SANDEFJORD|TROMSO (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }
