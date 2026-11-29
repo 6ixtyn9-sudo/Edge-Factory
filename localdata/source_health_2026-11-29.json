@@ -43,19 +43,18 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 13,
+      "be_matched": 0,
       "be_raw": 33,
-      "be_usable": 30,
+      "be_usable": 33,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 5,
+      "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 15,
-        "no_pick_for_fixture": 10
+        "fixture_key_miss": 33
       },
       "reason": null,
       "status": "cache_only"
@@ -178,12 +177,12 @@
       "coherence_withheld_fixtures": 5,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 10,
+      "join_matched_rows": 2,
       "join_miss_counts": {
-        "fixture_key_miss": 20291,
-        "no_pick_for_fixture": 162
+        "fixture_key_miss": 20427,
+        "no_pick_for_fixture": 34
       },
-      "pa_matched": 19,
+      "pa_matched": 4,
       "pa_raw": 20463,
       "pa_scored": 20463,
       "reason": null,
@@ -235,43 +234,43 @@
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 7,
-        "board_league_count": 7,
+        "board_fixtures": 8,
+        "board_league_count": 6,
         "board_leagues": {
-          "armenia_-_premier_league": 58,
-          "belgium_-_challenger_pro_league": 38,
-          "greece_-_super_league": 27,
-          "luxembourg_-_national_division": 38,
-          "scotland_-_premiership": 28,
-          "serbia_-_super_liga": 3,
-          "spain_-_primera_federacion": 8
+          "belgium_-_challenger_pro_league": 23,
+          "belgium_-_jupiler_pro_league": 29,
+          "germany_-_bundesliga_3": 96,
+          "norway_-_eliteserien": 21,
+          "portugal_-_primeira_liga": 2,
+          "romania_-_liga_i": 29
         },
         "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
-        "board_team_count": 14,
+        "board_team_count": 15,
         "board_team_names": {
-          "Atromitos": 27,
-          "CF Rayo Majadahonda": 8,
-          "Celtic": 28,
-          "Excelsior Virton": 38,
-          "F91 Dudelange": 38,
-          "FC Ararat Yerevan": 58,
-          "FC Pyunik": 58,
-          "FCV Dender": 38,
-          "Hearts": 28,
-          "Jeunesse d'Esch": 38,
-          "Novi Pazar": 3,
-          "Panathinaikos": 27,
-          "Real Madrid Castilla": 8,
-          "Red Star Belgrade": 3
+          "Botosani": 29,
+          "Club Brugge": 29,
+          "Estoril": 2,
+          "FC Liege": 12,
+          "Gil Vicente": 2,
+          "Ingolstadt": 96,
+          "Jahn Regensburg": 96,
+          "KSK Hasselt": 11,
+          "RFC Liege": 11,
+          "Rapid Bucharest": 29,
+          "Sporting Hasselt": 12,
+          "Standard": 4,
+          "Standard Liege": 25,
+          "Valerenga": 21,
+          "Viking": 21
         },
         "board_truncated": false,
-        "card_fixture_count": 57,
-        "card_fixtures_on_board": 1,
+        "card_fixture_count": 56,
+        "card_fixtures_on_board": 2,
         "card_fixtures_reversed": 0,
         "card_prematch_drop_reasons": {
-          "live_price": 27
+          "live_price": 46
         },
         "card_priced_rows": 0,
         "league_filter_requested": false,
