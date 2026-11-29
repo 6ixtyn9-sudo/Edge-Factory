@@ -1,5 +1,5 @@
 {
-  "attempted": 1,
+  "attempted": 4,
   "attempted_fixtures": [
     {
       "avg_p": 76.91022586486228,
@@ -10,6 +10,36 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.5917
+    },
+    {
+      "avg_p": 70.31387953610177,
+      "away": "VALERENGA",
+      "date": "2026-11-29",
+      "home": "VIKING",
+      "league": "NO1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 69.0,
+      "away": "Kickers Emden",
+      "date": "2026-11-29",
+      "home": "Ph\u00f6nix L\u00fcbeck",
+      "league": "Germany Regionalliga - Nord",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6134
+    },
+    {
+      "avg_p": 67.0,
+      "away": "Al Bataeh",
+      "date": "2026-11-29",
+      "home": "Al Urooba",
+      "league": "United-Arab-Emirates Division 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6134
     }
   ],
   "be_429": 2,
@@ -18,33 +48,52 @@
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
   "cache_only": 0,
-  "candidate_fixtures": 55,
-  "captured_at": "2026-11-28T22:40:52.182506+00:00",
+  "candidate_fixtures": 53,
+  "captured_at": "2026-11-29T01:31:40.976877+00:00",
   "date": "2026-11-29",
-  "deferred_fixtures": 54,
-  "errors": [
-    "BetExplorerCoolingDown"
-  ],
-  "fixtures_with_rows": 0,
+  "deferred_fixtures": 49,
+  "errors": [],
+  "fixtures_with_rows": 2,
   "market_budget_stop": false,
-  "market_requests": 0,
+  "market_requests": 8,
   "match_detail": {
-    "bookmakers": 0,
+    "bookmakers": 21,
     "challenge_pages": 0,
-    "fixtures": 0,
-    "market_rows": 0,
-    "markets": 0,
-    "named_rows": 0,
+    "fixtures": 2,
+    "market_rows": 47,
+    "markets": 9,
+    "named_rows": 47,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 1,
-  "quoted_fixtures": [],
-  "requests": 3,
-  "rows": 0,
+  "network_attempted": 4,
+  "quoted_fixtures": [
+    {
+      "avg_p": 70.31387953610177,
+      "away": "VALERENGA",
+      "date": "2026-11-29",
+      "home": "VIKING",
+      "league": "NO1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 67.0,
+      "away": "Al Bataeh",
+      "date": "2026-11-29",
+      "home": "Al Urooba",
+      "league": "United-Arab-Emirates Division 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6134
+    }
+  ],
+  "requests": 18,
+  "rows": 6,
   "schema": 1,
-  "status": "empty"
+  "status": "ok"
 }
