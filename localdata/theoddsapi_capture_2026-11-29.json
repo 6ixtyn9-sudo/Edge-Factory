@@ -1,12 +1,24 @@
 {
   "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "attempted": 1,
+  "attempted_fixtures": [
+    {
+      "away": "Kristiansund",
+      "date": "2026-11-29",
+      "home": "Brann",
+      "kickoff": "2026-11-29T16:00:00Z",
+      "league": "Eliteserien"
+    }
+  ],
   "candidate_fixtures": 57,
-  "captured_at": "2026-11-29T10:59:14+00:00",
+  "captured_at": "2026-11-29T13:49:23+00:00",
   "date": "2026-11-29",
-  "due_reasons": {},
-  "errors": [],
+  "due_reasons": {
+    "first_at": 1
+  },
+  "errors": [
+    "KeysExhausted"
+  ],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -22,7 +34,8 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 57
+    "kickoff_already_passed": 3,
+    "retry_cooldown": 53
   },
   "skipped": [
     "Slavia Praha|Ban\u00edk Ostrava (retry cooldown (6h after failed attempt))",
@@ -36,16 +49,15 @@
     "V\u00e4ster\u00e5s SK|Hammarby IF (retry cooldown (6h after failed attempt))",
     "VIKING|VALERENGA (retry cooldown (6h after failed attempt))",
     "Boluspor|Esenler Erokspor (retry cooldown (6h after failed attempt))",
-    "Ph\u00f6nix L\u00fcbeck|Kickers Emden (retry cooldown (6h after failed attempt))",
+    "Ph\u00f6nix L\u00fcbeck|Kickers Emden (kickoff already passed)",
     "Septemvri Sofia|Levski Sofia (retry cooldown (6h after failed attempt))",
     "FK Septemvri Sofia|Levski Sofia (retry cooldown (6h after failed attempt))",
     "Al-Hilal Omdurman|Horoya (retry cooldown (6h after failed attempt))",
-    "Al Urooba|Al Bataeh (retry cooldown (6h after failed attempt))",
+    "Al Urooba|Al Bataeh (kickoff already passed)",
     "Cittadella|Pro Vercelli (retry cooldown (6h after failed attempt))",
     "Spezia|Pineto (retry cooldown (6h after failed attempt))",
     "Viktoria K\u00f6ln|Fortuna K\u00f6ln (retry cooldown (6h after failed attempt))",
     "Ey\u00fcpspor|\u0130stanbul Ba\u015fak\u015fehir (retry cooldown (6h after failed attempt))",
-    "BRANN|KRISTIANSUND (retry cooldown (6h after failed attempt))",
     "Lech Pozna\u0144|Pogo\u0144 Szczecin (retry cooldown (6h after failed attempt))",
     "Hobro|Fredericia (retry cooldown (6h after failed attempt))",
     "Zl\u00edn|Sparta Praha (retry cooldown (6h after failed attempt))",
@@ -58,7 +70,7 @@
     "Legia Warszawa|Wieczysta Krak\u00f3w (retry cooldown (6h after failed attempt))",
     "Standard Li\u00e8ge|Club Brugge (retry cooldown (6h after failed attempt))",
     "AEK ATHENS|PAOK (retry cooldown (6h after failed attempt))",
-    "Brighton|Newcastle (retry cooldown (6h after failed attempt))",
+    "Brighton|Newcastle (kickoff already passed)",
     "SASSUOLO|NAPOLI (retry cooldown (6h after failed attempt))",
     "CLUB AMERICA|MONTERREY (retry cooldown (6h after failed attempt))",
     "CORITIBA|FLAMENGO (retry cooldown (6h after failed attempt))",
@@ -84,6 +96,6 @@
     "SANDEFJORD|TROMSO (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "not_due",
+  "status": "error",
   "unmatched_reasons": {}
 }
