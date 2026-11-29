@@ -44,8 +44,8 @@
     },
     "betexplorer": {
       "be_matched": 15,
-      "be_raw": 12,
-      "be_usable": 12,
+      "be_raw": 15,
+      "be_usable": 15,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
       "can_price": true,
@@ -54,6 +54,7 @@
       "freshness_h": null,
       "join_matched_rows": 4,
       "join_miss_counts": {
+        "fixture_key_miss": 3,
         "no_pick_for_fixture": 8
       },
       "reason": null,
@@ -151,15 +152,15 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 356,
+      "join_matched_rows": 603,
       "join_miss_counts": {
-        "fixture_key_miss": 12415,
-        "market_unsupported": 7801,
+        "fixture_key_miss": 17735,
+        "market_unsupported": 9990,
         "no_pick_for_fixture": 6330
       },
-      "op_matched": 5,
-      "op_raw": 26902,
-      "op_usable": 26902,
+      "op_matched": 11,
+      "op_raw": 34658,
+      "op_usable": 34658,
       "reason": null,
       "status": "cache_only"
     },
@@ -178,12 +179,12 @@
       "coherence_withheld_fixtures": 5,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 46,
+      "join_matched_rows": 42,
       "join_miss_counts": {
-        "fixture_key_miss": 19608,
-        "no_pick_for_fixture": 809
+        "fixture_key_miss": 19669,
+        "no_pick_for_fixture": 752
       },
-      "pa_matched": 118,
+      "pa_matched": 107,
       "pa_raw": 20463,
       "pa_scored": 20463,
       "reason": null,
@@ -235,31 +236,35 @@
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 8,
-        "board_league_count": 3,
+        "board_fixtures": 7,
+        "board_league_count": 6,
         "board_leagues": {
-          "hong_kong_-_premier_league": 36,
-          "japan_-_j1_league": 118,
-          "japan_-_j2_league": 46
+          "austria_-_2_liga": 76,
+          "czech_republic_-_fnl": 54,
+          "czech_republic_-_national_league": 31,
+          "hong_kong_-_first_division": 2,
+          "malta_-_premier_league": 35,
+          "uzbekistan_-_super_league": 2
         },
         "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
-        "board_team_count": 13,
+        "board_team_count": 14,
         "board_team_names": {
-          "Avispa Fukuoka": 12,
-          "Consadole Sapporo": 7,
-          "Eastern District SA": 36,
-          "Fukuoka": 62,
-          "G-Osaka": 37,
-          "Gamba Osaka": 7,
-          "Iwaki SC": 46,
-          "Kawasaki": 37,
-          "Kawasaki Frontale": 7,
-          "Kowloon City": 6,
-          "Kowloon City FC": 30,
-          "Nagoya": 74,
-          "Sapporo": 39
+          "Arsenal Ceska Lipa": 54,
+          "Birzebbuga St. Peters": 35,
+          "Central   Western District RSA": 2,
+          "Ceska Lipa": 31,
+          "FAC Team Wien": 11,
+          "FK Termez Surkhon": 2,
+          "Floridsdorfer AC": 65,
+          "Gzira United": 35,
+          "Lokomotiv Tashkent": 2,
+          "Sham Shui Po": 2,
+          "Slavia Prague II": 31,
+          "Slavia Praha B": 54,
+          "WSC Hertha": 11,
+          "WSC Hertha Wels": 65
         },
         "board_truncated": false,
         "card_fixture_count": 61,
