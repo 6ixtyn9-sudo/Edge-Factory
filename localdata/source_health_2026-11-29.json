@@ -60,7 +60,7 @@
       "status": "cache_only"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-11-29\\/2026-11-29' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -151,15 +151,15 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 257,
+      "join_matched_rows": 374,
       "join_miss_counts": {
         "fixture_key_miss": 6605,
-        "market_unsupported": 5513,
-        "no_pick_for_fixture": 5553
+        "market_unsupported": 5779,
+        "no_pick_for_fixture": 7071
       },
-      "op_matched": 5,
-      "op_raw": 17928,
-      "op_usable": 17928,
+      "op_matched": 7,
+      "op_raw": 19829,
+      "op_usable": 19829,
       "reason": null,
       "status": "cache_only"
     },
@@ -235,39 +235,44 @@
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 6,
+        "board_fixtures": 7,
         "board_league_count": 4,
         "board_leagues": {
-          "aruba_-_divison_di_honor": 33,
-          "brazil_-_serie_a": 42,
-          "colombia_-_primera_a": 116,
-          "usa_-_major_league_soccer": 9
+          "japan_-_j2_league": 20,
+          "mexico_-_liga_de_expansion_mx": 32,
+          "mexico_-_liga_mx": 112,
+          "world_-_international_friendlies_women": 36
         },
         "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
-        "board_team_count": 11,
+        "board_team_count": 12,
         "board_team_names": {
-          "Atletico Nacional": 58,
-          "Atletico Nacional Medellin": 58,
-          "Bahia": 42,
-          "Botafogo FR": 38,
-          "Botafogo RJ": 4,
-          "FC Cincinnati": 9,
-          "Indepen Santa Fe": 58,
-          "Nashville SC": 9,
-          "SV Britannia": 33,
-          "SV Estrella": 33,
-          "Santa Fe": 58
+          "Atletico Morelia": 6,
+          "CF America": 60,
+          "Club America": 52,
+          "Club Atletico La Paz": 32,
+          "Club Atletico Morelia": 26,
+          "Fujieda MYFC": 20,
+          "Monterrey": 112,
+          "New Zealand (W)": 32,
+          "New Zealand [W]": 4,
+          "Philippines (W)": 32,
+          "Philippines [W]": 4,
+          "Vanraure Hachinohe": 20
         },
         "board_truncated": false,
         "card_fixture_count": 62,
-        "card_fixtures_on_board": 0,
+        "card_fixtures_on_board": 1,
         "card_fixtures_reversed": 0,
+        "card_prematch_drop_reasons": {
+          "live_price": 52
+        },
         "card_priced_rows": 0,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
-          "live_price": 200
+          "live_price": 196,
+          "player_prop": 4
         },
         "requested_limit": 1000
       },
@@ -276,7 +281,7 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "reason": "card_fixtures_unmatched_on_board",
+      "reason": "all_rows_live_or_stale",
       "sa_matched": 0,
       "sa_raw": 0,
       "sa_scored": 0,

@@ -1,5 +1,5 @@
 {
-  "attempted": 4,
+  "attempted": 5,
   "attempted_fixtures": [
     {
       "avg_p": 76.91022586486228,
@@ -7,16 +7,6 @@
       "date": "2026-11-29",
       "home": "ROMA",
       "league": "IT1",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.5917
-    },
-    {
-      "avg_p": 70.31387953610177,
-      "away": "VALERENGA",
-      "date": "2026-11-29",
-      "home": "VIKING",
-      "league": "NO1",
       "market": "1x2",
       "pick": "home",
       "w_score": 0.5917
@@ -40,22 +30,44 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6134
+    },
+    {
+      "avg_p": 64.5101633620152,
+      "away": "KRISTIANSUND",
+      "date": "2026-11-29",
+      "home": "BRANN",
+      "league": "NO1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 70.31387953610177,
+      "away": "VALERENGA",
+      "date": "2026-11-29",
+      "home": "VIKING",
+      "league": "NO1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
     }
   ],
   "be_429": 2,
-  "be_cached": 0,
+  "be_cached": 4,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 0,
+  "cache_only": 4,
   "candidate_fixtures": 53,
-  "captured_at": "2026-11-29T01:31:40.976877+00:00",
+  "captured_at": "2026-11-29T04:27:08.225239+00:00",
   "date": "2026-11-29",
-  "deferred_fixtures": 49,
-  "errors": [],
+  "deferred_fixtures": 48,
+  "errors": [
+    "BetExplorerCoolingDown"
+  ],
   "fixtures_with_rows": 2,
   "market_budget_stop": false,
-  "market_requests": 8,
+  "market_requests": 0,
   "match_detail": {
     "bookmakers": 21,
     "challenge_pages": 0,
@@ -69,18 +81,8 @@
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 4,
+  "network_attempted": 1,
   "quoted_fixtures": [
-    {
-      "avg_p": 70.31387953610177,
-      "away": "VALERENGA",
-      "date": "2026-11-29",
-      "home": "VIKING",
-      "league": "NO1",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.5917
-    },
     {
       "avg_p": 67.0,
       "away": "Al Bataeh",
@@ -90,9 +92,19 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6134
+    },
+    {
+      "avg_p": 70.31387953610177,
+      "away": "VALERENGA",
+      "date": "2026-11-29",
+      "home": "VIKING",
+      "league": "NO1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
     }
   ],
-  "requests": 18,
+  "requests": 3,
   "rows": 6,
   "schema": 1,
   "status": "ok"
