@@ -157,13 +157,8 @@
       "status": "empty"
     },
     "pinnapi_odds": {
-      "auth_attempts": [
-        {
-          "auth": "header",
-          "status": 200
-        }
-      ],
-      "auth_mechanism": "header",
+      "auth_attempts": [],
+      "auth_mechanism": null,
       "blocker": null,
       "can_fetch_today": true,
       "can_price": true,
@@ -175,18 +170,18 @@
       },
       "coherence_withheld_fixtures": 6,
       "event_type": "prematch",
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
         "out_of_window": 15816
       },
       "pa_matched": 0,
-      "pa_raw": 870,
+      "pa_raw": 15816,
       "pa_scored": 15816,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
-      "status": "ok",
+      "status": "cache_only",
       "zero_row_kind": null
     },
     "predictiq": {
@@ -235,28 +230,28 @@
         "board_fixtures": 7,
         "board_league_count": 4,
         "board_leagues": {
-          "argentina_-_primera_division": 34,
-          "aruba_-_divison_di_honor": 33,
-          "brazil_-_serie_a": 64,
-          "colombia_-_primera_a": 69
+          "mexico_-_liga_de_expansion_mx": 36,
+          "mexico_-_liga_mx": 114,
+          "usa_-_major_league_soccer": 1,
+          "world_-_international_friendlies_women": 49
         },
         "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
         "board_team_count": 12,
         "board_team_names": {
-          "Atletico Nacional": 5,
-          "Atletico Nacional Medellin": 64,
-          "Bahia": 64,
-          "Botafogo FR": 44,
-          "Botafogo RJ": 20,
-          "Indepen Santa Fe": 5,
-          "Instituto": 9,
-          "Instituto Cordoba": 25,
-          "River Plate": 34,
-          "SV Britannia": 33,
-          "SV Estrella": 33,
-          "Santa Fe": 64
+          "Atletico Morelia": 8,
+          "CF America": 62,
+          "Club America": 52,
+          "Club Atletico La Paz": 36,
+          "Club Atletico Morelia": 28,
+          "FC Dallas": 1,
+          "Monterrey": 114,
+          "New Zealand (W)": 47,
+          "New Zealand [W]": 2,
+          "Philippines (W)": 47,
+          "Philippines [W]": 2,
+          "Portland Timbers": 1
         },
         "board_truncated": false,
         "card_fixture_count": 0,

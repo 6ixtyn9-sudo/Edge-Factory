@@ -57,11 +57,11 @@
   "archived_pick_rows": 1201,
   "by_bucket": {
     "CAUTION": {
-      "hit_rate": 0.601307,
+      "hit_rate": 0.607843,
       "priced_picks": 153,
-      "roi": 0.006735,
+      "roi": 0.028892,
       "settled_picks": 153,
-      "wins": 92
+      "wins": 93
     },
     "CERTIFIED_CLEAN": {
       "hit_rate": 0.636364,
@@ -107,7 +107,7 @@
     }
   },
   "by_event_disposition": {
-    "POSTPONED": 3
+    "POSTPONED": 4
   },
   "by_odds_match_method": {
     "alias_fuzzy": {
@@ -125,11 +125,11 @@
       "wins": 2
     },
     "exact": {
-      "hit_rate": 0.570529,
+      "hit_rate": 0.571788,
       "priced_picks": 793,
-      "roi": -0.047905,
+      "roi": -0.04363,
       "settled_picks": 794,
-      "wins": 453
+      "wins": 454
     },
     "none": {
       "hit_rate": 0.557047,
@@ -176,11 +176,11 @@
       "wins": 3
     },
     "pinnapi_odds": {
-      "hit_rate": 0.55948,
+      "hit_rate": 0.561338,
       "priced_picks": 538,
-      "roi": -0.054403,
+      "roi": -0.048102,
       "settled_picks": 538,
-      "wins": 301
+      "wins": 302
     },
     "scoutingstats_odds": {
       "hit_rate": 0.509804,
@@ -213,11 +213,11 @@
       "wins": 0
     },
     "NAMED_BOOKMAKER_PRICE": {
-      "hit_rate": 0.575472,
+      "hit_rate": 0.576819,
       "priced_picks": 742,
-      "roi": -0.03422,
+      "roi": -0.029651,
       "settled_picks": 742,
-      "wins": 427
+      "wins": 428
     },
     "SCOUTINGSTATS_SOLE": {
       "hit_rate": 0.509804,
@@ -251,12 +251,12 @@
   "by_price_quarantine_reason": {
     "NONE": {
       "avg_suspect_price": null,
-      "hit_rate": 0.573059,
+      "hit_rate": 0.574201,
       "priced_picks": 744,
-      "roi": -0.034977,
+      "roi": -0.030421,
       "settled_picks": 876,
       "suspect_price_captures": 0,
-      "wins": 502
+      "wins": 503
     },
     "alias_fuzzy": {
       "avg_suspect_price": 1.59587,
@@ -437,11 +437,11 @@
       "wins": 1
     },
     "pfc_68b634f28f5ef3e8beb682ba": {
-      "hit_rate": 0.547619,
+      "hit_rate": 0.571429,
       "priced_picks": 28,
-      "roi": -0.08365,
+      "roi": 0.037421,
       "settled_picks": 42,
-      "wins": 23
+      "wins": 24
     },
     "pfc_69dd4c8623d4d22d840da318": {
       "hit_rate": 0.0,
@@ -815,13 +815,13 @@
   "late_additions_on_rewritten_ledgers": 33,
   "morning_baseline_rows": 1168,
   "overall": {
-    "hit_rate": 0.578278,
+    "hit_rate": 0.579256,
     "priced_picks": 795,
-    "roi": -0.045802,
+    "roi": -0.041538,
     "settled_picks": 1022,
-    "wins": 591
+    "wins": 592
   },
-  "pending_result_picks": 16,
+  "pending_result_picks": 15,
   "population_definitions": {
     "enhancement_hit_rate": "hits / settled recommended enhancements",
     "enhancement_priced_roi": "priced enhancement P&L / priced_n",
@@ -11181,11 +11181,11 @@
           },
           "by_price_evidence": {
             "NAMED_BOOKMAKER_PRICE": {
-              "hit_rate": 0.535714,
+              "hit_rate": 0.571429,
               "priced_picks": 28,
-              "roi": -0.08365,
+              "roi": 0.037421,
               "settled_picks": 28,
-              "wins": 15
+              "wins": 16
             },
             "SUSPECT_SOURCE_CONFLICT": {
               "hit_rate": 1.0,
@@ -11204,11 +11204,11 @@
           },
           "by_price_quarantine_reason": {
             "NONE": {
-              "hit_rate": 0.536585,
+              "hit_rate": 0.560976,
               "priced_picks": 28,
-              "roi": -0.08365,
+              "roi": 0.037421,
               "settled_picks": 41,
-              "wins": 22
+              "wins": 23
             },
             "source_conflict": {
               "hit_rate": 1.0,
@@ -11220,15 +11220,15 @@
           },
           "end": "2026-11-29",
           "first_observed_pick": "2026-11-23",
-          "hit_rate": 0.547619,
+          "hit_rate": 0.571429,
           "last_observed_pick": "2026-11-28",
           "missing_archive_dates": [],
           "priced_picks": 28,
           "pricing_coverage": 0.6666666666666666,
-          "roi": -0.08365,
+          "roi": 0.037421,
           "settled_picks": 42,
           "start": "2026-10-31",
-          "wins": 23
+          "wins": 24
         },
         "registry_status": "candidate",
         "since_activation": {
@@ -11245,11 +11245,11 @@
           },
           "by_price_evidence": {
             "NAMED_BOOKMAKER_PRICE": {
-              "hit_rate": 0.526316,
+              "hit_rate": 0.578947,
               "priced_picks": 19,
-              "roi": -0.093274,
+              "roi": 0.085147,
               "settled_picks": 19,
-              "wins": 10
+              "wins": 11
             },
             "SUSPECT_SOURCE_CONFLICT": {
               "hit_rate": 1.0,
@@ -11268,11 +11268,11 @@
           },
           "by_price_quarantine_reason": {
             "NONE": {
-              "hit_rate": 0.482759,
+              "hit_rate": 0.517241,
               "priced_picks": 19,
-              "roi": -0.093274,
+              "roi": 0.085147,
               "settled_picks": 29,
-              "wins": 14
+              "wins": 15
             },
             "source_conflict": {
               "hit_rate": 1.0,
@@ -11284,15 +11284,15 @@
           },
           "end": "2026-11-29",
           "first_observed_pick": "2026-11-26",
-          "hit_rate": 0.5,
+          "hit_rate": 0.533333,
           "last_observed_pick": "2026-11-28",
           "missing_archive_dates": [],
           "priced_picks": 19,
           "pricing_coverage": 0.6333333333333333,
-          "roi": -0.093274,
+          "roi": 0.085147,
           "settled_picks": 30,
           "start": "2026-11-26",
-          "wins": 15
+          "wins": 16
         },
         "since_activation_unavailable_reason": null
       },
@@ -52569,14 +52569,14 @@
       "avg_p": 52.5,
       "date": "2026-11-28",
       "gs": 0,
-      "hs": 0,
+      "hs": 1,
       "market": "1x2",
       "match": "CINCINNATI vs NASHVILLE",
       "notes_audit": [],
       "odds": 3.39,
       "odds_match_method": "exact",
       "odds_source": "pinnapi_odds",
-      "outcome": "draw",
+      "outcome": "home",
       "parsed_stats": {
         "away_o15_expected": 0.27399999999999997,
         "away_o15_hit": true,
@@ -52592,7 +52592,7 @@
       "price_quarantine_reason": "NONE",
       "selection": "home",
       "suspect_price": null,
-      "won": false
+      "won": true
     },
     {
       "avg_p": 38.86225266362252,
@@ -54448,9 +54448,9 @@
   "start": "2026-10-31",
   "statline_calibration": {
     "avg_goals": {
-      "bias": -0.166566,
-      "mae": 1.434648,
-      "mean_actual": 2.921722,
+      "bias": -0.165587,
+      "mae": 1.433669,
+      "mean_actual": 2.922701,
       "mean_promised": 3.088288,
       "n": 1022
     },
@@ -54827,27 +54827,9 @@
       "pick": "away",
       "reason": "pending_or_unmatched_result",
       "rule": "pfc_83891b880d06174983915d75"
-    },
-    {
-      "away": "Llandudno",
-      "away_key_candidates": [
-        "llandudno"
-      ],
-      "bucket": "WATCHLIST_SUSPECT_PRICE",
-      "date": "2026-11-28",
-      "home": "Holywell",
-      "home_key_candidates": [
-        "holywell"
-      ],
-      "league": "Premier League",
-      "match": "Holywell vs Llandudno",
-      "odds": null,
-      "pick": "away",
-      "reason": "pending_or_unmatched_result",
-      "rule": "pfc_923a18ea5d5bae05913c3df3"
     }
   ],
-  "unmatched_result_picks": 16,
+  "unmatched_result_picks": 15,
   "unsafe_regular_ledger_dates": [
     "2026-10-31",
     "2026-11-01",
@@ -54920,13 +54902,13 @@
         "z_vs_implied": 0.032
       },
       "CAUTION|>=3.00|NAMED_BOOKMAKER_PRICE": {
-        "hit_rate": 0.333333,
+        "hit_rate": 0.5,
         "implied_hit_rate": 0.261883,
         "priced_picks": 6,
-        "roi": 0.415,
+        "roi": 0.98,
         "settled_picks": 6,
-        "wins": 2,
-        "z_vs_implied": 0.4
+        "wins": 3,
+        "z_vs_implied": 1.334
       },
       "CERTIFIED_CLEAN|1.50-2.00|NAMED_BOOKMAKER_PRICE": {
         "hit_rate": 0.333333,
@@ -55545,13 +55527,13 @@
         "z_vs_implied": 0.032
       },
       ">=3.00|NAMED_BOOKMAKER_PRICE": {
-        "hit_rate": 0.333333,
+        "hit_rate": 0.5,
         "implied_hit_rate": 0.261883,
         "priced_picks": 6,
-        "roi": 0.415,
+        "roi": 0.98,
         "settled_picks": 6,
-        "wins": 2,
-        "z_vs_implied": 0.4
+        "wins": 3,
+        "z_vs_implied": 1.334
       }
     },
     "contrast_bucket": "CAUTION",
@@ -55564,11 +55546,11 @@
         "wins": 1
       },
       "NAMED_BOOKMAKER_PRICE": {
-        "hit_rate": 0.598684,
+        "hit_rate": 0.605263,
         "priced_picks": 152,
-        "roi": 0.004359,
+        "roi": 0.026661,
         "settled_picks": 152,
-        "wins": 91
+        "wins": 92
       }
     },
     "focus_bucket": "SKIPPED_VETO",
@@ -55660,7 +55642,27 @@
       "pick": "home",
       "reason": "void_event",
       "rule": "pfc_f56fe4a2759e9b17b9bdb116"
+    },
+    {
+      "away": "Llandudno",
+      "away_key_candidates": [
+        "llandudno"
+      ],
+      "bucket": "WATCHLIST_SUSPECT_PRICE",
+      "date": "2026-11-28",
+      "disposition": "POSTPONED",
+      "home": "Holywell",
+      "home_key_candidates": [
+        "holywell"
+      ],
+      "league": "Premier League",
+      "match": "Holywell vs Llandudno",
+      "odds": null,
+      "origin": "source_status:scoutingstats",
+      "pick": "away",
+      "reason": "void_event",
+      "rule": "pfc_923a18ea5d5bae05913c3df3"
     }
   ],
-  "voided_event_picks": 3
+  "voided_event_picks": 4
 }
