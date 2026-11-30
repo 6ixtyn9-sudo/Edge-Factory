@@ -1,59 +1,12 @@
 {
   "added": 0,
-  "attempted": 6,
-  "attempted_fixtures": [
-    {
-      "away": "Famalic\u00e3o",
-      "date": "2026-11-30",
-      "home": "Benfica",
-      "kickoff": "2026-11-30T20:15:00Z",
-      "league": "Liga Portugal"
-    },
-    {
-      "away": "Alashkert",
-      "date": "2026-11-30",
-      "home": "Gandzasar",
-      "kickoff": "2026-11-30T15:00:00Z",
-      "league": "Premier League"
-    },
-    {
-      "away": "CSM R\u00e2mnicu V\u00e2lcea",
-      "date": "2026-11-30",
-      "home": "Chindia T\u00e2rgovi\u015fte",
-      "kickoff": "2026-11-30T15:00:00Z",
-      "league": "Liga 2"
-    },
-    {
-      "away": "Omonia Nicosia",
-      "date": "2026-11-30",
-      "home": "Nea Salamis",
-      "kickoff": "2026-11-30T17:00:00Z",
-      "league": "1. Division"
-    },
-    {
-      "away": "Ararat-Armenia",
-      "date": "2026-11-30",
-      "home": "Sardarapat",
-      "kickoff": "2026-11-30T11:00:00Z",
-      "league": "Premier League"
-    },
-    {
-      "away": "Sporting Braga",
-      "date": "2026-11-30",
-      "home": "Casa Pia",
-      "kickoff": "2026-11-30T20:15:00Z",
-      "league": "Liga Portugal"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 6,
-  "captured_at": "2026-11-30T04:33:35+00:00",
+  "captured_at": "2026-11-30T07:32:59+00:00",
   "date": "2026-11-30",
-  "due_reasons": {
-    "first_at": 6
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -68,9 +21,18 @@
   ],
   "rows": 0,
   "schema": 1,
-  "skip_reasons": {},
-  "skipped": [],
+  "skip_reasons": {
+    "retry_cooldown": 6
+  },
+  "skipped": [
+    "Benfica|Famalic\u00e3o (retry cooldown (6h after failed attempt))",
+    "Gandzasar|Alashkert (retry cooldown (6h after failed attempt))",
+    "Chindia T\u00e2rgovi\u015fte|CSM R\u00e2mnicu V\u00e2lcea (retry cooldown (6h after failed attempt))",
+    "Nea Salamis|Omonia Nicosia (retry cooldown (6h after failed attempt))",
+    "Sardarapat|Ararat-Armenia (retry cooldown (6h after failed attempt))",
+    "Casa Pia|Sporting Braga (retry cooldown (6h after failed attempt))"
+  ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }

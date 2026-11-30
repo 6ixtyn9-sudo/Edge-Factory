@@ -134,7 +134,12 @@
             }
           ],
           "odds": 1.98,
-          "stake_pct": 27.871
+          "stake_pct": 27.871,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         }
       ],
       "staked_pct": 27.871
@@ -4682,6 +4687,11 @@
     },
     "2026-11-29": {
       "frozen_at": "2026-11-29T09:42:50+02:00",
+      "final": true,
+      "lock_source": "state"
+    },
+    "2026-11-30": {
+      "frozen_at": "2026-11-30T09:46:21+02:00",
       "final": true,
       "lock_source": "state"
     }
