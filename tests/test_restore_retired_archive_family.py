@@ -37,7 +37,7 @@ def test_retired_family_in_cold_tree_does_not_block_restore(tmp_path):
     assert retired.read_text(encoding="utf-8") == "ENH card text\n"
 
 
-def test_misplaced_allowlisted_dated_archive_still_fails_closed(tmp_path):
+def test_misplaced_allowlisted_dated_archive_is_quarantined_not_fatal(tmp_path):
     repo = tmp_path / "repo"
     repo.mkdir()
     _seed_repo(repo)
@@ -45,14 +45,19 @@ def test_misplaced_allowlisted_dated_archive_still_fails_closed(tmp_path):
     persistence = _persistence_module()
 
     # picks IS an allowlisted dated family, so a 2026-10-15 file parked in the
-    # 2026/09 shard is a real conflict and must keep raising.
+    # 2026/09 shard is real drift. It is cache-only, so it is quarantined (bytes
+    # intact) and the restore still completes.
     wrong = base / "archive" / "picks" / "2026" / "09" / "picks_2026-10-15.json"
     wrong.parent.mkdir(parents=True)
     wrong.write_bytes(b"[]")
 
-    with pytest.raises(persistence.EvidenceMergeError, match="noncanonical cached dated archive"):
-        persistence.restore_committed_localdata(repo)
-    assert wrong.read_bytes() == b"[]"
+    persistence.restore_committed_localdata(repo)
+    assert not wrong.exists()
+    conflicts = sorted((base / "archive_conflicts").glob("*picks_2026-10-15.json"))
+    assert [p.read_bytes() for p in conflicts] == [b"[]"]
+    ledger = [json.loads(line) for line in
+              (base / "archive_conflicts" / "ledger.jsonl").read_text().splitlines()]
+    assert any(e["reason"].startswith("noncanonical cached dated archive") for e in ledger)
 
 
 def test_canonical_allowlisted_archive_still_restores(tmp_path):
@@ -109,7 +114,7 @@ def test_runner_cache_shape_restores_with_retired_families_and_root_dumps(tmp_pa
         assert path.read_bytes() == payload, f"restore destroyed {path}"
 
 
-def test_every_violation_is_reported_in_one_failure_not_just_the_first(tmp_path):
+def test_every_violation_is_quarantined_in_one_restore(tmp_path):
     """Three bad files used to cost three consecutive failed runs (3h apart)."""
     repo = tmp_path / "repo"
     repo.mkdir()
@@ -127,12 +132,10 @@ def test_every_violation_is_reported_in_one_failure_not_just_the_first(tmp_path)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"[]")
 
-    with pytest.raises(persistence.EvidenceMergeError) as caught:
-        persistence.restore_committed_localdata(repo)
-    message = str(caught.value)
-    assert message.startswith("3 dated-archive violation(s)")
-    for name in bad:
-        assert name in message, message
-    # The publication guard must carry the same full list for the next reader.
-    sentinel = repo / persistence.RESTORE_FAILURE_SENTINEL
-    assert json.loads(sentinel.read_text())["error"] == message
+    persistence.restore_committed_localdata(repo)
+    ledger = [json.loads(line) for line in
+              (base / "archive_conflicts" / "ledger.jsonl").read_text().splitlines()]
+    quarantined = {entry["source"].rsplit("/", 1)[-1] for entry in ledger}
+    assert quarantined == set(bad), ledger
+    for name, parts in bad.items():
+        assert not (base / "archive" / parts[0] / parts[1] / parts[2] / name).exists()
