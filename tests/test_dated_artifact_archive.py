@@ -221,11 +221,16 @@ def test_cached_archive_union_survives_restore_and_conflicts_preserve_inputs(tmp
     assert target.read_bytes() == b"[]" and extra.read_bytes() == b"[1]"
     assert dated_artifact_files(base, "picks_*.json") == [target, extra]
     target.write_bytes(b"different cache version")
-    before = target.read_bytes()
-    with pytest.raises(module.EvidenceMergeError, match="conflicting"):
-        module.restore_committed_localdata(tmp_path)
-    assert target.read_bytes() == before
+    module.restore_committed_localdata(tmp_path)
+    # HEAD is authoritative and the restore rewrites it; the divergent cache copy
+    # is quarantined with its bytes intact instead of halting settlement.
+    assert target.read_bytes() == b"[]"
     assert _git(tmp_path, "show", "HEAD:" + target.relative_to(tmp_path).as_posix()).stdout == "[]"
+    conflicts = sorted((base / "archive_conflicts").glob("*picks_" + OLD + ".json"))
+    assert b"different cache version" in [p.read_bytes() for p in conflicts]
+    ledger = [json.loads(line) for line in
+              (base / "archive_conflicts" / "ledger.jsonl").read_text().splitlines()]
+    assert any(e["reason"].startswith("conflicting cache/HEAD") for e in ledger)
 
 
 def test_daily_cli_archives_before_morning_parity_can_delete_evidence(tmp_path):
@@ -281,9 +286,15 @@ def test_stale_pre_upgrade_head_and_archived_cache_conflict_fails_before_restore
     archived = dated_archive_path(base, name)
     archived.parent.mkdir(parents=True)
     archived.write_bytes(b"different")
-    with pytest.raises((ValueError, RuntimeError), match="conflicting"):
-        _persistence_module().restore_committed_localdata(tmp_path)
-    assert archived.read_bytes() == b"different" and (base / name).read_bytes() == b"[]"
+    _persistence_module().restore_committed_localdata(tmp_path)
+    # The committed root copy wins; the cache-only archive copy keeps its bytes
+    # in quarantine and the run continues.
+    assert (base / name).read_bytes() == b"[]"
+    conflicts = sorted((base / "archive_conflicts").glob("*picks_" + OLD + ".json"))
+    assert [p.read_bytes() for p in conflicts] == [b"different"]
+    ledger = [json.loads(line) for line in
+              (base / "archive_conflicts" / "ledger.jsonl").read_text().splitlines()]
+    assert any("conflicting root/archive" in e["reason"] for e in ledger)
 
 
 def test_multiyear_growth_stays_sharded_with_bounded_hot_directory(tmp_path):

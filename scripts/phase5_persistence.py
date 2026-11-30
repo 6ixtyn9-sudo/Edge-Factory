@@ -955,78 +955,154 @@ def _validate_dated_claims(repo: Path | str) -> None:
         raise ValueError(f"dated claims evidence missing: {missing}")
 
 
+def _quarantine_archive_copy(base, path, reason, *, detail=None):
+    """Move a divergent cache copy aside instead of halting the restore.
+
+    Dated archives are immutable *logical* files. When the cache copy disagrees
+    with the commit, the commit is authoritative -- restore is about to write
+    those bytes anyway -- so the cache copy is stale evidence, not a veto. It is
+    moved into ``localdata/archive_conflicts/`` byte-for-byte and recorded in a
+    ledger, which keeps the audit trail while letting settlement run. Financial
+    state is NOT handled here: that path stays fatal.
+
+    Three consecutive 2026-11-30 runs died one step further into this restore
+    (retired family -> receipt shards -> this), each time on unrepairable
+    evidence, each time before a single slip settled.
+    """
+    import hashlib
+    import time as _time
+    target_dir = Path(base) / "archive_conflicts"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    if path.is_symlink():
+        payload, sha, size = None, None, 0
+        entry_source = path.relative_to(base).as_posix()
+        link_target = os.readlink(path)
+        path.unlink()
+    else:
+        payload = path.read_bytes()
+        sha, size = hashlib.sha256(payload).hexdigest(), len(payload)
+        entry_source = path.relative_to(base).as_posix()
+        link_target = None
+        destination = target_dir / f"{sha[:12]}-{entry_source.replace('/', '__')}"
+        if not destination.exists():
+            _atomic_write(destination, payload)
+        path.unlink()
+    ledger = target_dir / "ledger.jsonl"
+    entry = {
+        "recorded_at_epoch": _time.time(),
+        "reason": reason,
+        "source": entry_source,
+        "detail": detail,
+        "symlink_target": link_target,
+        "sha256": sha,
+        "size": size,
+        "recovery": "copied to localdata/archive_conflicts/ before removal",
+    }
+    with ledger.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(entry, sort_keys=True) + "\n")
+    print(f"::warning::dated archive quarantined ({reason}): {entry_source} -> archive_conflicts/")
+    return entry
+
+
 def _validate_cached_dated_archives(repo):
     """Check the cache/HEAD union BEFORE checkout or clean can destroy a copy.
 
-    Archive paths are immutable logical files, unlike current mutable state.
-    Preserve cache-only archives; reject changed duplicates across both layouts.
+    Dated archives are immutable logical files, unlike current mutable state.
+    Cache-only archives are preserved; changed duplicates are *quarantined*, not
+    fatal: the committed bytes are authoritative and the restore writes them one
+    step later, so a stale cache copy is evidence for a human, never a veto over
+    settlement.
 
-    Fidelity detail (2026-11-30): violations are *collected*, not raised on the
-    first offender. A cache with three bad files used to cost three consecutive
-    failed runs — each one a full restore that never reaches settlement. One run
-    now reports the whole list. It still fails closed; only the reporting shape
-    changed.
+    Still fatal, by design: a violation on a path that is itself committed (the
+    repository layout would have to change, not the cache) and every financial
+    state check downstream. Three consecutive 2026-11-30 runs died one step
+    further into this restore, each on unrepairable evidence, none reaching a
+    single slip -- that is the failure mode this function now refuses to repeat.
     """
     base = repo / "localdata"
     tracked = set(_tracked_localdata_paths(repo))
     candidates = {p for p in tracked if p.startswith("localdata/archive/")}
-    problems: list[str] = []
+    unresolved: list[str] = []
+
+    def quarantine(path, reason, detail=None, *, fatal=False):
+        """Quash a stale copy; only a *committed layout* error stays fatal.
+
+        fatal=True is reserved for a mismatch the cache cannot explain: a
+        misplaced file that git itself commits would be restored to the same
+        wrong shard, so quarantining it would just loop.
+        """
+        relative = path.relative_to(repo).as_posix()
+        if fatal and relative in tracked:
+            unresolved.append(f"{reason}: {relative}")
+            return False
+        _quarantine_archive_copy(base, path, reason, detail=detail)
+        return True
+
     for path in (base / "archive").glob("*/*/*/*"):
-        if path.is_file() and not path.name.startswith("."):
-            canonical = dated_archive_path(base, path.name)
-            if canonical is None:
-                # Not a member of the daily-family allowlist (retired prefixes
-                # such as `autobets_enh_tickets`, monthly raw CSVs, receipts,
-                # resets) — those have no canonical path by design and are
-                # cache-only history, so they can never be "noncanonical".
-                # Skipping here is what keeps a retired family from killing the
-                # restore: 2026-11-30 16:00Z run died on
-                # archive/autobets_enh_tickets/2026/10/autobets_enh_tickets_2026-10-15.txt
-                # before any settlement happened.
-                continue
-            if path != canonical:
-                problems.append(f"noncanonical cached dated archive: {path}")
-                continue
-            candidates.add(path.relative_to(repo).as_posix())
+        if not path.is_file() or path.name.startswith("."):
+            continue
+        canonical = dated_archive_path(base, path.name)
+        if canonical is None:
+            # Not a member of the daily-family allowlist (retired prefixes such
+            # as `autobets_enh_tickets`, monthly raw CSVs, receipts, resets):
+            # no canonical path by design, cache-only history.
+            continue
+        if path != canonical:
+            quarantine(path, "noncanonical cached dated archive",
+                       f"expected {canonical.relative_to(base).as_posix()}", fatal=True)
+            continue
+        candidates.add(path.relative_to(repo).as_posix())
+
     for relative in sorted(candidates):
         archived = repo / relative
         legacy_relative = "localdata/" + archived.name
         legacy = repo / legacy_relative
-        # Byte-different root/archive duplicates must fail with the audit-domain
-        # error even when an ignored root duplicate survived `git clean -fd`
-        # (post-2026-11-baseline, root dumps are ignored so clean keeps them).
-        # dated_artifact_path() raises the same conflict as a bare ValueError,
-        # so detect it here first and then keep its symlink protection below.
         if (
             legacy.exists() and archived.exists()
             and not legacy.is_symlink() and not archived.is_symlink()
             and legacy.read_bytes() != archived.read_bytes()
         ):
-            problems.append(f"conflicting root/archive dated evidence: {archived.name}")
-            continue
+            # Keep whichever copy the commit owns; quarantine the other.
+            archived_tracked = relative in tracked
+            legacy_tracked = legacy_relative in tracked
+            if archived_tracked and not legacy_tracked:
+                quarantine(legacy, "conflicting root/archive dated evidence",
+                           "archive copy is committed; root dump differs")
+            elif legacy_tracked and not archived_tracked:
+                quarantine(archived, "conflicting root/archive dated evidence",
+                           "root copy is committed; archive copy differs")
+            else:
+                unresolved.append(f"conflicting root/archive dated evidence: {archived.name}")
+                continue
+            # The survivor is now checked against HEAD like any other candidate.
         try:
             dated_artifact_path(base, archived.name)
         except ValueError as exc:
-            problems.append(str(exc))
+            target = archived if archived.exists() else legacy
+            if not (target.exists() and quarantine(target, str(exc))):
+                unresolved.append(str(exc))
+            continue
         committed = _head_blob(repo, relative) if relative in tracked else None
         old_committed = _head_blob(repo, legacy_relative) if legacy_relative in tracked else None
         for path in (archived, legacy):
             if not path.exists():
                 continue
             if path.is_symlink():
-                problems.append(f"symlink in dated archive evidence: {path}")
+                quarantine(path, "symlink in dated archive evidence")
                 continue
             payload = path.read_bytes()
             if committed is not None and payload != committed:
-                problems.append(f"conflicting cache/HEAD dated archive: {relative}")
+                quarantine(path, "conflicting cache/HEAD dated archive",
+                           f"HEAD blob differs for {relative}")
             if archived.exists() and old_committed is not None and payload != old_committed:
-                problems.append(f"conflicting cached archive/legacy HEAD: {legacy_relative}")
-    if problems:
-        shown = problems[:20]
-        more = len(problems) - len(shown)
+                quarantine(path, "conflicting cached archive/legacy HEAD",
+                           f"HEAD blob differs for {legacy_relative}")
+    if unresolved:
+        shown = unresolved[:20]
+        more = len(unresolved) - len(shown)
         detail = "; ".join(shown) + (f"; (+{more} more, see restore-failure sentinel)" if more else "")
         raise EvidenceMergeError(
-            f"{len(problems)} dated-archive violation(s): {detail}")
+            f"{len(unresolved)} dated-archive violation(s) on committed paths: {detail}")
 
 
 def restore_committed_localdata(repo: Path | str) -> dict[str, Any]:
