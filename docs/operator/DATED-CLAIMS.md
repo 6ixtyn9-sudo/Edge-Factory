@@ -91,7 +91,6 @@ recollection.
 
 | file | claim | backing |
 |---|---|---|
-| `src/edgefactory/enh_pricing.py` | column map verified against the scoutingstats column list, 2026-08-03 | `src/edgefactory/sources/scoutingstats.py` |
 | `src/edgefactory/sources/oddspapi_odds.py` | outcome-name field `name` verified 2026-08-05 fixture payload | `tests/fixtures/oddspapi_odds_fixture.json` |
 | `scripts/capture_oddspapi.py` | the odds payload observed on 2026-10-03 carried no participant names | `docs/operator/PRICE-LANE-TEARDOWN-2026-10-03.md` |
 | `scripts/picks_today.py` | 2026-10-03 TheOddsAPI receipt: provider shortens two English club names | OPERATOR-RELAYED |
@@ -113,7 +112,6 @@ recollection.
 
 | `tests/test_betexplorer_row_join_guard.py` | committed 2026-10-12 odds cache holds the fixture key built from Forge and York United whose rows are Forge v INTER TORONTO 1.35/4.80/6.40, and separately caches Ludogorets-Arda 1.50/4.00/6.50 and Elfsborg-Halmstad 1.36/5.25/8.00 while the 2026-10-12 board published those legs with odds=None; the test's row fixtures are those cached rows verbatim, with only `captured_at` regenerated so the 24h freshness guard cannot time-rot them (cited bytes purged 2026-11-14; was `localdata/betexplorer_odds_cache_2026-10-12.json`) | `docs/operator/DATED-CLAIMS.md` |
 | `tests/test_betexplorer_match_detail.py` | the wrapper receipt carries the row-refusal census per the 2026-10-12 round-2 ruling: a refused row is a dropped price, and the receipt must name how many were refused and why (the 2026-10-12 Forge vs York United receipt lost rows with no trace) | OPERATOR-RELAYED |
-| `src/edgefactory/enh_pricing.py` | operator directive 2026-10-12: the retained BetExplorer detail prices the enhancement board and the registry floor, not EV, decides what is a bet; the reader's slot names (`ou_<line>`, `btts`, `dc`) are the ones `MARKET_PRICE_MAP` looks up, which the round-trip test pins against the capture's own ledger | `docs/operator/SOURCES.md` |
 
 | `scripts/auto_tickets.py` | operator selection 2026-10-31: widened-window fully graded controlled recipes; Main probability-ranked doubles without add-ons or an added probability floor; ENH cohort ranking, max three doubles, stored model probability at least 60%; preserve independent safeguards, stakes and frozen cards; retrospective comparison, not a validated optimum | OPERATOR-RELAYED |
 

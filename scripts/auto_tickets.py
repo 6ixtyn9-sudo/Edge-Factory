@@ -52,7 +52,7 @@ Slip lifecycle matches the production cadence: builds from 06:00 SAST,
 FREEZES at 09:00 (FREEZE_HOUR; later runs re-print), settles as results
 land — and ONLY a frozen slip settles: an unfrozen draft was still changing
 when its legs kicked off, so it is a recommendation, not a stake (the
-2026-10-26 enhancement card was booked as a bet this way). Every build runs
+2026-10-26 second card was booked as a bet this way). Every build runs
 the LIVE KICKOFF GUARD: a leg whose kickoff is
 missing/garbage, or clock-only (bare "HH:MM" or no-year day-month) in a
 league region whose clock is far from SAST (Americas / Asia-Pacific — the
@@ -108,7 +108,7 @@ from edgefactory.assay import context_verdict_league                # noqa: E402
 from edgefactory.assay import grade as assay_grade                  # noqa: E402
 from edgefactory.assay import wilson_lb                              # noqa: E402
 from edgefactory.config import GATES                                 # noqa: E402
-from edgefactory.enh_registry import check_enhancement_hit           # noqa: E402
+from edgefactory.market_scoring import market_hit                   # noqa: E402
 from edgefactory.util import (finite_probability, pick_probability_pct, ticket_receipt_path,
                               read_ticket_receipt, write_ticket_receipt, compact_ticket_receipts)
 from edgefactory import acca_gate                                    # noqa: E402
@@ -211,7 +211,6 @@ STAKE_MODE = "per_acca"     # "per_day" preserves the validated fixed day risk;
 STAKE_PER_ACCA = None      # None -> STAKE_FRAC / MAX_ACCAS
 STAKE_WEIGHTS = None       # None -> equal; e.g. "3,2,1" changes sizing, never selection
 MAX_ACCAS = 2              # ARMED 2026-09-09 (barbell x2). Revert = 3.
-ENH_MAX_ACCAS = 3         # enhancement lane only (operator, 2026-10-14). Main stays MAX_ACCAS.
 MIN_ACCAS = 1              # cards with fewer accas are NO BET (1 preserves live)
 LEGS_PER_ACCA = 2          # 2-leg beat 3-leg out-of-sample
 MAX_LEGS = MAX_ACCAS * LEGS_PER_ACCA
@@ -244,8 +243,6 @@ MAIN_ADDON_FLOOR = None
 MAIN_ADDON_CEILING = None
 MAIN_ADDON_MIN_PROB = 0.65
 MAIN_ADDON_RANK = "ev"
-ENH_MODEL_MIN_PROB = 0.60
-ENH_ML_DEFAULT = "0"       # cohort ordering; stored model scores still gate eligibility
 VOLUME_POOL = 12           # pool >= this -> volume regime (saturated day)
 VOLUME_MIN_PROB = 0.65     # stated-prob threshold used by the volume regime
 GATE_MODE = "off"          # how the volume regime bites on saturated days:
@@ -280,15 +277,14 @@ STATE_FILE = LOCALDATA / "auto_tickets_state.json"
 
 
 # ---- lanes (2026-10-12) ----------------------------------------------------
-# The same rolling lifecycle drives more than one product. A lane is its own
-# state file, slip prefix, label and daily stake; everything else — the 09:00
-# write-once freeze, per-acca settlement, the percentage bank, the take-profit
-# notification marker and the artifact layout — is the SAME code path, so the
-# lanes cannot drift apart in behaviour or in how their numbers are computed.
+# A lane is a state file, slip prefix, label and daily stake. The rolling
+# lifecycle around it — the 09:00 write-once freeze, per-acca settlement, the
+# percentage bank, the take-profit notification marker and the artifact layout
+# — is one code path, so a lane cannot drift from the numbers it computes.
 #
-# The enhancement lane (operator ruling 2026-10-12: "i need it to look like how
-# autobets presents it and to have the same lifecycle of autobets") is ADDITIVE:
-# it has its own state and its own artifact and never touches the main lane's.
+# ONE lane runs today: MAIN_LANE. The structure is kept (and `state_path`
+# still refuses unknown names) because the freeze/settlement seams are lane-
+# aware and a second product would reuse them; nothing here may assume one.
 class Lane(NamedTuple):
     """One lane's identity: where its state lives and what it calls itself."""
     state_file: Path
@@ -301,23 +297,6 @@ class Lane(NamedTuple):
 
 
 MAIN_LANE = Lane(STATE_FILE, "auto_tickets", "AUTO TICKETS (ROLLING)", STAKE_FRAC)
-
-ENHANCEMENT_STATE_FILE = LOCALDATA / "enhancement_tickets_state.json"
-# Enables the enhancement lane's board builder. Unset, nothing about the
-# existing pipeline changes: no lane state is read, no artifact is written.
-ENH_BOARD_FLAG = "EDGE_FACTORY_ENH_BOARD"
-ENHANCEMENT_LANE = Lane(ENHANCEMENT_STATE_FILE, "autobets_enh_tickets",
-                        "ENHANCEMENT TICKETS (ROLLING)", STAKE_FRAC)
-# Enhancement legs are ranked by the realized cohort hit rate (prob),
-# not by the model's stated hit rate. The main lane stays on "hitrate";
-# its selection is untouched.
-ENHANCEMENT_RANK = "prob"
-
-
-def enhancement_board_enabled() -> bool:
-    """True when the operator has switched the enhancement lane on."""
-    return os.environ.get(ENH_BOARD_FLAG) == "1"
-
 
 def state_path(lane: "Lane | None" = None) -> Path:
     """Where a lane keeps its state.
@@ -1454,7 +1433,7 @@ def freeze_floor(target: str, now) -> datetime | None:
     A card is only final at FREEZE_HOUR on its own date, so a fixture that
     kicks off before that instant can never be part of a bet the operator was
     able to place: by the time the card stopped changing, the match was over or
-    under way. The 2026-10-26 enhancement card proved the cost — drafted at
+    under way. The 2026-10-26 second card proved the cost — drafted at
     00:00 SAST, both legs finished by 06:42, and the settlement booked a bet
     that the operator never placed (his confirmation: "i only placed main
     accas, i did not place enh").
@@ -2026,9 +2005,8 @@ def _build_settled_facts(*, root=None) -> tuple[_SettledOutcomes, dict, dict]:
     date so alias-conflict detection can see every spelling of a fixture.
     scores_by_key carries the (hs, gs) behind those outcomes on exactly the
     keys that survive the ambiguity guard, for legs whose outcome is decided
-    by the SCORE and not by the 1x2 verdict (the enhancement lane's markets).
+    by the SCORE and not by the 1x2 verdict (the market legs).
     """
-    from edgefactory.util import norm_team
 
     started = time.perf_counter()
     print("settlement_facts status=building", file=sys.stderr, flush=True)
@@ -3112,193 +3090,6 @@ def _history_row_digest(row: dict) -> str:
                           .encode("utf-8")).hexdigest()
 
 
-def _apply_settled_enhancement_reconciliations(st: dict, localdata: Path) -> bool:
-    """Undo a settlement that booked a bet the operator never placed.
-
-    This is the deliberate counterpart to ``_apply_unplaced_enhancement_resets``:
-    that receipt path withdraws an UNPLACED card *before* it can settle and
-    refuses outright once history exists ("settled history exists;
-    reconciliation required"). When the settlement has already landed, the only
-    honest repair is a receipt that names the exact history row it removes.
-
-    It is scoped to one date, one lane and one witnessed row, and it fails
-    closed: an unknown row, a changed row (hash mismatch), a bank that does not
-    equal the documented reversal, or a second receipt for the same date all
-    raise rather than adjust money. Nothing else is re-derived — the reversal is
-    the row's own ``returned_pct - staked_pct``, exactly what settlement added —
-    and every later bet-day's close is rechained from the corrected bank.
-    """
-    changed = False
-    pattern = "autobets_enh_tickets_20??-??-??_settled_reconciliation.json"
-    for path in sorted(localdata.glob(pattern)):
-        raw = path.read_bytes()
-        receipt = json.loads(raw)
-        target = str(receipt.get("date") or "")
-        if (re.fullmatch(r"\d{4}-\d{2}-\d{2}", target) is None
-                or path.name != f"autobets_enh_tickets_{target}_settled_reconciliation.json"
-                or receipt.get("schema") != 1
-                or receipt.get("action") != "reconcile_unplaced_enhancement_settlement"
-                or receipt.get("lane") != "enh"
-                or receipt.get("confirmed_none_placed") is not True):
-            raise ValueError(f"invalid settled-enhancement reconciliation receipt: {path.name}")
-        approved = datetime.fromisoformat(str(receipt.get("approved_at")))
-        if approved.tzinfo is None:
-            raise ValueError(f"reconciliation {target} refused: unzoned approval timestamp")
-        expected_row = receipt.get("history_row_sha256")
-        if not isinstance(expected_row, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_row):
-            raise ValueError(f"reconciliation {target} refused: no row witness")
-        identity = hashlib.sha256(raw).hexdigest()
-        book = st.get("settled_enhancement_reconciliations") or {}
-        if book.get(target, {}).get("receipt_sha256") == identity:
-            continue
-        if target in book:
-            raise ValueError(f"reconciliation {target} refused: a different receipt already applied")
-        rows = [h for h in st.get("history", []) if str(h.get("date")) == target]
-        if len(rows) != 1:
-            raise ValueError(f"reconciliation {target} refused: "
-                             f"{len(rows)} settled row(s) for that date")
-        row = rows[0]
-        if _history_row_digest(row) != expected_row:
-            raise ValueError(f"reconciliation {target} refused: settled row changed since approval")
-        staked = float(row.get("staked_pct") or 0.0)
-        returned = float(row.get("returned_pct") or 0.0)
-        for name, stored, given in (("staked_pct", staked, receipt.get("staked_pct")),
-                                    ("returned_pct", returned, receipt.get("returned_pct"))):
-            if given is None or abs(float(given) - stored) > 1e-6:
-                raise ValueError(f"reconciliation {target} refused: {name} differs from the receipt")
-        if not st.get("bank"):
-            raise ValueError(f"reconciliation {target} refused: no live bank to reverse")
-        before = round(float(st["bank"]), 4)
-        after = round(before - (returned - staked), 4)
-        documented = receipt.get("bank_after_reconcile")
-        if documented is None or abs(float(documented) - after) > 1e-4:
-            raise ValueError(f"reconciliation {target} refused: reversal lands at {after:.4f}%, "
-                             f"receipt documents {documented}%")
-        st["history"] = [h for h in st["history"] if str(h.get("date")) != target]
-        st["bank"] = after
-        _rechain_from(st, target)
-        st.setdefault("settled_enhancement_reconciliations", {})[target] = {
-            "receipt_sha256": identity,
-            "approved_at": receipt["approved_at"],
-            "confirmed_none_placed": True,
-            "removed_row_sha256": expected_row,
-            "removed": {"date": target, "staked_pct": staked, "returned_pct": returned},
-            "bank_before_pct": before,
-            "bank_after_pct": after,
-        }
-        changed = True
-        print(f"ENHANCEMENT_RECONCILIATION {target}: unplaced settlement reversed; "
-              f"bank {before:.4f}% -> {after:.4f}%")
-    return changed
-
-
-def repair_enhancement_reporting_closes(st: dict) -> bool:
-    """Repair only the witnessed Oct-25 stale reporting chain, never money.
-
-    The old verified-result regrader credited the 6.1814 payout but left the
-    daily closes unchanged. Later code fixes do not revisit already-corrected
-    legs. Scope this repair to that exact booked win and offset, check the
-    repaired end against the existing bank, and preserve the old closes.
-    """
-    rows = sorted(st.get("history") or [], key=lambda h: h["date"])
-    index = next((i for i, h in enumerate(rows) if h["date"] == "2026-10-25"), None)
-    if index is None or index == 0:
-        return False
-    row, previous = rows[index], rows[index - 1]
-    witnessed = any(
-        a.get("won") is True and a.get("stake_pct") == 3.288
-        and a.get("odds") == 1.88 and a.get("returned_pct") == 6.1814
-        and any(l.get("match") == "Lillestrøm SK vs SK Brann"
-                and l.get("result") == "win"
-                and l.get("label") == "Match Over 2.5 Goals"
-                for l in a.get("legs", []))
-        for a in row.get("accas", []))
-    if not witnessed or "close_pct" not in row:
-        return False
-    expected = previous.get("close_pct", previous["bank_pct"]) + row["returned_pct"] - row["staked_pct"]
-    if abs(expected - row["close_pct"] - 6.1814) > 0.0002:
-        return False
-    trial = copy.deepcopy(st)
-    _rechain_from(trial, "2026-10-25")
-    last = max(trial["history"], key=lambda h: h["date"])
-    if abs(last["close_pct"] - st["bank"]) > 0.001:
-        raise ValueError("ENH reporting-close repair does not reconcile to existing bank")
-    corrections = []
-    by_date = {h["date"]: h for h in trial["history"]}
-    for h in st["history"]:
-        after = by_date[h["date"]].get("close_pct")
-        if h["date"] >= "2026-10-25" and h.get("close_pct") != after:
-            corrections.append({"date": h["date"], "before": h.get("close_pct"), "after": after})
-            h["close_pct"] = after
-    st.setdefault("integrity_recovery", {})["reporting_close_correction"] = {
-        "reason": "Oct-25 verified 6.1814 payout was already credited; stale reporting closes only",
-        "bank_unchanged": st["bank"], "corrections": corrections,
-        "stakes_results_open_slips_and_freezes": "unchanged"}
-    return True
-
-
-def _apply_unplaced_enhancement_resets(st: dict, localdata: Path) -> bool:
-    """Apply committed operator receipts BEFORE enhancement settlement.
-
-    This is a date-scoped cancellation of explicitly UNPLACED recommendations,
-    not --reset/backfill, a bank rollback or a general freeze override. Old cache
-    copies are invalidated once; replacement cards frozen after approval survive.
-    Settled history is never removed or recalculated. Unknown artifacts fail
-    closed rather than being mistaken for the withdrawn, hash-witnessed ticket.
-    """
-    changed = False
-    for path in sorted(localdata.glob("autobets_enh_tickets_20??-??-??_reset.json")):
-        raw = path.read_bytes()
-        receipt = json.loads(raw)
-        target = receipt["date"]
-        if (date.fromisoformat(target).isoformat() != target
-                or path.name != f"autobets_enh_tickets_{target}_reset.json"
-                or receipt.get("schema") != 1
-                or receipt.get("action") != "reset_unplaced_enhancement"
-                or receipt.get("lane") != "enh"
-                or receipt.get("confirmed_none_placed") is not True):
-            raise ValueError(f"invalid unplaced-enhancement reset receipt: {path.name}")
-        cutoff = datetime.fromisoformat(receipt["approved_at"])
-        expected = receipt["withdrawn_ticket_sha256"]
-        if cutoff.tzinfo is None or re.fullmatch(r"[0-9a-f]{64}", expected) is None:
-            raise ValueError(f"invalid reset approval/witness: {path.name}")
-        identity = hashlib.sha256(raw).hexdigest()
-        book = st.get("unplaced_enhancement_resets") or {}
-        if book.get(target, {}).get("receipt_sha256") == identity:
-            continue
-        frozen = frozen_entry(st, target)
-        if frozen:
-            stamp = datetime.fromisoformat(frozen["frozen_at"])
-            if stamp.tzinfo is None:
-                raise ValueError("cannot reset an enhancement freeze without an aware timestamp")
-            if stamp > cutoff:
-                continue  # an explicitly newer replacement, not the withdrawn card
-        if any(str(h.get("date")) == target for h in st.get("history", [])):
-            raise ValueError(f"enhancement reset {target} refused: settled history exists; reconciliation required")
-        slip = dated_artifact_path(localdata, f"autobets_enh_tickets_{target}.txt")
-        if slip.exists() and hashlib.sha256(slip.read_bytes()).hexdigest() != expected:
-            raise ValueError(f"enhancement reset {target} refused: active artifact differs from approved ticket")
-        recut = localdata / f"autobets_enh_tickets_{target}_force_recut.txt"
-        if recut.exists():
-            raise ValueError(f"enhancement reset {target} refused: review the existing force-recut artifact")
-        if st:
-            # Unplaced recommendations are removed, not retained as old bets.
-            # Keep only the cache-invalidation marker; bank/history stay intact.
-            st["open_slips"] = [x for x in st.get("open_slips", []) if str(x.get("date")) != target]
-            st.get(FROZEN_BOOK_KEY, {}).pop(target, None)
-            st.get(SUPERSEDED_BOOK_KEY, {}).pop(target, None)
-            st.setdefault("unplaced_enhancement_resets", {})[target] = {
-                "receipt_sha256": identity, "approved_at": receipt["approved_at"],
-                "confirmed_none_placed": True,
-            }
-            changed = True
-        # Both are old recommendation locks, never proof of a placed bet.
-        slip.unlink(missing_ok=True)
-        (localdata / f"autobets_enh_tickets_{target}.frozen").unlink(missing_ok=True)
-        print(f"ENHANCEMENT_RESET {target}: unplaced ticket withdrawn; bank/history unchanged")
-    return changed
-
-
 def load_state(lane: "Lane | None" = None) -> dict:
     try:
         st = json.loads(state_path(lane).read_text())
@@ -3313,16 +3104,6 @@ def load_state(lane: "Lane | None" = None) -> dict:
     if st and any(k in st and (isinstance(st[k], bool) or not isinstance(st[k], (int, float))
                               or not math.isfinite(st[k])) for k in ("bank", "base_pct", "cycle_base")):
         raise RuntimeError("invalid financial state; refusing non-finite bank/base")
-    if lane is not None and lane.state_file == ENHANCEMENT_LANE.state_file:
-        # Reconciliation first: it corrects a settlement that should never
-        # have been booked, so any withdrawal receipt for the same date is then
-        # judged against a state that no longer claims the bet.
-        if _apply_settled_enhancement_reconciliations(st, state_path(lane).parent) and st:
-            save_state(st, lane)
-        if _apply_unplaced_enhancement_resets(st, state_path(lane).parent) and st:
-            save_state(st, lane)
-        if repair_enhancement_reporting_closes(st):
-            save_state(st, lane)
     if not st:
         return {}
     slips = st.get("open_slips") or []
@@ -3497,21 +3278,6 @@ def _rank_capped_probability(leg, rank_caps):
     return min(raw, float(spec))
 
 
-def _implied_hit_chance(leg) -> float:
-    """The settled hit chance a leg's floor was derived from.
-
-    Every enhancement floor is ``1 / Wilson-LB95(hit rate) + ENHANCEMENT_FLOOR_MARGIN``
-    (enh_registry / enh_team_floors), so inverting the floor recovers the hit
-    rate. A leg with no usable floor has no evidence and ranks last (0.0).
-    """
-    from edgefactory.enh_registry import ENHANCEMENT_FLOOR_MARGIN
-    floor = leg.get("floor")
-    if not isinstance(floor, (int, float)) or isinstance(floor, bool) \
-            or float(floor) <= ENHANCEMENT_FLOOR_MARGIN:
-        return 0.0
-    return 1.0 / (float(floor) - ENHANCEMENT_FLOOR_MARGIN)
-
-
 def rank_legs(pool, rank="prob", rank_caps=None):
     """Order the pool. ``rank_caps=None`` is the live identity path.
 
@@ -3531,9 +3297,7 @@ def rank_legs(pool, rank="prob", rank_caps=None):
             "rank='probcap' without rank_caps is an identity order: it cannot "
             "differ from rank='prob'. Pass rank_caps (the ladder's caps) or "
             "drop the rank.")
-    if rank == "hitrate":
-        key = lambda l: (_implied_hit_chance(l), l["prob"], l["odds"])  # noqa: E731
-    elif rank == "ev":
+    if rank == "ev":
         key = lambda l: (l["prob"] * l["odds"], l["prob"], l["odds"])   # noqa: E731
     elif rank == "rule3way":
         key = lambda l: (_rule_of(l).startswith("3way"),                # noqa: E731
@@ -3609,7 +3373,7 @@ def pair_legs(legs, pairing="consecutive", legs_per_acca=None):
 def select_accas(pool, *, floor=None, rank="prob", rank_caps=None, pairing=None,
                  max_accas=None, legs_per_acca=None, volume_pool=None,
                  volume_min=None, gate_mode=None, fallback=True,
-                 saturated_accas=None, min_accas=None, fixture_report=None, enhancements=False, ml_enabled=None):
+                 saturated_accas=None, min_accas=None, fixture_report=None):
     """THE selection recipe — one code path for live and for the replay harness.
 
     Every knob defaults to the validated live value; the harness passes
@@ -3624,46 +3388,18 @@ def select_accas(pool, *, floor=None, rank="prob", rank_caps=None, pairing=None,
     max_accas = MAX_ACCAS if max_accas is None else max_accas
     min_accas = MIN_ACCAS if min_accas is None else min_accas
     pairing = PAIRING if pairing is None else pairing
-    # Main lane only: the saturated-5 dilution is certified on the main acca
-    # lane (era-ladder A/B 2026-11-15, §21-§22). The enhancement lane keeps its
-    # explicit ENH_MAX_ACCAS=3 operator pin on every day, saturated or not.
+    # SATURATED_ACCAS is None since 2026-11-30 (ranks 4-5 were 1/12 live and
+    # the A/B was a 0/57 no-op), so a saturated day plans the plain card. The
+    # knob stays so the harness can price the retired recipe explicitly.
     if saturated_accas is None:
-        saturated_accas = None if enhancements else SATURATED_ACCAS
+        saturated_accas = SATURATED_ACCAS
     volume_pool = VOLUME_POOL if volume_pool is None else volume_pool
     volume_min = VOLUME_MIN_PROB if volume_min is None else volume_min
     gate_mode = GATE_MODE if gate_mode is None else gate_mode
 
     pool = rank_legs([l for l in pool if l["odds"] >= floor], rank,
                      rank_caps=rank_caps)
-    ml_ranking = (enhancements and rank == "prob" and rank_caps is None
-                  and (os.environ.get('EDGE_FACTORY_ENH_ML', ENH_ML_DEFAULT) == '1' if ml_enabled is None else ml_enabled)
-                  and any(finite_probability(l.get('ml_rank_probability')) is not None for l in pool))
-    if fixture_report is not None and enhancements:
-        fixture_report.update(ml_ranking_active=bool(ml_ranking), capacity_rescue_checked=False,
-                              capacity_rescue_changed=False)
-    if ml_ranking:
-        # Separate estimands: scored legs first, ordered only against other
-        # model scores; cohort-only legs retain their baseline order behind
-        # them. A zero ML score is still scored, not a missing prediction.
-        pool = sorted(pool, key=lambda l: (
-            (ml := finite_probability(l.get('ml_rank_probability'))) is not None,
-            ml if ml is not None else l['prob'],
-            l['prob'], l['odds']), reverse=True)
-    if enhancements:
-        # Keep competing markets until complete tickets have competed. Drop
-        # only duplicate fixture/market quotes here, not every alternative.
-        unique, fixture_dupes, seen = [], [], set()
-        for leg in pool:
-            context = (leg.get("cohort_evidence") or {}).get("price_context") or {}
-            key = (_fixture_key(leg), leg.get("market"), leg.get("price_book"), context.get("source"))
-            if key in seen:
-                fixture_dupes.append(leg)
-            else:
-                seen.add(key)
-                unique.append(leg)
-        pool = unique
-    else:
-        pool, fixture_dupes = dedup_fixture_legs(pool)
+    pool, fixture_dupes = dedup_fixture_legs(pool)
     if fixture_report is not None:
         fixture_report["dropped"] = [l["match"] for l in fixture_dupes]
     saturated = len(pool) >= volume_pool
@@ -3679,129 +3415,7 @@ def select_accas(pool, *, floor=None, rank="prob", rank_caps=None, pairing=None,
         if len(gated) >= max_legs or not fallback:
             pool = gated
 
-    if enhancements:
-        # Leg admission already checked the cohort payout and current quote.
-        # Unknown cross-fixture dependence is not a worst-case payout veto.
-        # Reuse the shared rank/dedup/pair recipe within executable book/source
-        # groups; keep alternatives until a complete card can be assembled.
-        accas, used = [], set()
-        positions = {id(leg): i for i, leg in enumerate(pool)}
-        fixture_keys = {id(leg): _fixture_key(leg) for leg in pool}
-
-        def pair_order(pair):
-            return tuple(sorted(positions[id(l)] for l in pair))
-
-        def completion(groups, limit, blocked=frozenset()):
-            """Exact capacity witness up to three pairs, not a joint score.
-
-            A maximal greedy matching either fills the request immediately,
-            or its <=4 endpoints cover every edge. Keep all cover-cover edges
-            and at most 2*limit outside neighbours per cover vertex. Any
-            discarded matched neighbour can be replaced by a retained unused
-            one: a limit-pair matching uses at most 2*limit vertices. This
-            bounds the rescue graph to <=30 edges for limit=3, regardless of
-            the quote population. Search depth is at most three.
-            """
-            if limit <= 0:
-                return []
-            groups = [[l for l in group if fixture_keys[id(l)] not in blocked]
-                      for group in groups]
-            greedy, taken = [], set()
-            for group in groups:
-                free = [l for l in group if fixture_keys[id(l)] not in taken]
-                for pair in pair_legs(free, "consecutive", 2):
-                    greedy.append(pair)
-                    taken.update(fixture_keys[id(l)] for l in pair)
-                    if len(greedy) == limit:
-                        return greedy
-            if not greedy:
-                return []
-            # Greedy is maximal. Every group now has <=1 uncovered fixture;
-            # a failed limit=3 request also means each group has <=5 fixtures.
-            edges = {}
-            for group in groups:
-                for i, left in enumerate(group):
-                    for right in group[i + 1:]:
-                        pair = [left, right]
-                        key = frozenset(fixture_keys[id(l)] for l in pair)
-                        if key not in edges or pair_order(pair) < pair_order(edges[key]):
-                            edges[key] = pair
-            neighbours = {v: set() for v in taken}
-            kernel = []
-            for pair in sorted(edges.values(), key=pair_order):
-                a, b = (fixture_keys[id(l)] for l in pair)
-                if a in taken and b in taken:
-                    kernel.append((pair, frozenset((a, b))))
-                else:
-                    inside, outside = (a, b) if a in taken else (b, a)
-                    if len(neighbours[inside]) < 2 * limit:
-                        neighbours[inside].add(outside)
-                        kernel.append((pair, frozenset((a, b))))
-
-            def search(start, used, needed):
-                if not needed:
-                    return []
-                for i in range(start, len(kernel)):
-                    pair, fixtures = kernel[i]
-                    if fixtures.isdisjoint(used):
-                        tail = search(i + 1, used | fixtures, needed - 1)
-                        if tail is not None:
-                            return [pair] + tail
-                return None
-
-            for size in range(limit, len(greedy), -1):
-                found = search(0, frozenset(), size)
-                if found is not None:
-                    return found
-            return greedy
-
-        while len(accas) < max_accas and k == 2:
-            groups = {}
-            for leg in pool:
-                evidence = leg.get("cohort_evidence") or {}
-                context = evidence.get("price_context") or {}
-                if (evidence.get("basis") != "cohort_payout_bound"
-                        or not context.get("book") or not context.get("source")
-                        or _fixture_key(leg) in used):
-                    continue
-                groups.setdefault((context["book"], context["source"]), []).append(leg)
-            candidates, ranked_groups = [], []
-            remaining = max_accas - len(accas)
-            for group in groups.values():
-                unique, _ = dedup_fixture_legs(group)
-                ranked_groups.append(unique)
-                candidates.extend(pair_legs(unique[:remaining * k], pairing, k))
-            if not candidates:
-                break
-            # Compare complete executable pairs in the existing ranked order,
-            # not by an invented joint probability or worst-case return.
-            chosen = min(candidates, key=pair_order)
-            if ml_ranking and remaining in (2, 3):
-                if fixture_report is not None:
-                    fixture_report["capacity_rescue_checked"] = True
-                original_chosen = chosen
-                # ENH builds up to THREE accas; MAX_ACCAS=2 is Main's default.
-                # Keep the original recipe choice whenever it cannot reduce
-                # achievable capacity. Exact flag-off/no-score recipes stay
-                # untouched. Rescue can depart from barbell/consecutive.
-                blocked = {fixture_keys[id(l)] for l in chosen}
-                follow = completion(ranked_groups, remaining - 1, blocked)
-                if len(follow) < remaining - 1:
-                    best = completion(ranked_groups, remaining)
-                    if len(best) > 1 + len(follow):
-                        for pair in sorted(candidates, key=pair_order):
-                            blocked = {fixture_keys[id(l)] for l in pair}
-                            if len(completion(ranked_groups, len(best) - 1, blocked)) == len(best) - 1:
-                                chosen = pair
-                                break
-                        else:
-                            chosen = min(best, key=pair_order)
-                if fixture_report is not None and chosen != original_chosen:
-                    fixture_report["capacity_rescue_changed"] = True
-            accas.append(chosen)
-            used.update(_fixture_key(leg) for leg in chosen)
-    else:
-        accas = pair_legs(pool[:max_legs], pairing, k)
+    accas = pair_legs(pool[:max_legs], pairing, k)
 
     if saturated and gate_mode == "acca":
         # Per-acca conviction gate: an acca rides only if EVERY leg clears the
@@ -3843,22 +3457,10 @@ def _main_pool_floor():
             else min(MIN_LEG_ODDS, MAIN_ADDON_FLOOR))
 
 
-def _model_probability_floor(value):
-    value = float(value)
-    if not math.isfinite(value) or not 0.0 <= value <= 1.0:
-        raise ValueError("model probability floor must be a finite fraction in [0, 1]")
-    return value
-
-
-def _passes_model_probability_floor(leg, minimum):
-    score = finite_probability(leg.get("ml_rank_probability"))
-    return not minimum or (score is not None and score >= minimum)
-
-
 def plan_day(pool, bank_pct, *, stake_frac=None, stake_mode=None,
              stake_per_acca=None, weights=None, bucket_weights=None,
              min_prob=0.0, addon_floor=None, addon_ceiling=None,
-             addon_min_prob=0.0, addon_rank="ev", model_min_prob=0.0, **overrides):
+             addon_min_prob=0.0, addon_rank="ev", **overrides):
     """Select a card and size it in one production/replay code path.
 
     ``per_day`` (live default) deploys STAKE_FRAC across however many accas
@@ -3879,13 +3481,6 @@ def plan_day(pool, bank_pct, *, stake_frac=None, stake_mode=None,
     candidate means the double and stake survive unchanged. Old receipts
     omit these options and therefore retain their original decisions.
     """
-    # Optional settings preserve legacy receipts and explicit experiments.
-    # Missing model scores fail a mandatory model floor; never impute zero.
-    model_min_prob = _model_probability_floor(model_min_prob)
-    if model_min_prob and not overrides.get("enhancements", False):
-        raise ValueError("model probability floor requires the enhancement lane")
-    if model_min_prob:
-        pool = [l for l in pool if _passes_model_probability_floor(l, model_min_prob)]
     min_prob, addon_min_prob = float(min_prob), float(addon_min_prob)
     if any(not math.isfinite(p) or not 0.0 <= p <= 1.0
            for p in (min_prob, addon_min_prob)):
@@ -3900,8 +3495,7 @@ def plan_day(pool, bank_pct, *, stake_frac=None, stake_mode=None,
             raise ValueError("invalid add-on price band")
         if addon_rank not in ("ev", "prob"):
             raise ValueError("add-on rank must be 'ev' or 'prob'")
-        if (overrides.get("enhancements", False)
-                or overrides.get("legs_per_acca", LEGS_PER_ACCA) != 2):
+        if overrides.get("legs_per_acca", LEGS_PER_ACCA) != 2:
             raise ValueError("add-ons require Main base doubles")
     pool = [l for l in pool if l["prob"] >= min_prob]
     stake_frac = STAKE_FRAC if stake_frac is None else float(stake_frac)
@@ -3966,12 +3560,7 @@ def plan_day(pool, bank_pct, *, stake_frac=None, stake_mode=None,
         for l in a:
             prod *= l["odds"]
         acca = {"legs": [{**{k: l[k] for k in ("match", "pick", "prob", "odds")},
-                          "result": l.get("result"),
-                          # Preserve the winning alternative's identity for
-                          # evidence carry; "over" alone is not a market.
-                          **({"market": l.get("market"), "price_book": l.get("price_book"),
-                             "price_source": l.get("price_source")}
-                             if overrides.get("enhancements", False) else {})} for l in a],
+                          "result": l.get("result")} for l in a],
                 "odds": round(prod, 2),
                 "stake_pct": round(stake_pct * aw, 4) if aw < 1.0 else stake_pct}
         if aw < 1.0:
@@ -4005,25 +3594,20 @@ def plan_day(pool, bank_pct, *, stake_frac=None, stake_mode=None,
 # Decision-time replay uses the SAME gates and planner, with captured policy
 # outputs instead of recomputing historical policies from today's registries.
 def ticket_planner_options(lane="main") -> dict:
-    options = dict(floor=MIN_LEG_ODDS, rank=ENHANCEMENT_RANK if lane == "enh" else MAIN_RANK,
-                pairing=PAIRING, max_accas=ENH_MAX_ACCAS if lane == "enh" else MAX_ACCAS,
+    if lane != "main":
+        raise ValueError("unknown ticket lane")
+    return dict(floor=MIN_LEG_ODDS, rank=MAIN_RANK,
+                pairing=PAIRING, max_accas=MAX_ACCAS,
                 min_accas=MIN_ACCAS, legs_per_acca=LEGS_PER_ACCA,
                 volume_pool=VOLUME_POOL, volume_min=VOLUME_MIN_PROB,
                 gate_mode=GATE_MODE, fallback=True, saturated_accas=None,
-                stake_frac=ENHANCEMENT_LANE.stake_frac if lane == "enh" else STAKE_FRAC,
-                stake_mode=STAKE_MODE,
+                stake_frac=STAKE_FRAC, stake_mode=STAKE_MODE,
                 stake_per_acca=(STAKE_PER_ACCA if STAKE_PER_ACCA is not None
-                                else (ENHANCEMENT_LANE.stake_frac if lane == "enh" else STAKE_FRAC)
-                                / MAX_ACCAS), weights=STAKE_WEIGHTS,
-                enhancements=lane == "enh",
-                ml_enabled=os.environ.get("EDGE_FACTORY_ENH_ML", ENH_ML_DEFAULT) == "1")
-    if lane == "main":
-        options.update(min_prob=MAIN_MIN_PROB, addon_floor=MAIN_ADDON_FLOOR,
-                       addon_ceiling=MAIN_ADDON_CEILING,
-                       addon_min_prob=MAIN_ADDON_MIN_PROB, addon_rank=MAIN_ADDON_RANK)
-    if lane == "enh":
-        options["model_min_prob"] = ENH_MODEL_MIN_PROB
-    return options
+                                else STAKE_FRAC / MAX_ACCAS),
+                weights=STAKE_WEIGHTS,
+                min_prob=MAIN_MIN_PROB, addon_floor=MAIN_ADDON_FLOOR,
+                addon_ceiling=MAIN_ADDON_CEILING,
+                addon_min_prob=MAIN_ADDON_MIN_PROB, addon_rank=MAIN_ADDON_RANK)
 
 
 def ticket_decision_context(lane, target, now, slate, pool, bank_eff, *,
@@ -4049,19 +3633,6 @@ def prepare_ticket_pool(context):
     pool = copy.deepcopy(context["pool"])
     now = datetime.fromisoformat(context["build_at"])
     target = context["date"]
-    if context["lane"] == "enh":
-        withdrawn = apply_enhancement_timing(
-            pool, now, target, {}, known_results=context["known_results"],
-            freeze_floor_at=(datetime.fromisoformat(context["freeze_floor"])
-                             if context.get("freeze_floor") else None))
-        minimum = _model_probability_floor(context["options"].get("model_min_prob", 0.0))
-        if minimum:
-            for leg in pool:
-                if leg.get("verdict") == "fire" and not _passes_model_probability_floor(leg, minimum):
-                    leg["verdict"] = "below_model_probability_floor"
-                    leg["withdrawn_reason"] = f"stored model probability unavailable or below {minimum:.0%}"
-                    withdrawn.setdefault(leg["withdrawn_reason"], []).append(leg.get("match"))
-        return dict(legs=pool, pool=enhancement_pool(pool), withdrawn=withdrawn)
     if context["lane"] != "main":
         raise ValueError("unknown ticket lane")
     census, rejections = {}, []
@@ -4207,8 +3778,7 @@ def ticket_execution_provenance():
     except (OSError, subprocess.TimeoutExpired):
         head = None
     hashes = {}
-    for name in ("Config/verified_results.json", "src/edgefactory/consensus_contracts.py",
-                 "src/edgefactory/enh_registry.py"):
+    for name in ("Config/verified_results.json", "src/edgefactory/consensus_contracts.py"):
         try:
             hashes[name] = hashlib.sha256((repo / name).read_bytes()).hexdigest()
         except OSError:
@@ -4565,13 +4135,16 @@ def _slip_day_anchor(slip_date):
 _ONE_X_TWO_SELECTIONS = frozenset({"home", "away", "draw"})
 
 # "Match Over 2.5 Goals" -> match_over_25, "Home Team Over 0.5 Goals" ->
+# home_over_05, "Away Team Under 2.5 Goals" -> away_under_25. A leg frozen
+# before the market field existed can still be graded from its own label.
+_MARKET_LABEL_RE = re.compile(
+    r"^(match|home team|away team)\s+(over|under)\s+(\d+(?:\.\d+)?)\s*goals?$", re.I)
+_MARKET_LABEL_SCOPE = {"match": "match", "home team": "home", "away team": "away"}
+
+# "Match Over 2.5 Goals" -> match_over_25, "Home Team Over 0.5 Goals" ->
 # home_over_05, "Away Team Under 2.5 Goals" -> away_under_25. The registry's
 # market names are exactly these strings, so a leg frozen before the market
 # field existed can still be graded from its own label instead of being held.
-_ENH_LABEL_RE = re.compile(
-    r"^(match|home team|away team)\s+(over|under)\s+(\d+(?:\.\d+)?)\s*goals?$", re.I)
-_ENH_LABEL_SCOPE = {"match": "match", "home team": "home", "away team": "away"}
-
 # Every market-graded leg settled from a score, named. A wrong score behind a
 # booked loss is invisible in the "settled acca legs=[...]" line; this receipt
 # puts the score, the fixture key and the verdict next to each other in the run
@@ -4589,10 +4162,10 @@ def selection_market(leg: dict):
     label = str(leg.get("label") or "").strip()
     if label.lower().startswith("both teams to score"):
         return "btts_yes" if str(leg.get("pick") or "").lower() in ("yes", "home", "away") else "btts_no"
-    match = _ENH_LABEL_RE.match(label)
+    match = _MARKET_LABEL_RE.match(label)
     if not match:
         return None
-    scope = _ENH_LABEL_SCOPE[match.group(1).lower()]
+    scope = _MARKET_LABEL_SCOPE[match.group(1).lower()]
     line = match.group(3).replace(".", "")        # 2.5 -> 25, 0.5 -> 05
     return f"{scope}_{match.group(2).lower()}_{line}"
 
@@ -4616,8 +4189,8 @@ def _receipt_market_leg(day, market, selection, hs, gs, key, result) -> None:
           f"key={key[0]}/{key[1]} result={result}", file=sys.stderr)
 
 
-def enhancement_leg_result(leg, slip_date, scores, entries_by_date=None):
-    """win / loss / "conflict" / None for one enhancement leg, from its score.
+def _market_leg_result(leg, slip_date, scores, entries_by_date=None):
+    """win / loss / "conflict" / None for a non-1x2 leg, from its score.
 
     ``loss`` is honest the moment the score is in: the market did not land.
     ``None`` means "not known yet" — the caller holds the leg and lets the
@@ -4626,15 +4199,9 @@ def enhancement_leg_result(leg, slip_date, scores, entries_by_date=None):
     disagree is refused as "conflict" and held, fail-closed, like the 1x2
     path; nothing here ever guesses which spelling was meant.
     """
-    home, away = leg.get("home"), leg.get("away")
+    home, away = _leg_fixture_names(leg)
     if not (home and away):
-        row = leg.get("row") or {}
-        home, away = row.get("home"), row.get("away")
-    if not (home and away):
-        parts = str(leg.get("match") or "").split(" vs ")
-        if len(parts) != 2:
-            return None
-        home, away = parts
+        return None
     day = str(slip_date)[:10]
     stored = leg.get("fixture_key")
     if isinstance(stored, (list, tuple)) and len(stored) >= 3 and (stored[1] or stored[2]):
@@ -4676,7 +4243,7 @@ def enhancement_leg_result(leg, slip_date, scores, entries_by_date=None):
             pair = scores.get((d, hk, ak))
             if pair is None:
                 continue
-            hit = check_enhancement_hit(market, selection, pair[0], pair[1])
+            hit = market_hit(market, selection, pair[0], pair[1])
             if hit is None:
                 return None          # no scoring rule for this market: hold it
             if d == day:
@@ -4730,7 +4297,7 @@ def _verified_leg_result(leg: dict, day: str, verified: list):
             continue
         if market_graded_selection(leg):
             market = leg.get("market") or selection_market(leg)
-            hit = check_enhancement_hit(market, str(leg.get("pick") or ""), hs, gs)
+            hit = market_hit(market, str(leg.get("pick") or ""), hs, gs)
             return None if hit is None else ("win" if hit else "loss")
         outcome = str(row.get("outcome") or "")
         if outcome not in ("home", "away", "draw"):
@@ -4992,7 +4559,7 @@ def _heal_one_history_leg(leg, day, entries_by_date, scores):
         if not score_pairs:
             return None
         hs, gs = next(iter(score_pairs))
-        hit = check_enhancement_hit(
+        hit = market_hit(
             leg.get("market") or selection_market(leg),
             str(leg.get("pick") or ""), hs, gs)
         return None if hit is None else ("win" if hit else "loss")
@@ -5015,10 +4582,10 @@ def settle_open_slips(st, settled, archives=None, entries_by_date=None,
     surfaced as a conflict — unless another leg is already a settled loss,
     which decides the acca regardless; a conflict never counts as a loss.
 
-    Two leg shapes resolve here, decided by the leg itself, never by which
-    lane called: a leg carrying ``market`` is an enhancement leg and is
-    graded by its MARKET's score (``scores``, loaded on demand); every other
-    leg is the 1x2 leg the archive index has always graded.
+    Two leg shapes resolve here, decided by the leg itself: a leg carrying
+    ``market`` is a market leg and is graded by that MARKET's score
+    (``scores``, loaded on demand); every other leg is the 1x2 leg the
+    archive index has always graded.
     """
     if archives is None:
         archives = load_archived_picks()
@@ -5039,7 +4606,7 @@ def settle_open_slips(st, settled, archives=None, entries_by_date=None,
         # never frozen was still changing when its legs kicked off, so it is a
         # recommendation, not a stake; grading it moved the bank (and the
         # win/loss record) with money the operator never committed. The
-        # 2026-10-26 enhancement card settled this way at 06:42 and had to be
+        # 2026-10-26 second card settled this way at 06:42 and had to be
         # reconciled out by hand. Unfrozen slips stay open and are named on
         # every run rather than silently discarded, so a missed freeze is
         # visible instead of becoming a phantom settlement.
@@ -5093,14 +4660,14 @@ def settle_open_slips(st, settled, archives=None, entries_by_date=None,
                 elif p is None:
                     r = None
                     if market_leg:
-                        # An enhancement leg: its market is the bet, so the
+                        # A market leg: its market is the bet, so the
                         # archived 1x2 row cannot grade it. Grade the market
                         # from the score behind the fixture; no score means
                         # "not known yet", exactly like a missing row.
                         if scores is None:
                             scores = load_settled_scores()
-                        r = enhancement_leg_result(l, slip["date"], scores,
-                                                   entries_by_date)
+                        r = _market_leg_result(l, slip["date"], scores,
+                                               entries_by_date)
                         if r == "conflict":
                             conflicts.append(l["match"])
                     anchor = _slip_day_anchor(slip["date"])
@@ -5282,8 +4849,7 @@ def upsert_slip(st, target, plan, freeze_at=None, lane: "Lane | None" = None):
 
     ``lane`` routes the write to that lane's state file and freeze book. The
     default is the main lane, so every existing call site keeps its exact
-    behaviour; the enhancement lane passes itself, which is what keeps its
-    card, its lock and its bank in its own file.
+    behaviour.
     """
     st["open_slips"] = [s for s in st["open_slips"] if s["date"] != target]
     _stamp_fixture_keys(plan, target)
@@ -5895,340 +5461,6 @@ def print_status(st):
         print(f"  {h['date']}  {acc:40s} bank {h['bank_pct']:7.1f}%")
 
 
-# ---------------- enhancement lane (2026-10-12, ADDITIVE) ----------------
-# The operator's ruling: "i need it to look like how autobets presents it and
-# to have the same lifecycle of autobets" and "i dont want them to change the
-# system have now … additional". So this lane keeps its own state and artifact,
-# its legs are priced from the enhancement price already on the board, and it
-# reuses the SAME freeze / settle / bank / take-profit / renderer lifecycle
-# above rather than a lookalike copy of it.
-#
-# Gate (operator ruling 2026-10-12): "betting on ev will lead us to not bet at
-# all, we have the track record of enhanced, we know what wins more, we just
-# need prices above a certain threshold, like how autobets does it." A leg
-# fires on its market's settled floor alone — ENHANCEMENT_PRICE_FLOORS in
-# edgefactory.enh_registry. There is NO EV veto here; enhancement_breakeven and
-# enhancement_edge_sample stay on the row as information only.
-# A SKIPPED_VETO parent is ticket-eligible under BUCKETS, so these legs ARE
-# staked. The tag only says where the leg came from; it does not mean paper.
-ENH_SHADOW_TAG = " [SKIPPED_VETO parent]"
-
-
-def _enh_price(pick: dict):
-    """The pick's captured enhancement price, or None when it is not a price."""
-    price = pick.get("enhancement_price")
-    if isinstance(price, (int, float)) and not isinstance(price, bool) \
-            and math.isfinite(float(price)) and float(price) > 1.0:
-        return float(price)
-    return None
-
-
-def enhancement_legs(slate: list[dict], *, registry_root: Path | None = None,
-                     floors: dict | None = None, team_floors: dict | None = None,
-                     execution_safe: bool = False) -> list[dict]:
-    """One selected-market leg with the shared realized-evidence verdict.
-
-    Live execution prices the exact-parent all-outcome cohort (n >= 30)
-    against an original executable quote. No exact-price history is required.
-    execution_safe=False retains
-    descriptive historical counterfactuals, not current staking permission.
-    Apply the shared
-    MIN_LEG_ODDS minimum. No model fallback, EV veto, price floor or ceiling.
-    Floor/slice tables remain descriptive metadata only, never eligibility.
-    The live builder passes execution_safe=True: the enhancement's own source
-    must satisfy the SAME source policy as main; contradictory price metadata
-    and an unnamed named-book quote cannot become a ticket. Parent 1X2 price
-    permissions are not evidence about a separately quoted enhancement.
-    Historical descriptive callers retain their explicit legacy default.
-    """
-    from edgefactory.enh_registry import (ceiling_for, floor_for, floor_for_slice,
-                                          enhancement_cohort_evidence, enhancement_ml_probability)
-    from edgefactory.enh_team_floors import TEAM_UNDER_MARKETS as TEAM_UNDERS
-    from edgefactory.enh_pricing import BETEXPLORER_SOURCE, betexplorer_price_rejection
-    try:
-        from edgefactory.enh_pricing import MARKET_PRICE_MAP
-    except Exception:
-        MARKET_PRICE_MAP = {}
-
-    # Supersede older builds of the SAME fixture/contract/selection only.
-    # Different contracts still compete; unknown build times prove no recency.
-    parents = {}
-    for parent in slate or []:
-        stamp = _zoned_instant_utc(parent.get("built_at_utc"))
-        key = ((_fixture_key({"row": parent}), parent.get("contract_id"), str(parent.get("pick") or ""))
-               if stamp and isinstance(parent.get("contract_id"), str) else (id(parent),))
-        previous = parents.get(key)
-        if previous is None or (stamp is not None and stamp > _zoned_instant_utc(previous.get("built_at_utc"))):
-            parents[key] = parent
-    expanded = []
-    for parent in parents.values():
-        alternatives = [n for n in parent.get("event_notes", []) if isinstance(n, dict)
-                        and n.get("enhancement_price") is not None]
-        if not any(n.get("market") == parent.get("recommended_enhancement") for n in alternatives):
-            expanded.append(parent)
-        for note in alternatives:
-            candidate = dict(parent, recommended_enhancement=note.get("market"),
-                             enhancement_probability=None,
-                             enhancement_label=note.get("label"),
-                             enhancement_cohort_rate=note.get("cohort_rate"),
-                             enhancement_cohort_n=note.get("cohort_n"),
-                             enhancement_cohort_contract_id=note.get("cohort_contract_id"),
-                             enhancement_cohort_as_of_exclusive=note.get("cohort_as_of_exclusive"))
-            for key in ("enhancement_price", "enhancement_price_source", "enhancement_price_book",
-                        "enhancement_price_at", "enhancement_price_kickoff",
-                        "enhancement_price_provenance", "enhancement_priced", "enhancement_price_rejection",
-                        "enhancement_quote_alternatives"):
-                candidate[key] = note.get(key)
-            expanded.append(candidate)
-    # A quote variant changes only pricing fields, never fixture/cohort identity.
-    # Each variant still traverses the SAME execution checks below.
-    if execution_safe:
-        variants = []
-        fields = ("enhancement_price", "enhancement_price_source", "enhancement_price_book",
-                  "enhancement_price_at", "enhancement_price_kickoff", "enhancement_price_provenance",
-                  "enhancement_priced", "enhancement_price_rejection")
-        for candidate in expanded:
-            offers = candidate.get("enhancement_quote_alternatives")
-            for quote in offers if isinstance(offers, list) else ():
-                if isinstance(quote, dict):
-                    variants.append(dict(candidate, **{k: quote.get(k) for k in fields}))
-        expanded.extend(variants)
-    legs: list[dict] = []
-    for pick in expanded:
-        market = pick.get("recommended_enhancement")
-        if not market:
-            continue
-        price = _enh_price(pick)
-        is_team_under = market in TEAM_UNDERS
-        entry: dict = {}
-        if is_team_under:
-            # Team unders take their floor from the side-keyed evidence table
-            # (enh_team_floors); the static table has no team entries by design.
-            side = "1" if str(pick.get("pick") or "").lower() == "home" else "2"
-            entry = (team_floors or {}).get(f"{market}|{side}") or {}
-            leg_floor = entry.get("floor")
-            leg_basis = entry.get("basis") or "none"
-        elif floors:
-            leg_floor, leg_basis = floor_for_slice(floors, market, pick.get("league"))
-        else:
-            leg_floor, leg_basis = floor_for(market), "inherited"
-        evidence = enhancement_cohort_evidence(pick)
-        priced_evidence = enhancement_cohort_evidence(
-            pick, priced=True, root=registry_root or LOCALDATA.parent) if evidence and execution_safe else None
-        if evidence is None:
-            verdict = "no_cohort_evidence"
-        elif price is None:
-            mapped = MARKET_PRICE_MAP.get(market, "missing")
-            # "Unpriceable" means no feed maps the market at all (goal_range_2_3,
-            # or a missing mapping). A team total IS mapped (tt_*, OddsPapi), so
-            # when it has no price today it is "unpriced": OddsPapi answered HTTP
-            # 429 from 2026-10-04, so later days are unpriced, not unpriceable.
-            verdict = "unpriceable" if mapped is None else "unpriced"
-        elif execution_safe and (source_rejection := execution_source_rejection(
-                pick.get("enhancement_price_source"))) is not None:
-            verdict = source_rejection[0]
-        elif execution_safe and (pick.get("enhancement_priced") is False
-                                 or pick.get("enhancement_price_rejection")):
-            verdict = "price_evidence_rejected"
-        elif (execution_safe and psrc.spec(pick.get("enhancement_price_source")).named_bookmaker
-              and (not isinstance(pick.get("enhancement_price_book"), str)
-                   or not pick["enhancement_price_book"].strip())):
-            verdict = "price_bookmaker_missing"
-        elif (execution_safe
-              and psrc.spec(pick.get("enhancement_price_source")).family == psrc.spec(BETEXPLORER_SOURCE).family
-              and (be_rejection := betexplorer_price_rejection(
-                  pick, execution_at=datetime.now(TZ))) is not None):
-            verdict = be_rejection
-        else:
-            # No arbitrary price ceiling or global-rate EV. The actual quote
-            # must clear the operator's relaxed 0.8 uncertainty-bound screen.
-            if price < MIN_LEG_ODDS:
-                verdict = "below_min_odds"
-            elif execution_safe and priced_evidence is None:
-                verdict = "invalid_execution_quote_context"
-            elif execution_safe and priced_evidence["cohort_lower_bound"] * price <= 0.8:
-                verdict = "payout_not_supported"
-            else:
-                verdict = "fire"
-        legs.append({
-            "match": pick.get("match") or f"{pick.get('home')} vs {pick.get('away')}",
-            "home": pick.get("home"), "away": pick.get("away"),
-            # The source row travels with the leg: the recipe's same-fixture
-            # guard reads ``row``, and the freeze stamps identity from it.
-            "row": pick,
-            "fixture_key": _folded_leg_key(
-                pick.get("date") or "", pick.get("home"), pick.get("away"), "HOME"),
-            "market": market,
-            "label": pick.get("enhancement_label") or str(market).replace("_", " ").upper(),
-            "probability": (priced_evidence["rate"] if priced_evidence else
-                            evidence["rate"] if evidence and not execution_safe else None),
-            "cohort_evidence": priced_evidence or evidence,
-            "ml_rank_probability": (enhancement_ml_probability(pick, market)
-                                    if evidence is not None else None),
-            "ml_model_key": (((pick.get('statistical_profile') or {}).get('ml_model') or {})
-                             .get('model_key')),
-            "ml_model_schema": (((pick.get('statistical_profile') or {}).get('ml_model') or {})
-                                .get('schema')),
-            "price": price,
-            "price_book": pick.get("enhancement_price_book"),
-            "price_source": pick.get("enhancement_price_source"),
-            "price_at": pick.get("enhancement_price_at"),
-            "price_kickoff": pick.get("enhancement_price_kickoff"),
-            "price_provenance": pick.get("enhancement_price_provenance"),
-            "bucket": str(pick.get("bucket") or ""),
-            "rule": str(pick.get("rule") or pick.get("display_rule") or ""),
-            "league": str(pick.get("league") or ""),
-            "floor": leg_floor,
-            "floor_basis": leg_basis,
-            "ceiling": ceiling_for(market),
-            "verdict": verdict,
-            "shadow": str(pick.get("bucket") or "") == "SKIPPED_VETO",
-        })
-    # Firing legs first, strongest stated probability first — the same ordering
-    # discipline the main lane uses to fill a bounded day.
-    legs.sort(key=lambda l: (l["verdict"] != "fire",
-                             -(l["probability"] if isinstance(l["probability"], (int, float)) else 0.0)))
-    return legs
-
-
-def _enh_slice_lines(root: Path | None = None) -> list[str]:
-    """The settled slice table: by market, then by bucket, then by rule."""
-    from edgefactory.enh_registry import (UNATTRIBUTED, market_track_record,
-                                          slice_for_market)
-    root = root or ROOT
-    rows = [r for r in market_track_record(root) if r["n"]]
-    if not rows:
-        return []
-    lines = ["ENHANCEMENT SLICE (settled, registry)",
-             f"  {'by market':<18}{'n':>6}{'hits':>7}{'rate':>8}{'breakeven':>12}{'profit':>10}"]
-    for r in rows:
-        be = f"{r['breakeven']:.3f}" if r["breakeven"] else "—"
-        lines.append(f"  {r['market']:<18}{r['n']:>6}{r['hits']:>7}"
-                     f"{r['rate'] * 100:>7.1f}%{be:>12}{r['profit']:>+9.2f}u")
-    for r in rows:
-        if r.get("records_truncated"):
-            lines.append(f"  INCOMPLETE {r['market']}: slices retain {r['retained_n']}/{r['n']}; no certification/derived floor from this sample")
-    for key, title in (("bucket", "by bucket"), ("rule", "by rule")):
-        merged: dict[str, dict] = {}
-        for r in rows:
-            for value, slot in slice_for_market(root, r["market"], key).items():
-                agg = merged.setdefault(value, {"n": 0, "hits": 0, "profit": 0.0})
-                agg["n"] += slot["n"]
-                agg["hits"] += slot["hits"]
-                agg["profit"] = round(agg["profit"] + slot["profit"], 6)
-        if not merged:
-            continue
-        lines.append(f"  {title}")
-        for value, agg in sorted(merged.items(), key=lambda kv: (-kv[1]["n"], kv[0])):
-            rate = (agg["hits"] / agg["n"]) if agg["n"] else 0.0
-            label = value if value != UNATTRIBUTED else f"{value} (pre-2026-10-12)"
-            lines.append(f"    {label:<28}{agg['n']:>5}{agg['hits']:>7}"
-                         f"{rate * 100:>7.1f}%{agg['profit']:>+9.2f}u")
-    return lines
-
-
-def _market_selection(market: str | None) -> str:
-    """The selection a market's name carries.
-
-    ``match_over_35`` -> ``over``; ``btts_yes`` -> ``yes``; ``home_over_15``
-    -> ``home``. The scorer reads it (it decides orientation for the team
-    totals) and the card prints it, so it cannot be a guess.
-    """
-    name = str(market or "")
-    if name.startswith("btts_"):
-        return name.split("_", 1)[1]
-    for side in ("home", "away"):
-        if name.startswith(side + "_"):
-            return side
-    for sel in ("over", "under"):
-        if f"_{sel}_" in name:
-            return sel
-    return name
-
-
-def apply_enhancement_timing(legs: list[dict], now, target: str, scores, *,
-                             known_results=None, freeze_floor_at=...) -> dict:
-    """Withdraw firing enhancement legs that can no longer be bet.
-
-    The enhancement lane had no kickoff guard, so a card drafted at 07:28 SAST
-    still listed legs that had kicked off at 02:30, 04:30 and 05:00. The main
-    lane runs ``live_kickoff_guard`` on its pool; this runs the same guard on
-    the enhancement pool, and also withdraws a leg whose score is already known
-    (the match is finished). A withdrawn leg keeps its row and carries a
-    ``withdrawn_reason``; its verdict stops it from firing.
-
-    Returns ``{reason: [match, ...]}`` for the run log.
-    """
-    firing = [l for l in legs if l.get("verdict") == "fire"]
-    kept, drops = live_kickoff_guard(firing, now,
-                                     freeze_floor_at=(freeze_floor(target, now) if freeze_floor_at is ...
-                                                      else freeze_floor_at))
-    kept_ids = {id(l) for l in kept}
-    report: dict[str, list[str]] = {}
-    for reason, names in drops.items():
-        report.setdefault(reason, []).extend(names)
-    for leg in firing:
-        if id(leg) in kept_ids:
-            continue
-        reason = next((r for r, names in drops.items() if leg.get("match") in names),
-                      "kickoff guard")
-        leg["verdict"] = "kickoff_guard"
-        leg["withdrawn_reason"] = reason
-    for index, leg in enumerate(legs):
-        if leg.get("verdict") != "fire":
-            continue
-        probe = dict(leg, pick=_market_selection(leg.get("market")))
-        result = (known_results[index] if known_results is not None
-                  else enhancement_leg_result(probe, target, scores or {}))
-        if result in ("win", "loss"):
-            leg["verdict"] = "result_known"
-            leg["withdrawn_reason"] = "result already known"
-            report.setdefault("result already known", []).append(leg.get("match"))
-    return report
-
-
-def enhancement_pool(legs: list[dict]) -> list[dict]:
-    """The firing legs, in the shared recipe's own leg shape.
-
-    The recipe reads ``match``/``pick``/``prob``/``odds`` and the same-fixture
-    guard reads ``row``; those five keys are the whole contract, so this pool
-    is the same shape the main lane feeds the recipe. The rest travels with
-    the leg because the card prints it as that leg's evidence — including
-    ``floor_basis`` and ``league``, without which the card could name a floor
-    but not the slice that set it.
-    """
-    pool = []
-    for leg in legs or []:
-        if leg.get("verdict") != "fire":
-            continue
-        prob = finite_probability(leg.get("probability"))
-        if prob is None:
-            continue
-        pool.append({
-            "match": leg.get("match"),
-            "pick": _market_selection(leg.get("market")),
-            "prob": float(prob),
-            "ml_rank_probability": leg.get("ml_rank_probability"),
-            "ml_model_key": leg.get("ml_model_key"),
-            "ml_model_schema": leg.get("ml_model_schema"),
-            "odds": leg.get("price"),
-            "row": leg.get("row") or {},
-            "cohort_evidence": leg.get("cohort_evidence"),
-            "market": leg.get("market"),
-            "label": leg.get("label"),
-            "floor": leg.get("floor"),
-            "floor_basis": leg.get("floor_basis"),
-            "league": leg.get("league"),
-            "price_book": leg.get("price_book"),
-            "price_source": leg.get("price_source"),
-            "price_at": leg.get("price_at"),
-            "price_kickoff": leg.get("price_kickoff"),
-            "price_provenance": leg.get("price_provenance"),
-            "shadow": bool(leg.get("shadow")),
-        })
-    return pool
-
-
 def _carry_lane_evidence(plan: list[dict], pool: list[dict]) -> None:
     """Restore the lane's own per-leg facts on the card legs.
 
@@ -6264,179 +5496,6 @@ def _carry_lane_evidence(plan: list[dict], pool: list[dict]) -> None:
                 leg[key] = meta.get(key)
 
 
-def _enh_floor_lines(floors: dict | None) -> list[str]:
-    """The day's derived floor table, as the artifact prints it.
-
-    Every row is one slice: its level, its settled evidence (n, Wilson LB), the
-    number that evidence derives (1 / LB + margin), the floor actually applied
-    and where it came from. A team row is labelled ``team`` and its candidate is
-    REPORTED, never applied — a team slice never deviates. The header carries the
-    margin, the gate and the registry's own slice attribution, so the table is
-    re-derivable from the registry commit plus the numbers on the lines.
-    """
-    if not floors or not floors.get("rows"):
-        return ["FLOORS (registry floors unavailable — the operator's table applies)"]
-    cov = floors.get("coverage") or {}
-    out = [f"FLOORS (derived for {floors.get('as_of')} · margin "
-           f"{float(floors.get('margin') or 0):.3f} · gate n>="
-           f"{floors.get('min_n')} + Wilson LB · registry attribution "
-           f"{cov.get('with_league', 0)}/{cov.get('records', 0)} records with a league "
-           f"({float(cov.get('league_pct') or 0):.1f}%))"]
-    out.append(f"  {'slice':36s} {'n':>4s} {'wilsonLB':>8s} {'derived':>8s} "
-               f"{'floor':>7s}  basis")
-    for row in floors["rows"]:
-        label = str(row.get("name") or row.get("market") or "")
-        if row.get("level") == "league":
-            label = f"{row['market']} / {label}"
-        elif row.get("level") == "team":
-            label = f"{row['market']} / {row.get('league') or '-'} / {label}"
-        floor_txt = "none" if row.get("floor") is None else f"{row['floor']:.4f}"
-        cand = row.get("candidate_floor")
-        cand_txt = "-" if cand is None else f"{cand:.4f}"
-        out.append(f"  {label[:36]:36s} {row.get('n', 0):4d} "
-                   f"{float(row.get('wilson_lb') or 0):8.4f} {cand_txt:>8s} "
-                   f"{floor_txt:>7s}  {row.get('basis')}"
-                   + ("" if row.get("level") != "team" else " (report-only)"))
-    counts = floors.get("counts") or {}
-    out.append(f"  {counts.get('market', 0)} market row(s), {counts.get('league', 0)} "
-               f"league row(s), {counts.get('team', 0)} of "
-               f"{counts.get('team_slices', 0)} team slice(s) shown (report-only, never "
-               f"consulted) · deviating: {counts.get('market_basis', 0)} market, "
-               f"{counts.get('league_basis', 0)} league")
-    return out
-
-
-def _distinct_fixture_count(legs: list[dict]) -> int:
-    """How many DIFFERENT matches a set of legs covers.
-
-    An acca needs distinct fixtures, so the eligibility count that decides
-    NO BET must be a fixture count. Counting quotes instead told the operator
-    "16 eligible legs" on 2026-10-26 when sixteen books were pricing one match
-    (Santa Clara vs Benfica): the NO BET verdict was right, the number read
-    like sixteen chances and was not even two.
-    """
-    seen = set()
-    for leg in legs or []:
-        row = leg.get("row") if isinstance(leg.get("row"), dict) else {}
-        key = leg.get("fixture_key") or row.get("fixture_key")
-        if not key:
-            home = str(row.get("home") or "").strip().lower()
-            away = str(row.get("away") or "").strip().lower()
-            if home and away:
-                key = (home, away)
-            else:
-                key = str(leg.get("match") or "").strip().lower()
-        seen.add(tuple(key) if isinstance(key, (list, tuple)) else key)
-    return len(seen)
-
-
-def render_enhancement_tickets(st: dict, target: str, legs: list[dict],
-                               plan: list[dict], now, *,
-                               should_freeze: bool, freeze_record: dict | None,
-                               bank_eff: float, fixture_report: dict | None = None,
-                               root: Path | None = None,
-                               floors: dict | None = None) -> str:
-    """The lane's artifact — autobets' acca card, on the lane's own bank.
-
-    Same header, same acca block, same stake line and same footer as the main
-    lane's slip, because the operator's ruling is that the lane IS autobets
-    with enhancement legs. The per-leg line shows only match, pick, price and
-    realized rate — no registry brackets, no floor brackets, no [SKIPPED_VETO]
-    tag. One summary no-bet line when nothing qualifies.
-    """
-    root = root or ROOT
-    committed = st["bank"] - bank_eff
-    lines = [f"{ENHANCEMENT_LANE.label} — {target}",
-             "=" * 62,
-     f"PERFORMANCE: total bank {st['bank']:.1f}% of capital "
-     f"(x{st['bank'] / st['base_pct']:.2f}) = free bank {bank_eff:.1f}% + "
-     f"committed {committed:.1f}% · next take-profit notification at "
-     f"{take_profit_target(st):.1f}%"]
-    # Acca blocks — one line per leg: match, pick, price, realized rate.
-    # No registry or floor brackets; "stated" → "realized" per rule 3.
-    if plan:
-        for i, a in enumerate(plan, 1):
-            shadow = any(l.get("shadow") for l in a["legs"])
-            lines.append(
-                f"[ACCA #{i}] @{a['odds']:.2f} — stake {a['stake_pct']:.1f}% of capital "
-                f"({a['stake_pct'] / bank_eff:.1%} of free bank)" + (ENH_SHADOW_TAG if shadow else ""))
-            for l in a["legs"]:
-                # realized cohort rate from the card, not the registry
-                evidence = l.get("cohort_evidence") or {}
-                rate = evidence.get("rate")
-                if type(rate) in (int, float) and math.isfinite(rate) and 0 <= rate <= 1:
-                    detail = f" @ {l['odds']:.2f} (parent cohort {rate:.0%}, n={evidence['n']}; not fixture probability)"
-                else:
-                    detail = f" @ {l['odds']:.2f} (realized evidence unavailable)"
-                basis = l.get("ranking_basis")
-                score = finite_probability(l.get("ml_rank_probability"))
-                if basis == "model" and score is not None:
-                    detail += (f" (rank: model {score:.3f} [{l.get('ml_model_schema') or 'schema unavailable'} "
-                               f"{str(l.get('ml_model_key') or 'key unavailable')[:12]}]; ordering only)")
-                elif basis == "cohort":
-                    detail += (" (rank: cohort in unscored group; scored candidates rank first)"
-                               if l.get("ml_ordering_active") else
-                               " (rank: cohort; model ordering not used)")
-                else:
-                    detail += " (ranking provenance unavailable)"
-                lines.append(f"   {str(l.get('match')):46s} {l.get('label')}{detail}")
-            lines.append("")
-    else:
-        # Eligibility = priced at or above the minimum, on DISTINCT FIXTURES:
-        # the acca is staked on matches, so that is what the count reports.
-        # Quotes are stated alongside it, because "16 books, one match" is the
-        # fact that explains the verdict rather than contradicting it.
-        firing = [l for l in legs if l.get("verdict") == "fire"]
-        quotes = len(firing)
-        eligible = _distinct_fixture_count(firing)
-        noun = "fixture" if eligible == 1 else "fixtures"
-        quote_txt = "1 priced quote" if quotes == 1 else f"{quotes} priced quotes"
-        counted = f"{eligible} eligible {noun}" + (
-            "" if quotes == eligible else f" ({quote_txt})")
-        if eligible < LEGS_PER_ACCA:
-            lines.append(f"NO BET — only {counted}, need {LEGS_PER_ACCA} for an acca")
-        else:
-            lines.append(f"NO BET — {counted}, but no supported complete acca")
-        lines.append("(bank stays unbet; a lone leg is never a single)")
-        lines.append("Quote/payout evidence: " + json.dumps(dict(Counter(
-            l.get("verdict", "unknown") for l in legs)), sort_keys=True))
-        if eligible >= LEGS_PER_ACCA:
-            lines.append("No complete same-book/source acca on distinct fixtures; no joint probability estimated.")
-        lines.append("")
-    if plan:
-        model_legs = [l for a in plan for l in a["legs"] if l.get("ranking_basis") == "model"]
-        if model_legs:
-            schemas = sorted({l.get("ml_model_schema") or "schema unavailable" for l in model_legs})
-            keys = {l["ml_model_key"] for l in model_legs if l.get("ml_model_key")}
-            lines.append(f"ML-ACTIVE on card: {', '.join(schemas)}; retained model keys={len(keys)}; ordering only, not admission evidence")
-        elif any(l.get("ml_ordering_active") for a in plan for l in a["legs"]):
-            lines.append("ML-ACTIVE pool policy; card uses only cohort-key legs from the unscored group")
-        elif all(l.get("ranking_basis") == "cohort" for a in plan for l in a["legs"]):
-            lines.append("ML-INACTIVE on card (cohort ordering)")
-        else:
-            lines.append("ML ordering on card: provenance unavailable (legacy record)")
-    # Deploy line, footer — identical to main slip.
-    if plan:   # a no-bet card states no deployment
-        day_staked = sum(a["stake_pct"] for a in plan)
-        lines.append(f"deploying {day_staked / bank_eff if bank_eff > 0 else 0:.1%} of free bank today "
-                     f"= {day_staked:.1f}% of capital · take-profit NOTIFICATION at "
-                     f"+{TAKE_PROFIT_GAIN:.0%} per cycle (performance-based; you act on it).")
-    lines.append("All figures are percentages of capital. Round to your bookmaker's "
-                 "minimum stake. Bet only what you can afford to lose.")
-    if should_freeze and freeze_record:
-        lines.append("")
-        lines.append(freeze_footer(freeze_record))
-    return "\n".join(lines)
-def _frozen_text_on_disk(slip_txt: Path) -> bool:
-    """A frozen slip on disk locks its date even when the state file is absent.
-
-    The enhancement state is gitignored, so a fresh checkout has no freeze book.
-    The frozen slip is the one artifact that always persists, and its
-    ``FROZEN AT`` footer is the lock of last resort.
-    """
-    return slip_txt.exists() and "FROZEN AT " in slip_txt.read_text(encoding="utf-8")
-
-
 _RECUT_SLATE_RE = re.compile(r"^  slate sha256: ([0-9a-f]{12}|none)$", re.M)
 
 
@@ -6446,232 +5505,6 @@ def _slate_sha() -> str | None:
         return hashlib.sha256((LOCALDATA / "picks_today.json").read_bytes()).hexdigest()[:12]
     except OSError:
         return None
-
-
-def _recut_notice(recut_file: Path) -> str:
-    """The SUPERSEDED pointer, with the re-cut's provenance checked against today's slate.
-
-    A re-cut is only as current as the slate it was built from. A file with no
-    slate stamp, or a stamp from a different picks_today.json, is shown as such,
-    so an old re-cut is never presented as the corrected card.
-    """
-    text = recut_file.read_text(encoding="utf-8")
-    result = "RECUT" if "[ACCA #" in text else "NO BET"
-    stamp = _RECUT_SLATE_RE.search(text)
-    now_sha = _slate_sha()
-    if stamp is None:
-        status = ("UNVERIFIED — this re-cut carries no slate stamp, so it cannot be "
-                  "matched to today's picks. Do not act on its legs until it is re-cut.")
-    elif stamp.group(1) != now_sha:
-        status = (f"STALE — built from a different picks_today.json (sha {stamp.group(1)}; "
-                  f"now {now_sha or 'missing'}). Its legs may no longer match the slate.")
-    else:
-        status = "CURRENT — built from today's picks_today.json."
-    return (f"\nSUPERSEDED — a forced re-cut ({result}) was recorded for this date. "
-            f"The card above is still what was staked. {status} "
-            f"Review before acting: localdata/{recut_file.name}")
-
-
-def _enhancement_recut(st: dict, target: str, now, slip_txt: Path, legs: list[dict],
-                       plan: list[dict], bank_eff: float, fixture_report: dict,
-                       floors: dict) -> int:
-    """--force on a frozen date: supersede it with a recut report, never a rewrite.
-
-    The frozen slip and its open acca stay exactly as staked, so settlement
-    still grades what was placed. The corrected card goes to a sibling
-    ``_force_recut.txt`` with the legs that moved shown against the frozen card.
-    The re-cut file on disk is what later ordinary runs read.
-    """
-    frozen_rec = frozen_entry(st, target) or {}
-    frozen_text = slip_txt.read_text(encoding="utf-8") if slip_txt.exists() else ""
-    footer = re.search(r"FROZEN AT (\d\d:\d\d)", frozen_text)
-    frozen_at = str(frozen_rec.get("frozen_at")
-                    or (f"{footer.group(1)} (from the slip)" if footer else "unknown"))
-    card = render_enhancement_tickets(
-        st, target, legs, plan, now, should_freeze=False, freeze_record=None,
-        bank_eff=bank_eff, fixture_report=fixture_report, floors=floors)
-    result = "RECUT" if plan else "NO BET"
-    lines = [
-        f"ENHANCEMENT FORCE RE-CUT — {target}",
-        "=" * 62,
-        f"SUPERSEDES the frozen card (frozen_at {frozen_at}). The frozen slip was NOT edited:",
-        f"  localdata/{slip_txt.name}",
-        "  the frozen card is what was staked and stays the settlement record.",
-        "  nothing was placed or settled from this re-cut; it is for the operator's decision.",
-        f"  slate sha256: {_slate_sha() or 'none'}",
-    ]
-    recut_legs: dict[str, str] = {}
-    for a_ in plan:
-        for l in a_.get("legs", []):
-            recut_legs.setdefault(
-                _leg_text_key(f"{l['match']} {l.get('label')}"),
-                f"{l['match']}  {l.get('label')} @ {l['odds']:.2f}")
-    lines += _recut_diff_lines(frozen_text, recut_legs)
-    lines += ["", card]
-    text = "\n".join(lines)
-    recut_path = LOCALDATA / f"{ENHANCEMENT_LANE.slip_prefix}_{target}_force_recut.txt"
-    recut_path.write_text(text, encoding="utf-8")
-    print(text)
-    print(f"\nSTATUS: SUPERSEDED — frozen card retained; re-cut ({result}) written to "
-          f"localdata/{recut_path.name}")
-    return 0
-
-
-def cmd_enhancement(args, st, *, scores=None) -> int:
-    """Draft / freeze / re-print the enhancement lane's card for `args.date`."""
-    now = datetime.now(TZ)
-    target = args.date or now.strftime("%Y-%m-%d")
-    slip_txt = LOCALDATA / f"{ENHANCEMENT_LANE.slip_prefix}_{target}.txt"
-
-    if not enhancement_board_enabled():
-        print(f"enhancement lane is off — set {ENH_BOARD_FLAG}=1 to build it")
-        return 0
-
-    # A frozen date is final. --force no longer rewrites it: a forced run writes
-    # a re-cut report beside the frozen slip (see _enhancement_recut). The lock is
-    # the state's freeze book OR the frozen slip on disk, because the state file
-    # is gitignored and a fresh checkout has no freeze book.
-    frozen_here = is_frozen(st, target, ENHANCEMENT_LANE) or _frozen_text_on_disk(slip_txt)
-    if frozen_here and not args.force:
-        entry = frozen_entry(st, target) or {}
-        basis = freeze_footer(entry) if entry else "frozen slip on disk"
-        print(f"enhancement slip for {target} is frozen "
-              f"({basis}); write-once lock in "
-              f"{ENHANCEMENT_LANE.state_file.name}")
-        if slip_txt.exists():
-            print(slip_txt.read_text())
-        recut_file = LOCALDATA / f"{ENHANCEMENT_LANE.slip_prefix}_{target}_force_recut.txt"
-        if recut_file.exists():
-            # The re-cut file is the durable record (it is tracked). The state
-            # is gitignored and absent in a fresh run, so the notice reads only
-            # the file, takes RECUT / NO BET from its content, and says whether
-            # the re-cut still matches today's slate.
-            print(_recut_notice(recut_file))
-        return 0
-
-    try:
-        slate = json.loads((LOCALDATA / "picks_today.json").read_text())
-        if not isinstance(slate, list):
-            slate = []
-    except Exception:
-        slate = []
-    # The day's floors, derived once from the committed registry and carried by
-    # the legs, the artifact and the lane's own state. Deterministic: the same
-    # registry commit derives the same table on every re-print.
-    from edgefactory.enh_registry import derive_floors_for_day
-    # Resolve the registry through THIS module's localdata (the same constant the
-    # lane's own state and slate resolve through), so a scratch/test root derives
-    # from its own registry and never from the repository's.
-    floors = derive_floors_for_day(LOCALDATA.parent, target)
-    from edgefactory.enh_team_floors import team_under_floors
-    team_floors = team_under_floors(LOCALDATA.parent, target)
-    legs = enhancement_legs(slate, floors=floors, team_floors=team_floors,
-                            execution_safe=True)
-    if scores is None:
-        scores = load_settled_scores()
-    known_results = [enhancement_leg_result(
-        dict(leg, pick=_market_selection(leg.get("market"))), target, scores or {})
-                     if leg.get("verdict") == "fire" else None for leg in legs]
-    bank_eff = effective_bank(st, exclude_date=target)
-    decision_context = ticket_decision_context(
-        "enh", target, now, slate, legs, bank_eff, bank=st["bank"],
-        bank_state=dict(bank=st["bank"], open_slips=st.get("open_slips", [])),
-        known_results=known_results,
-        policy=dict(floors=floors, team_floors=team_floors))
-    prepared_decision = prepare_ticket_pool(decision_context)
-    legs = prepared_decision["legs"]
-    withdrawn = prepared_decision["withdrawn"]
-    for reason, names in withdrawn.items():
-        print(f"enhancement leg withdrawn ({reason}): {', '.join(dict.fromkeys(str(n) for n in names))}")
-    pool = prepared_decision["pool"]
-    should_freeze = (str(target) == now.strftime("%Y-%m-%d")
-                     and now.hour >= FREEZE_HOUR and not args.force)
-    fixture_report: dict = {}
-    plan = plan_ticket_decision(decision_context, prepared=prepared_decision,
-                                fixture_report=fixture_report)
-    if frozen_here:          # --force on a frozen date: supersede, never rewrite
-        return _enhancement_recut(st, target, now, slip_txt, legs, plan,
-                                  bank_eff, fixture_report, floors)
-    freeze_record = None
-    if plan:
-        # Same write path as the main lane, routed to this lane's state and
-        # freeze book. A no-bet day writes no card (and no lock), exactly
-        # like the main lane. The floor table rides the state write, so the
-        # card and the derivation it was built from are persisted together.
-        st["enh_floor_table"] = {k: floors.get(k) for k in
-                                 ("as_of", "margin", "min_n", "floors", "counts",
-                                  "coverage")}
-        freeze_record = upsert_slip(st, target, plan,
-                                    freeze_at=now if should_freeze else None,
-                                    lane=ENHANCEMENT_LANE)
-    write_decision_receipt(decision_context, plan, frozen=should_freeze)
-    txt = render_enhancement_tickets(st, target, legs, plan, now,
-                                     should_freeze=should_freeze,
-                                     freeze_record=freeze_record,
-                                     bank_eff=bank_eff,
-                                     fixture_report=fixture_report,
-                                     floors=floors)
-    if getattr(args, "rebuild_unplaced", False) and not plan:
-        census = Counter(f"{l.get('market', '?')}:{l.get('verdict', 'unknown')}" for l in legs)
-        txt += "\nCandidate outcomes (all competing markets): " + json.dumps(dict(census), sort_keys=True)
-        if not legs:
-            txt += "\nNo current exact-contract enhancement candidates; prior slate is not evidence."
-    print(txt)
-    # Persist a fresh NO BET too: an earlier reason/card is not this build.
-    slip_txt.write_text(txt)
-    if should_freeze and freeze_record:
-        print(f"\nSTATUS: ✅ {freeze_footer(freeze_record)} enhancement slip; later runs "
-              f"re-print unchanged (write-once lock in "
-              f"{ENHANCEMENT_LANE.state_file.name}: {FROZEN_BOOK_KEY}[{target}]).")
-    else:
-        print(f"\nSTATUS: ⏳ DRAFT — regenerates each run until the "
-              f"{FREEZE_HOUR:02d}:00 freeze.")
-    return 0
-
-
-
-def cmd_rebuild_unplaced_enhancement(args, st):
-    """Only the approved unplaced day: rebuild without settling any lane.
-
-    No old slate may substitute for a failed build. A no-bet result is a real,
-    persisted artifact, but not a freeze or a financial commitment.
-    """
-    target = args.date or datetime.now(TZ).date().isoformat()
-    if target != datetime.now(TZ).date().isoformat():
-        raise ValueError("unplaced rebuild is only allowed for today's approved date")
-    receipt = LOCALDATA / f"autobets_enh_tickets_{target}_reset.json"
-    if not receipt.exists():
-        raise ValueError("unplaced rebuild requires an approved none-placed reset receipt")
-    # load_state validated/applied the receipt before this call.
-    slip = dated_artifact_path(LOCALDATA, f"autobets_enh_tickets_{target}.txt")
-    if is_frozen(st, target, ENHANCEMENT_LANE) or _frozen_text_on_disk(slip):
-        return cmd_enhancement(args, st)  # preserve a newer replacement
-    reason = None
-    if not st:
-        reason = "current enhancement bank state unavailable; no bank/history initialization permitted"
-    else:
-        registry = json.loads((LOCALDATA / "edges_consensus.json").read_text())
-        active = [e for e in registry.get("edges", [])
-                  if e.get("contract_schema") == "post_forebet_v1" and e.get("status") == "certified"]
-        if registry.get("operating_contract") != "post_forebet_v1" or not active:
-            reason = "zero active validated post-Forebet contracts; prior slate/inherited Forebet evidence forbidden"
-        elif not (LOCALDATA / "warehouse.duckdb").is_file():
-            reason = "exact-contract warehouse unavailable for fresh rebuild; prior slate is not executable evidence"
-    if reason:
-        text = f"{ENHANCEMENT_LANE.label} — {target}\nNO BET — {reason}\nNo stake committed; bank/history unchanged.\n"
-        slip.write_text(text)
-        print(text)
-        return 0
-    from edgefactory.prediction_history import check
-    check(LOCALDATA.parent)
-    env = dict(os.environ, EDGE_FACTORY_OFFLINE_REBUILD="1", EDGE_FACTORY_CANDIDATE_ONLY="0")
-    try:
-        subprocess.run([sys.executable, str(ROOT / "scripts/picks_today.py"), "--date", target],
-                       cwd=ROOT, env=env, check=True)
-    except subprocess.CalledProcessError:
-        slip.write_text(f"{ENHANCEMENT_LANE.label} — {target}\nNO BET — cache-only pick build failed; old slate forbidden.\n")
-        raise
-    return cmd_enhancement(args, st)
 
 
 def main():
@@ -6684,75 +5517,11 @@ def main():
     ap.add_argument("--to", default=None)
     ap.add_argument("--date", default=None)
     ap.add_argument("--reset", action="store_true")
-    ap.add_argument("--apply-unplaced-resets", action="store_true",
-                    help="enhancement lane only: apply committed unplaced-ticket receipts; no settlement/build")
-    ap.add_argument("--rebuild-unplaced", action="store_true",
-                    help="approved enhancement date only: cache-only rebuild or persist explicit NO BET; no settlement")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--regrade-verified", action="store_true",
-                    help="enhancement lane only: re-book settled legs contradicted by an "
-                         "operator-verified final score (Config/verified_results.json)")
-    ap.add_argument("--enhancements", action="store_true",
-                    help=f"the enhancement lane's own slip (needs {ENH_BOARD_FLAG}=1)")
+                    help="re-book settled legs contradicted by an operator-verified "
+                         "final score (Config/verified_results.json)")
     args = ap.parse_args()
-    if args.rebuild_unplaced and (not args.enhancements or args.force or args.reset
-                                 or args.backfill or args.settle or args.status
-                                 or args.apply_unplaced_resets):
-        ap.error("--rebuild-unplaced requires enhancement lane only; no reset/force/settle/backfill/status")
-    if args.apply_unplaced_resets and not args.enhancements:
-        ap.error("--apply-unplaced-resets requires --enhancements; main lane cannot be reset")
-
-    # Additive lane, own state: it shares the lifecycle functions but never the
-    # main lane's state file or artifact. Without the flag every command below
-    # behaves exactly as before.
-    if args.enhancements and not enhancement_board_enabled():
-        # `--enhancements` means the enhancement lane, full stop. Falling through
-        # to the main lane (which is what an unflagged flag used to do here) would
-        # print the MAIN lane's status under the enhancement lane's name and tell
-        # the operator a lane is live when it is off — the exact confusion the
-        # enablement step must not create. Say why, change nothing.
-        print(f"enhancement lane disabled — set {ENH_BOARD_FLAG}=1 to enable; "
-              f"nothing done.")
-        return 0
-
-    if args.enhancements and enhancement_board_enabled():
-        st = load_state(ENHANCEMENT_LANE)
-        if args.rebuild_unplaced:
-            return cmd_rebuild_unplaced_enhancement(args, st)
-        if args.apply_unplaced_resets:
-            print("Enhancement unplaced-ticket resets applied; no settlement, capture, build or bank reset.")
-            return 0
-        # The lane's command semantics are the main lane's, exactly: a bare
-        # `--enhancements` (what the wired daily step runs) settles open
-        # slips first and then builds/freezes today's card; `--settle` alone
-        # settles and reports; `--status` only reports. A frozen card is
-        # re-printed, never rewritten.
-        lane_argv = [a for a in sys.argv[1:] if a != "--enhancements"]
-        wants_today = args.today or args.force or not lane_argv
-        if not st and (wants_today or args.settle):
-            st = fresh_state()
-            save_state(st, ENHANCEMENT_LANE)
-        if args.regrade_verified or args.settle or wants_today:
-            # Settlement honours operator-verified final scores before it books
-            # anything else, and before the card is built, so a corrected bank
-            # is the bank the next stake is sized from. Without a verified row
-            # this is a no-op that prints regrade_verified_changes=0.
-            lines = regrade_verified_settlements(st)
-            if lines:
-                for line in lines:
-                    print(line)
-                save_state(st, ENHANCEMENT_LANE)
-        if args.settle or wants_today:
-            settled = load_settled()
-            for line in settle_open_slips(st, settled, lane=ENHANCEMENT_LANE):
-                print(line)
-            if not wants_today:
-                print_status(st)
-                return 0
-            scores = settled.scores if isinstance(settled, _SettledOutcomes) else None
-            return cmd_enhancement(args, st, scores=scores)
-        print_status(st)
-        return 0
 
     st = load_state()
     if args.backfill:

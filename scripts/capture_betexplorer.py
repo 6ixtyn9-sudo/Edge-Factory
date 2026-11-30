@@ -61,32 +61,6 @@ def _read_same_day_rows(day: str) -> list[dict]:
     return []
 
 
-def _enh_pricing_gap_count(row: dict) -> int:
-    """Count distinct in-band missing markets this adapter can actually supply.
-
-    This orders bounded collection only; it does not admit a leg or invent a
-    quote. Team totals are not supplied by the existing BetExplorer tabs.
-    """
-    from edgefactory.enh_pricing import MARKET_PRICE_MAP
-
-    notes = row.get("enh_candidate_log")
-    if not isinstance(notes, list):
-        return 0
-    markets = set()
-    for note in notes:
-        if not isinstance(note, dict) or note.get("reason") != "unpriced":
-            continue
-        market, rate = note.get("market"), note.get("cohort_rate")
-        if not isinstance(market, str):
-            continue
-        mapping = MARKET_PRICE_MAP.get(market)
-        if (mapping and (mapping[0].startswith("ou_") or mapping[0] in {"btts", "dc"})
-                and isinstance(rate, (int, float)) and not isinstance(rate, bool)
-                and 0.60 <= rate <= 0.90 and math.isfinite(rate)):
-            markets.add(market)
-    return len(markets)
-
-
 def _candidate_rows(day: str) -> list[dict]:
     rows = _read_same_day_rows(day)
     if not rows:
@@ -110,7 +84,7 @@ def _candidate_rows(day: str) -> list[dict]:
 
     candidates.sort(
         key=lambda row: (
-            -_enh_pricing_gap_count(row), -score(row, "avg_p"), -score(row, "w_score"),
+            -score(row, "avg_p"), -score(row, "w_score"),
             str(row.get("home") or ""), str(row.get("away") or ""),
         )
     )

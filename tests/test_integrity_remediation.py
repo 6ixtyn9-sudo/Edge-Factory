@@ -1,4 +1,4 @@
-"""Adversarial audit regressions: populations, retention, provenance and ENH finance."""
+"""Adversarial audit regressions: populations, retention and provenance."""
 import hashlib
 import importlib.util
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from edgefactory import enh_registry as er, consensus_contracts as cc
+from edgefactory import consensus_contracts as cc
 from scripts import assay_purity as assay, picks_today as pt, auto_tickets as at
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,56 +43,6 @@ def test_invalid_prices_cannot_fund_purity_evidence(price):
     row = next(iter(league.values()))
     assert row['n'] == 0 and row['roi'] is None and row['verdict'] == 'UNKNOWN'
     con.close()
-
-
-def test_records_survive_more_than_old_cap_and_keys_remain_idempotent(tmp_path):
-    path = er.registry_path(tmp_path)
-    path.parent.mkdir(parents=True)
-    records = [dict(date='2026-10-01', match=f'A{i} vs B', price=2., hit=True) for i in range(400)]
-    entry = er._blank()
-    entry.update(n=400, hits=400, records=records, inv_price_sum=200., multi_n=400)
-    path.write_text(json.dumps({'markets': {er.versioned('match_over_25'): entry}}))
-    er.record_outcome(tmp_path, date_='2026-10-02', match='Last vs B', market='match_over_25', price=2., hit=True, today='2026-10-03')
-    row = json.loads(path.read_text())['markets'][er.versioned('match_over_25')]
-    assert row['n'] == len(row['records']) == 401
-    # Key absent from processed but retained in the ledger must not double count.
-    assert not er.record_outcome(tmp_path, date_='2026-10-01', match='A0 vs B', market='match_over_25', price=2., hit=True)['recorded']
-
-
-def test_incomplete_ledger_cannot_certify_or_derive_a_data_floor():
-    entry = er._blank()
-    entry.update(n=447, hits=447, status='ELIGIBLE', multi_n=447, inv_price_sum=223.5,
-                 records=[dict(date='2026-10-01', price=2, hit=True)] * 400)
-    er._evaluate(entry, '2026-10-21')
-    assert entry['status'] == 'PAPER' and entry['records_truncated']
-    result = er.derive_floors({'markets': {er.versioned('match_over_25'): entry}}, '2026-10-21', parent_floors={'match_over_25': 1.3}, margin=.02)
-    assert result['coverage']['records'] == 0
-
-
-def test_missing_rolling_rate_never_becomes_perfect(monkeypatch, tmp_path):
-    path = tmp_path / 'audit.json'
-    path.write_text(json.dumps({'enhancements_audit': {'by_enhancement': {
-        'missing': {'recommended': 10}, 'zero': {'recommended': 10, 'hit_rate': 0},
-        'bad': {'recommended': 10, 'hit_rate': '1.0'}}}}))
-    monkeypatch.setattr(pt, 'AUDIT_ROLLING_PATH', path)
-    assert pt.load_rolling_audit_hit_rates() == {'zero': 0.}
-
-
-def test_new_pick_output_does_not_publish_unknown_as_zero():
-    picks = [{'enhancement_probability': 0.0}]
-    pt.stamp_pick_evidence(picks, git_sha='measured-build', built_at='2026-10-21T00:00:00Z')
-    assert picks[0]['enhancement_probability'] is None
-    assert picks[0]['build_git_sha'] == 'measured-build'
-    # An unprovable selection is WITHHELD from its row (evidence unavailable),
-    # never published and never allowed to abort every other pick of the day.
-    row = {'date': '2026-10-21', 'match': 'A vs B', 'recommended_enhancement': 'match_over_25',
-           'enhancement_probability': .8, 'enhancement_label': 'Match Over 2.5 Goals'}
-    out = pt.stamp_pick_evidence([row], git_sha='x', built_at='x')
-    assert out == [('A vs B', 'match_over_25', 'no_valid_cohort_identity')]
-    assert row['recommended_enhancement'] is None
-    assert row['enhancement_probability'] is None
-    assert row['enhancement_label'] is None
-    assert 'no valid measured cohort identity' in row['enhancement_quarantined']
 
 
 def test_new_snapshot_hash_is_order_independent_and_window_bound():
@@ -155,7 +105,7 @@ def test_financial_cache_cannot_discard_committed_history(tmp_path):
     def git(*args):
         return subprocess.run(['git', *args], cwd=tmp_path, check=True, capture_output=True)
     git('init', '-q'); git('config', 'user.name', 'Test'); git('config', 'user.email', 'test@example.invalid')
-    p = tmp_path / persistence.ENH_STATE; p.parent.mkdir()
+    p = tmp_path / persistence.MAIN_STATE; p.parent.mkdir()
     first = {'date': '2026-10-19', 'staked_pct': 10, 'returned_pct': 0, 'accas': []}
     second = {'date': '2026-10-20', 'staked_pct': 12.5, 'returned_pct': 27, 'accas': []}
     head = {'bank': 104.5, 'history': [first, second], 'open_slips': []}
@@ -178,7 +128,7 @@ def test_cache_can_extend_a_partially_settled_day(tmp_path):
     def git(*args):
         return subprocess.run(['git', *args], cwd=tmp_path, check=True, capture_output=True)
     git('init', '-q'); git('config', 'user.name', 'Test'); git('config', 'user.email', 'test@example.invalid')
-    p = tmp_path / persistence.ENH_STATE; p.parent.mkdir()
+    p = tmp_path / persistence.MAIN_STATE; p.parent.mkdir()
     a = {'stake_pct': 5, 'returned_pct': 0, 'won': False}
     h = {'date': '2026-10-20', 'staked_pct': 5, 'returned_pct': 0, 'accas': [a]}
     p.write_text(json.dumps({'bank': 95, 'history': [h], 'open_slips': []}))
@@ -301,7 +251,7 @@ def financial_supersession(tmp_path):
         'schema': 1,
         'superseded_financial_sha256': persistence._financial_fingerprint(cache),
         'retained_financial_sha256': persistence._financial_fingerprint(head)}}
-    path = tmp_path / persistence.ENH_STATE
+    path = tmp_path / persistence.MAIN_STATE
     path.parent.mkdir()
 
     def install(committed, cached):
@@ -343,7 +293,7 @@ def test_failed_restore_leaves_evidence_but_blocks_direct_persistence(financial_
     head.pop('integrity_recovery')
     install(head, cache)
     before = path.read_bytes()
-    with pytest.raises(persistence.EvidenceMergeError, match='divergent enhancement financial histories'):
+    with pytest.raises(persistence.EvidenceMergeError, match='divergent financial histories'):
         persistence.restore_committed_localdata(repo)
     marker = repo / persistence.RESTORE_FAILURE_SENTINEL
     assert marker.exists()
@@ -398,7 +348,7 @@ def test_supersession_cannot_hide_unknown_finance(financial_supersession, change
         head['integrity_recovery']['cache_supersession']['schema'] = 2
     install(head, cache)
     before = path.read_bytes()
-    with pytest.raises(persistence.EvidenceMergeError, match='divergent enhancement financial histories'):
+    with pytest.raises(persistence.EvidenceMergeError, match='divergent financial histories'):
         persistence.restore_committed_localdata(repo)
     assert path.read_bytes() == before  # preserve the conflicting cache for investigation
 
@@ -487,7 +437,7 @@ def test_unfrozen_draft_refresh_uses_committed_plan_without_bank_changes(financi
     assert json.loads(path.read_text()) == head
 
 
-@pytest.mark.parametrize('change', ['bank', 'history', 'legacy_lock', 'cache_lock', 'events', 'cycle_base'])
+@pytest.mark.parametrize('change', ['bank', 'history', 'cache_lock', 'events', 'cycle_base'])
 def test_draft_refresh_cannot_hide_financial_changes(financial_supersession, change):
     import copy
     repo, persistence, path, head, _, install = financial_supersession
@@ -501,8 +451,6 @@ def test_draft_refresh_cannot_hide_financial_changes(financial_supersession, cha
         cache['history'][0]['returned_pct'] += 1
     elif change == 'cache_lock':
         cache['frozen_by_date']['2026-10-24'] = {'final': True}
-    elif change == 'legacy_lock':
-        (path.parent / 'autobets_enh_tickets_2026-10-24.frozen').write_text('locked')
     elif change == 'events':
         cache['events'].append({'type': 'unknown'})
     else:

@@ -53,9 +53,8 @@ expected delta and a no-op second pass before claiming deployment.
 
 ## Bank history: snapshot versus close
 
-Main state is `auto_tickets_state.json`; ENH state is
-`enhancement_tickets_state.json`. Stored performance reports describe those
-lanes separately. Never initialize a missing bank from a README example or
+State is `auto_tickets_state.json` and its performance report describes that
+one lane. Never initialize a missing bank from a README example or
 replace current finance with an old artifact.
 
 - `bank` moves on settlement. Open stakes are separate commitments;

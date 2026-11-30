@@ -28,7 +28,7 @@ Env (see .env.example):
     ODDS_API_KEY              single key (fallback if ODDS_API_KEYS unset)
     ODDS_API_REGIONS          default "eu"          (1 region keeps cost at 1x)
     ODDS_API_MARKETS          default "h2h,totals,alternate_totals,btts,team_totals,alternate_team_totals,double_chance"
-                            (prices the enhancement overlay: ou 1.5/2.5/3.5/4.5, btts,
+                            (prices the market legs: ou 1.5/2.5/3.5/4.5, btts,
                              team totals, double chance; each market = +1 credit/event)
     ODDS_API_TOTAL_POINTS     default "0.5,1.5,2.5,3.5,4.5"  totals lines to keep
     ODDS_API_MONTHLY_BUDGET   default "480"         hard stop per key, below free 500

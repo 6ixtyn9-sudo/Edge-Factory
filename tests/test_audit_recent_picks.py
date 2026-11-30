@@ -1801,18 +1801,12 @@ def test_readable_rule_fallback_never_displays_an_unresolved_hash():
 def _rule_windows_fixture(tmp_path, monkeypatch):
     import scripts.audit_recent_picks as mod
     from edgefactory.util import ledger_team_key
-    from edgefactory import enh_registry
     localdata = tmp_path / 'localdata'
     localdata.mkdir()
     monkeypatch.setattr(mod, 'ROOT', tmp_path)
     monkeypatch.setattr(mod, 'LOCALDATA', localdata)
     monkeypatch.setattr(mod, 'local_today', lambda: '2026-10-25')
     monkeypatch.setattr(mod, 'load_event_disposition_index', lambda *a, **k: {})
-    # Any accidental registry read/write through normal audit postprocessing fails the test.
-    def forbidden(*args, **kwargs):
-        pytest.fail('read-only rule history must not touch enhancement registry')
-    monkeypatch.setattr(enh_registry, 'record_outcome', forbidden)
-    monkeypatch.setattr(enh_registry, 'all_statuses', forbidden)
     results = {}
     cid, other = 'pfc_a', 'pfc_b'
     days = ['2026-08-31', '2026-09-01', '2026-09-25', '2026-09-26', '2026-10-24', '2026-10-25']
@@ -1867,7 +1861,6 @@ def test_rule_windows_keep_activation_recent_and_validation_separate(tmp_path, m
     assert data['rules']['pfc_future']['since_activation'] is None
     assert data['rules']['pfc_future']['since_activation_unavailable_reason'] == 'activation after report end'
     assert before == {p.name: p.read_bytes() for p in ld.iterdir()}
-    assert not (ld / 'enhancement_registry.json').exists()
     text = '\n'.join(mod._render_rule_windows(data))
     assert 'Since activation' in text and 'Last 30 days' in text
     assert 'Historical validation — NOT operational performance' in text

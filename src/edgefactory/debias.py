@@ -1,8 +1,7 @@
 """Engine-aware debias for 🔥 note probabilities (Addendum 19).
 
-The pre-Addendum-19 loader damped every market by the tiny recommendation
-overlay (``enhancements_audit.by_enhancement``, gate recommended>=5, n<=9).
-This module reads the full-surface ``event_notes_audit.by_market`` (min-n gate)
+An earlier loader damped every market by a tiny recommendation overlay (gate
+recommended>=5, n<=9). This module reads the full-surface ``event_notes_audit.by_market`` (min-n gate)
 plus the per-engine x per-market cells (``by_engine_by_market``) and resolves a
 damp factor per (market, engine):
 

@@ -10,7 +10,6 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 import scripts.capture_oddspapi as cap
-from edgefactory import enh_pricing
 
 START = datetime(2026, 10, 13, 19, 0, tzinfo=timezone.utc)
 DAY = "2026-10-13"
@@ -64,10 +63,10 @@ def _run(now: datetime, max_fixtures: int = 20) -> dict:
     return cap.capture(DAY, max_fixtures=max_fixtures, now_utc=now)
 
 
-def test_constants_split_oddspapi_from_sharpapi():
-    assert enh_pricing.ODDSPAPI_MAX_AGE_H == 6
-    assert enh_pricing.SHARPAPI_MAX_AGE_H == 72
-    assert cap.CAPTURE_WINDOW_H == enh_pricing.ODDSPAPI_MAX_AGE_H
+def test_capture_window_is_the_writer_s_own_bound():
+    # The retired enhancement price join used to own this constant; the bound
+    # now lives with the writer that enforces it.
+    assert cap.CAPTURE_WINDOW_H == 6
 
 
 def test_no_calls_before_the_window(env):
@@ -146,14 +145,15 @@ def test_no_keys_means_no_calls(env, monkeypatch):
     assert env["board_calls"] == 0
 
 
-def test_a_capture_inside_the_window_is_fresh_for_enhancement_pricing():
-    # The merge guard keeps rows captured in [kickoff - 6h, kickoff].
-    iso = _iso(START - timedelta(hours=5))
-    assert enh_pricing._fresh_row({"kickoff": _iso(START), "captured_at": iso},
-                                  enh_pricing.ODDSPAPI_MAX_AGE_H)
-    late = _iso(START + timedelta(minutes=1))
-    assert not enh_pricing._fresh_row({"kickoff": _iso(START), "captured_at": late},
-                                      enh_pricing.ODDSPAPI_MAX_AGE_H)
+def test_a_capture_inside_the_window_is_fresh_and_a_late_one_is_not(env):
+    # The capture guard keeps rows captured in [kickoff - 6h, kickoff].
+    env["board"] = [_fx("f1")]
+    _run(START - timedelta(hours=5))
+    assert env["odds"] == ["f1"]
+    env["odds"] = []
+    env["board"] = [_fx("f2")]
+    late = _run(START + timedelta(minutes=1))
+    assert env["odds"] == []
 
 
 # --- monthly request budget -------------------------------------------------

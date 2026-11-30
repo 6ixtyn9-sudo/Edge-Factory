@@ -12,7 +12,6 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import math
 import os
 import sys
 import time
@@ -138,48 +137,6 @@ def _save_sent_ledger(path: Path, keys: set[str]) -> None:
         path.write_text(json.dumps(sorted(keys), indent=2))
     except Exception as exc:
         logging.warning(f"⚠️ Could not save sent ledger to {path}: {exc}")
-
-
-def _annotate_enhancement_markers(picks: list[dict[str, Any]], target_date: str) -> None:
-    """Addendum 25.1: inject _enh_status/_enh_priced per pick so the shared
-    edgefactory.notifier.enhancement_marker helper can distinguish actionable
-    (registry-ELIGIBLE type AND a captured price for THIS fixture) from
-    research (everything else). Uses the audit's own registry + pricing-join
-    machinery. Fail-soft: unset fields render research; this must never raise
-    into dispatch. Mutates pick dicts in place."""
-    try:
-        from edgefactory import enh_pricing, enh_registry
-    except Exception:
-        return
-    try:
-        states = enh_registry.all_statuses(ROOT)
-    except Exception:
-        states = {}
-    prices_by_day: dict[str, Any] = {}
-    for p in picks:
-        enh_type = p.get("recommended_enhancement")
-        if not (p.get("enhancement_label") and enh_type):
-            continue
-        p["_enh_status"] = str((states or {}).get(str(enh_type)) or "")
-        day = str(p.get("date") or p.get("picked_for") or target_date)[:10]
-        if day not in prices_by_day:
-            try:
-                prices_by_day[day] = enh_pricing.load_prices_index(ROOT, day)
-            except Exception:
-                prices_by_day[day] = None
-        priced = False
-        idx = prices_by_day[day]
-        if idx:
-            probe = {"home": p.get("home"), "away": p.get("away"),
-                     "recommended_enhancement": enh_type}
-            try:
-                enh_pricing.attach_enhancement_price(probe, idx)
-                price = probe.get("enhancement_price")
-                priced = (isinstance(price, (int, float)) and not isinstance(price, bool)
-                          and math.isfinite(price) and price > 1.0)
-            except Exception:
-                priced = False
-        p["_enh_priced"] = priced
 
 
 def _load_rolling_bucket_stats() -> dict[str, Any] | None:
@@ -391,7 +348,6 @@ def main() -> int:
         return 0
 
     raw_picks = _load_json_list(picks_file)
-    _annotate_enhancement_markers(raw_picks, target_date)
     logging.info(f"Loaded {len(raw_picks)} total operational picks from {picks_file}")
 
     notifiable_picks = [p for p in raw_picks if p.get("bucket") in (BUCKET_CLEAN, BUCKET_CAUTION)

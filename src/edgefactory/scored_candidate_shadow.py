@@ -1619,7 +1619,7 @@ def build_report(day: str, *, root: Path | None = None,
                            if r in ATTRITION_INVESTIGATIONS},
         "note": "Source-key observations, NOT unique bettable games or the ML-scored universe. "
                 "Primary reason is the first consensus failure only when no 1X2 route emitted a candidate. "
-                "ML/fade routes are independent; binary generators and enhancements are not this universe; operational counts are candidates, not source keys. "
+                "ML/fade routes are independent; binary generators are not this universe; operational counts are candidates, not source keys. "
                 "Historical missing reasons are unavailable, never reconstructed from today's inputs.",
     }
     selected_events = [f for f in fixture_events

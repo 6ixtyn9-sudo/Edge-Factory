@@ -103,8 +103,7 @@ def test_settlement_reuses_snapshot_without_rebuilding_donors(tmp_path, monkeypa
     assert len(state['history']) == 1
 
 
-@pytest.mark.parametrize('enhancements', [False, True])
-def test_cli_shares_one_snapshot_between_settle_and_build(enhancements, monkeypatch):
+def test_cli_shares_one_snapshot_between_settle_and_build(monkeypatch):
     snapshot = at._SettledOutcomes({}, {}, {})
     calls = []
     def load_once():
@@ -115,20 +114,14 @@ def test_cli_shares_one_snapshot_between_settle_and_build(enhancements, monkeypa
         calls.append('settle')
         return []
     def build(args, state, **kwargs):
-        if enhancements:
-            assert kwargs['scores'] is snapshot.scores
-        else:
-            assert kwargs['settled'] is snapshot
+        assert kwargs['settled'] is snapshot
         calls.append('build')
         return 0
-    monkeypatch.setattr(at.sys, 'argv', ['auto_tickets.py'] +
-                        (['--enhancements'] if enhancements else []))
-    monkeypatch.setattr(at, 'enhancement_board_enabled', lambda: True)
+    monkeypatch.setattr(at.sys, 'argv', ['auto_tickets.py'])
     monkeypatch.setattr(at, 'load_state', lambda *a: at.fresh_state())
     monkeypatch.setattr(at, 'load_settled', load_once)
     monkeypatch.setattr(at, 'settle_open_slips', settle)
     monkeypatch.setattr(at, 'cmd_today', build)
-    monkeypatch.setattr(at, 'cmd_enhancement', build)
     assert at.main() == 0
     assert calls == ['load', 'settle', 'build']
 

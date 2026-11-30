@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
 """Report the ROLLING auto-tickets performance — PERCENT-ONLY (no amounts).
 
-Settles anything settleable via the engine, then writes a report for one lane:
+Settles anything settleable via the engine, then writes the rolling report:
 
-  --lane main (default)  localdata/auto_tickets_performance.txt/.json
-  --lane enh             localdata/autobets_enh_tickets_performance.txt/.json
+  localdata/auto_tickets_performance.txt/.json
 
-Each report gives bank as % of capital, performance multiple, acca record,
-and any TAKE-PROFIT NOTIFICATION events. Both lanes share one layout.
-Both lane states are durable financial evidence. A missing or corrupt state
-must never silently reset a published bank to 100%.
+The report gives bank as % of capital, performance multiple, acca record,
+and any TAKE-PROFIT NOTIFICATION events. The lane state is durable financial
+evidence: a missing or corrupt state must never silently reset a published
+bank to 100%.
 
 Usage:
   PYTHONPATH=src python3 scripts/auto_tickets_grade.py
-  PYTHONPATH=src python3 scripts/auto_tickets_grade.py --lane enh
 """
 from __future__ import annotations
 
@@ -31,15 +29,14 @@ import auto_tickets as at  # noqa: E402
 
 LOCALDATA = ROOT / "localdata"
 
-# lane name -> (state lane object or None for main, report label, report file stem)
+# The only lane left: (state lane object or None for main, report label, stem)
 LANES = {
     "main": (None, "AUTO-TICKETS (ROLLING)", "auto_tickets_performance"),
-    "enh": (at.ENHANCEMENT_LANE, "ENHANCEMENT TICKETS (ROLLING)", "autobets_enh_tickets_performance"),
 }
 
 
 # ---------------------------------------------------------------------------
-# One layout for both lanes; only the label and file stem differ.
+# One layout for the one lane the engine runs.
 #
 # The report shows what was stored. Nothing here recomputes the bank: each
 # bet-day line carries its stored close. Bank breaks in the history are

@@ -100,7 +100,8 @@ Those are project permissions, not a claim that the publisher granted a license.
 
 ### Verified secondary quote admission
 
-`EDGE_FACTORY_ENH_BOARD` is the existing enhancement switch, not a new lane.
+The board switch that once gated this reader is gone with the retired lane;
+what remains is admission of quotes, never a new betting lane.
 The retained-detail reader may price match O/U, BTTS and side-correct double
 chance only when the existing checks all pass:
 

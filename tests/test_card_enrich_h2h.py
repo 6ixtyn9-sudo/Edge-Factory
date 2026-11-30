@@ -820,8 +820,8 @@ def test_a_card_whose_fixtures_have_kicked_off_is_refused_not_billed(tmp_path, m
 def test_no_context_rule_is_registered_and_no_lane_is_wired_into_the_pick_path():
     """Tripwire for the 'silent capture, no noise' ruling: this lane must stay
     invisible to the pick path, and the vocabulary must stay dormant."""
-    registry = (Path(__file__).resolve().parents[1] / "src" / "edgefactory" / "enh_registry.py").read_text()
-    assert "h2h_dominance" not in registry and "card_enrich" not in registry
+    picking = (Path(__file__).resolve().parents[1] / "scripts" / "auto_tickets.py").read_text()
+    assert "h2h_dominance" not in picking and "card_enrich" not in picking
     picks = (Path(__file__).resolve().parents[1] / "scripts" / "picks_today.py").read_text()
     assert "card_enrich" not in picks
     assert "h2h_dominance" not in picks

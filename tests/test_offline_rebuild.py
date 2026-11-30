@@ -33,6 +33,6 @@ def test_grade_no_settle_is_readonly_finance(tmp_path, monkeypatch):
     monkeypatch.setattr(grade.at, 'settle_open_slips', lambda *a, **k: pytest.fail('settlement forbidden'))
     monkeypatch.setattr(grade, 'LOCALDATA', tmp_path)
     before = json.dumps(st, sort_keys=True)
-    assert grade.main(['--lane', 'enh', '--no-settle']) == 0
+    assert grade.main(['--lane', 'main', '--no-settle']) == 0
     assert json.dumps(st, sort_keys=True) == before
-    assert (tmp_path / 'autobets_enh_tickets_performance.json').exists()
+    assert (tmp_path / 'auto_tickets_performance.json').exists()

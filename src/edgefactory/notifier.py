@@ -17,7 +17,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from edgefactory.util import honest_display_label, format_pick_probability, finite_probability, pick_probability_pct
+from edgefactory.util import honest_display_label, format_pick_probability, pick_probability_pct
 
 BUCKET_CLEAN = "CERTIFIED_CLEAN"
 BUCKET_CAUTION = "CAUTION"
@@ -132,15 +132,8 @@ def format_whatsapp_summary(
             w_score = p.get("w_score")
             w_str = f", w={w_score:.2f}" if w_score is not None else ""
             rule = _pick_rule_label(p)
-            enh_label = p.get("enhancement_label")
-            enh_prob = finite_probability(p.get("enhancement_probability"))
-            
             lines.append(f"• *{match}* ➡️ *{selection}* {odds}")
-            if enh_label:
-                lines.append(f"   └ [KO: {ko}] | Rule: {rule} | Prob: {prob}{w_str}")
-                lines.append(f"   {enhancement_marker(p)} *Combo:* {enh_label} ({f'{enh_prob:.1%}' if enh_prob is not None else 'unavailable'})\n")
-            else:
-                lines.append(f"   └ [KO: {ko}] | Rule: {rule} | Prob: {prob}{w_str}\n")
+            lines.append(f"   └ [KO: {ko}] | Rule: {rule} | Prob: {prob}{w_str}\n")
 
     caution_picks = buckets.get(BUCKET_CAUTION, [])
     if caution_picks:
@@ -154,15 +147,8 @@ def format_whatsapp_summary(
             w_score = p.get("w_score")
             w_str = f", w={w_score:.2f}" if w_score is not None else ""
             rule = _pick_rule_label(p)
-            enh_label = p.get("enhancement_label")
-            enh_prob = finite_probability(p.get("enhancement_probability"))
-            
             lines.append(f"• *{match}* ➡️ *{selection}* {odds}")
-            if enh_label:
-                lines.append(f"   └ [KO: {ko}] | Rule: {rule} | Prob: {prob}{w_str}")
-                lines.append(f"   {enhancement_marker(p)} *Combo:* {enh_label} ({f'{enh_prob:.1%}' if enh_prob is not None else 'unavailable'})\n")
-            else:
-                lines.append(f"   └ [KO: {ko}] | Rule: {rule} | Prob: {prob}{w_str}\n")
+            lines.append(f"   └ [KO: {ko}] | Rule: {rule} | Prob: {prob}{w_str}\n")
 
     skipped_count = sum(len(v) for k, v in buckets.items() if str(k).startswith("SKIPPED"))
     watchlist_count = sum(len(v) for k, v in buckets.items() if str(k).startswith("WATCHLIST"))
@@ -272,41 +258,6 @@ def _tg_pick_card(p: dict[str, Any]) -> str:
         f"  {match}",
         f"     ➜ {selection}  @ {odds_txt}{book_txt}   [{prob} · {ko} · {rule}]",
     ]
-    # Enhancement / combo line. Mirror the txt report: only render when the
-    # EV selector attached a real captured price. Unpriced fallback picks
-    # (the legacy "Home O0.5 on every favourite" path) are hidden entirely —
-    # no price means no recommendation, no noise on Telegram.
-    enh_label = p.get("enhancement_label")
-    enh_prob = finite_probability(p.get("enhancement_probability"))
-    enh_priced = bool(p.get("enhancement_priced"))
-    if enh_label and enh_priced:
-        bits = [enhancement_marker(p), enh_label]
-        if enh_prob is not None:
-            try:
-                bits.append(f"{float(enh_prob):.0%}")
-            except (TypeError, ValueError):
-                pass
-        else:
-            bits.append("unavailable")
-        enh_price = p.get("enhancement_price")
-        enh_edge = p.get("enhancement_edge_sample")
-        if enh_price:
-            try:
-                bits.append(f"@ {float(enh_price):.2f}")
-            except (TypeError, ValueError):
-                pass
-        if enh_edge is not None:
-            try:
-                bits.append(f"edge {float(enh_edge):+.0%}")
-            except (TypeError, ValueError):
-                pass
-        enh_src = p.get("enhancement_price_source")
-        if enh_src:
-            bits.append(f"[{enh_src}]")
-        # First bit is the marker (no separator), rest join with spaces.
-        lines.append("     " + "  ".join(bits))
-    # Trailing blank line so picks are visually separated in the Telegram render.
-    lines.append("")
     return "\n".join(lines)
 
 
@@ -749,22 +700,6 @@ def encoded_len(text: str) -> int:
     return len(urllib.parse.quote(text))
 
 
-def enhancement_marker(pick: dict[str, Any]) -> str:
-    """Addendum 25.1: state-honest combo marker, SHARED by the main and shadow
-    slate formatters (single helper, so the renderers cannot drift again).
-
-    🔥 is reserved for the actionable case: the enhancement TYPE is registry-
-    ELIGIBLE (price-history certified) AND the current fixture has a valid
-    captured price. Everything else — SHADOW/PAPER/BENCHED types, types with no
-    registry entry, or ELIGIBLE but currently unpriced — renders 🔬
-    (research-grade), because an unpriced current fixture is not an actionable
-    recommendation. Resolution happens upstream (notify injects _enh_status /
-    _enh_priced onto the pick); absent fields degrade to 🔬, never to 🔥."""
-    status = str(pick.get("_enh_status") or "")
-    priced = bool(pick.get("_enh_priced"))
-    return "🔥" if status == "ELIGIBLE" and priced else "🔬"
-
-
 def format_stream_record(bucket: str, stats: dict[str, Any] | None) -> str:
     """One-line rolling 30d record for a stream label. Reads by_bucket from the
     rolling audit payload; degrades to an honest 'no record yet' when absent."""
@@ -789,16 +724,6 @@ def _format_shadow_pick_line(p: dict[str, Any]) -> str:
         f"{format_odds_display(p)} · {format_pick_probability(p)} · "
         f"KO {format_kickoff(p)} · {_pick_rule_label(p)}"
     )
-    enh_label = p.get("enhancement_label")
-    enh_prob = finite_probability(p.get("enhancement_probability"))
-    if enh_label:
-        prob_txt = " (unavailable)"
-        if enh_prob is not None:
-            try:
-                prob_txt = f" ({float(enh_prob):.0%})"
-            except (TypeError, ValueError):
-                prob_txt = ""
-        line += f" · {enhancement_marker(p)} {enh_label}{prob_txt}"
     return line
 
 
