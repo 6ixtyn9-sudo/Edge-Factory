@@ -13,7 +13,7 @@ from edgefactory.kickoff_corroboration import load_schedule_witnesses
 from edgefactory.sources import theoddsapi as oa
 from scripts import auto_tickets as at, capture_theodds as capture_oa
 from enhancement_fixtures import with_evidence
-from test_enh_pricing import (
+from betexplorer_fixtures import (
     BE_DAY, FULL_BE_MARKETS, _be_fixture, _be_pick, _be_block, _be_row, _write_be_ledger,
 )
 from test_theoddsapi import EVENTS, PAYLOAD, PICK

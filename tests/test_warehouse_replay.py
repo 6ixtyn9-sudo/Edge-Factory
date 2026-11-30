@@ -76,6 +76,11 @@ def test_live_recipe_constants_unchanged(at):
     era-ladder paired A/B (64 candidate-days / 43 graded bet-days, combo):
     +0.0307 log/day, P(B>A)=98%, LODO broad-based, maxDD 58->25%, the deltas
     exactly additive. See docs/edge_loss_diagnostic_2026-11-15.md §21-§23.
+    REVERTED 2026-11-30: SATURATED_ACCAS 5 -> None only. Live ranks 4-5 ran
+    1 win in 12 (slot ROI -67% / -100%) and the saturating A/B is a NO-OP on
+    0/57 candidate-days under the live-faithful pool doctrine. MIN_LEG_ODDS
+    stays 1.25: the 1.0-1.4 band is the one live-positive band (81.2% hit vs
+    75.2% implied, +7.68% ROI, n=69).
     """
     assert at.PAIRING == "barbell"
     assert at.STAKE_FRAC == pytest.approx(1.0 / 4.0)
@@ -83,7 +88,7 @@ def test_live_recipe_constants_unchanged(at):
     assert at.STAKE_PER_ACCA is None
     assert at.STAKE_WEIGHTS is None
     assert at.MAX_ACCAS == 2
-    assert at.SATURATED_ACCAS == 5   # ARMED 2026-11-15 (above); revert = None
+    assert at.SATURATED_ACCAS is None   # REVERTED 2026-11-30 (above); re-arm = 5
     assert at.MIN_ACCAS == 1
     assert at.LEGS_PER_ACCA == 2
     assert at.MIN_LEG_ODDS == 1.25   # ARMED 2026-11-15; supersedes 2026-10-14 1.20 -> 1.30; revert = 1.30
