@@ -9,6 +9,8 @@ that the allowlist deliberately excludes.
 """
 from __future__ import annotations
 
+import json
+
 import pytest
 from test_phase5_persistence_audit import _git, _persistence_module, _seed_repo
 
@@ -69,3 +71,68 @@ def test_canonical_allowlisted_archive_still_restores(tmp_path):
 
     _persistence_module().restore_committed_localdata(repo)
     assert target.read_bytes() == b"[1]"
+
+
+def test_runner_cache_shape_restores_with_retired_families_and_root_dumps(tmp_path):
+    """The real cache carries shapes the allowlist never named. None may halt.
+
+    This is the population that killed 46456752308: a retired family in the cold
+    tree, an allowlisted family with an extension the allowlist excludes, a root
+    dump with no archive twin, and a canonical cache-only dated file written by
+    a run whose bytes never reached Git.
+    """
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _seed_repo(repo)
+    base = repo / "localdata"
+    archive = base / "archive"
+
+    shapes = {
+        # retired ENH prefix, canonical shape, cache-only
+        archive / "autobets_enh_tickets" / "2026" / "10" / "autobets_enh_tickets_2026-10-15.txt": b"enh card\n",
+        # allowlisted family, extension outside DATED_ARCHIVE_FAMILIES
+        archive / "auto_tickets" / "2026" / "10" / "auto_tickets_2026-10-15.json": b"{}",
+        # allowlisted family, canonical shard, cache-only (never committed)
+        archive / "picks" / "2026" / "11" / "picks_2026-11-20.json": b"[]",
+        # an older cold card of the main lane that a run wrote but never committed
+        archive / "auto_tickets" / "2026" / "10" / "auto_tickets_2026-10-09.txt": b"main card\n",
+    }
+    for path, payload in shapes.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload)
+
+    _persistence_module().restore_committed_localdata(repo)
+    # Untracked *root* dumps are deliberately removed by `git clean -fd localdata/`,
+    # so only cold-tree shapes are asserted here (a root dump's bytes live on in
+    # the archive copy that archiving makes first).
+    for path, payload in shapes.items():
+        assert path.read_bytes() == payload, f"restore destroyed {path}"
+
+
+def test_every_violation_is_reported_in_one_failure_not_just_the_first(tmp_path):
+    """Three bad files used to cost three consecutive failed runs (3h apart)."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _seed_repo(repo)
+    base = repo / "localdata"
+    persistence = _persistence_module()
+
+    bad = {
+        "picks_2026-10-15.json": ("picks", "2026", "09"),      # wrong month shard
+        "picks_2026-11-02.json": ("picks", "2026", "10"),      # wrong month shard
+        "source_health_2026-09-03.json": ("source_health", "2026", "08"),
+    }
+    for name, parts in bad.items():
+        path = base / "archive" / parts[0] / parts[1] / parts[2] / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"[]")
+
+    with pytest.raises(persistence.EvidenceMergeError) as caught:
+        persistence.restore_committed_localdata(repo)
+    message = str(caught.value)
+    assert message.startswith("3 dated-archive violation(s)")
+    for name in bad:
+        assert name in message, message
+    # The publication guard must carry the same full list for the next reader.
+    sentinel = repo / persistence.RESTORE_FAILURE_SENTINEL
+    assert json.loads(sentinel.read_text())["error"] == message
