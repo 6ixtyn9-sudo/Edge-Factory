@@ -60,17 +60,15 @@ def doubles_options():
             if not k.startswith('addon_')}
 
 
-def test_explicit_trial_options_and_enh_are_independent():
-    main, enh = at.ticket_planner_options('main'), at.ticket_planner_options('enh')
-    assert (main['rank'], main['min_prob'], main['floor']) == ('ev', .65, 1.25)  # floor ARMED 2026-11-15: 1.30 -> 1.25
+def test_explicit_trial_options_describe_the_one_lane():
+    main = at.ticket_planner_options('main')
+    assert (main['rank'], main['min_prob'], main['floor']) == ('ev', .65, 1.25)  # ARMED 2026-11-15: 1.30 -> 1.25
     assert (main['legs_per_acca'], main['max_accas']) == (2, 2)
     assert (main['addon_floor'], main['addon_ceiling'], main['addon_min_prob'],
             main['addon_rank']) == (1.20, 1.30, .65, 'ev')
     assert (main['stake_mode'], main['stake_per_acca'], main['stake_frac']) == ('per_acca', .125, .25)
-    assert enh['rank'] == at.ENHANCEMENT_RANK == 'prob'
-    assert enh['max_accas'] == 3 and enh['floor'] == 1.25   # shared MIN_LEG_ODDS (ARMED 2026-11-15)
-    assert not ({'min_prob', 'addon_floor', 'addon_ceiling', 'addon_min_prob', 'addon_rank'} & enh.keys())
-    assert enh['model_min_prob'] == .60
+    with pytest.raises(ValueError):
+        at.ticket_planner_options('enh')
 
 
 def test_both_accas_get_an_ev_ranked_extra_without_rebuilding_or_resizing():
@@ -198,7 +196,6 @@ def test_existing_replay_cli_forwards_the_same_trial_options_to_the_shared_plann
 @pytest.mark.parametrize('options', [dict(min_prob=float('nan')), dict(min_prob=1.01),
     dict(addon_floor=1.2), dict(addon_floor=1.3, addon_ceiling=1.2),
     dict(addon_floor=1.2, addon_ceiling=1.3, addon_rank='unknown'),
-    dict(addon_floor=1.2, addon_ceiling=1.3, enhancements=True),
     dict(addon_floor=1.2, addon_ceiling=1.3, legs_per_acca=3)])
 def test_invalid_trial_options_fail_explicitly(options):
     with pytest.raises(ValueError):

@@ -46,7 +46,6 @@ LOCALDATA = ROOT / "localdata"
 
 LANES = {
     "main": LOCALDATA / "auto_tickets_state.json",
-    "enh": LOCALDATA / "enhancement_tickets_state.json",
 }
 SLICE_LEDGER = LOCALDATA / "auto_tickets_slice_ledger.jsonl"
 CLV_SNAPSHOTS = LOCALDATA / "clv_snapshots_2026-11.csv.gz"

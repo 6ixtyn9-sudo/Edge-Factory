@@ -286,21 +286,6 @@ def test_stale_pre_upgrade_head_and_archived_cache_conflict_fails_before_restore
     assert archived.read_bytes() == b"different" and (base / name).read_bytes() == b"[]"
 
 
-def test_historical_git_ref_backfill_reads_the_archived_committed_version(tmp_path, monkeypatch):
-    from test_phase5_persistence_audit import _git, _seed_repo
-
-    import scripts.backfill_registry_slices as backfill
-    _seed_repo(tmp_path)
-    target = dated_archive_path(tmp_path / "localdata", f"picks_{OLD}.json")
-    target.parent.mkdir(parents=True)
-    target.write_text('[{"historical": true}]')
-    _git(tmp_path, "add", target.relative_to(tmp_path).as_posix())
-    _git(tmp_path, "commit", "-qm", "historical snapshot")
-    target.write_text('[{"uncommitted": true}]')
-    monkeypatch.setattr(backfill, "ROOT", tmp_path)
-    assert backfill._picks_for_day("HEAD", OLD) == [{"historical": True}]
-
-
 def test_multiyear_growth_stays_sharded_with_bounded_hot_directory(tmp_path):
     from datetime import timedelta
     start = date(2025, 1, 1)

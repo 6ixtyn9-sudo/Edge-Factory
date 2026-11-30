@@ -124,7 +124,7 @@ def test_a_market_leg_without_a_usable_market_is_held_not_lost():
     leg = {"match": "Molde vs Fredrikstad", "pick": "over", "odds": 1.44,
            "result": None}
     scores = {(DAY, "molde", "fredrikstad"): (3, 1)}
-    assert at.enhancement_leg_result(leg, DAY, scores) is None
+    assert at._market_leg_result(leg, DAY, scores) is None
 
 
 def test_every_settled_market_leg_names_its_score():
@@ -146,17 +146,17 @@ def test_narrow_key_of_another_fixture_cannot_grade_a_market_leg():
     at.SETTLED_KEY_NAMES[(DAY, hk, ak)] = {("Lillestrøm 2", "Brann 2")}
     scores = {(DAY, hk, ak): (0, 0)}
     leg = _over_leg("Lillestrøm SK vs SK Brann")
-    assert at.enhancement_leg_result(leg, DAY, scores) is None
+    assert at._market_leg_result(leg, DAY, scores) is None
     # The same row IS readable when the names behind the key are this fixture.
     at.SETTLED_KEY_NAMES[(DAY, hk, ak)] = {("Lillestrøm", "Brann")}
-    assert at.enhancement_leg_result(leg, DAY, scores) == "loss"
+    assert at._market_leg_result(leg, DAY, scores) == "loss"
 
 
 def test_marker_boundary_blocks_a_marked_market_leg():
     """A women's/youth side may not settle on the senior side's score."""
     leg = _over_leg("Molde W vs Fredrikstad W")
     scores = {(DAY, "molde", "fredrikstad"): (3, 1)}
-    assert at.enhancement_leg_result(leg, DAY, scores) is None
+    assert at._market_leg_result(leg, DAY, scores) is None
 
 
 # --- only an operator-verified score may re-open a settled leg ---------------
@@ -279,7 +279,7 @@ def test_a_half_score_never_claims_the_key(tmp_path, monkeypatch):
          "hs": 3, "gs": 1, "outcome": "home"}]}))
     outcomes, _entries, scores = at._collect_settled_facts()
     assert scores[(DAY, "molde", "fredrikstad")] == (3, 1)
-    assert at.enhancement_leg_result(_over_leg(), DAY, scores) == "win"
+    assert at._market_leg_result(_over_leg(), DAY, scores) == "win"
 
 
 @pytest.mark.parametrize('market,pick', [('1x2', 'AWAY'), ('match_over_25', 'over')])
@@ -394,8 +394,8 @@ def test_shared_results_root_isolated_and_verified_score_reaches_market_resolver
              hs=0, gs=2, outcome='away', score_period='regulation')]}))
     facts = at.load_settled(root=tmp_path)
     leg = dict(match='Casa Pia vs Sporting CP', market='match_over_25', pick='over')
-    assert at.enhancement_leg_result(leg, '2026-10-30', facts.scores, facts.entries) == 'loss'
-    assert at.enhancement_leg_result(leg, '2026-10-29', {}, {}) is None
+    assert at._market_leg_result(leg, '2026-10-30', facts.scores, facts.entries) == 'loss'
+    assert at._market_leg_result(leg, '2026-10-29', {}, {}) is None
 
 
 def test_verified_missing_score_unblocks_existing_financial_settler_in_memory(tmp_path, monkeypatch):

@@ -71,14 +71,14 @@ def test_grader_rescheduled_leg_settles_on_agreement_and_holds_on_conflict():
     assert at._rescheduled_leg_result("2026-09-21", pick, {}) is None
 
 
-def test_enhancement_leg_prefers_the_staked_day_and_holds_nearby_disagreement():
+def test_market_leg_prefers_the_staked_day_and_holds_nearby_disagreement():
     leg = {"market": "match_over_25", "pick": "over", "match": "Alpha FC vs Beta FC",
            "fixture_key": ["2026-10-12", "Alpha FC", "Beta FC"]}
     keys_nearby = at._result_write_keys("Alpha FC", "Beta FC")
     hk, ak = keys_nearby[0]
     scores = {("2026-10-11", hk, ak): (3, 0), ("2026-10-12", hk, ak): (1, 0)}
     # the staked day has the score -> it decides, even though a nearby day exists
-    assert at.enhancement_leg_result(leg, "2026-10-12", scores) == "loss"
+    assert at._market_leg_result(leg, "2026-10-12", scores) == "loss"
     # no staked-day score: nearby days must agree
     scores2 = {("2026-10-11", hk, ak): (3, 0), ("2026-10-13", hk, ak): (0, 0)}
-    assert at.enhancement_leg_result(leg, "2026-10-12", scores2) == "conflict"
+    assert at._market_leg_result(leg, "2026-10-12", scores2) == "conflict"

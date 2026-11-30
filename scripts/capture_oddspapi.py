@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Bounded OddsPapi price capture for the enhancement overlay (Addendum 27.7).
+"""Bounded OddsPapi price capture for the market legs (Addendum 27.7).
 
 Operator override 2026-08-05 authorizes OddsPapi as a real price source for
-enhancement markets the other feeds do not price (team totals, double chance,
-totals lines, btts, 1x2). This script performs BOUNDED, read-only capture of
-OddsPapi odds into the unified schema used by `enh_pricing`:
+markets the other feeds do not price (team totals, double chance, totals
+lines, btts, 1x2). This script performs BOUNDED, read-only capture of OddsPapi
+odds into the unified capture schema:
 
     localdata/oddspapi_odds_YYYY-MM.csv.gz
 
@@ -24,8 +24,7 @@ Safety rails (operator-approved):
   logged, committed, or placed in Actions.
 - WALK-FORWARD ONLY: rows accumulate from activation forward; no backfill,
   no retrospective validation.
-- No selection / certification / source-weight / push change. This is a
-  price source for the enhancement overlay only.
+- No selection / source-weight / push change. This is a price source only.
 
 Usage:
   PYTHONPATH=src python3 scripts/capture_oddspapi.py --date 2026-08-05 [--max-fixtures 200]
@@ -59,7 +58,6 @@ from edgefactory.sources.oddspapi_odds import (
     request_count,
     rows_from_odds_response,
 )
-from edgefactory.enh_pricing import ODDSPAPI_MAX_AGE_H as CAPTURE_WINDOW_H
 from edgefactory.util import fold_ascii
 from edgefactory.identity import squad_markers
 import urllib.error
@@ -98,6 +96,11 @@ OUT_DIR = ROOT / "localdata"
 # alone would still trust a generation-1 row that happened to carry teams.
 # Readers therefore gate on the generation, not on the symptom.
 SCHEMA_VERSION = 4
+# Max pre-kickoff capture age in hours. Rows captured outside
+# [kickoff - CAPTURE_WINDOW_H, kickoff] never price a settled pick. This is
+# the writer's own knob: no downstream consumer reads it, so the bound lives
+# here.
+CAPTURE_WINDOW_H = 6
 
 COLUMNS = ["source", "source_type", "sport", "date", "kickoff", "league",
            "home", "away", "market", "selection", "odds", "bookmaker",
@@ -260,7 +263,7 @@ def _prioritise_slate_fixtures(fixtures: list[dict], day: str) -> tuple[list[dic
     """Put fixtures the day's slate actually covers first.
 
     Slate fixtures are ordered by pick confidence before provider-order
-    leftovers.  Unmatched fixtures are NOT dropped - enhancement coverage keeps
+    leftovers.  Unmatched fixtures are NOT dropped - market coverage keeps
     whatever budget remains after picked fixtures.
     """
     try:
@@ -786,7 +789,7 @@ def capture(day: str, max_fixtures: int = MAX_FIXTURES_CEILING,
         catalog = market_catalog()
         catalog_entries = market_catalog_entries()
         # The day's slate fixtures go first (stable order): the bounded budget
-        # must price picks before it prices enhancement-only coverage. On
+        # must price picks before it prices unmatched-fixture coverage. On
         # 2026-10-03 the provider-ordered first 20 fixtures contained no slate
         # fixture at all, which is why even healthy rows landed in
         # fixture_key_miss.

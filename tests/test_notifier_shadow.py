@@ -95,31 +95,21 @@ def test_slim_pick_is_one_logical_line_with_full_context():
     assert "| Stream:" not in msg  # section headers carry stream context now
 
 
-def test_enhancement_token_rendered_only_when_present():
-    enh = _p("Gamma vs Delta", BUCKET_VETO)
-    enh["enhancement_label"] = "Home Win + Over 2.5"
-    enh["enhancement_probability"] = 0.5021
-    msg_with = format_whatsapp_shadow_summary("2026-08-05", [enh], stats=_STATS)
-    # Addendum 25.1: unresolved state renders as research (🔬), never 🔥
-    assert "🔬 Home Win + Over 2.5 (50%)" in msg_with
-    msg_without = format_whatsapp_shadow_summary("2026-08-05", [_p("Gamma vs Delta", BUCKET_VETO)], stats=_STATS)
-    assert "🔥" not in msg_without and "🔬" not in msg_without
-
-
-def test_enhancement_marker_is_state_and_price_honest():
-    base = _p("Gamma vs Delta", BUCKET_VETO)
-    base["enhancement_label"] = "Home Win + Over 2.5"
-    base["enhancement_probability"] = 0.5021
-    base["recommended_enhancement"] = "match_over_25"
-    certified = dict(base, _enh_status="ELIGIBLE", _enh_priced=True)
-    msg = format_whatsapp_shadow_summary("2026-08-05", [certified], stats=_STATS)
-    assert "🔥 Home Win + Over 2.5 (50%)" in msg
-    elig_unpriced = dict(base, _enh_status="ELIGIBLE", _enh_priced=False)
-    msg = format_whatsapp_shadow_summary("2026-08-05", [elig_unpriced], stats=_STATS)
-    assert "🔬" in msg and "🔥" not in msg  # ELIGIBLE but unpriced NOW is research
-    paper_priced = dict(base, _enh_status="PAPER", _enh_priced=True)
-    msg = format_whatsapp_shadow_summary("2026-08-05", [paper_priced], stats=_STATS)
-    assert "🔬" in msg and "🔥" not in msg  # priced but uncertified type is research
+def test_enhancement_fields_are_inert_residue_not_rendered():
+    """The combo lane is retired: a stale enhancement field on a pick must not
+    leak into the shadow render as a combo token."""
+    for marker in ({"enhancement_label": "Home Win + Over 2.5",
+                    "enhancement_probability": 0.5021,
+                    "recommended_enhancement": "match_over_25",
+                    "_enh_status": "ELIGIBLE", "_enh_priced": True},
+                   {"enhancement_label": "Home Win + Over 2.5",
+                    "enhancement_probability": 0.5021, "_enh_status": "PAPER",
+                    "_enh_priced": True}):
+        p = _p("Gamma vs Delta", BUCKET_VETO)
+        p.update(marker)
+        msg = format_whatsapp_shadow_summary("2026-08-05", [p], stats=_STATS)
+        assert "🔥" not in msg and "🔬" not in msg
+        assert "Home Win + Over 2.5" not in msg
 
 
 # --- Addendum 25: chunker invariants ------------------------------------------

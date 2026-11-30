@@ -174,7 +174,8 @@ def test_send_callmebot_returns_body_on_accepted_ack(mock_urlopen):
     assert "queued" in send_callmebot_whatsapp("K", "1234567890", "hi").lower()
 
 
-def test_main_slate_combo_marker_is_state_and_price_honest():
+def test_main_slate_combo_fields_do_not_render_a_marker():
+    """The combo lane is retired; stale enhancement fields are inert."""
     pick = {
         "match": "Alpha FC vs Beta FC",
         "date": "2026-08-05",
@@ -186,13 +187,13 @@ def test_main_slate_combo_marker_is_state_and_price_honest():
         "enhancement_label": "Home Win + Over 2.5",
         "enhancement_probability": 0.51,
         "recommended_enhancement": "match_over_25",
+        "_enh_status": "ELIGIBLE",
+        "_enh_priced": True,
     }
     msg = format_whatsapp_summary("2026-08-05", [pick])
-    assert "🔬 *Combo:* Home Win + Over 2.5 (51.0%)" in msg
-    assert "🔥 *Combo:*" not in msg
-    certified = dict(pick, _enh_status="ELIGIBLE", _enh_priced=True)
-    msg = format_whatsapp_summary("2026-08-05", [certified])
-    assert "🔥 *Combo:* Home Win + Over 2.5 (51.0%)" in msg
+    assert "🔥" not in msg and "🔬" not in msg
+    assert "Home Win + Over 2.5" not in msg
+    assert "Alpha FC vs Beta FC" in msg
 
 
 @patch("urllib.request.urlopen")

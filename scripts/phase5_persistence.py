@@ -194,16 +194,7 @@ def _tracked_localdata_paths(repo: Path) -> list[str]:
     return [os.fsdecode(path) for path in result.stdout.split(b"\0") if path]
 
 
-ENH_STATE = "localdata/enhancement_tickets_state.json"
 MAIN_STATE = "localdata/auto_tickets_state.json"
-# The ENH performance views are derived from ENH_STATE.  They are only merged
-# as a group with a proved newer ENH settlement below; neither report can
-# authorize a ledger change on its own.
-ENH_FINANCIAL_REPORTS = frozenset((
-    "localdata/autobets_enh_tickets_performance.json",
-    "localdata/autobets_enh_tickets_performance.txt",
-))
-ENH_FINANCIAL_REBASE_PATHS = ENH_FINANCIAL_REPORTS | {ENH_STATE}
 # This file is intentionally outside ``localdata``: it must not become part of
 # the cache payload which a failed restore just rejected.  A successful restore
 # removes it; its presence is a second, process-independent publication guard.
@@ -484,8 +475,7 @@ def _approved_cached_freeze(repo, relative, head, cache):
             raise ValueError("freeze lock is outside the approved recovery")
         if {d: v for d, v in cache_locks.items() if d != day} != head_locks:
             raise ValueError("other freeze locks changed")
-        for field in ("base_pct", "bank", "cycle_base", "history", "events", "superseded_by_date",
-                      "unplaced_enhancement_resets", "settled_enhancement_reconciliations"):
+        for field in ("base_pct", "bank", "cycle_base", "history", "events", "superseded_by_date"):
             if cache.get(field) != head.get(field):
                 raise ValueError(f"unapproved financial change: {field}")
         outside = lambda state: [s for s in state.get("open_slips", []) if s.get("date") != day]
@@ -578,7 +568,7 @@ def _carry_committed_history_results(head, cache):
     return projected
 
 
-def _retain_financial_state(repo, relative=ENH_STATE):
+def _retain_financial_state(repo, relative=MAIN_STATE):
     """Cache is never allowed to reset/truncate durable ticket finance.
 
     A verified extension can survive checkout. Conflicts/new unmergeable stakes
@@ -600,7 +590,7 @@ def _retain_financial_state(repo, relative=ENH_STATE):
     for state in (head, cache):
         bank = state.get("bank")
         if isinstance(bank, bool) or not isinstance(bank, (int, float)) or not math.isfinite(bank):
-            raise EvidenceMergeError("non-finite enhancement bank")
+            raise EvidenceMergeError("non-finite bank")
     approved = _approved_cached_freeze(repo, relative, head, cache)
     if approved is not None:
         return approved
@@ -642,7 +632,7 @@ def _retain_financial_state(repo, relative=ENH_STATE):
     # new settlement on that date ONLY for actual committed frozen positions.
     # Already-committed history is left untouched: this guard never retroactively
     # repairs money, and a legitimate later card on the same day may settle.
-    for day, approval in (head.get("settled_enhancement_reconciliations") or {}).items():
+    for day, approval in (head.get("settled_reconciliations") or {}).items():
         if not isinstance(approval, dict) or approval.get("confirmed_none_placed") is not True:
             continue
         before = (hrows.get(day) or {}).get("accas") or []
@@ -672,15 +662,13 @@ def _retain_financial_state(repo, relative=ENH_STATE):
     # per-day markers; a missing lock must never unlock a committed ticket.
     def locked_positions(state):
         locks = set(head.get("frozen_by_date") or {}) | set(cache.get("frozen_by_date") or {})
-        locks |= {p.name.removeprefix("autobets_enh_tickets_").removesuffix(".frozen")
-                  for p in (repo / "localdata").glob("autobets_enh_tickets_*.frozen")}
         positions = state.get("open_slips") or []
         if any(not isinstance(p.get("date"), str) or not p["date"] for p in positions):
-            raise EvidenceMergeError("divergent enhancement financial histories: undated position")
+            raise EvidenceMergeError("divergent financial histories: undated position")
         return [p for p in positions if p["date"] in locks]
 
     other_fields = ("base_pct", "bank", "cycle_base", "history", "events",
-                    "frozen_by_date", "superseded_by_date", "unplaced_enhancement_resets")
+                    "frozen_by_date", "superseded_by_date")
     if (cache.get("open_slips") != head.get("open_slips")
             and all(cache.get(k) == head.get(k) for k in other_fields)
             and locked_positions(cache) == locked_positions(head)):
@@ -719,7 +707,7 @@ def _retain_financial_state(repo, relative=ENH_STATE):
                      - sum(r["returned_pct"] - r["staked_pct"] for r in hrows.values()))
             if not math.isfinite(delta) or abs(cache["bank"] - head["bank"] - delta) > .001:
                 raise EvidenceMergeError(
-                    "cached enhancement bank does not reconcile to committed history")
+                    "cached bank does not reconcile to committed history")
             retained = dict(head)
             retained.update(bank=cache["bank"], history=cache.get("history", []))
             return json.dumps(retained, indent=2).encode()
@@ -731,7 +719,7 @@ def _retain_financial_state(repo, relative=ENH_STATE):
         # stale, and the committed ledger already books everything in it.
         return blob
     raise EvidenceMergeError(
-        "divergent enhancement financial histories: different open positions, "
+        "divergent financial histories: different open positions, "
         "freeze locks or cycle state; no matching committed supersession receipt "
         f"(committed={head_sha}, cached={cache_sha})"
     )
@@ -898,9 +886,8 @@ def _retain_ticket_decisions(repo: Path, financial_blobs: dict) -> dict[str, byt
                         continue
                     if head.get("status") == "frozen":
                         raise ValueError("divergent frozen decision receipts")
-                    lane = candidate["context"]["lane"]
                     day = candidate["context"]["date"]
-                    state_path = MAIN_STATE if lane == "main" else ENH_STATE
+                    state_path = MAIN_STATE
                     state_blob = financial_blobs.get(state_path)
                     if state_blob is None:
                         state_blob = _run(repo, "show", f"HEAD:{state_path}").stdout
@@ -1035,10 +1022,10 @@ def _restore_committed_localdata(repo: Path) -> dict[str, Any]:
     """Restore ordinary tracked state without overwriting cached append-only evidence."""
     started = time.monotonic()
     _validate_cached_dated_archives(repo)
-    print("restore: validating Main/ENH financial evidence", flush=True)
-    # Validate BOTH lanes before checkout/clean mutates any restored evidence.
+    print("restore: validating Main financial evidence", flush=True)
+    # Validate the financial ledger before checkout/clean mutates evidence.
     financial_blobs = {relative: _retain_financial_state(repo, relative)
-                       for relative in (ENH_STATE, MAIN_STATE)}
+                       for relative in (MAIN_STATE,)}
     print(f"restore: financial evidence checked ({time.monotonic() - started:.2f}s)", flush=True)
     # Save original human cards before checkout, only after BOTH lanes passed
     # the explicit recovery checks. Never replace a committed frozen card.
@@ -1126,75 +1113,11 @@ def _stage_blob(repo: Path, stage: int, path: str) -> bytes | None:
     return result.stdout if result.returncode == 0 else None
 
 
-def _upstream_enh_settlement_for_rebase(repo: Path, paths: set[str]) -> dict[str, bytes] | None:
-    """Return stage-2 ENH evidence only for one already-proved settlement.
-
-    ``git pull --rebase`` exposes the remote branch as index stage 2 and this
-    runner's just-created persistence commit as stage 3.  A queued run can
-    therefore be replayed after another run (or a reviewed correction) has
-    settled its frozen ENH card.  Git's line merger quite correctly conflicts
-    on the state and its human/machine performance views, but choosing either
-    side wholesale is not acceptable financial conflict resolution.
-
-    This is intentionally one-way: retain stage 2 only when it is exactly one
-    valid settlement step ahead of stage 3.  ``_settlement_step`` proves the
-    booked leg/stake/price identities, unchanged locks and cycle data, complete
-    disposition of every old open position, and exact bank delta.  A runner
-    that is ahead, a modified historical bet, new lock, bank drift, or an
-    unknown report/file remains an unresolved conflict.  The reports are
-    derived views and travel only alongside the authorized stage-2 ledger.
-    """
-    financial = paths & ENH_FINANCIAL_REBASE_PATHS
-    if not financial:
-        return {}
-    # A financial report without its ledger (or a different financial lane) is
-    # not a reason to choose a side.  Git will handle any non-conflicting
-    # derived view normally; only conflicting paths reach this function.
-    if ENH_STATE not in financial:
-        return None
-
-    upstream_blob = _stage_blob(repo, 2, ENH_STATE)
-    replayed_blob = _stage_blob(repo, 3, ENH_STATE)
-    if not upstream_blob or not replayed_blob:
-        return None
-    try:
-        upstream = json.loads(upstream_blob)
-        replayed = json.loads(replayed_blob)
-        if not isinstance(upstream, dict) or not isinstance(replayed, dict):
-            return None
-        # Keep malformed/nonnumeric financial records in the normal fail-closed
-        # path rather than allowing equality of some incidental JSON fields.
-        for state in (upstream, replayed):
-            _financial_rows(state)
-            bank = state.get("bank")
-            if (isinstance(bank, bool) or not isinstance(bank, (int, float))
-                    or not math.isfinite(bank)):
-                return None
-        newer_settlement = _settlement_step(upstream, replayed) is not None
-    except (EvidenceMergeError, TypeError, ValueError, KeyError, OverflowError):
-        return None
-    if not newer_settlement:
-        return None
-
-    chosen = {ENH_STATE: upstream_blob}
-    # An empty/missing stage-2 report could silently delete a useful view, so
-    # accept each conflicted report only when the upstream side contains bytes.
-    for relative in financial - {ENH_STATE}:
-        report = _stage_blob(repo, 2, relative)
-        if not report:
-            return None
-        chosen[relative] = report
-    print("PHASE5_PERSISTENCE retained_upstream_enh_financial_evidence "
-          "upstream_settlement_step")
-    return chosen
-
-
 def resolve_phase5_jsonl_conflicts(repo: Path | str) -> tuple[bool, list[str], str | None]:
-    """Resolve allowlisted JSONL conflicts and a proved upstream ENH settlement.
+    """Resolve allowlisted append-only JSONL conflicts; nothing else.
 
-    The historical public name remains because callers/tests use it.  It does
-    not become a generic JSON merge: the only non-JSONL paths it can stage are
-    ``ENH_FINANCIAL_REBASE_PATHS``, and only in the one-way proof above.
+    It is not a generic JSON merge: a financial state file in conflict stays an
+    unresolved conflict for an operator.
     """
     repo = Path(repo)
     paths = _unmerged_paths(repo)
@@ -1202,17 +1125,13 @@ def resolve_phase5_jsonl_conflicts(repo: Path | str) -> tuple[bool, list[str], s
         return True, [], None
     path_set = set(paths)
     jsonl_paths = path_set & set(APPEND_ONLY_JSONL_IDS)
-    financial_payloads = _upstream_enh_settlement_for_rebase(repo, path_set)
-    financial_paths = set(financial_payloads or ())
-    unsupported = sorted(path_set - jsonl_paths - financial_paths)
-    if unsupported or financial_payloads is None:
-        # Keep the exact paths in the warning/artifact-visible failure.  A
-        # proved settlement must never turn an adjacent unknown conflict into
-        # an implicit choice of cache or remote.
-        return False, [], "unsupported conflicts: " + ", ".join(sorted(
-            path_set if financial_payloads is None else unsupported))
+    unsupported = sorted(path_set - jsonl_paths)
+    if unsupported:
+        # Keep the exact paths in the warning/artifact-visible failure: an
+        # unknown conflict never becomes an implicit choice of cache or remote.
+        return False, [], "unsupported conflicts: " + ", ".join(unsupported)
 
-    merged_payloads: dict[str, bytes] = dict(financial_payloads)
+    merged_payloads: dict[str, bytes] = {}
     try:
         for path in sorted(jsonl_paths):
             upstream = _stage_blob(repo, 2, path) or b""

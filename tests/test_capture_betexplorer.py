@@ -67,24 +67,6 @@ def test_capture_respects_raised_ceiling_and_persists_fixture_receipt(tmp_path, 
     assert payload["attempted_fixtures"][0]["home"] == "Home0"
 
 
-def test_enh_pricing_gaps_rank_ahead_of_parent_confidence(tmp_path, monkeypatch):
-    monkeypatch.setattr(capture, "LOCALDATA", tmp_path)
-    def row(home, confidence, gaps):
-        return {"date": "2026-10-27", "home": home, "away": "Visitors",
-                "market": "1x2", "avg_p": confidence, "enh_candidate_log": gaps}
-    def gap(market, rate=.7, reason="unpriced"):
-        return {"market": market, "cohort_rate": rate, "reason": reason}
-    rows = [row("High parent", 99, []),
-            row("Team only", 98, [gap("home_over_15")]),
-            row("Out of band", 97, [gap("match_under_45", .95)]),
-            row("Priced", 96, [gap("match_over_25", reason="below_min_leg_odds")]),
-            row("One gap", 70, [gap("match_over_25")]),
-            row("Two gaps", 65, [gap("match_under_35"), gap("match_under_45")])]
-    (tmp_path / "picks_today.json").write_text(json.dumps(rows))
-    assert [r["home"] for r in capture._candidate_rows("2026-10-27")][:2] == [
-        "Two gaps", "One gap"]
-
-
 def test_cached_empty_and_priced_fixtures_do_not_starve_fresh_capture(tmp_path, monkeypatch):
     from edgefactory.sources import betexplorer_odds as be
     monkeypatch.setattr(capture, "LOCALDATA", tmp_path)
@@ -113,20 +95,6 @@ def test_cached_empty_and_priced_fixtures_do_not_starve_fresh_capture(tmp_path, 
     assert receipt["deferred_fixtures"] == 2
     assert receipt["fixtures_with_rows"] == 8
     assert receipt["attempted"] == 14
-
-
-def test_enh_gaps_ignore_malformed_or_duplicate_checks(tmp_path, monkeypatch):
-    monkeypatch.setattr(capture, "LOCALDATA", tmp_path)
-    rows = [{"date": "2026-10-27", "home": home, "away": "Visitors",
-             "market": "1x2", "avg_p": confidence, "enh_candidate_log": notes}
-            for home, confidence, notes in [
-                ("Malformed", 99, [None, "bad", {}, {"reason": "unpriced", "market": "match_over_25", "cohort_rate": True}]),
-                ("Repeated", 70, [{"reason": "unpriced", "market": "match_over_25", "cohort_rate": .7}] * 8),
-                ("Two markets", 60, [{"reason": "unpriced", "market": market, "cohort_rate": .7}
-                                     for market in ["match_over_25", "match_under_45"]])]]
-    (tmp_path / "picks_today.json").write_text(json.dumps(rows))
-    assert [r["home"] for r in capture._candidate_rows("2026-10-27")] == [
-        "Two markets", "Repeated", "Malformed"]
 
 
 def test_cached_rows_are_still_read_after_network_slots_are_exhausted(tmp_path, monkeypatch):
@@ -284,7 +252,9 @@ def test_oversized_optional_rate_cannot_abort_candidate_build(tmp_path, monkeypa
                                                    "cohort_rate": rate}]}
             for home, rate in [("Broken rate", 10**400), ("Valid rate", .7)]]
     (tmp_path / "picks_today.json").write_text(json.dumps(rows))
-    assert [r["home"] for r in capture._candidate_rows("2026-10-27")] == ["Valid rate", "Broken rate"]
+    # A junk optional field on one row cannot abort the whole candidate build.
+    assert sorted(r["home"] for r in capture._candidate_rows("2026-10-27")) == [
+        "Broken rate", "Valid rate"]
 
 
 def test_nonfinite_parent_scores_do_not_make_order_depend_on_input(tmp_path, monkeypatch):
