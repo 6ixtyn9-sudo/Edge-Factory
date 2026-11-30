@@ -3632,7 +3632,6 @@ def prepare_ticket_pool(context):
     """Pure shared live/replay gating AFTER execution-safe price admission."""
     pool = copy.deepcopy(context["pool"])
     now = datetime.fromisoformat(context["build_at"])
-    target = context["date"]
     if context["lane"] != "main":
         raise ValueError("unknown ticket lane")
     census, rejections = {}, []
@@ -4571,6 +4570,74 @@ def _heal_one_history_leg(leg, day, entries_by_date, scores):
             else "loss")
 
 
+# Live legs graded from their OWN frozen identity because the archive row they
+# were frozen against is no longer addressable. One record per grade; each is
+# also journaled as a settlement line, so a run log names the fixture whose
+# archived spelling moved under the leg.
+IDENTITY_GRADES: list[dict] = []
+
+
+def _identity_graded_leg_result(slip_date, leg, settled, entries_by_date):
+    """win / loss / void / "conflict" for a leg the archive index cannot name.
+
+    The intraday ledger merge folds a fixture with ``ledger_team_key``
+    (scripts/daily.py) and lets a fresh row SUPERSEDE the archived one for
+    the same fixture+market. Settlement indexes those rows under
+    ``source_team_key``. The two folds disagree on club-name structure:
+
+        ledger_team_key : 'MANSFIELD' -> 'mansfield'  == 'Mansfield Town'
+        source_team_key : 'MANSFIELD' -> 'mansfield'  != 'Mansfield Town' -> 'mansfieldtown'
+
+    so a respelling the merge calls ONE fixture deletes the only row the
+    frozen leg's key space can ever match. The leg then waits for the 5-day
+    void timer with the result sitting in the donor set the whole time
+    (2026-11-28 acca @2.22: 'LEICESTER vs MANSFIELD' HOME, Leicester 1-0,
+    frozen at 09:42 against the odds-board spelling and superseded by the
+    'Leicester City / Mansfield Town' row later that day).
+
+    A frozen leg's ``fixture_key`` is the identity of the BET; the archived
+    row is only a vehicle for its names, and it is the one artefact the
+    ledger merge is allowed to rewrite. Grading from the leg is therefore
+    never looser than grading from the row - same evidence, read from the
+    part that cannot move. Every guard of the row path still applies: market
+    legs are excluded (their market, not 1X2, is the bet), donor spellings
+    that disagree hold as "conflict", and a fixture with no donor row stays
+    None so the void timer keeps working.
+    """
+    if market_graded_selection(leg):
+        return None
+    home, away = _leg_fixture_names(leg)
+    if not home or not away:
+        return None
+    day = str(slip_date)[:10]
+    row = {"date": day, "home": home, "away": away,
+           "pick": leg.get("pick"), "market": leg.get("market") or "1x2"}
+    if alias_outcome_conflict(row, entries_by_date):
+        return "conflict"
+    r = pick_result(row, settled)
+    if r is None:
+        r = _rescheduled_leg_result(day, row, settled)
+    return r
+
+
+def _identity_grade(slip, leg, settled, entries_by_date, conflicts, lines):
+    """Grade one leg from its own identity, recording and journaling it."""
+    r = _identity_graded_leg_result(slip["date"], leg, settled, entries_by_date)
+    if r == "conflict":
+        conflicts.append(str(leg.get("match") or ""))
+        return r
+    if r is None:
+        return None
+    record = {"date": str(slip["date"])[:10],
+              "match": str(leg.get("match") or ""),
+              "result": r}
+    IDENTITY_GRADES.append(record)
+    lines.append(
+        f"graded {record['date']} {record['match']} without an archive row: "
+        f"{r} (leg identity; archived row superseded under a respelling)")
+    return r
+
+
 def settle_open_slips(st, settled, archives=None, entries_by_date=None,
                       lane: "Lane | None" = None, scores=None):
     """Grade every acca whose outcome is decided; the bank moves per acca.
@@ -4602,6 +4669,7 @@ def settle_open_slips(st, settled, archives=None, entries_by_date=None,
         index[_folded_leg_key(day, p.get("home"), p.get("away"), p.get("pick"))] = p
     lines, still_open = [], []
     run_hits = run_refusals = 0
+    identity_before = len(IDENTITY_GRADES)
     withheld = []
     for slip in st["open_slips"]:
         # ONLY A FROZEN CARD IS A PLACED BET. A slip drafted at 00:00 SAST and
@@ -4672,6 +4740,12 @@ def settle_open_slips(st, settled, archives=None, entries_by_date=None,
                                                entries_by_date)
                         if r == "conflict":
                             conflicts.append(l["match"])
+                    if r is None and not market_leg:
+                        # No row for the leg's key space: the merge rewrote
+                        # the row under another spelling. The leg still knows
+                        # which bet it is.
+                        r = _identity_grade(slip, l, settled, entries_by_date,
+                                            conflicts, lines)
                     anchor = _slip_day_anchor(slip["date"])
                     if r is None and anchor is not None and (datetime.now(TZ) - anchor).days >= 5:
                         # Missing archive row AND slip older than the void
@@ -4692,6 +4766,12 @@ def settle_open_slips(st, settled, archives=None, entries_by_date=None,
                             p, settled)
                         if r == "conflict":
                             conflicts.append(l["match"])
+                    if r is None and not market_leg:
+                        # The row was found but its own spelling cannot reach
+                        # the donor set while the leg's can (the row is the
+                        # merged, respelled copy). Same identity evidence.
+                        r = _identity_grade(slip, l, settled, entries_by_date,
+                                            conflicts, lines)
                     if r is None:
                         kt = parse_kickoff(p)
                         anchor = kt if kt is not None else _slip_day_anchor(slip["date"])
@@ -4756,6 +4836,11 @@ def settle_open_slips(st, settled, archives=None, entries_by_date=None,
     # included - because "no hits for N consecutive runs" is the sunset
     # criterion read off the run log.
     print(f"settlement_compat_key_hits={run_hits} refused={run_refusals}",
+          file=sys.stderr)
+    # Zero-included for the same reason: a leg graded from its own identity
+    # means the ledger merge and the settlement index disagreed about a
+    # fixture's name, and that must be visible on every run.
+    print(f"settlement_identity_graded={len(IDENTITY_GRADES) - identity_before}",
           file=sys.stderr)
     # Zero-included for the same reason as the counter above: "an unfrozen slip
     # was withheld" must be readable off the run log, and its absence too.
@@ -5122,7 +5207,7 @@ def cmd_today(args, st, *, settled=None):
             print(f"  original frozen slip retained for audit: {slip_txt}")
             print(f"  original frozen_at retained: {superseded.get('frozen_at') or 'unknown'}")
             print("  do not place the superseded selections; no replacement card was created")
-            print(f"  rerun with --force only after a new, verified slate is available")
+            print("  rerun with --force only after a new, verified slate is available")
             return 0
         # A frozen rerun must not move ladder streaks, but it still upserts
         # today's real evidence row from the frozen slip. No line in the slip
@@ -5376,7 +5461,6 @@ def cmd_today(args, st, *, settled=None):
     # ``prior_slip`` was captured before upsert above. This is an append-to-
     # output audit note only; the write-once freeze entry is deliberately
     # untouched by --force.
-    replacement_lines = _replacement_lines(prior_slip, plan) if prior_slip else []
     # Freeze decision is taken BEFORE the state-persist phase and executed
     # inside it (single save_state), never after the slip is on disk.
     should_freeze = (str(target) == now.strftime("%Y-%m-%d")
