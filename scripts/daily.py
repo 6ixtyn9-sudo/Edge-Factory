@@ -1129,10 +1129,6 @@ def run_pipeline(
             "PYTHONPATH=src python3 scripts/auto_tickets_grade.py",
             "auto_tickets_grade (settle past slips)",
         )
-        run_soft(
-            "PYTHONPATH=src python3 scripts/o25_tracker.py 2>&1 | tee localdata/o25_tracker_report.txt",
-            "o25_tracker (goals surface + checkpoint gate)",
-        )
         ml_fade_research_maintenance(target_date)
         run_soft(
             "PYTHONPATH=src python3 scripts/phase5_certify.py",
@@ -1274,10 +1270,6 @@ def run_pipeline(
         run_soft(
             "PYTHONPATH=src python3 scripts/auto_tickets_grade.py",
             "auto_tickets_grade (settle past slips)",
-        )
-        run_soft(
-            "PYTHONPATH=src python3 scripts/o25_tracker.py 2>&1 | tee localdata/o25_tracker_report.txt",
-            "o25_tracker (goals surface + checkpoint gate)",
         )
         ml_fade_research_maintenance(target_date)
         print(f"\n=== Autonomous Intraday Service Complete — {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} ===")
