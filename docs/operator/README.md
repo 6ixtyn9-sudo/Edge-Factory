@@ -58,6 +58,14 @@ The policy decision and its limited retrospective basis are preserved in
 [the diagnostic, §§21–23](../edge_loss_diagnostic_2026-11-15.md).
 Do not present that searched comparison as untouched forward validation.
 
+The later drawdown is read in the
+[2026-11-30 diagnostic](../edge_loss_diagnostic_2026-11-30.md): Main's
+giveback is the loss rate of the armed 25%-of-bank-per-day stake, ENH's leg
+expectation is negative, and the replay harness has no pool to see the window.
+That review puts the deployment question and the saturation half of the 11-15
+ship in front of the operator; nothing in it changes the armed policy by
+itself.
+
 ## Run modes and side effects
 
 The installed workflow exposes these modes. It is **dispatch-based**: the YAML
