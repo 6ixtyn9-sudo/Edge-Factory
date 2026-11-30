@@ -1192,6 +1192,7 @@ def compact_ticket_receipts(localdata, *, committed=None):
                     print(f"::warning::Ticket decision receipt retained as conflict; "
                           f"{state} shards unavailable ({len(missing)}): {source.name}")
     prune_superseded_receipts(localdata)
+    index_orphan_shards(localdata)
     return moved
 
 
@@ -1200,6 +1201,125 @@ def compact_ticket_receipts(localdata, *, committed=None):
 # never accumulated); after it is retained on every restore, the retained set
 # would grow with run count rather than with incidents. Canonical receipts are
 # never touched here -- only the derived copies, and every prune is ledgered.
+# A cache-only shard whose manifest is gone is still evidence: the bytes exist,
+# but no path addresses them. Deleting that would destroy something no later run
+# can re-derive, so the shard lane only ever NAMES them. A one-part set that
+# decodes to JSON is adopted under a fresh manifest and becomes readable again.
+TICKET_RECEIPT_ORPHAN_INDEX = "orphan_shards.json"
+
+
+def _receipt_manifest_parts(path):
+    """Shard digests a stored manifest names, or None when it is not a manifest."""
+    import json
+    try:
+        with path.open("rb") as handle:
+            if handle.read(len(_TICKET_RECEIPT_PARTS_MAGIC)) != _TICKET_RECEIPT_PARTS_MAGIC:
+                return None
+            raw = handle.read(1024 * 1024 + 1)
+        if len(raw) > 1024 * 1024:
+            return None
+        parts = json.loads(raw)["parts"]
+        if not isinstance(parts, list):
+            return None
+        return [(part["sha256"], part["size"]) for part in parts if isinstance(part, dict)]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def index_orphan_shards(localdata, *, index_path=None):
+    """Inventory every retained shard, adopt what verifies, delete nothing.
+
+    Shards are content-addressed and unordered, so a shard set without its
+    manifest cannot be reassembled: the part order lived only in that manifest.
+    Adoption therefore only claims what is provable - a single-part set that
+    still decompresses to JSON - and lists everything else as retained. The
+    index is deterministic, so an unchanged shard population produces identical
+    bytes and no Git churn.
+    """
+    import gzip
+    import hashlib
+    import json
+    import re
+    from pathlib import Path
+    base = Path(localdata)
+    directories = [base, base / TICKET_RECEIPT_SUBDIR]
+    referenced, shards = {}, []
+    for directory in directories:
+        if not directory.is_dir():
+            continue
+        for path in sorted(directory.glob("*_decision*.json.gz")):
+            if ".part-" in path.name or not path.is_file():
+                continue
+            parts = _receipt_manifest_parts(path)
+            if parts is not None:
+                referenced[(directory, path.name)] = {digest for digest, _ in parts}
+        for path in sorted(directory.glob("*_decision*.json.gz.part-*")):
+            if path.is_file() and not path.is_symlink():
+                shards.append(path)
+    if not shards:
+        return {"shards": 0, "referenced": 0, "orphans": 0, "adopted": 0, "orphan_bytes": 0}
+    pattern = re.compile(r"^(?P<head>.+)\.part-(?P<digest>[0-9a-f]{64})$")
+    groups, orphans = {}, []
+    for shard in shards:
+        match = pattern.match(shard.name)
+        if match is None:
+            continue
+        key = (shard.parent, match["head"])
+        if match["digest"] in referenced.get(key, ()):
+            continue
+        groups.setdefault(key, []).append((shard, match["digest"]))
+        orphans.append(shard)
+    adopted = []
+    for (directory, head), members in sorted(groups.items()):
+        if len(members) != 1 or (directory / head).exists():
+            continue
+        shard, digest = members[0]
+        stored = shard.read_bytes()
+        if hashlib.sha256(stored).hexdigest() != digest:
+            continue  # a corrupt shard is retained and reported, never adopted
+        try:
+            gzip.decompress(stored)
+        except (OSError, EOFError, ValueError):
+            continue
+        manifest = dict(schema=1, encoding="gzip", size=len(stored),
+                        sha256=hashlib.sha256(stored).hexdigest(),
+                        parts=[dict(sha256=digest, size=len(stored))])
+        envelope = _TICKET_RECEIPT_PARTS_MAGIC + json.dumps(
+            manifest, sort_keys=True, separators=(",", ":")).encode()
+        destination = directory / head
+        if destination.exists():
+            continue
+        destination.write_bytes(envelope)
+        adopted.append(shard)
+    remaining = [shard for shard in orphans if shard not in adopted]
+    document = dict(schema=1,
+                    shards=len(shards),
+                    referenced=len(shards) - len(orphans),
+                    orphans=len(orphans),
+                    adopted=len(adopted),
+                    orphan_bytes=sum(shard.stat().st_size for shard in orphans),
+                    retained=[dict(path=shard.relative_to(base).as_posix(),
+                                   sha256=pattern.match(shard.name)["digest"],
+                                   size=shard.stat().st_size,
+                                   owner=pattern.match(shard.name)["head"])
+                              for shard in remaining])
+    target = Path(index_path) if index_path is not None else (
+        base / TICKET_RECEIPT_SUBDIR / TICKET_RECEIPT_ORPHAN_INDEX)
+    payload = json.dumps(document, indent=2, sort_keys=True).encode()
+    changed = not target.exists() or target.read_bytes() != payload
+    if changed:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(payload)
+    if orphans and changed:
+        print(f"::warning::Receipt shard inventory: {document['orphans']} shard(s) "
+              f"({document['orphan_bytes'] / 1048576:.0f} MiB) have no manifest; "
+              f"{document['adopted']} adopted, {len(remaining)} retained and indexed "
+              f"(nothing deleted)")
+    return {"shards": document["shards"], "referenced": document["referenced"],
+            "orphans": document["orphans"], "adopted": document["adopted"],
+            "orphan_bytes": document["orphan_bytes"]}
+
+
 SUPERSEDED_RECEIPT_KEEP = 8
 SUPERSEDED_RECEIPT_MAX_BYTES = 512 * 1024 * 1024
 _SUPERSEDED_RECEIPT_RE = re.compile(

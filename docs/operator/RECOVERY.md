@@ -49,6 +49,19 @@ Missing, corrupt or divergent parts remain visible failures; neither manifest
 nor cleanup can invent them. Do not remove prior quarantined bytes to make the
 report look clean.
 
+Shards are content-addressed and **unordered**: part order lived only in the
+manifest, so a shard set without its manifest cannot be reassembled. Those
+orphans are still evidence and are never deleted. `index_orphan_shards` runs
+with every receipt compaction and writes
+`localdata/phase5_reconciliation/ticket_decisions/orphan_shards.json`, naming
+each retained shard by path, SHA256, size and the receipt it claims. A
+single-part orphan whose bytes still decompress to JSON is adopted under a
+fresh manifest and becomes readable again; everything else is retained exactly
+as found. The index is deterministic, so an unchanged shard population writes
+identical bytes and creates no Git churn. The report bundle reports the same
+population as `totals.orphan_shard_files` / `totals.orphan_shard_bytes` rather
+than folding unaddressable bytes into a family total.
+
 PAPER processing validates once inside each locked operation and discards that
 snapshot on unlock. New operations reread/validate disk; result grading is not
 memoized. Rolling PAPER scans, including no-ticket scans, may be pinned capital
