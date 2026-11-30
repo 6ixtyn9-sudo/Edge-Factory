@@ -271,8 +271,8 @@ def _unpriced_family(label: str) -> str | None:
         return "draw_no_bet"
     if "double" in tokens and "chance" in tokens:
         # 2026-11-15: full-time double chance is now PRICED vocabulary — the
-        # parser resolves ("dc", 1x/x2/12) downstream and enh_pricing
-        # already consumes dc rows. The classifier used to short-circuit these
+        # parser resolves ("dc", 1x/x2/12) downstream and the price readers
+        # already consume dc rows. The classifier used to short-circuit these
         # with the unpriced marker, discarding market 101902's real price
         # supply before the DC-capable parser ever saw it (census 2026-11:
         # 116 sightings). Half-time/second-half DC variants are rejected before
@@ -670,7 +670,7 @@ def rows_from_odds_response(
     league = data.get("tournamentName") or data.get("categoryName")
     # Red-team F2 (fixed 2026-08-05): captured_at is OUR capture time, not
     # the provider's updatedAt (which can be stale by days). Freshness is
-    # then meaningful for enh_pricing/CLV. The provider's own stamps are
+    # then meaningful for pricing/CLV. The provider's own stamps are
     # preserved separately as published_at / provider_changed_at.
     from datetime import datetime as _dt, timezone as _tz
     captured_dt = _dt.now(_tz.utc)
@@ -825,7 +825,7 @@ def rows_from_odds_response(
                             })
                     continue
                 # Unified schema only (same shape as theoddsapi/bzzoiro stores)
-                # so enh_pricing can merge this source with zero special-casing.
+                # so a consumer can merge this source with zero special-casing.
                 # Generation 3 also retains the provider's outcome key and
                 # market id so every selection can be re-audited from the row.
                 rows.append({

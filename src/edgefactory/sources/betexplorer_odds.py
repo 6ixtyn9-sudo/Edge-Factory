@@ -1333,7 +1333,7 @@ def _kickoff_agrees(row: dict, pick: dict) -> bool:
     same fixture legitimately reads "18:00" on the page and "13:00" on the pick
     row. Judging those would drop the same-day Ludogorets/Elfsborg rows this
     guard exists to protect, so an unprovable pair fails OPEN (never a
-    rejection basis) exactly like ``_fresh_row`` in enh_pricing.
+    rejection basis) exactly like the other capture readers.
     """
     row_ko = str(row.get("kickoff_utc") or row.get("kickoff") or "")
     pick_ko = str(pick.get("kickoff_utc") or pick.get("kickoff") or "")
