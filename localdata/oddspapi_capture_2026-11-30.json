@@ -1,33 +1,7 @@
 {
-  "added": 20738,
-  "attempted": 5,
-  "attempted_fixtures": [
-    {
-      "away": "Washington Huskies",
-      "fixture_id": "id1003422877065014",
-      "home": "Indiana Hoosiers"
-    },
-    {
-      "away": "Bubali",
-      "fixture_id": "id1005104677101732",
-      "home": "Dakota Aruba"
-    },
-    {
-      "away": "CF Pachuca",
-      "fixture_id": "id1002746477108996",
-      "home": "CD Guadalajara"
-    },
-    {
-      "away": "NC State Wolfpack",
-      "fixture_id": "id1003422877066888",
-      "home": "Oregon State Beavers"
-    },
-    {
-      "away": "Club Leon",
-      "fixture_id": "id1002746477108998",
-      "home": "CF Cruz Azul"
-    }
-  ],
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
   "budget": {
     "day": "2026-11-30",
     "keys": 3,
@@ -36,165 +10,22 @@
     "remaining_today": 3,
     "spent_today": 21
   },
-  "captured_at": "2026-11-29T22:29:04+00:00",
+  "captured_at": "2026-11-30T01:20:54+00:00",
   "date": "2026-11-30",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
   "excluded_srl_fixtures": 5,
   "excluded_wrong_sport_fixtures": 0,
   "fixtures": 154,
-  "future_slate_fixtures": 1,
   "keys": 3,
-  "market_census": "oddspapi_market_census_2026-11.json",
-  "market_census_distinct": 652,
-  "markets": {
-    "1x2": 1922,
-    "btts": 1004,
-    "dc": 1771,
-    "dnb": 988,
-    "ou_0.5": 617,
-    "ou_0.75": 54,
-    "ou_1": 96,
-    "ou_1.25": 70,
-    "ou_1.5": 817,
-    "ou_1.75": 96,
-    "ou_2": 274,
-    "ou_2.25": 308,
-    "ou_2.5": 970,
-    "ou_2.75": 492,
-    "ou_3": 544,
-    "ou_3.25": 474,
-    "ou_3.5": 1029,
-    "ou_3.75": 254,
-    "ou_4": 266,
-    "ou_4.25": 106,
-    "ou_4.5": 896,
-    "ou_4.75": 88,
-    "ou_5": 114,
-    "ou_5.25": 38,
-    "ou_5.5": 650,
-    "ou_5.75": 38,
-    "ou_6": 30,
-    "ou_6.25": 30,
-    "ou_6.5": 302,
-    "ou_6.75": 20,
-    "ou_7": 20,
-    "ou_7.25": 20,
-    "ou_7.5": 75,
-    "ou_7.75": 15,
-    "ou_8": 15,
-    "ou_8.25": 15,
-    "ou_8.5": 30,
-    "tt_away_0.5": 745,
-    "tt_away_0.75": 60,
-    "tt_away_1": 94,
-    "tt_away_1.25": 54,
-    "tt_away_1.5": 758,
-    "tt_away_1.75": 40,
-    "tt_away_2": 68,
-    "tt_away_2.25": 40,
-    "tt_away_2.5": 643,
-    "tt_away_2.75": 8,
-    "tt_away_3": 2,
-    "tt_away_3.5": 184,
-    "tt_away_4": 2,
-    "tt_away_4.5": 19,
-    "tt_away_5.5": 7,
-    "tt_away_6.5": 2,
-    "tt_home_0.5": 643,
-    "tt_home_0.75": 40,
-    "tt_home_1": 52,
-    "tt_home_1.25": 40,
-    "tt_home_1.5": 743,
-    "tt_home_1.75": 52,
-    "tt_home_2": 64,
-    "tt_home_2.25": 42,
-    "tt_home_2.5": 786,
-    "tt_home_2.75": 16,
-    "tt_home_3": 78,
-    "tt_home_3.25": 10,
-    "tt_home_3.5": 630,
-    "tt_home_3.75": 8,
-    "tt_home_4": 8,
-    "tt_home_4.5": 236,
-    "tt_home_5.5": 14,
-    "tt_home_6.5": 2
-  },
-  "markets_source": "fetch",
-  "matched": 5,
-  "odds_vocabulary": "unchanged",
-  "parse_skips": {
-    "alt_line_skipped": 5,
-    "market_inactive": 199,
-    "market_unsupported_cards": 1465,
-    "market_unsupported_clean_sheet": 418,
-    "market_unsupported_corners": 4943,
-    "market_unsupported_correct_score": 1240,
-    "market_unsupported_early_payout": 92,
-    "market_unsupported_handicap": 5947,
-    "market_unsupported_market_type": 4287,
-    "market_unsupported_non_goal": 1580,
-    "market_unsupported_odd_even": 1316,
-    "market_unsupported_period": 21635,
-    "market_unsupported_player_prop": 82,
-    "market_unsupported_win_to_nil": 742,
-    "outcome_inactive": 1078
-  },
-  "parse_skips_classified": {
-    "expected": {
-      "alt_line_skipped": 5,
-      "market_inactive": 199,
-      "outcome_inactive": 1078
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_cards": 1465,
-      "market_unsupported_clean_sheet": 418,
-      "market_unsupported_corners": 4943,
-      "market_unsupported_correct_score": 1240,
-      "market_unsupported_early_payout": 92,
-      "market_unsupported_handicap": 5947,
-      "market_unsupported_market_type": 4287,
-      "market_unsupported_non_goal": 1580,
-      "market_unsupported_odd_even": 1316,
-      "market_unsupported_period": 21635,
-      "market_unsupported_player_prop": 82,
-      "market_unsupported_win_to_nil": 742
-    }
-  },
-  "pending_fixtures": 5,
-  "quoted_fixtures": [
-    {
-      "away": "Washington Huskies",
-      "fixture_id": "id1003422877065014",
-      "home": "Indiana Hoosiers"
-    },
-    {
-      "away": "Bubali",
-      "fixture_id": "id1005104677101732",
-      "home": "Dakota Aruba"
-    },
-    {
-      "away": "CF Pachuca",
-      "fixture_id": "id1002746477108996",
-      "home": "CD Guadalajara"
-    },
-    {
-      "away": "NC State Wolfpack",
-      "fixture_id": "id1003422877066888",
-      "home": "Oregon State Beavers"
-    },
-    {
-      "away": "Club Leon",
-      "fixture_id": "id1002746477108998",
-      "home": "CF Cruz Azul"
-    }
-  ],
-  "reserved_requests": 1,
-  "rows": 20738,
+  "markets": {},
+  "matched": 0,
+  "pending_fixtures": 0,
+  "quoted_fixtures": [],
+  "rows": 0,
   "schema": 1,
   "slate_candidate_fixtures": 6,
   "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 0,
   "slate_provider_overlap_fixtures": 1,
   "slate_unmatched_fixtures": [
     {
@@ -228,5 +59,6 @@
       "normalized_pair": "casa pia|sporting braga"
     }
   ],
-  "source": "oddspapi_odds"
+  "source": "oddspapi_odds",
+  "status": "nothing_pending"
 }
