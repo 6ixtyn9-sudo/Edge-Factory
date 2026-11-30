@@ -181,7 +181,11 @@ def _budgets_end_at_their_defaults():
     reload, a fixture running outside this conftest, a new pattern), the suite
     reports it here instead of silently under-budgeting later tests.
     """
-    defaults = {name: getattr(_odds_module(), name) for name in _BUDGET_GLOBALS}
+    be = _odds_module()
+    if be is None:  # src not importable (lean env): nothing to guard, as above
+        yield
+        return
+    defaults = {name: getattr(be, name) for name in _BUDGET_GLOBALS}
     yield
     be = _odds_module()
     drifted = {name: (defaults[name], getattr(be, name))

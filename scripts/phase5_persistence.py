@@ -960,10 +960,17 @@ def _validate_cached_dated_archives(repo):
 
     Archive paths are immutable logical files, unlike current mutable state.
     Preserve cache-only archives; reject changed duplicates across both layouts.
+
+    Fidelity detail (2026-11-30): violations are *collected*, not raised on the
+    first offender. A cache with three bad files used to cost three consecutive
+    failed runs — each one a full restore that never reaches settlement. One run
+    now reports the whole list. It still fails closed; only the reporting shape
+    changed.
     """
     base = repo / "localdata"
     tracked = set(_tracked_localdata_paths(repo))
     candidates = {p for p in tracked if p.startswith("localdata/archive/")}
+    problems: list[str] = []
     for path in (base / "archive").glob("*/*/*/*"):
         if path.is_file() and not path.name.startswith("."):
             canonical = dated_archive_path(base, path.name)
@@ -978,7 +985,8 @@ def _validate_cached_dated_archives(repo):
                 # before any settlement happened.
                 continue
             if path != canonical:
-                raise EvidenceMergeError(f"noncanonical cached dated archive: {path}")
+                problems.append(f"noncanonical cached dated archive: {path}")
+                continue
             candidates.add(path.relative_to(repo).as_posix())
     for relative in sorted(candidates):
         archived = repo / relative
@@ -994,21 +1002,31 @@ def _validate_cached_dated_archives(repo):
             and not legacy.is_symlink() and not archived.is_symlink()
             and legacy.read_bytes() != archived.read_bytes()
         ):
-            raise EvidenceMergeError(
-                f"conflicting root/archive dated evidence: {archived.name}")
-        dated_artifact_path(base, archived.name)
+            problems.append(f"conflicting root/archive dated evidence: {archived.name}")
+            continue
+        try:
+            dated_artifact_path(base, archived.name)
+        except ValueError as exc:
+            problems.append(str(exc))
         committed = _head_blob(repo, relative) if relative in tracked else None
         old_committed = _head_blob(repo, legacy_relative) if legacy_relative in tracked else None
         for path in (archived, legacy):
             if not path.exists():
                 continue
             if path.is_symlink():
-                raise EvidenceMergeError(f"symlink in dated archive evidence: {path}")
+                problems.append(f"symlink in dated archive evidence: {path}")
+                continue
             payload = path.read_bytes()
             if committed is not None and payload != committed:
-                raise EvidenceMergeError(f"conflicting cache/HEAD dated archive: {relative}")
+                problems.append(f"conflicting cache/HEAD dated archive: {relative}")
             if archived.exists() and old_committed is not None and payload != old_committed:
-                raise EvidenceMergeError(f"conflicting cached archive/legacy HEAD: {legacy_relative}")
+                problems.append(f"conflicting cached archive/legacy HEAD: {legacy_relative}")
+    if problems:
+        shown = problems[:20]
+        more = len(problems) - len(shown)
+        detail = "; ".join(shown) + (f"; (+{more} more, see restore-failure sentinel)" if more else "")
+        raise EvidenceMergeError(
+            f"{len(problems)} dated-archive violation(s): {detail}")
 
 
 def restore_committed_localdata(repo: Path | str) -> dict[str, Any]:
