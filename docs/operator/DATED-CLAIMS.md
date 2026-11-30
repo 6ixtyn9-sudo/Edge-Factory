@@ -46,6 +46,12 @@ Deliberately retained outside the maintained guides:
 - [Edge-loss diagnostic](../edge_loss_diagnostic_2026-11-15.md): the original
   policy decision and its later corrections, especially §§21–24. Opening
   hypotheses do not supersede those corrections or establish current banks.
+- [Drawdown diagnostic](../edge_loss_diagnostic_2026-11-30.md): the later
+  ledger read of both lanes (peak-to-now, rank-slot and price-band attribution,
+  staking and drawdown probabilities) plus the harness blindness receipts. Its
+  tables come from the committed finance via
+  `scripts/audit_lane_drawdown.py`; they describe one window and are not a
+  certification or an approval to change selection or staking.
 - The two calibration/shadow-mover CSVs, JSON audit/recovery records, Gate-A
   layout/environment controls and [withdrawn-ticket evidence](withdrawn-tickets/README.md)
   retain their original bytes. They are evidence, not documentation clutter.
