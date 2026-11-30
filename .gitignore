@@ -249,6 +249,11 @@ localdata/archive/**
 !localdata/archive/source_health/????/??/source_health_????-??-??.json
 !localdata/archive/theoddsapi_capture/????/??/theoddsapi_capture_????-??-??.json
 
+# One-shot backlog retirement: the marker is consumed by the next run and the
+# ledger is the durable record of everything it removed.
+!localdata/archive_retirement.json
+!localdata/retired_archive.jsonl
+
 # Multipart receipt shards (retained in cache & workflow artifacts, not Git history).
 # The receipt JSONs themselves stay git-persistable under phase5_reconciliation.
 *.part-*
