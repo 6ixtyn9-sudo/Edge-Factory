@@ -21,7 +21,7 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
         "market_unsupported": 4,
@@ -29,7 +29,7 @@
         "selection_unmapped": 11
       },
       "reason": null,
-      "status": "ok"
+      "status": "cache_only"
     },
     "betclan": {
       "blocker": "not reliably fetched/observed today",
@@ -57,7 +57,7 @@
       "status": "absent"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-01\\/2026-12-01' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -169,20 +169,20 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "coherence_excluded_rows": 18,
+      "coherence_excluded_rows": 24,
       "coherence_reason_counts": {
-        "withheld_mixed_events_one_x_two": 18
+        "withheld_mixed_events_one_x_two": 24
       },
-      "coherence_withheld_fixtures": 3,
+      "coherence_withheld_fixtures": 4,
       "event_type": "prematch",
       "freshness_h": 0.0,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "out_of_window": 12826
+        "out_of_window": 12867
       },
       "pa_matched": 0,
-      "pa_raw": 682,
-      "pa_scored": 12826,
+      "pa_raw": 683,
+      "pa_scored": 12867,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
@@ -232,41 +232,44 @@
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 8,
+        "board_fixtures": 7,
         "board_league_count": 4,
         "board_leagues": {
-          "bolivia_-_primera_division": 46,
-          "brazil_-_serie_a": 23,
-          "chile_-_primera_division": 121,
-          "portugal_-_primeira_liga": 10
+          "aruba_-_divison_di_honor": 2,
+          "bolivia_-_primera_division": 2,
+          "chile_-_primera_division": 109,
+          "mexico_-_liga_mx": 87
         },
-        "board_non_prematch_rows": 200,
+        "board_non_prematch_rows": 199,
         "board_priced_rows": 0,
         "board_rows": 200,
         "board_team_count": 13,
         "board_team_names": {
-          "Always Ready": 46,
-          "Atl Paranaense": 23,
-          "Bolivar": 37,
-          "Club Bolivar": 9,
-          "Deportes Concepcion": 62,
-          "Huachipato": 59,
-          "Mirassol": 23,
-          "Porto": 10,
-          "Sporting Lisbon": 10,
-          "Uni De Chile": 38,
-          "Univ Catolica (Chile)": 51,
-          "Universidad Catolica": 8,
-          "Universidad de Chile": 24
+          "Blooming": 2,
+          "Bubali SC": 2,
+          "Club Leon": 1,
+          "Cobresal": 70,
+          "Cruz Azul": 1,
+          "Guadalajara": 51,
+          "Guadalajara Chivas": 35,
+          "Nublense": 70,
+          "Pachuca": 86,
+          "SV Dakota": 2,
+          "San Antonio Bulo Bulo": 2,
+          "Union La Calera": 39,
+          "Univ de Concepcion": 39
         },
         "board_truncated": false,
+        "canonicalization_drop_reasons": {
+          "unknown_market:1st_half_asian_handicap_corners": 1
+        },
         "card_fixture_count": 0,
         "card_fixtures_on_board": 0,
         "card_fixtures_reversed": 0,
         "card_priced_rows": 0,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
-          "live_price": 200
+          "live_price": 199
         },
         "requested_limit": 1000
       },
@@ -275,7 +278,7 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "reason": "all_rows_live_or_stale",
+      "reason": "all_rows_unmappable",
       "sa_matched": 0,
       "sa_raw": 0,
       "sa_scored": 0,
