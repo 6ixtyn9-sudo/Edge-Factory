@@ -1055,6 +1055,58 @@ def write_ticket_receipt(path, raw):
     _write_ticket_receipt_stored(path, encode_ticket_receipt(path, raw))
 
 
+
+def _receipt_may_be_fresh(path):
+    """Unknown age stays fatal: only prove age when the name carries a day.
+
+    A manifest written by THIS run must keep failing closed, because a damaged
+    fresh write would otherwise be entrenched by the state commit that follows.
+    Anything dated before today belongs to a past run and cannot be repaired.
+    """
+    match = re.search(r"(20\d{2}-\d{2}-\d{2})", path.name)
+    if match is None:
+        return True
+    try:
+        return date.fromisoformat(match.group(1)) >= date.today()
+    except ValueError:
+        return True
+
+
+def _record_unsharded_receipt(path):
+    """Persist WHICH shards are gone beside the manifest, then let the run live.
+
+    A shard set that has already been lost cannot be rebuilt by any later run,
+    so failing the restore only converts a forensic fact into an outage: the
+    2026-11-30 16:54Z run died here, before settlement, on a cache-only ENH
+    manifest. The loss is evidence, not a reason to stop banking -- but it must
+    be written down rather than logged, so this returns the missing shard list
+    and drops a stable (idempotent) sidecar next to the manifest.
+    """
+    import hashlib
+    import json
+    raw = path.read_bytes()
+    try:
+        manifest = json.loads(raw[len(_TICKET_RECEIPT_PARTS_MAGIC):])
+        expected = [part["sha256"] for part in manifest["parts"]]
+    except (ValueError, KeyError, TypeError):
+        expected = []
+    missing = sorted(sha for sha in expected
+                     if not path.with_name(path.name + ".part-" + sha).exists())
+    record = {
+        "schema": 1,
+        "receipt": path.name,
+        "manifest_sha256": hashlib.sha256(raw).hexdigest(),
+        "expected_parts": len(expected),
+        "missing_parts": missing,
+        "note": "shards are cache-only by contract (*.part-* never re-enters history)",
+    }
+    target = path.with_name(path.name + ".unsharded.json")
+    payload = json.dumps(record, indent=2, sort_keys=True).encode()
+    if not target.exists() or target.read_bytes() != payload:
+        target.write_bytes(payload)
+    return missing
+
+
 def compact_ticket_receipts(localdata, *, committed=None):
     """Relocate legacy receipts without editing their payloads or hashes.
 
@@ -1063,10 +1115,12 @@ def compact_ticket_receipts(localdata, *, committed=None):
     are visible to parity as conflicts; disposable draft collisions are archived.
 
     committed: optional predicate path->bool identifying manifests already in
-    the current commit. A committed manifest whose shards are unavailable is
-    historical conflict evidence and is retained with a warning; a manifest
-    written by THIS run must stay fatal, so a damaged fresh write still blocks
-    the state commit that would entrench it.
+    the current commit. Manifests whose shards are unavailable are historical
+    conflict evidence once they are in the commit OR dated before today: they
+    are retained (with an .unsharded.json sidecar naming the missing shards) and
+    the run continues. A manifest dated today that is not committed may be a
+    fresh write from this run, and stays fatal so a damaged write cannot be
+    entrenched by the state commit that follows it.
     """
     import hashlib
     import json
@@ -1118,16 +1172,25 @@ def compact_ticket_receipts(localdata, *, committed=None):
                 try:
                     _ticket_receipt_stored_bytes(source, source.read_bytes())
                 except ValueError as exc:
-                    historical = (committed is not None and committed(source)
-                                  and isinstance(exc.__cause__, FileNotFoundError))
-                    if not historical:
+                    # Shards are cache-only by contract: *.part-* is ignored and
+                    # production max_parts=0 keeps them out of history forever.
+                    # A manifest whose shards are gone can therefore never be
+                    # repaired by this run -- committed or not. Re-raising used
+                    # to protect the committed case only, so a cache-only ENH
+                    # manifest (autobets_enh_tickets_*_decision.json.gz, never in
+                    # git) killed the whole restore before settlement on
+                    # 2026-11-30 16:54Z. Retain it as visible conflict evidence
+                    # and keep going. A shard that exists but fails its digest is
+                    # a different signal (ValueError cause) and stays fatal.
+                    if not isinstance(exc.__cause__, FileNotFoundError):
                         raise
-                    # A committed manifest whose shards predate the lean
-                    # baseline can never be repaired by this run; re-raising
-                    # would block every state commit forever. Retain the
-                    # manifest as visible conflict evidence, keep going.
+                    in_head = committed is not None and committed(source)
+                    if _receipt_may_be_fresh(source) and not in_head:
+                        raise
+                    state = "committed" if in_head else "cache-only"
+                    missing = _record_unsharded_receipt(source)
                     print(f"::warning::Ticket decision receipt retained as conflict; "
-                          f"committed shards unavailable: {source.name}")
+                          f"{state} shards unavailable ({len(missing)}): {source.name}")
     return moved
 
 

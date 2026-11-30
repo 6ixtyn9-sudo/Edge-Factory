@@ -155,6 +155,29 @@ def test_compaction_converts_oversized_cached_gzip_without_recompressing(tmp_pat
     assert util.compact_ticket_receipts(tmp_path) == 0
     assert all(p.read_bytes() == blob for p, blob in snapshot.items())
     parts(path)[0].unlink()
+    # Shards are cache-only by contract, so a lost shard set can never be
+    # rebuilt. A manifest dated before today is historical conflict evidence:
+    # the loss is recorded beside it and the run continues (2026-11-30 16:54Z
+    # died here on a cache-only ENH manifest, before settlement).
+    assert util.compact_ticket_receipts(tmp_path) == 0
+    sidecar = path.with_name(path.name + '.unsharded.json')
+    record = json.loads(sidecar.read_text())
+    assert record['receipt'] == path.name
+    assert record['missing_parts'] and len(record['missing_parts']) == 1
+    assert path.read_bytes() == snapshot[path]  # manifest bytes untouched
+
+
+def test_fresh_uncommitted_manifest_with_lost_shards_still_fails_closed(tmp_path, small_limit):
+    """A write from THIS run must never be entrenched by the commit behind it."""
+    from datetime import date
+    today = date.today().isoformat()
+    path = util.ticket_receipt_path(tmp_path, f'autobets_enh_tickets_{today}_decision.json')
+    path.parent.mkdir(parents=True)
+    path.write_bytes(payload())
+    stored = gzip.compress(payload(), compresslevel=1, mtime=1234)
+    path.write_bytes(stored)
+    util.compact_ticket_receipts(tmp_path)
+    parts(path)[0].unlink()
     with pytest.raises(ValueError, match='multipart ticket receipt'):
         util.compact_ticket_receipts(tmp_path)
 
