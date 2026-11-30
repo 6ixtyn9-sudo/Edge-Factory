@@ -66,11 +66,19 @@ path, byte length and SHA256 plus either:
 - **Git:** exact verified **published** commit/blob matching those bytes.
   Unpushed local commits are not substitutes; without a known published ref,
   all selected bytes remain artifact payloads.
+- **Git history:** the bytes are already an object reachable from a published
+  remote ref, but the path is no longer in the current tree (rotated archives,
+  superseded drafts, re-sharded receipts). Only the blob id is recorded, and
+  recovery reads it with `git cat-file blob`, so the reference stays valid as
+  long as any clone holds that published object. Unreachable objects are never
+  referenced - `git gc` could prune them after the fact.
 - **Artifact:** actual lossless payload (including cache-only shards,
   unpublished changes and damaged/conflicting evidence). Equal payloads can
   be stored once while all original paths remain inventoried.
 
-Current root reports and financial snapshots remain payloads even if committed.
+Current root reports and financial snapshots remain payloads even if committed,
+and they also never become history references: the live bank/slip snapshot must
+be readable from the artifact with no Git at all.
 Large text uses gzip level 1; already-compressed shards are not re-deflated by
 the upload action (`compression-level: 0`). If packaging fails, the workflow
 uploads the original full report families instead. Reports retain **7 days**;
@@ -78,6 +86,16 @@ raw scored-candidate ledgers use their separate **30-day** artifact. Retention
 is finite; a requested retention is not proof an old download remains available.
 A 2 GiB warning is **not a hard aggregate cap** and never authorizes deleting
 financial evidence. Thin uploads do not shrink legitimate history or cache size.
+The bundle logs `REPORT_ARTIFACT_FAMILIES` and `REPORT_ARTIFACT_LARGEST` so a
+size alarm names the responsible directories and files instead of only a total;
+`totals.payload_by_family` / `totals.largest_payload` carry the same breakdown in
+the manifest.
+
+Derived receipt copies (`*_cache_conflict_*`, `*_superseded_draft_*`) are
+evidence of one divergence, not a per-run archive: `prune_superseded_receipts`
+keeps the newest **8** copies per canonical receipt and a **512 MiB** budget,
+never touches a canonical receipt, and appends every prune to
+`localdata/phase5_reconciliation/superseded_receipts_pruned.jsonl`.
 
 Download/extract reports into scratch. For a manifest-bearing bundle, from a
 clone containing its pinned commit:

@@ -189,3 +189,32 @@ def test_tree_reader_resolves_parts_from_the_same_snapshot(tmp_path, small_limit
     assert util.ticket_receipt_bytes(path, raw=bundle[path],
                                     read_part=lambda name: bundle[path.with_name(name)]) == raw
     assert not path.exists()  # no worktree dependencies, as during HEAD restore
+
+
+def test_superseded_receipt_copies_are_bounded_and_ledgered(tmp_path):
+    """Derived conflict/draft copies are evidence, but run-count growth is not."""
+    localdata = tmp_path / "localdata"
+    directory = localdata / "phase5_reconciliation" / "ticket_decisions"
+    directory.mkdir(parents=True)
+    canonical = directory / "auto_tickets_2026-10-27_decision.json.gz"
+    canonical.write_bytes(b"canonical receipt")
+    for index in range(12):
+        copy = directory / f"auto_tickets_2026-10-27_decision_cache_conflict_{index:064x}.json.gz"
+        copy.write_bytes(b"conflict-%02d" % index)
+        (directory / f"{copy.name}.part-{index:064x}").write_bytes(b"shard")
+
+    result = util.prune_superseded_receipts(localdata, keep=4)
+
+    assert result["pruned"] == 16  # eight copies and their eight shards
+    survivors = sorted(directory.glob("*_cache_conflict_*"))
+    heads = [path for path in survivors if ".part-" not in path.name]
+    assert len(heads) == 4  # the four newest copies, each with its own shard
+    assert len(survivors) == 8
+    assert all(any(survivor.name.startswith(head.name + ".part-") for survivor in survivors)
+               for head in heads)  # no kept copy lost its shards
+    assert canonical.read_bytes() == b"canonical receipt"
+    ledger = (localdata / "phase5_reconciliation" / "superseded_receipts_pruned.jsonl")
+    rows = [json.loads(line) for line in ledger.read_text().splitlines()]
+    assert len(rows) == 16
+    assert {row["kept"] for row in rows} == {4}
+    assert all(len(row["sha256"]) == 64 for row in rows)
