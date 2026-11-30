@@ -195,3 +195,91 @@ def test_manual_workflow_has_full_fallback_and_preserves_the_durability_barrier(
     # 2026-11-30: the ENH decision-parity audit followed the bundle; both the audit
     # and the lane are retired, so the bundle step is simply last among these.
     assert "Ticket decision replay parity (read-only, flag never gate)" not in names
+
+
+def test_cache_copy_of_rotated_out_published_evidence_is_a_history_reference(tmp_path):
+    """Re-sharded/re-copied bytes must not ride the artifact a second time."""
+    repo = published_repo(tmp_path)
+    module = _persistence_module()
+    original = b'{"archived":"receipt","values":[-0.0,1e-20]}\n'
+    published = repo / "localdata/phase5_reconciliation/old/receipt.json"
+    published.parent.mkdir(parents=True, exist_ok=True)
+    published.write_bytes(original)
+    _git(repo, "add", "-f", "localdata")
+    _git(repo, "commit", "-qm", "publish receipt")
+    _git(repo, "push", "-q", "origin", "main")
+    _git(repo, "rm", "-q", "localdata/phase5_reconciliation/old/receipt.json")
+    _git(repo, "commit", "-qm", "rotate receipt out of the tree")
+    _git(repo, "push", "-q", "origin", "main")
+    cached = repo / "localdata/phase5_reconciliation/current/receipt.json"
+    cached.parent.mkdir(parents=True, exist_ok=True)
+    cached.write_bytes(original)
+
+    manifest = module.prepare_report_artifact(repo, bundle_path(repo))
+    entry = entries_by_path(manifest)[str(cached.relative_to(repo))]
+    assert entry["source"] == "git"
+    assert entry.get("reachable") == "history"
+    assert "commit" not in entry  # no invented pin: restore reads the blob
+    assert manifest["totals"]["history_bytes"] >= len(original)
+
+    restored = tmp_path / "recovered"
+    module.restore_report_artifact(repo, bundle_path(repo), restored)
+    assert (restored / cached.relative_to(repo)).read_bytes() == original
+
+
+def test_evidence_only_in_an_unpushed_commit_is_uploaded_not_referenced(tmp_path):
+    """Unreachable objects can be gc-pruned; only published history may be thin."""
+    repo = published_repo(tmp_path)
+    module = _persistence_module()
+    local_only = b'{"only":"in a local commit"}\n'
+    committed = repo / "localdata/phase5_reconciliation/local_only.json"
+    committed.parent.mkdir(parents=True, exist_ok=True)
+    committed.write_bytes(local_only)
+    _git(repo, "add", "-f", "localdata")
+    _git(repo, "commit", "-qm", "local commit never pushed")
+    cached = repo / "localdata/phase5_reconciliation/cache_copy.json"
+    cached.write_bytes(local_only)
+
+    manifest = module.prepare_report_artifact(repo, bundle_path(repo))
+    entries = entries_by_path(manifest)
+    for path in (committed, cached):
+        assert entries[str(path.relative_to(repo))]["source"] == "artifact"
+    assert manifest["totals"]["history_bytes"] == 0
+
+
+def test_payload_accounting_names_the_largest_families_and_files(tmp_path):
+    _seed_repo(tmp_path)
+    root = tmp_path / "localdata"
+    nested = root / "phase5_reconciliation" / "receipts"
+    nested.mkdir(parents=True, exist_ok=True)
+    biggest = b'{"row":' + b"1" * (3 * 1024 * 1024) + b"}\n"
+    (nested / "large.json").write_bytes(biggest)
+    (nested / "small.json").write_bytes(b'{"small":true}\n')
+
+    manifest = _persistence_module().prepare_report_artifact(tmp_path, bundle_path(tmp_path))
+    totals = manifest["totals"]
+    family = "localdata/phase5_reconciliation/receipts"
+    assert totals["payload_by_family"][family] > 0
+    assert totals["largest_payload"][0]["path"] == f"{family}/large.json"
+    assert totals["largest_payload"][0]["bytes"] == len(biggest)
+    assert sum(totals["payload_by_family"].values()) == totals["payload_bytes"]
+
+
+def test_root_financial_snapshot_never_becomes_git_or_history_reference(tmp_path):
+    """The live snapshot must be readable from the artifact alone, even if Git has it."""
+    repo = published_repo(tmp_path)
+    module = _persistence_module()
+    money = b'{"bank":268.9759,"history":[],"open_slips":[]}\n'
+    snapshot = repo / "localdata/auto_tickets_state.json"
+    snapshot.write_bytes(money)
+    _git(repo, "add", "-f", "localdata")
+    _git(repo, "commit", "-qm", "publish snapshot")
+    _git(repo, "push", "-q", "origin", "main")
+
+    manifest = module.prepare_report_artifact(repo, bundle_path(repo))
+    entry = entries_by_path(manifest)[str(snapshot.relative_to(repo))]
+    assert entry["source"] == "artifact"
+    assert manifest["totals"]["history_bytes"] == 0
+    restored = tmp_path / "recovered"
+    module.restore_report_artifact(repo, bundle_path(repo), restored)
+    assert (restored / snapshot.relative_to(repo)).read_bytes() == money

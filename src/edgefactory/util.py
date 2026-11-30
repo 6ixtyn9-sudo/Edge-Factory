@@ -1191,7 +1191,95 @@ def compact_ticket_receipts(localdata, *, committed=None):
                     missing = _record_unsharded_receipt(source)
                     print(f"::warning::Ticket decision receipt retained as conflict; "
                           f"{state} shards unavailable ({len(missing)}): {source.name}")
+    prune_superseded_receipts(localdata)
     return moved
+
+
+# Divergent drafts and cache conflicts are retained as evidence, but only a
+# bounded number of them. Before 2026-11-30 a conflict copy was fatal (so it
+# never accumulated); after it is retained on every restore, the retained set
+# would grow with run count rather than with incidents. Canonical receipts are
+# never touched here -- only the derived copies, and every prune is ledgered.
+SUPERSEDED_RECEIPT_KEEP = 8
+SUPERSEDED_RECEIPT_MAX_BYTES = 512 * 1024 * 1024
+_SUPERSEDED_RECEIPT_RE = re.compile(
+    r"^(?P<base>.+_decision)_(?:cache_conflict|superseded_draft)_(?P<digest>[0-9a-f]{64})"
+    r"\.json(?:\.gz)?(?P<part>\.part-[0-9a-f]{64})?$")
+
+
+def prune_superseded_receipts(localdata, *, keep=SUPERSEDED_RECEIPT_KEEP,
+                              max_bytes=SUPERSEDED_RECEIPT_MAX_BYTES, ledger=None):
+    """Keep the newest bounded set of conflict/draft receipt copies.
+
+    Copies are grouped by the canonical receipt they diverge from; each group
+    keeps its newest ``keep`` members, then a global byte budget trims whole
+    groups oldest-first. A pruned copy and its shards go together, and the prune
+    itself is appended to a committed ledger so the deletion is auditable.
+    """
+    import hashlib
+    import json
+    from pathlib import Path
+    base = Path(localdata)
+    directories = [base, base / TICKET_RECEIPT_SUBDIR]
+    heads, shards = {}, {}
+    for directory in directories:
+        if not directory.is_dir():
+            continue
+        for path in sorted(directory.glob("*_decision_*")):
+            match = _SUPERSEDED_RECEIPT_RE.match(path.name)
+            if not match or not path.is_file() or path.is_symlink():
+                continue
+            if match["part"]:
+                head = path.name[: -len(match["part"])]
+                shards.setdefault((directory, head), []).append(path)
+            else:
+                heads[(directory, path.name)] = path
+    if not heads and not shards:
+        return {"pruned": 0, "bytes": 0}
+    # Retention counts logical copies, never individual shards, so a kept copy
+    # always keeps its shards and a pruned copy never leaves orphan evidence.
+    ordered = []
+    for key, path in heads.items():
+        group = [path, *shards.pop(key, [])]
+        stat = path.stat()
+        ordered.append((stat.st_mtime, path.name, group))
+    ordered.sort(key=lambda item: (-item[0], item[1]))
+    pruned, freed = [], 0
+    for index, (_, _, group) in enumerate(ordered):
+        # Newest copies survive first; the byte budget is spent newest-first so a
+        # single fresh conflict copy is never evicted by an old backlog.
+        size = sum(item.stat().st_size for item in group)
+        if index >= keep or freed + size > max_bytes:
+            pruned.extend(group)
+        else:
+            freed += size
+    for group in shards.values():  # shards whose copy is already gone
+        pruned.extend(group)
+    if not pruned:
+        return {"pruned": 0, "bytes": 0}
+    total = 0
+    ledger_path = Path(ledger) if ledger is not None else base / "phase5_reconciliation" / "superseded_receipts_pruned.jsonl"
+    ledger_path.parent.mkdir(parents=True, exist_ok=True)
+    with ledger_path.open("a", encoding="utf-8") as handle:
+        for path in pruned:
+            try:
+                size = path.stat().st_size
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            except OSError:
+                continue
+            handle.write(json.dumps({"path": path.relative_to(base).as_posix(), "bytes": size,
+                                     "sha256": digest, "kept": keep,
+                                     "budget_bytes": max_bytes}, sort_keys=True) + "\n")
+            try:
+                path.unlink()
+                total += size
+            except OSError:
+                continue
+    if total:
+        print(f"::warning::Pruned {len(pruned)} superseded/conflict receipt copies "
+              f"({total / 1048576:.1f} MiB) beyond retention (keep {keep}, "
+              f"budget {max_bytes / 1048576:.0f} MiB); ledger retained")
+    return {"pruned": len(pruned), "bytes": total}
 
 
 def freeze_timestamp_matches(frozen_at, build_at):
