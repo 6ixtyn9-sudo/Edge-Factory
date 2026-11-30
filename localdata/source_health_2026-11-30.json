@@ -42,24 +42,25 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 3,
-      "be_raw": 6,
-      "be_usable": 3,
+      "be_matched": 7,
+      "be_raw": 18,
+      "be_usable": 15,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 1,
+      "join_matched_rows": 5,
       "join_miss_counts": {
-        "no_pick_for_fixture": 2
+        "fixture_key_miss": 4,
+        "no_pick_for_fixture": 6
       },
       "reason": null,
       "status": "cache_only"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-11-30\\/2026-11-30' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -152,12 +153,12 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 14548,
-        "market_unsupported": 6190
+        "fixture_key_miss": 16345,
+        "market_unsupported": 6442
       },
       "op_matched": 0,
-      "op_raw": 20738,
-      "op_usable": 20738,
+      "op_raw": 22787,
+      "op_usable": 22787,
       "reason": null,
       "status": "cache_only"
     },
@@ -231,66 +232,65 @@
       "status": null
     },
     "sharpapi_odds": {
-      "blocker": "fetch returned zero rows",
+      "blocker": null,
       "board_summary": {
-        "board_fixtures": 12,
-        "board_league_count": 6,
+        "board_fixtures": 4,
+        "board_league_count": 3,
         "board_leagues": {
-          "argentina_-_primera_division": 8,
-          "aruba_-_divison_di_honor": 6,
-          "bolivia_-_primera_division": 3,
-          "chile_-_primera_division": 141,
-          "colombia_-_primera_a": 8,
-          "mexico_-_liga_mx": 34
+          "georgia_-_erovnuli_liga_2": 26,
+          "mexico_-_liga_mx": 76,
+          "world_-_international_friendlies_women": 98
         },
-        "board_non_prematch_rows": 200,
-        "board_priced_rows": 0,
+        "board_non_prematch_rows": 76,
+        "board_priced_rows": 20,
         "board_rows": 200,
-        "board_team_count": 21,
+        "board_team_count": 7,
         "board_team_names": {
-          "Audax Italiano": 47,
-          "Blooming": 2,
-          "Blooming Santa Cruz": 1,
-          "Boca Juniors": 8,
-          "Bubali SC": 6,
-          "Cobresal": 54,
-          "Everton CD": 1,
-          "Gimnasia La Plata": 8,
-          "Guadalajara Chivas": 34,
-          "Ind Medellin": 7,
-          "Indepen Medellin": 1,
-          "Nublense": 54,
-          "O Higgins": 1,
-          "Once Caldas": 8,
-          "Pachuca": 34,
-          "Palestino": 47,
-          "SV Dakota": 6,
-          "San Antonio Bulo Bulo": 3,
-          "Uni De Concepcion": 2,
-          "Union La Calera": 39,
-          "Univ de Concepcion": 37
+          "Club Leon": 27,
+          "Cruz Azul": 76,
+          "Cyprus [W]": 98,
+          "FC Aragvi Dusheti": 26,
+          "FC Odishi 1919": 26,
+          "Leon": 49,
+          "Luxembourg [W]": 98
         },
         "board_truncated": false,
+        "canonicalization_drop_reasons": {
+          "unknown_market:1st_half_asian_total_goals": 6,
+          "unknown_market:1st_half_moneyline": 6,
+          "unknown_market:1st_half_team_total": 9,
+          "unknown_market:2nd_half_asian_total_goals": 6,
+          "unknown_market:asian_total_goals": 6,
+          "unknown_market:moneyline_3_way_total_goals": 18,
+          "unknown_market:team_clean_sheet": 4,
+          "unsupported_market:correct_score": 8,
+          "unsupported_market:team_total": 15,
+          "unsupported_market:team_total_exact": 10
+        },
         "card_fixture_count": 6,
         "card_fixtures_on_board": 0,
         "card_fixtures_reversed": 0,
         "card_priced_rows": 0,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
-          "live_price": 200
+          "live_price": 76
         },
         "requested_limit": 1000
       },
       "can_fetch_today": true,
-      "can_price": false,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
-      "reason": "card_fixtures_unmatched_on_board",
+      "freshness_h": 0.0,
+      "join_matched_rows": 0,
+      "join_miss_counts": {
+        "fixture_key_miss": 20
+      },
+      "reason": null,
       "sa_matched": 0,
-      "sa_raw": 0,
-      "sa_scored": 0,
-      "status": "empty"
+      "sa_raw": 2,
+      "sa_scored": 20,
+      "status": "ok"
     },
     "soccervista": {
       "blocker": "not reliably fetched/observed today",
