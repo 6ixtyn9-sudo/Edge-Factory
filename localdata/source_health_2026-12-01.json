@@ -157,13 +157,8 @@
       "status": "absent"
     },
     "pinnapi_odds": {
-      "auth_attempts": [
-        {
-          "auth": "header",
-          "status": 200
-        }
-      ],
-      "auth_mechanism": "header",
+      "auth_attempts": [],
+      "auth_mechanism": null,
       "blocker": null,
       "can_fetch_today": true,
       "can_price": true,
@@ -175,18 +170,18 @@
       },
       "coherence_withheld_fixtures": 4,
       "event_type": "prematch",
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
         "out_of_window": 12867
       },
       "pa_matched": 0,
-      "pa_raw": 683,
+      "pa_raw": 12867,
       "pa_scored": 12867,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
-      "status": "ok",
+      "status": "cache_only",
       "zero_row_kind": null
     },
     "predictiq": {
@@ -230,38 +225,39 @@
       "status": null
     },
     "sharpapi_odds": {
-      "blocker": "fetch returned zero rows",
+      "blocker": null,
       "board_summary": {
-        "board_fixtures": 7,
-        "board_league_count": 4,
+        "board_fixtures": 3,
+        "board_league_count": 3,
         "board_leagues": {
-          "aruba_-_divison_di_honor": 2,
-          "bolivia_-_primera_division": 2,
-          "chile_-_primera_division": 109,
-          "mexico_-_liga_mx": 87
+          "georgia_-_erovnuli_liga_2": 100,
+          "mexico_-_liga_mx": 2,
+          "world_-_international_friendlies_women": 98
         },
-        "board_non_prematch_rows": 199,
-        "board_priced_rows": 0,
+        "board_non_prematch_rows": 2,
+        "board_priced_rows": 20,
         "board_rows": 200,
-        "board_team_count": 13,
+        "board_team_count": 6,
         "board_team_names": {
-          "Blooming": 2,
-          "Bubali SC": 2,
-          "Club Leon": 1,
-          "Cobresal": 70,
-          "Cruz Azul": 1,
-          "Guadalajara": 51,
-          "Guadalajara Chivas": 35,
-          "Nublense": 70,
-          "Pachuca": 86,
-          "SV Dakota": 2,
-          "San Antonio Bulo Bulo": 2,
-          "Union La Calera": 39,
-          "Univ de Concepcion": 39
+          "Club Leon": 2,
+          "Cruz Azul": 2,
+          "Cyprus [W]": 98,
+          "FC Aragvi Dusheti": 100,
+          "FC Odishi 1919": 100,
+          "Luxembourg [W]": 98
         },
         "board_truncated": false,
         "canonicalization_drop_reasons": {
-          "unknown_market:1st_half_asian_handicap_corners": 1
+          "unknown_market:1st_half_asian_total_goals": 6,
+          "unknown_market:1st_half_moneyline": 6,
+          "unknown_market:1st_half_team_total": 9,
+          "unknown_market:2nd_half_asian_total_goals": 6,
+          "unknown_market:asian_total_goals": 6,
+          "unknown_market:moneyline_3_way_total_goals": 18,
+          "unknown_market:team_clean_sheet": 4,
+          "unsupported_market:correct_score": 78,
+          "unsupported_market:team_total": 15,
+          "unsupported_market:team_total_exact": 10
         },
         "card_fixture_count": 0,
         "card_fixtures_on_board": 0,
@@ -269,20 +265,24 @@
         "card_priced_rows": 0,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
-          "live_price": 199
+          "live_price": 2
         },
         "requested_limit": 1000
       },
       "can_fetch_today": true,
-      "can_price": false,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
-      "reason": "all_rows_unmappable",
+      "freshness_h": 0.0,
+      "join_matched_rows": 0,
+      "join_miss_counts": {
+        "out_of_window": 20
+      },
+      "reason": null,
       "sa_matched": 0,
-      "sa_raw": 0,
-      "sa_scored": 0,
-      "status": "empty"
+      "sa_raw": 2,
+      "sa_scored": 20,
+      "status": "ok"
     },
     "soccervista": {
       "blocker": "not reliably fetched/observed today",

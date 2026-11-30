@@ -107,7 +107,7 @@
     }
   },
   "by_event_disposition": {
-    "POSTPONED": 4
+    "POSTPONED": 5
   },
   "by_odds_match_method": {
     "alias_fuzzy": {
@@ -835,7 +835,7 @@
     "settled_picks": 1039,
     "wins": 597
   },
-  "pending_result_picks": 19,
+  "pending_result_picks": 18,
   "population_definitions": {
     "enhancement_hit_rate": "hits / settled recommended enhancements",
     "enhancement_priced_roi": "priced enhancement P&L / priced_n",
@@ -55755,24 +55755,6 @@
       "rule": "pfc_26f7315efeea3f75f7feac53"
     },
     {
-      "away": "FC Eindhoven",
-      "away_key_candidates": [
-        "eindhoven"
-      ],
-      "bucket": "SKIPPED_VETO",
-      "date": "2026-11-29",
-      "home": "FC Volendam",
-      "home_key_candidates": [
-        "volendam"
-      ],
-      "league": "Eerste Divisie",
-      "match": "FC Volendam vs FC Eindhoven",
-      "odds": 1.5988,
-      "pick": "home",
-      "reason": "pending_or_unmatched_result",
-      "rule": "pfc_26f7315efeea3f75f7feac53"
-    },
-    {
       "away": "Kickers Emden",
       "away_key_candidates": [
         "kickersem"
@@ -55809,7 +55791,7 @@
       "rule": "pfc_78d1c74ac26cc5ca48b2e952"
     }
   ],
-  "unmatched_result_picks": 19,
+  "unmatched_result_picks": 18,
   "unsafe_regular_ledger_dates": [
     "2026-11-01",
     "2026-11-02",
@@ -56628,7 +56610,27 @@
       "pick": "away",
       "reason": "void_event",
       "rule": "pfc_923a18ea5d5bae05913c3df3"
+    },
+    {
+      "away": "FC Eindhoven",
+      "away_key_candidates": [
+        "eindhoven"
+      ],
+      "bucket": "SKIPPED_VETO",
+      "date": "2026-11-29",
+      "disposition": "POSTPONED",
+      "home": "FC Volendam",
+      "home_key_candidates": [
+        "volendam"
+      ],
+      "league": "Eerste Divisie",
+      "match": "FC Volendam vs FC Eindhoven",
+      "odds": 1.5988,
+      "origin": "source_status:scoutingstats",
+      "pick": "home",
+      "reason": "void_event",
+      "rule": "pfc_26f7315efeea3f75f7feac53"
     }
   ],
-  "voided_event_picks": 4
+  "voided_event_picks": 5
 }
