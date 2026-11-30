@@ -1107,6 +1107,86 @@ def _record_unsharded_receipt(path):
     return missing
 
 
+# Receipt families whose lane has been retired. Their bytes are decisions
+# without outcomes, recorded at ~4000:1 redundancy (one 81-book price board
+# copied into every candidate row), so they cannot be graded and cannot be
+# re-derived. Retirement is deliberate and one-way: every removed file is
+# written to a ledger with its hash and the manifest's own identity first, so
+# the fact of the evidence survives even though the bytes do not.
+RETIRED_RECEIPT_FAMILIES = ("autobets_enh_tickets_",)
+RETIRED_RECEIPT_LEDGER = "retired_receipts.jsonl"
+
+
+def retire_receipt_families(localdata, *, prefixes=RETIRED_RECEIPT_FAMILIES, today=None):
+    """Remove retired-lane receipt families, ledgering each byte first.
+
+    Only the named families are touched: canonical autobets receipts, draft and
+    conflict copies of live lanes, and anything dated today are out of scope.
+    The ledger records the path, size, SHA256 and - for a manifest - the receipt
+    identity it claimed, so a later reader can still say what was retired and
+    prove the bytes are gone rather than damaged.
+    """
+    import hashlib
+    import json
+    from datetime import date as _date
+    from pathlib import Path
+    base = Path(localdata)
+    stamp = today or _date.today()
+    directories = [base, base / TICKET_RECEIPT_SUBDIR]
+    candidates = []
+    for directory in directories:
+        if not directory.is_dir():
+            continue
+        for prefix in prefixes:
+            for path in sorted(directory.glob(f"{prefix}*_decision*")):
+                if not path.is_file() or path.is_symlink():
+                    continue
+                match = re.search(r"(20\d{2}-\d{2}-\d{2})", path.name)
+                if match is not None:
+                    try:
+                        if _date.fromisoformat(match.group(1)) >= stamp:
+                            continue  # never retire a receipt from today
+                    except ValueError:
+                        pass
+                candidates.append(path)
+    if not candidates:
+        return {"retired": 0, "bytes": 0}
+    ledger = base / "phase5_reconciliation" / RETIRED_RECEIPT_LEDGER
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    retired, freed = [], 0
+    with ledger.open("a", encoding="utf-8") as handle:
+        for path in candidates:
+            try:
+                blob = path.read_bytes()
+            except OSError:
+                continue
+            record = dict(path=path.relative_to(base).as_posix(), bytes=len(blob),
+                          sha256=hashlib.sha256(blob).hexdigest(),
+                          family=next(p for p in prefixes if path.name.startswith(p)))
+            parts = _receipt_manifest_parts(path)
+            if parts is not None:
+                record.update(role="manifest", parts=len(parts),
+                              part_bytes=sum(size for _, size in parts))
+            elif ".part-" in path.name:
+                record.update(role="shard")
+            else:
+                record.update(role="payload")
+            # Ledger first, delete second: an interrupted retirement must never
+            # lose a file without recording that it existed.
+            handle.write(json.dumps(record, sort_keys=True) + "\n")
+            handle.flush()
+            try:
+                path.unlink()
+            except OSError:
+                continue
+            retired.append(record["path"])
+            freed += record["bytes"]
+    if retired:
+        print(f"::warning::Retired {len(retired)} files from retired receipt lanes "
+              f"({freed / 1048576:.1f} MiB); ledger retained at {RETIRED_RECEIPT_LEDGER}")
+    return {"retired": len(retired), "bytes": freed}
+
+
 def compact_ticket_receipts(localdata, *, committed=None):
     """Relocate legacy receipts without editing their payloads or hashes.
 
@@ -1125,6 +1205,7 @@ def compact_ticket_receipts(localdata, *, committed=None):
     import hashlib
     import json
     from pathlib import Path
+    retire_receipt_families(localdata)
     moved = 0
     for prefix in ("auto_tickets",):
         for source in sorted(Path(localdata).glob(f"{prefix}_????-??-??_decision*.json")):
