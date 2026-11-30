@@ -3756,8 +3756,10 @@ def ticket_card_identity(plan, pool=None):
 
 
 def decision_receipt_path(target, lane="main"):
-    prefix = "auto_tickets" if lane == "main" else "autobets_enh_tickets"
-    return ticket_receipt_path(LOCALDATA, f"{prefix}_{target}_decision.json")
+    """The frozen-decision receipt for ``target``. One lane runs today."""
+    if lane != "main":
+        raise ValueError(f"unknown ticket lane: {lane!r}")
+    return ticket_receipt_path(LOCALDATA, f"auto_tickets_{target}_decision.json")
 
 
 def _decision_digest(payload):

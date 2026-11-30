@@ -448,8 +448,8 @@ def _approved_cached_freeze(repo, relative, head, cache):
         import copy
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         from auto_tickets import effective_bank, ticket_card_identity
-        lane = "main" if relative == MAIN_STATE else "enh"
-        prefix = "auto_tickets" if lane == "main" else "autobets_enh_tickets"
+        lane = "main"
+        prefix = "auto_tickets"
         # A published restore failure can identify an exact saved financial
         # snapshot even when its artifact cannot be downloaded for a literal
         # card approval. Bind BOTH snapshots; this is not a supersession:
@@ -806,7 +806,7 @@ def _retain_ticket_decisions(repo: Path, financial_blobs: dict) -> dict[str, byt
     """
     retained = {}
     committed = _committed_localdata_files(repo)
-    for prefix in ("auto_tickets", "autobets_enh_tickets"):
+    for prefix in ("auto_tickets",):
         for path in ticket_receipt_files(repo / "localdata", prefix):
             relative = path.relative_to(repo).as_posix()
             cached = path.read_bytes()
@@ -1037,7 +1037,7 @@ def _restore_committed_localdata(repo: Path) -> dict[str, Any]:
         record = (state.get("integrity_recovery") or {}).get("pending_cached_freeze") or {}
         committed = json.loads(_head_blob(repo, relative) or b"{}")
         if record.get("status") == "recovered" and record["date"] not in (committed.get("frozen_by_date") or {}):
-            prefix = "auto_tickets" if relative == MAIN_STATE else "autobets_enh_tickets"
+            prefix = "auto_tickets"
             card = f"localdata/{prefix}_{record['date']}.txt"
             recovered_cards[card] = dated_artifact_path(repo / "localdata", Path(card).name).read_bytes()
     print(f"restore: retaining ticket decision evidence ({time.monotonic() - started:.2f}s)", flush=True)

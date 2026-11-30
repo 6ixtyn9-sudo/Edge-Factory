@@ -141,9 +141,9 @@ def _remine_odds(rows, market, side):
 
 def collect_observations(con, *, start, as_of, include_snapshot=False,
                          regulation_only=False, include_form_names=False):
-    """Collect once; ENH can exclude disputed event status/score periods.
+    """Collect once; a disputed event status/score period can be excluded.
 
-    Known non-regulation aggregates are excluded for Main and ENH alike.
+    Known non-regulation aggregates are excluded for every caller alike.
     Missing legacy status is not invented as proof of a period or disposition.
     """
     coverage, source_rows = {}, {}

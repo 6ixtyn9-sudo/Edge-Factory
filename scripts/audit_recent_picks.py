@@ -33,7 +33,7 @@ from edgefactory.settlement import (  # noqa: E402
     terminal_event_disposition,
 )
 from edgefactory.util import ledger_team_key, markers_conflict, norm_team, pick_probability_pct, format_pick_probability  # noqa: E402
-from edgefactory.market_scoring import market_hit as check_enhancement_hit  # noqa: E402
+from edgefactory.market_scoring import market_hit  # noqa: E402
 
 
 @dataclass
@@ -1297,7 +1297,7 @@ def score_event_notes(pick: dict[str, Any], selection: str, hs: int, gs: int) ->
         if not market or market in seen_markets:
             continue
         seen_markets.add(market)
-        hit = check_enhancement_hit(market, selection, hs, gs)
+        hit = market_hit(market, selection, hs, gs)
         out.append({
             "market": market,
             "label": str(note.get("label") or market),

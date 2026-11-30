@@ -55,10 +55,10 @@ FORM_WINDOWS = (5, 10)
 MIN_HISTORY = 5
 H2H_MIN_MEETINGS = 3
 
-# Enhancement market -> ("over" total-goals line | "btts"). Markets outside this
-# map (team totals, unders) are deliberately unsupported here: the registry's
-# settled population is these four families plus three singletons, and a
-# half-guessed outcome would be worse than an explicit "unsupported_market".
+# Market -> ("over" total-goals line | "btts"). Markets outside this map (team
+# totals, unders) are deliberately unsupported here: the settled population is
+# these four families plus three singletons, and a half-guessed outcome would
+# be worse than an explicit "unsupported_market".
 MARKET_OUTCOMES: Mapping[str, tuple[str, float | None]] = {
     "match_over_15": ("over", 1.5),
     "match_over_25": ("over", 2.5),

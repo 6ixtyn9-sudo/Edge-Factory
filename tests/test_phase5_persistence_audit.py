@@ -622,10 +622,10 @@ def test_compressed_evidence_is_covered_by_existing_cache_clean_and_artifact_pat
     repo = tmp_path / 'repo'
     repo.mkdir()
     _seed_repo(repo)
-    path = ticket_receipt_path(repo / 'localdata', 'autobets_enh_tickets_2026-10-27_decision.json')
-    # Complete real hash-checked receipt; its lane must match its ENH filename.
+    path = ticket_receipt_path(repo / 'localdata', 'auto_tickets_2026-10-27_decision.json')
+    # Complete real hash-checked receipt in the one lane's own name.
     payload = json.loads(_decision_receipt_blob())
-    payload['context']['lane'] = 'enh'
+    payload['context']['lane'] = 'main'
     payload.pop('sha256')
     import hashlib
     payload['sha256'] = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
