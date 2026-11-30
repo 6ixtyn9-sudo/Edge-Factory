@@ -12,7 +12,7 @@ from edgefactory.enh_pricing import attach_enhancement_price, load_prices_index
 from scripts import auto_tickets as at
 from enhancement_fixtures import with_evidence
 from test_betexplorer_board_admission import board_only, isolated  # noqa: F401
-from test_enh_pricing import BE_DAY, _be_pick, _be_block, _be_row, _write_be_ledger
+from betexplorer_fixtures import BE_DAY, _be_pick, _be_block, _be_row, _write_be_ledger
 
 
 def attach(root, market='btts_no'):

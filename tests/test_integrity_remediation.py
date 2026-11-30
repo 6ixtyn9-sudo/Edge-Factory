@@ -110,40 +110,13 @@ def test_new_snapshot_hash_is_order_independent_and_window_bound():
 
 
 def test_missing_financial_state_cannot_rebase_published_history(tmp_path):
-    lane = at.ENHANCEMENT_LANE._replace(state_file=tmp_path / 'enhancement_tickets_state.json')
+    lane = at.MAIN_LANE._replace(state_file=tmp_path / 'auto_tickets_state.json')
     (tmp_path / f'{lane.slip_prefix}_performance.json').write_text('{"bet_days":6}')
     with pytest.raises(RuntimeError, match='recovery required'):
         at.load_state(lane)
     lane.state_file.write_text('{broken')
     with pytest.raises(RuntimeError, match='unreadable financial state'):
         at.load_state(lane)
-
-
-def test_enh_recovery_preserves_six_days_and_actual_later_stakes():
-    audit = ROOT / 'docs/operator/audits/2026-10-21-enh-recovery'
-    before = json.loads((audit / 'before-reset.json').read_text())
-    after = json.loads((audit / 'after-reset.json').read_text())
-    st = json.loads((ROOT / 'localdata/enhancement_tickets_state.json').read_text())
-    # The sole later audit-only backfill in these six days fills a None leg;
-    # all original accounting, placements and other leg results stay exact.
-    expected = json.loads(json.dumps(before['history']))
-    assert expected[5]['date'] == '2026-10-19'
-    healed = expected[5]['accas'][0]['legs'][0]
-    assert healed['match'] == 'Mes Shahr-e Babak vs Persepolis FC'
-    assert healed['result'] is None
-    healed['result'] = 'win'
-    assert st['history'][:6] == expected
-    assert len(st['history']) >= 7
-    # Oct 20 entry must match after-reset snapshot
-    assert st['history'][6]['date'] == after['history'][-1]['date'] == '2026-10-20'
-    assert st['history'][6]['staked_pct'] == after['history'][-1]['staked_pct'] == 12.5
-    assert st['history'][6]['returned_pct'] == after['history'][-1]['returned_pct'] == 27.0
-    # Day 7 (Oct 21) was subsequently settled live without rewriting past history
-    if len(st['history']) >= 8:
-        assert st['history'][7]['date'] == '2026-10-21'
-        assert st['history'][7]['staked_pct'] in (14.3125, 21.549894)
-    assert st['integrity_recovery']['new_settlements_executed'] == 0
-    assert hashlib.sha256((audit / 'before-reset.json').read_bytes()).hexdigest() == st['integrity_recovery']['before_reset_sha256']
 
 
 def test_held_purity_verdicts_are_not_reused():
@@ -199,32 +172,6 @@ def test_financial_cache_cannot_discard_committed_history(tmp_path):
         persistence._retain_financial_state(tmp_path)
 
 
-def test_restored_registry_matches_all_original_counters():
-    # 1. Verify archived recovery snapshot itself matches all original counters
-    audit = ROOT / 'docs/operator/audits/2026-10-21-enh-recovery'
-    receipt = json.loads((audit / 'registry-record-recovery.json').read_text())
-    assert receipt['retained_after'] == 447
-    assert receipt['verification']['hits'] == 293
-    assert receipt['verification']['multi_n'] == 84
-
-    # 2. Verify live registry preserves all recovered records and internally matches
-    reg = json.loads((ROOT / 'localdata/enhancement_registry.json').read_text())
-    row = reg['markets']['match_over_25@v1']
-    records = row['records']
-    assert len(records) == row['n'] >= 447
-    assert len({(r['date'], r['match']) for r in records}) == row['n']
-    assert sum(bool(r['hit']) for r in records) == row['hits']
-    assert sum(bool(r.get('multi_source')) for r in records) == row['multi_n']
-    assert sum((r['price'] - 1) if r['hit'] else -1 for r in records) == pytest.approx(row['profit'])
-    assert sum(1 / r['price'] for r in records) == pytest.approx(row['inv_price_sum'])
-    assert er.evidence_complete(row)
-
-    # 3. All 47 recovered records from the recovery audit must remain present
-    recovered_keys = {(r['date'], r['match']) for r in receipt['recovered_records']}
-    live_keys = {(r['date'], r['match']) for r in records}
-    assert recovered_keys.issubset(live_keys)
-
-
 def test_cache_can_extend_a_partially_settled_day(tmp_path):
     import subprocess
     from scripts import phase5_persistence as persistence
@@ -263,7 +210,7 @@ def test_no_price_column_is_unknown_not_a_synthetic_loss():
 
 @pytest.mark.parametrize('bank', [float('nan'), float('inf'), True])
 def test_corrupt_bank_cannot_be_loaded_as_financial_state(tmp_path, bank):
-    lane = at.ENHANCEMENT_LANE._replace(state_file=tmp_path / 'enhancement_tickets_state.json')
+    lane = at.MAIN_LANE._replace(state_file=tmp_path / 'auto_tickets_state.json')
     state = at.fresh_state()
     state['bank'] = bank
     lane.state_file.write_text(json.dumps(state))

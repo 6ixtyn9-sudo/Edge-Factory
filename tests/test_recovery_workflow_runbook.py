@@ -26,10 +26,14 @@ def test_reference_restore_exact_original_path_and_current_state_restored_even_o
     recovery = ids['recovery']['run']
     assert 'mine_consensus.py --activate' in recovery
     assert 'assay_purity.py' in recovery and 'decay_monitor.py' in recovery
-    assert '--rebuild-unplaced' in recovery and '--no-settle' in recovery
+    # 2026-11-30: the enhancement lane is retired, so the recovery step rebuilds
+    # the consensus registry only — no ENH unplaced rebuild, no enh settle lane.
+    assert '--rebuild-unplaced' not in recovery and '--lane enh' not in recovery
+    assert '--no-settle' not in recovery
     assert '--force' not in recovery and 'daily.py' not in recovery
     assert 'continue-on-error' not in ids['recovery']
-    assert 'EDGE_FACTORY_ENH_COHORT_PARITY' in wf['jobs']['run-autonomous-agent']['env']
+    # 2026-11-30: no ENH env survives the lane retirement.
+    assert not [k for k in wf['jobs']['run-autonomous-agent']['env'] if k.startswith('EDGE_FACTORY_ENH')]
     committed_restore = ids['committed_restore']
     assert committed_restore['name'] == 'Restore committed data (override stale cache)'
     # A rejected cache/HEAD financial merge may be archived, never saved back

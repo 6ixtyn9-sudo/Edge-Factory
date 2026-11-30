@@ -228,10 +228,13 @@ MIN_LEG_ODDS = 1.25        # min odds per leg, both lanes. ARMED 2026-11-15 (ope
                            # Revert = 1.30; tripwire + re-judge rule in
                            # docs/edge_loss_diagnostic_2026-11-15.md §23.
                            # The replay harness A/Bs this knob — never inline the number.
-SATURATED_ACCAS = 5        # on saturated days (pool >= VOLUME_POOL after drops) build up to
-                           # 5 accas instead of MAX_ACCAS (dilution, not concentration:
-                           # worst-day stays stake-capped). ARMED 2026-11-15 — same receipt
-                           # as MIN_LEG_ODDS. Revert = None.
+SATURATED_ACCAS = None     # REVERTED 2026-11-30 (operator). Was 5 from 2026-11-15 on the
+                           # same receipt as MIN_LEG_ODDS. Live record: ranks 4-5 went
+                           # 1 win in 12 (slot 4 -67.1%, slot 5 -100.0%, both on 5-acca
+                           # days); the era A/B that shipped it is a NO-OP on 0/57
+                           # candidate-days once the pool doctrine is live-faithful.
+                           # Main keeps MIN_LEG_ODDS=1.25 (1.0-1.4 band: 81.2% hit vs
+                           # 75.2% implied, +7.68% ROI over n=69). Re-arm = 5.
 # Operator-confirmed selection rule (2026-10-31): widened-window completed ROI.
 # Historical ROI comparisons are retrospective, not a validated optimum. Old receipts
 # retain their captured options; optional add-ons are disabled for new cards.

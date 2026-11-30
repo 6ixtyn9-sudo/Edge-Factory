@@ -12,8 +12,8 @@ from scripts import auto_tickets as at, picks_today as pt
 from enhancement_fixtures import with_evidence, compute_with_fixture_cohort, contract_pick
 from test_betexplorer_board_admission import board_only, isolated, SUPPORTED_BE_MARKETS  # noqa: F401
 from test_betexplorer_red_team_2026_10_23 import make_pair
-from test_enh_pricing import BE_DAY, _be_pick, _write_be_ledger, _be_fixture, FULL_BE_MARKETS
-from test_enh_selection_equality import _StubCon
+from betexplorer_fixtures import BE_DAY, _be_pick, _write_be_ledger, _be_fixture, FULL_BE_MARKETS
+from betexplorer_fixtures import _StubCon
 
 
 @pytest.mark.parametrize('reverse', [False, True])

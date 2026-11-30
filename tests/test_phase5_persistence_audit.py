@@ -415,9 +415,7 @@ def test_queued_workflow_resolves_requested_branch_before_cache_restore():
                 assert checkout < i
 
 
-@pytest.mark.parametrize('relative', [
-    'localdata/enhancement_tickets_state.json', 'localdata/auto_tickets_state.json',
-])
+@pytest.mark.parametrize('relative', ['localdata/auto_tickets_state.json'])
 def test_queued_old_sha_new_frozen_cache_race_fixed_by_branch_checkout(tmp_path, relative):
     """Real Git reproduction: never make the financial guard accept unknown stakes."""
     publisher = tmp_path / 'publisher'
@@ -540,31 +538,17 @@ def test_divergent_frozen_decisions_are_quarantined_not_auto_merged(tmp_path):
     assert [ticket_receipt_bytes(p) for p in ticket_receipt_files(repo / 'localdata','auto_tickets',conflicts=True)] == [cached]
 
 
-def test_documented_decision_report_step_preserves_existing_non_gating_contract(tmp_path):
+def test_retired_decision_parity_step_cannot_return_as_a_gate():
+    """The decision-parity step replayed ENH receipts (retired 2026-11-30).
+
+    Nothing in the workflow may reintroduce the audit or turn replay into a gate.
+    """
+    text = WORKFLOW.read_text()
+    assert 'Ticket decision replay parity' not in text
+    assert '--decision-parity' not in text
     import yaml
-    steps = yaml.safe_load(WORKFLOW.read_text())['jobs']['run-autonomous-agent']['steps']
-    step = next(s for s in steps
-                if s['name'] == 'Ticket decision replay parity (read-only, flag never gate)')
-    # The audit is windowed and bounded (2026-11-08): full-history replay grew
-    # without limit as retained receipts accumulated. The step stays non-gating.
-    for fragment in ('scripts/replay_harness.py --decision-parity',
-                     '--parity-window-days 7',
-                     '--parity-time-budget 120',
-                     '--parity-output localdata/replay_parity.json'):
-        assert fragment in step['run'], f'workflow step lost {fragment}'
-        assert fragment in WORKFLOW.read_text(), f'daily.yml lost {fragment}'
-    assert step['continue-on-error'] is True
-    assert step['timeout-minutes'] == 3
-    assert 'timeout-minutes: 3' in WORKFLOW.read_text()
-    assert 'exit "$result"' in step['run']
-    # An incomplete audit must never be presented as a MATCH.
-    assert 'INCOMPLETE_TIME_BUDGET' in WORKFLOW.read_text()
-    assert 'localdata/*.json' in WORKFLOW.read_text()
-    repo = tmp_path / 'repo'
-    repo.mkdir()
-    _seed_repo(repo)
-    for relative in ('localdata/phase5_reconciliation/ticket_decisions/autobets_enh_tickets_2026-10-27_decision.json.gz', 'localdata/replay_parity.json'):
-        assert _git(repo, 'check-ignore', '--no-index', '-q', relative, check=False).returncode == 1
+    steps = yaml.safe_load(text)['jobs']['run-autonomous-agent']['steps']
+    assert not [s for s in steps if 'replay_harness' in s.get('run', '')]
 
 
 @pytest.mark.parametrize('committed_gzip', [False, True])
@@ -822,7 +806,7 @@ def test_both_recovery_lanes_validate_before_changing_any_file(tmp_path):
 
 def test_current_run_recovery_approvals_do_not_change_any_committed_financial_field():
     module=_persistence_module()
-    for relative in (module.MAIN_STATE,module.ENH_STATE):
+    for relative in (module.MAIN_STATE,):
         committed=json.loads(_git(ROOT,'show',f'HEAD:{relative}').stdout)
         working=json.loads((ROOT/relative).read_text())
         assert module._financial_fingerprint(committed)==module._financial_fingerprint(working)

@@ -252,8 +252,8 @@ def test_cache_only_manual_execution_is_not_a_second_workflow():
     assert "scripts/mine_consensus.py" in branch
     assert "scripts/daily.py" not in branch
     assert "capture_daily.py" not in branch
-    for name in ("Enhancement tickets (generate/freeze)", "Enhancement performance report",
-                 "Persist localdata State (Cache)", "Persist pipeline state to git (single source of truth)"):
+    for name in ("Persist localdata State (Cache)",
+                 "Persist pipeline state to git (single source of truth)"):
         assert "inputs.mode != 'remine_only'" in next(s for s in steps if s["name"] == name)["if"]
 
 
