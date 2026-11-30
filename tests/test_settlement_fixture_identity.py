@@ -233,10 +233,13 @@ def test_unmatched_fixture_expiry_is_not_an_alias_match(
                         "prob": 0.64, "odds": 1.47, "result": None}]}]}]}
     _frozen(st, "2026-10-05")
 
-    def reject_unrelated_grading(*args):
-        pytest.fail("unrelated archive fixture reached pick_result")
+    def only_the_leg_s_own_fixture(pick, settled_map):
+        # The leg's OWN identity may be probed (that is the bet), but the
+        # unrelated archive row must never reach the grader.
+        assert str(pick.get("away")) != "Turkmenistan", pick
+        return None
 
-    monkeypatch.setattr(at, "pick_result", reject_unrelated_grading)
+    monkeypatch.setattr(at, "pick_result", only_the_leg_s_own_fixture)
     lines = at.settle_open_slips(st, {}, archives=[
         _archive_row("Italy", "Turkmenistan", "home")], entries_by_date={})
     if expires:
@@ -379,21 +382,30 @@ def _archive(day, home, away, *, pick="AWAY", outcome="away"):
 
 
 def _wire(monkeypatch, rows):
+    calls: list[tuple] = []
+
+    def record(pick, settled_map):
+        calls.append((pick.get("home"), pick.get("away")))
+        return "win"
+
     monkeypatch.setattr(at, "load_archived_picks", lambda: rows)
     monkeypatch.setattr(at, "load_settled_entries", lambda: {})
     monkeypatch.setattr(at, "load_settled_scores", lambda: {})
-    monkeypatch.setattr(at, "pick_result", lambda p, s: "win")
+    monkeypatch.setattr(at, "pick_result", record)
     at.LEGACY_KEY_HITS.clear()
     at.LEGACY_KEY_REFUSED.clear()
+    at.IDENTITY_GRADES.clear()
+    return calls
 
 
 def test_a_compat_candidate_never_grades_another_fixture(monkeypatch, capsys):
     """A same-day pair whose keys collide: 'Newcastle Utd' and a different
     club 'Newcastle United' fold onto ONE key. The compat tier finds the
     other club's row - and must refuse it, because the row's own spelling
-    does not reproduce the stored pre-fold key. The leg is held for the void
-    timer instead, exactly like a missing row; nothing is re-attributed."""
-    _wire(monkeypatch, [_archive("2026-10-05", "Coventry", "Newcastle United")])
+    does not reproduce the stored pre-fold key. The refused row is never
+    used: the leg can only be graded from its OWN frozen identity, which the
+    journal names, so nothing is re-attributed to the other school."""
+    calls = _wire(monkeypatch, [_archive("2026-10-05", "Coventry", "Newcastle United")])
     st = _state(_slip("2026-10-05",
                       ["2026-10-05", "coventry", "newcastleutd", "AWAY"]))
     lines = at.settle_open_slips(st, {})
@@ -405,8 +417,10 @@ def test_a_compat_candidate_never_grades_another_fixture(monkeypatch, capsys):
     assert record["fixture"] == ["2026-10-05", "Coventry", "Newcastle United"]
     assert record["slip_date"] == "2026-10-05"
     assert "refused_because" in record
-    assert st["open_slips"], "the leg must be held, never graded from another fixture"
-    assert st["open_slips"][0]["accas"][0]["results"] == [None]
+    # The other club's ROW never reaches the grader; the leg's own spelling does.
+    assert ("Coventry", "Newcastle United") not in calls
+    assert ("Coventry", "Newcastle Utd") in calls
+    assert [g["match"] for g in at.IDENTITY_GRADES] == ["Coventry vs Newcastle Utd"]
     assert any(line.startswith("compat key REFUSED") for line in lines)
     assert not any(line.startswith("compat key matched") for line in lines)
 
