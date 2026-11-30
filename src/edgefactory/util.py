@@ -1107,6 +1107,102 @@ def _record_unsharded_receipt(path):
     return missing
 
 
+# Cold dated evidence older than this is retired. The cold store was carrying
+# four months of June-October backlog: 534 files, 108.4 MB, of which picks and
+# picks_morning are 107.5 MB. Files are removed from the tree AND from the
+# runner cache, because leaving them only in the cache would make the next
+# restore treat 534 committed-then-cached files as drift and quarantine them.
+ARCHIVE_RETIRE_MARKER = "archive_retirement.json"
+RETIRED_ARCHIVE_LEDGER = "retired_archive.jsonl"
+
+
+def retire_dated_archive(localdata, *, before=None, ledger=None):
+    """Retire a dated-archive backlog ONCE, ledgering each file before deletion.
+
+    Retirement is driven by an explicit marker (`archive_retirement.json` holding
+    ``{"before": "YYYY-MM-DD"}``), not by an unconditional date rule. Old dated
+    evidence is legitimate input - replay and audit lanes read it - so the only
+    safe form is a deliberate, single operation: the marker is consumed when the
+    purge completes and every removed file is recorded first.
+
+    Only allowlisted dated families inside archive/<family>/<year>/<month>/ are
+    candidates, and only when the name carries a parseable day earlier than the
+    cutoff. Financial state, monthly source CSVs and unknown layouts are never
+    touched - this retires a backlog, it does not reinterpret the layout.
+    """
+    import hashlib
+    import json
+    from datetime import date as _date
+    from pathlib import Path
+    base = Path(localdata)
+    marker = base / ARCHIVE_RETIRE_MARKER
+    if before is None:
+        if not marker.is_file():
+            return {"retired": 0, "bytes": 0}
+        try:
+            before = json.loads(marker.read_bytes())["before"]
+        except (OSError, ValueError, KeyError, TypeError):
+            raise ValueError("archive retirement marker must hold {\"before\": ISO date}") from None
+    try:
+        cutoff = _date.fromisoformat(before)
+    except ValueError:
+        raise ValueError(f"archive retirement cutoff must be an ISO date: {before!r}") from None
+    archive = base / "archive"
+    if not archive.is_dir():
+        return {"retired": 0, "bytes": 0}
+    victims = []
+    for family, extensions in DATED_ARCHIVE_FAMILIES.items():
+        for path in sorted((archive / family).glob("*/*/*")):
+            if not path.is_file() or path.is_symlink():
+                continue
+            match = _DATED_ARTIFACT_RE.fullmatch(path.name)
+            if match is None or match["family"] != family or match["ext"] not in extensions:
+                continue
+            try:
+                day = _date.fromisoformat(match["day"])
+            except ValueError:
+                continue
+            if day < cutoff:
+                victims.append((day, path))
+    if not victims:
+        # Nothing left to retire: the backlog is gone, so the marker is spent.
+        marker.unlink(missing_ok=True)
+        return {"retired": 0, "bytes": 0}
+    target = Path(ledger) if ledger is not None else base / RETIRED_ARCHIVE_LEDGER
+    target.parent.mkdir(parents=True, exist_ok=True)
+    retired, freed = [], 0
+    with target.open("a", encoding="utf-8") as handle:
+        for day, path in sorted(victims):
+            try:
+                blob = path.read_bytes()
+            except OSError:
+                continue
+            handle.write(json.dumps(dict(path=path.relative_to(base).as_posix(),
+                                         bytes=len(blob),
+                                         sha256=hashlib.sha256(blob).hexdigest(),
+                                         family=path.parents[2].name,
+                                         day=day.isoformat(),
+                                         reason=f"cold dated evidence before {before}"),
+                                    sort_keys=True) + "\n")
+            handle.flush()
+            try:
+                path.unlink()
+            except OSError:
+                continue
+            retired.append(path)
+            freed += len(blob)
+    for directory in sorted({path.parent for path in retired}, reverse=True):
+        try:
+            directory.rmdir()
+        except OSError:
+            pass
+    marker.unlink(missing_ok=True)
+    if retired:
+        print(f"::warning::Retired {len(retired)} dated archive files older than {before} "
+              f"({freed / 1048576:.1f} MiB); ledger retained at {RETIRED_ARCHIVE_LEDGER}")
+    return {"retired": len(retired), "bytes": freed}
+
+
 # Receipt families whose lane has been retired. Their bytes are decisions
 # without outcomes, recorded at ~4000:1 redundancy (one 81-book price board
 # copied into every candidate row), so they cannot be graded and cannot be

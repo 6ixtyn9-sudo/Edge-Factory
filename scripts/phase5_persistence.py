@@ -1126,6 +1126,12 @@ def restore_committed_localdata(repo: Path | str) -> dict[str, Any]:
 def _restore_committed_localdata(repo: Path) -> dict[str, Any]:
     """Restore ordinary tracked state without overwriting cached append-only evidence."""
     started = time.monotonic()
+    # Retire the cold backlog BEFORE validation: those files are committed in
+    # older revisions, so a cache-only copy would otherwise be classified as
+    # dated-archive drift and quarantined into archive_conflicts wholesale.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    from edgefactory.util import retire_dated_archive
+    retire_dated_archive(repo / "localdata")
     _validate_cached_dated_archives(repo)
     print("restore: validating Main financial evidence", flush=True)
     # Validate the financial ledger before checkout/clean mutates evidence.

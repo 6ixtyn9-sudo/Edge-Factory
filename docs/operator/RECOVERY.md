@@ -72,6 +72,31 @@ rather than once per day - 167 of 187 receipts sat beyond the largest receipt
 for their own date, 86% of the bytes being intra-day re-snapshots of the same
 portfolio. Retiring it removes 1,924.9 MB across 207 files.
 
+### The June-October dated backlog
+
+`localdata/archive/` had accumulated every dated artifact the repo ever
+committed - 534 files and 108.4 MB of picks, morning picks, capture probes and
+research reports, newest 2026-10-31. It is a cold store: `archive_dated_artifacts`
+moves day-old files in and nothing ever prunes what has landed, so the tree only
+grows, and every restore copied, validated and compacted all of it.
+
+`retire_dated_archive` removes the backlog that predates a cutoff, but only
+once. The cutoff lives in `localdata/archive_retirement.json`; the run consumes
+that marker and the marker disappears with it. A permanent date rule is wrong
+here - old dated evidence is legitimate replay and audit input, and the restore
+tests assert exactly that retention - so retirement is a deliberate single
+operation instead. Every removed file is written to
+`localdata/retired_archive.jsonl` with its path, size, sha256, family and day,
+and the ledger is flushed before the first unlink, so the record survives an
+interrupted run. Files dated on or after the cutoff, families outside
+`DATED_ARCHIVE_FAMILIES`, and anything whose name does not parse all stay put.
+
+The call sits before `_validate_cached_dated_archives` on purpose: those files
+are still committed in older revisions, so a cache-only copy would otherwise
+be classified as dated-archive drift and quarantined into `archive_conflicts`
+wholesale. Retiring first consumes the runner cache's copies, which is also what
+shrinks the cache itself.
+
 The ENH lane is retired because its receipts recorded decisions without
 outcomes (`known_results` is null for every candidate) at roughly 4000:1
 redundancy - one 81-book price board and one statistical profile copied into all

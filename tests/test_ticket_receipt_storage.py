@@ -365,3 +365,39 @@ def test_retired_paper_receipt_family_is_removed_from_its_own_directory(tmp_path
     assert len(rows) == 4
     assert all(row["family"] == "autobets_ML_" and row["role"] == "payload" for row in rows)
     assert all(row["path"].startswith("phase5_reconciliation/ml_paper_receipts/") for row in rows)
+
+
+def test_dated_archive_backlog_is_retired_and_recent_days_survive(tmp_path):
+    """Cold backlog goes, current era stays, unknown layouts are never reinterpreted."""
+    localdata = tmp_path / "localdata"
+    archive = localdata / "archive"
+    old = archive / "picks" / "2026" / "07" / "picks_2026-07-14.json"
+    old.parent.mkdir(parents=True)
+    old.write_bytes(b'{"rows":1}')
+    recent = archive / "picks" / "2026" / "11" / "picks_2026-11-02.json"
+    recent.parent.mkdir(parents=True)
+    recent.write_bytes(b'{"rows":2}')
+    cards = archive / "auto_tickets" / "2026" / "08" / "auto_tickets_2026-08-27.txt"
+    cards.parent.mkdir(parents=True)
+    cards.write_text("ACCA\n")
+    stranger = archive / "picks" / "2026" / "06" / "notes.json"
+    stranger.parent.mkdir(parents=True)
+    stranger.write_bytes(b"{}")
+
+    (localdata / util.ARCHIVE_RETIRE_MARKER).write_text('{"before": "2026-11-01"}')
+    summary = util.retire_dated_archive(localdata)
+
+    assert summary["retired"] == 2
+    assert not (localdata / util.ARCHIVE_RETIRE_MARKER).exists()  # one-shot: spent
+    assert not old.exists() and not cards.exists()
+    assert recent.exists() and stranger.exists()  # too new / not a dated family
+    assert not (archive / "picks" / "2026" / "07").exists()  # emptied day pruned
+    rows = [json.loads(line) for line in
+            (localdata / util.RETIRED_ARCHIVE_LEDGER).read_text().splitlines()]
+    assert len(rows) == 2
+    assert {row["family"] for row in rows} == {"picks", "auto_tickets"}
+    assert all(row["day"] < "2026-11-01" for row in rows)
+    assert all(len(row["sha256"]) == 64 for row in rows)
+    before = (localdata / util.RETIRED_ARCHIVE_LEDGER).read_bytes()
+    assert util.retire_dated_archive(localdata)["retired"] == 0  # no marker, no rule
+    assert (localdata / util.RETIRED_ARCHIVE_LEDGER).read_bytes() == before
