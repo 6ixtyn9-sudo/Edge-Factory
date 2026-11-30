@@ -1738,6 +1738,17 @@ def prepare_report_artifact(repo, output, *, run_id=None):
                         unavailable.append(relative)
             except (ValueError, KeyError, TypeError) as exc:
                 unavailable.append(f"{source.relative_to(repo)}: {exc}")
+    # Shards nobody can address by path are the one part of the payload that is
+    # neither recoverable-by-reference nor deletable. Report them as their own
+    # figure so the bundle names them instead of absorbing them into a family.
+    orphan_index = repo / "localdata" / "phase5_reconciliation" / "ticket_decisions" / "orphan_shards.json"
+    if orphan_index.is_file():
+        try:
+            inventory = json.loads(orphan_index.read_bytes())
+            totals["orphan_shard_files"] = int(inventory["orphans"])
+            totals["orphan_shard_bytes"] = int(inventory["orphan_bytes"])
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     totals["payload_by_family"] = dict(sorted(totals["payload_by_family"].items(), key=lambda item: -item[1]))
     totals["largest_payload"] = sorted(totals["largest_payload"], key=lambda item: -item["bytes"])[:10]
     manifest = dict(schema="edgefactory_report_bundle_v1", run_id=run_id or os.environ.get("GITHUB_RUN_ID"),

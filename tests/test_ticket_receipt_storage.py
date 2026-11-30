@@ -218,3 +218,82 @@ def test_superseded_receipt_copies_are_bounded_and_ledgered(tmp_path):
     assert len(rows) == 16
     assert {row["kept"] for row in rows} == {4}
     assert all(len(row["sha256"]) == 64 for row in rows)
+
+
+def _manifest_for(path, shards):
+    return {"schema": 1, "encoding": "gzip", "size": sum(len(s) for s in shards),
+            "sha256": hashlib.sha256(b"".join(shards)).hexdigest(),
+            "parts": [{"sha256": hashlib.sha256(s).hexdigest(), "size": len(s)} for s in shards]}
+
+
+def test_orphan_shards_are_named_not_deleted(tmp_path):
+    """Unaddressable bytes are evidence too: index them, never remove them."""
+    localdata = tmp_path / "localdata"
+    directory = localdata / "phase5_reconciliation" / "ticket_decisions"
+    directory.mkdir(parents=True)
+    # A well-formed two-part receipt: its shards are addressed, not orphans.
+    kept = [b"first-part" * 100, b"second-part" * 100]
+    for part in kept:
+        (directory / f"auto_tickets_2026-11-02_decision.json.gz.part-{hashlib.sha256(part).hexdigest()}").write_bytes(part)
+    (directory / "auto_tickets_2026-11-02_decision.json.gz").write_bytes(
+        util._TICKET_RECEIPT_PARTS_MAGIC + json.dumps(_manifest_for(None, kept)).encode())
+    # Two shards whose manifest is gone: keep them, list them.
+    orphaned = [b"orphan-a" * 50, b"orphan-b" * 50]
+    orphans = []
+    for part in orphaned:
+        shard = directory / f"auto_tickets_2026-11-03_decision.json.gz.part-{hashlib.sha256(part).hexdigest()}"
+        shard.write_bytes(part)
+        orphans.append(shard)
+    before = {path.name: path.read_bytes() for path in directory.iterdir()}
+
+    summary = util.index_orphan_shards(localdata)
+
+    assert summary["shards"] == 4 and summary["referenced"] == 2
+    assert summary["orphans"] == 2 and summary["adopted"] == 0
+    assert summary["orphan_bytes"] == sum(len(part) for part in orphaned)
+    for shard in orphans:  # untouched on disk
+        assert shard.read_bytes() == before[shard.name]
+    index = json.loads((directory / util.TICKET_RECEIPT_ORPHAN_INDEX).read_text())
+    assert {row["sha256"] for row in index["retained"]} == {
+        hashlib.sha256(part).hexdigest() for part in orphaned}
+    assert all(row["owner"].startswith("auto_tickets_2026-11-03") for row in index["retained"])
+    # Deterministic: a second pass over an unchanged population writes nothing new.
+    first = (directory / util.TICKET_RECEIPT_ORPHAN_INDEX).read_bytes()
+    util.index_orphan_shards(localdata)
+    assert (directory / util.TICKET_RECEIPT_ORPHAN_INDEX).read_bytes() == first
+
+
+def test_single_part_orphan_is_adopted_and_becomes_readable(tmp_path):
+    """One provable part is enough to restore the receipt instead of just naming it."""
+    localdata = tmp_path / "localdata"
+    directory = localdata / "phase5_reconciliation" / "ticket_decisions"
+    directory.mkdir(parents=True)
+    payload = json.dumps({"tickets": [{"home": "A", "away": "B"}]}).encode()
+    stored = gzip.compress(payload, mtime=0)
+    shard = directory / f"auto_tickets_2026-11-04_decision.json.gz.part-{hashlib.sha256(stored).hexdigest()}"
+    shard.write_bytes(stored)
+
+    summary = util.index_orphan_shards(localdata)
+
+    assert summary["adopted"] == 1 and summary["orphans"] == 1
+    manifest = directory / "auto_tickets_2026-11-04_decision.json.gz"
+    assert manifest.exists()
+    assert util.read_ticket_receipt(manifest) == json.loads(payload)  # readable again
+    assert shard.read_bytes() == stored  # the shard itself is still there
+    index = json.loads((directory / util.TICKET_RECEIPT_ORPHAN_INDEX).read_text())
+    assert index["adopted"] == 1 and index["retained"] == []
+
+
+def test_corrupt_single_part_orphan_is_kept_and_reported_not_adopted(tmp_path):
+    localdata = tmp_path / "localdata"
+    directory = localdata / "phase5_reconciliation" / "ticket_decisions"
+    directory.mkdir(parents=True)
+    garbage = b"not a gzip stream at all"
+    shard = directory / f"auto_tickets_2026-11-05_decision.json.gz.part-{hashlib.sha256(garbage).hexdigest()}"
+    shard.write_bytes(garbage)
+
+    summary = util.index_orphan_shards(localdata)
+
+    assert summary["adopted"] == 0 and summary["orphans"] == 1
+    assert not (directory / "auto_tickets_2026-11-05_decision.json.gz").exists()
+    assert shard.read_bytes() == garbage
