@@ -966,7 +966,18 @@ def _validate_cached_dated_archives(repo):
     candidates = {p for p in tracked if p.startswith("localdata/archive/")}
     for path in (base / "archive").glob("*/*/*/*"):
         if path.is_file() and not path.name.startswith("."):
-            if path != dated_archive_path(base, path.name):
+            canonical = dated_archive_path(base, path.name)
+            if canonical is None:
+                # Not a member of the daily-family allowlist (retired prefixes
+                # such as `autobets_enh_tickets`, monthly raw CSVs, receipts,
+                # resets) — those have no canonical path by design and are
+                # cache-only history, so they can never be "noncanonical".
+                # Skipping here is what keeps a retired family from killing the
+                # restore: 2026-11-30 16:00Z run died on
+                # archive/autobets_enh_tickets/2026/10/autobets_enh_tickets_2026-10-15.txt
+                # before any settlement happened.
+                continue
+            if path != canonical:
                 raise EvidenceMergeError(f"noncanonical cached dated archive: {path}")
             candidates.add(path.relative_to(repo).as_posix())
     for relative in sorted(candidates):
