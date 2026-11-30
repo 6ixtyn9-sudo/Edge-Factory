@@ -33,89 +33,89 @@ def test_settle_pick_counts_home_loss():
     assert settled.pnl == -1.0
 
 
-def test_check_enhancement_hit():
-    from scripts.audit_recent_picks import check_enhancement_hit
+def test_market_hit_scoring():
+    from scripts.audit_recent_picks import market_hit
     
     # match_over_15
-    assert check_enhancement_hit("match_over_15", "home", 2, 0) is True
-    assert check_enhancement_hit("match_over_15", "home", 1, 0) is False
+    assert market_hit("match_over_15", "home", 2, 0) is True
+    assert market_hit("match_over_15", "home", 1, 0) is False
     
     # match_over_25
-    assert check_enhancement_hit("match_over_25", "home", 2, 1) is True
-    assert check_enhancement_hit("match_over_25", "home", 2, 0) is False
+    assert market_hit("match_over_25", "home", 2, 1) is True
+    assert market_hit("match_over_25", "home", 2, 0) is False
 
     # match_under_15
-    assert check_enhancement_hit("match_under_15", "home", 1, 0) is True
-    assert check_enhancement_hit("match_under_15", "home", 1, 1) is False
+    assert market_hit("match_under_15", "home", 1, 0) is True
+    assert market_hit("match_under_15", "home", 1, 1) is False
 
     # match_under_25
-    assert check_enhancement_hit("match_under_25", "home", 2, 0) is True
-    assert check_enhancement_hit("match_under_25", "home", 2, 1) is False
+    assert market_hit("match_under_25", "home", 2, 0) is True
+    assert market_hit("match_under_25", "home", 2, 1) is False
 
     # match_under_35
-    assert check_enhancement_hit("match_under_35", "home", 3, 0) is True
-    assert check_enhancement_hit("match_under_35", "home", 2, 2) is False
+    assert market_hit("match_under_35", "home", 3, 0) is True
+    assert market_hit("match_under_35", "home", 2, 2) is False
 
     # home_over_25 / home_under_25
-    assert check_enhancement_hit("home_over_25", "home", 3, 0) is True
-    assert check_enhancement_hit("home_over_25", "home", 2, 0) is False
-    assert check_enhancement_hit("home_under_25", "home", 2, 0) is True
-    assert check_enhancement_hit("home_under_25", "home", 3, 0) is False
+    assert market_hit("home_over_25", "home", 3, 0) is True
+    assert market_hit("home_over_25", "home", 2, 0) is False
+    assert market_hit("home_under_25", "home", 2, 0) is True
+    assert market_hit("home_under_25", "home", 3, 0) is False
 
     # away_over_25 / away_under_25
-    assert check_enhancement_hit("away_over_25", "away", 0, 3) is True
-    assert check_enhancement_hit("away_over_25", "away", 0, 2) is False
-    assert check_enhancement_hit("away_under_25", "away", 0, 2) is True
-    assert check_enhancement_hit("away_under_25", "away", 0, 3) is False
+    assert market_hit("away_over_25", "away", 0, 3) is True
+    assert market_hit("away_over_25", "away", 0, 2) is False
+    assert market_hit("away_under_25", "away", 0, 2) is True
+    assert market_hit("away_under_25", "away", 0, 3) is False
 
     # home_over_35 / home_under_35 / home_over_45 / home_under_45
-    assert check_enhancement_hit("home_over_35", "home", 4, 0) is True
-    assert check_enhancement_hit("home_over_35", "home", 3, 0) is False
-    assert check_enhancement_hit("home_under_35", "home", 3, 0) is True
-    assert check_enhancement_hit("home_under_35", "home", 4, 0) is False
-    assert check_enhancement_hit("home_over_45", "home", 5, 0) is True
-    assert check_enhancement_hit("home_over_45", "home", 4, 0) is False
-    assert check_enhancement_hit("home_under_45", "home", 4, 0) is True
-    assert check_enhancement_hit("home_under_45", "home", 5, 0) is False
+    assert market_hit("home_over_35", "home", 4, 0) is True
+    assert market_hit("home_over_35", "home", 3, 0) is False
+    assert market_hit("home_under_35", "home", 3, 0) is True
+    assert market_hit("home_under_35", "home", 4, 0) is False
+    assert market_hit("home_over_45", "home", 5, 0) is True
+    assert market_hit("home_over_45", "home", 4, 0) is False
+    assert market_hit("home_under_45", "home", 4, 0) is True
+    assert market_hit("home_under_45", "home", 5, 0) is False
 
     # away_over_35 / away_under_35 / away_over_45 / away_under_45
-    assert check_enhancement_hit("away_over_35", "away", 0, 4) is True
-    assert check_enhancement_hit("away_over_35", "away", 0, 3) is False
-    assert check_enhancement_hit("away_under_35", "away", 0, 3) is True
-    assert check_enhancement_hit("away_under_35", "away", 0, 4) is False
-    assert check_enhancement_hit("away_over_45", "away", 0, 5) is True
-    assert check_enhancement_hit("away_over_45", "away", 0, 4) is False
-    assert check_enhancement_hit("away_under_45", "away", 0, 4) is True
-    assert check_enhancement_hit("away_under_45", "away", 0, 5) is False
+    assert market_hit("away_over_35", "away", 0, 4) is True
+    assert market_hit("away_over_35", "away", 0, 3) is False
+    assert market_hit("away_under_35", "away", 0, 3) is True
+    assert market_hit("away_under_35", "away", 0, 4) is False
+    assert market_hit("away_over_45", "away", 0, 5) is True
+    assert market_hit("away_over_45", "away", 0, 4) is False
+    assert market_hit("away_under_45", "away", 0, 4) is True
+    assert market_hit("away_under_45", "away", 0, 5) is False
     
     # btts_yes
-    assert check_enhancement_hit("btts_yes", "home", 1, 1) is True
-    assert check_enhancement_hit("btts_yes", "home", 2, 0) is False
+    assert market_hit("btts_yes", "home", 1, 1) is True
+    assert market_hit("btts_yes", "home", 2, 0) is False
     
     # btts_no
-    assert check_enhancement_hit("btts_no", "home", 2, 0) is True
-    assert check_enhancement_hit("btts_no", "home", 1, 1) is False
+    assert market_hit("btts_no", "home", 2, 0) is True
+    assert market_hit("btts_no", "home", 1, 1) is False
     
     # team_over_05
-    assert check_enhancement_hit("team_over_05", "home", 1, 0) is True
-    assert check_enhancement_hit("team_over_05", "home", 0, 2) is False
-    assert check_enhancement_hit("team_over_05", "away", 0, 1) is True
-    assert check_enhancement_hit("team_over_05", "away", 2, 0) is False
+    assert market_hit("team_over_05", "home", 1, 0) is True
+    assert market_hit("team_over_05", "home", 0, 2) is False
+    assert market_hit("team_over_05", "away", 0, 1) is True
+    assert market_hit("team_over_05", "away", 2, 0) is False
     
     # team_over_15
-    assert check_enhancement_hit("team_over_15", "home", 2, 0) is True
-    assert check_enhancement_hit("team_over_15", "home", 1, 2) is False
-    assert check_enhancement_hit("team_over_15", "away", 0, 2) is True
-    assert check_enhancement_hit("team_over_15", "away", 1, 1) is False
+    assert market_hit("team_over_15", "home", 2, 0) is True
+    assert market_hit("team_over_15", "home", 1, 2) is False
+    assert market_hit("team_over_15", "away", 0, 2) is True
+    assert market_hit("team_over_15", "away", 1, 1) is False
     
     # double_chance
-    assert check_enhancement_hit("double_chance", "home", 1, 0) is True
-    assert check_enhancement_hit("double_chance", "home", 1, 1) is True
-    assert check_enhancement_hit("double_chance", "home", 0, 1) is False
+    assert market_hit("double_chance", "home", 1, 0) is True
+    assert market_hit("double_chance", "home", 1, 1) is True
+    assert market_hit("double_chance", "home", 0, 1) is False
     
-    assert check_enhancement_hit("double_chance", "away", 0, 1) is True
-    assert check_enhancement_hit("double_chance", "away", 1, 1) is True
-    assert check_enhancement_hit("double_chance", "away", 1, 0) is False
+    assert market_hit("double_chance", "away", 0, 1) is True
+    assert market_hit("double_chance", "away", 1, 1) is True
+    assert market_hit("double_chance", "away", 1, 0) is False
 
 
 
@@ -124,35 +124,35 @@ def test_check_enhancement_hit():
 # ---------------------------------------------------------------------------
 
 
-def test_check_enhancement_hit_plain_market_semantics():
+def test_market_hit_plain_market_semantics():
     """FIX-2 regression: match totals and BTTS score selection-independently.
 
     The promised % and the captured price for these markets are the PLAIN
     market; scoring them as Win+… combos measured a different (harder) market
     and would have deflated registry certification with plain-market prices.
     """
-    from scripts.audit_recent_picks import check_enhancement_hit
+    from scripts.audit_recent_picks import market_hit
 
     # btts_yes ignores the 1X2 selection (combo branch removed)
-    assert check_enhancement_hit("btts_yes", "home", 1, 1) is True
-    assert check_enhancement_hit("btts_yes", "away", 1, 1) is True
-    assert check_enhancement_hit("btts_yes", "draw", 2, 2) is True
-    assert check_enhancement_hit("btts_yes", "home", 2, 0) is False
+    assert market_hit("btts_yes", "home", 1, 1) is True
+    assert market_hit("btts_yes", "away", 1, 1) is True
+    assert market_hit("btts_yes", "draw", 2, 2) is True
+    assert market_hit("btts_yes", "home", 2, 0) is False
 
     # match totals ignore the selection as well
-    assert check_enhancement_hit("match_over_25", "home", 2, 1) is True
-    assert check_enhancement_hit("match_over_25", "away", 1, 2) is True
-    assert check_enhancement_hit("match_over_25", "home", 2, 0) is False
-    assert check_enhancement_hit("match_over_15", "home", 1, 1) is True
-    assert check_enhancement_hit("match_over_15", "away", 1, 1) is True
-    assert check_enhancement_hit("match_over_15", "home", 1, 0) is False
+    assert market_hit("match_over_25", "home", 2, 1) is True
+    assert market_hit("match_over_25", "away", 1, 2) is True
+    assert market_hit("match_over_25", "home", 2, 0) is False
+    assert market_hit("match_over_15", "home", 1, 1) is True
+    assert market_hit("match_over_15", "away", 1, 1) is True
+    assert market_hit("match_over_15", "home", 1, 0) is False
 
     # selection still matters where it must: team totals + double chance
-    assert check_enhancement_hit("team_over_05", "home", 1, 0) is True
-    assert check_enhancement_hit("team_over_05", "away", 1, 0) is False
-    assert check_enhancement_hit("double_chance", "home", 0, 0) is True
-    assert check_enhancement_hit("double_chance", "away", 0, 0) is True
-    assert check_enhancement_hit("double_chance", "draw", 0, 0) is False
+    assert market_hit("team_over_05", "home", 1, 0) is True
+    assert market_hit("team_over_05", "away", 1, 0) is False
+    assert market_hit("double_chance", "home", 0, 0) is True
+    assert market_hit("double_chance", "away", 0, 0) is True
+    assert market_hit("double_chance", "draw", 0, 0) is False
 
 
 def test_parse_statistical_comment_avg_goals_and_fractions():
