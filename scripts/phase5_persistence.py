@@ -1553,6 +1553,25 @@ def _published_artifact_reference(repo):
     return _decode_output(result.stdout) if result.returncode == 0 else None
 
 
+def _reachable_evidence_blobs(repo):
+    """Blob ids a cold clone can still read: anything reachable from origin refs.
+
+    A payload file whose bytes already live in published Git history is not new
+    evidence. Referencing that blob keeps the artifact thin without inventing a
+    commit: restore reads the object directly. Only reachable objects qualify,
+    because an unreachable object can be pruned by git gc after we point at it.
+    """
+    result = _run(repo, "rev-list", "--objects", "--remotes=origin", "--", "localdata/")
+    if result.returncode != 0:
+        return set()
+    reachable = set()
+    for line in result.stdout.splitlines():
+        oid = line.split(b" ", 1)[0].decode()
+        if len(oid) in (40, 64):
+            reachable.add(oid)
+    return reachable
+
+
 def _artifact_file_identity(path, *, git_algorithm="sha1"):
     size = path.stat().st_size
     sha = hashlib.sha256()
@@ -1605,14 +1624,30 @@ def prepare_report_artifact(repo, output, *, run_id=None):
                     for p in repo.glob(pattern + "/*" if pattern.endswith("/**") else pattern)
                     if not p.is_dir() and p.name != "replay_parity.json"})
     entries, payloads, identities = [], {}, {}
-    totals = dict(files=0, original_bytes=0, git_bytes=0, duplicate_bytes=0,
-                  payload_files=0, payload_bytes=0)
+    totals = dict(files=0, original_bytes=0, git_bytes=0, history_bytes=0, duplicate_bytes=0,
+                  payload_files=0, payload_bytes=0, payload_by_family={}, largest_payload=[])
+    # Hash every source once, then decide what to store. Measuring first lets a
+    # single batched reachability walk cover every candidate, instead of one Git
+    # call per file on a bundle that routinely holds ~2000 files.
+    measured = []
     for source in files:
         relative = source.relative_to(repo).as_posix()
         if source.is_symlink() or not source.is_file() or not source.resolve().is_relative_to(repo / "localdata"):
             raise ValueError(f"artifact source must be a regular evidence file: {relative}")
         size, sha, git_sha = _artifact_file_identity(source, git_algorithm=algorithm)
         identities[relative] = (size, sha)
+        measured.append((source, relative, size, sha, git_sha))
+    # Cache-only bytes that were published earlier (rotated archives, superseded
+    # drafts, re-sharded receipts) are not new evidence. Point at the reachable
+    # blob rather than re-uploading it. Root-level reports stay payload on
+    # purpose: the current financial snapshot must be readable without Git.
+    history_refs = set()
+    if reference is not None:
+        candidates = {git_sha for source, relative, size, sha, git_sha in measured
+                      if source.parent != repo / "localdata" and tree.get(relative) != git_sha}
+        if candidates:
+            history_refs = candidates & _reachable_evidence_blobs(repo)
+    for source, relative, size, sha, git_sha in measured:
         entry = dict(path=relative, size=size, sha256=sha)
         totals["files"] += 1
         totals["original_bytes"] += size
@@ -1621,6 +1656,13 @@ def prepare_report_artifact(repo, output, *, run_id=None):
         if source.parent != repo / "localdata" and tree.get(relative) == git_sha:
             entry.update(source="git", commit=reference, blob=git_sha)
             totals["git_bytes"] += size
+        elif git_sha in history_refs and source.parent != repo / "localdata":
+            # Unreachable objects can be pruned by gc, so only published history
+            # qualifies. No commit is pinned: restore reads the blob directly.
+            # Root reports stay payload for the same reason they skip tree
+            # thinning: the live financial snapshot must not need Git at all.
+            entry.update(source="git", blob=git_sha, reachable="history")
+            totals["history_bytes"] += size
         elif sha in payloads:
             entry.update(payloads[sha])
             totals["duplicate_bytes"] += size
@@ -1657,8 +1699,15 @@ def prepare_report_artifact(repo, output, *, run_id=None):
                            encoding="gzip" if compress else "identity")
             entry.update(payload)
             payloads[sha] = payload
+            stored = destination.stat().st_size
             totals["payload_files"] += 1
-            totals["payload_bytes"] += destination.stat().st_size
+            totals["payload_bytes"] += stored
+            parts = relative.split("/")
+            # Group by directory, not by file: a family name must stay stable as
+            # receipts rotate, and a bare filename is not a family.
+            family = "/".join(parts[:3]) if len(parts) > 3 else "/".join(parts[:-1]) or "localdata"
+            totals["payload_by_family"][family] = totals["payload_by_family"].get(family, 0) + stored
+            totals["largest_payload"].append({"path": relative, "bytes": size})
         entries.append(entry)
 
     # Missing historical shards must stay visible, not acquire a recovery claim
@@ -1689,19 +1738,32 @@ def prepare_report_artifact(repo, output, *, run_id=None):
                         unavailable.append(relative)
             except (ValueError, KeyError, TypeError) as exc:
                 unavailable.append(f"{source.relative_to(repo)}: {exc}")
+    totals["payload_by_family"] = dict(sorted(totals["payload_by_family"].items(), key=lambda item: -item[1]))
+    totals["largest_payload"] = sorted(totals["largest_payload"], key=lambda item: -item["bytes"])[:10]
     manifest = dict(schema="edgefactory_report_bundle_v1", run_id=run_id or os.environ.get("GITHUB_RUN_ID"),
                     run_attempt=os.environ.get("GITHUB_RUN_ATTEMPT"), published_git_commit=reference,
                     caveat="Byte-preserving storage inventory, not receipt validity or parity certification. "
-                           "Git entries require the pinned repository commit. No original evidence was deleted.",
+                           "Git entries require the pinned repository commit, or for history references any "
+                           "clone holding that published blob. No original evidence was deleted.",
                     status="INCOMPLETE_DEPENDENCIES" if unavailable else "BYTES_INVENTORIED_NOT_AUDITED",
                     totals=totals, unavailable_receipt_parts=sorted(set(unavailable)), files=entries)
     _atomic_write(output / "recovery_manifest.json", json.dumps(manifest, indent=2, sort_keys=True).encode())
-    print("REPORT_ARTIFACT " + json.dumps(totals, sort_keys=True), flush=True)
+    headline = {key: value for key, value in totals.items()
+                if key not in ("payload_by_family", "largest_payload")}
+    print("REPORT_ARTIFACT " + json.dumps(headline, sort_keys=True), flush=True)
+    if totals["payload_files"]:
+        # Naming the families is what makes a size alarm actionable. Without it
+        # "payload too big" is a number nobody can act on.
+        print("REPORT_ARTIFACT_FAMILIES " + json.dumps(totals["payload_by_family"]), flush=True)
+        print("REPORT_ARTIFACT_LARGEST " + json.dumps(totals["largest_payload"]), flush=True)
     if unavailable:
         print(f"::warning::Report recovery remains incomplete: {len(set(unavailable))} missing/corrupt receipt dependencies")
     if totals["payload_bytes"] > 2 * 1024**3:
         # Visibility, NOT permission to throw evidence away or block money saves.
-        print("::warning::Report recovery payload exceeds 2 GiB; review retained growth. No evidence omitted by this warning.")
+        biggest = ", ".join(f"{name} {size / 1024**3:.2f} GiB"
+                            for name, size in list(totals["payload_by_family"].items())[:3])
+        print(f"::warning::Report recovery payload is {totals['payload_bytes'] / 1024**3:.2f} GiB, "
+              f"over the 2 GiB review line; largest families: {biggest}. No evidence omitted by this warning.")
     return manifest
 
 
@@ -1733,9 +1795,14 @@ def restore_report_artifact(repo, bundle, destination):
             raise ValueError("invalid report recovery content identity")
         if entry.get("source") not in {"artifact", "git"}:
             raise ValueError("unknown report recovery source")
-        if entry["source"] == "git" and any(
-                not isinstance(entry.get(k), str) or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", entry[k])
-                for k in ("commit", "blob")):
+        if entry["source"] == "git" and (
+                not isinstance(entry.get("blob"), str)
+                or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", entry["blob"])
+                or (entry.get("commit") is not None and (
+                    not isinstance(entry["commit"], str)
+                    or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", entry["commit"])))):
+            # A history reference names a published blob only; a pinned commit is
+            # optional and, when present, must still be a real object id.
             raise ValueError("invalid report recovery Git identity")
         if entry["source"] == "artifact":
             source = bundle / entry["file"]
@@ -1750,9 +1817,12 @@ def restore_report_artifact(repo, bundle, destination):
     for entry, path in planned:
         path.parent.mkdir(parents=True, exist_ok=True)
         if entry["source"] == "git":
-            result = _run(repo, "show", f"{entry['commit']}:{entry['path']}")
+            if entry.get("commit"):
+                result = _run(repo, "show", f"{entry['commit']}:{entry['path']}")
+            else:
+                result = _run(repo, "cat-file", "blob", entry["blob"])
             if result.returncode != 0:
-                raise ValueError(f"pinned Git evidence unavailable: {entry['path']}")
+                raise ValueError(f"published Git evidence unavailable: {entry['path']}")
             raw = result.stdout
             if len(raw) != entry["size"] or hashlib.sha256(raw).hexdigest() != entry["sha256"]:
                 raise ValueError(f"pinned Git evidence integrity mismatch: {entry['path']}")
