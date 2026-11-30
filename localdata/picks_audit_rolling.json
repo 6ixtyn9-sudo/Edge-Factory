@@ -107,7 +107,7 @@
     }
   },
   "by_event_disposition": {
-    "POSTPONED": 5
+    "POSTPONED": 6
   },
   "by_odds_match_method": {
     "alias_fuzzy": {
@@ -650,170 +650,6 @@
   "eligible_prior_picks": 1064,
   "empty_regular_ledger_dates": [],
   "end": "2026-11-30",
-  "enhancement_registry": {
-    "away_over_05": "PAPER",
-    "away_over_15": "PAPER",
-    "away_under_05": "PAPER",
-    "away_under_15": "PAPER",
-    "away_under_25": "PAPER",
-    "away_under_35": "PAPER",
-    "btts_no": "PAPER",
-    "btts_yes": "PAPER",
-    "goal_range_2_3": "SHADOW",
-    "goal_range_4_6": "SHADOW",
-    "home_over_05": "PAPER",
-    "home_over_15": "PAPER",
-    "home_over_25": "PAPER",
-    "home_under_15": "PAPER",
-    "home_under_25": "PAPER",
-    "home_under_35": "PAPER",
-    "match_over_15": "PAPER",
-    "match_over_25": "PAPER",
-    "match_over_35": "PAPER",
-    "match_over_45": "PAPER",
-    "match_under_25": "PAPER",
-    "match_under_35": "PAPER",
-    "match_under_45": "PAPER"
-  },
-  "enhancements_audit": {
-    "by_enhancement": {
-      "away_over_05": {
-        "hit_rate": 0.666667,
-        "hits": 2,
-        "price_note": "",
-        "price_source_class": "priced",
-        "priced_hits": 2,
-        "priced_n": 2,
-        "priced_roi": 0.2985,
-        "recommended": 3,
-        "registry_processed": 83,
-        "settled": 3
-      },
-      "away_under_15": {
-        "hit_rate": 0.75,
-        "hits": 6,
-        "price_note": "",
-        "price_source_class": "priced",
-        "priced_hits": 2,
-        "priced_n": 3,
-        "priced_roi": -0.146667,
-        "recommended": 8,
-        "registry_processed": 32,
-        "settled": 8
-      },
-      "away_under_25": {
-        "hit_rate": 0.0,
-        "hits": 0,
-        "price_note": "",
-        "price_source_class": "priced",
-        "priced_hits": 0,
-        "priced_n": 1,
-        "priced_roi": -1.0,
-        "recommended": 1,
-        "registry_processed": 49,
-        "settled": 1
-      },
-      "home_over_15": {
-        "hit_rate": 0.75,
-        "hits": 3,
-        "price_note": "",
-        "price_source_class": "priced",
-        "priced_hits": 1,
-        "priced_n": 2,
-        "priced_roi": -0.315,
-        "recommended": 4,
-        "registry_processed": 30,
-        "settled": 4
-      },
-      "home_under_15": {
-        "hit_rate": 1.0,
-        "hits": 1,
-        "price_note": "",
-        "price_source_class": "priced",
-        "priced_hits": 1,
-        "priced_n": 1,
-        "priced_roi": 0.34,
-        "recommended": 1,
-        "registry_processed": 12,
-        "settled": 1
-      },
-      "home_under_25": {
-        "hit_rate": 0.666667,
-        "hits": 4,
-        "price_note": "",
-        "price_source_class": "priced",
-        "priced_hits": 3,
-        "priced_n": 4,
-        "priced_roi": 0.14475,
-        "recommended": 6,
-        "registry_processed": 78,
-        "settled": 6
-      },
-      "home_under_35": {
-        "hit_rate": 0.5,
-        "hits": 1,
-        "price_note": "",
-        "price_source_class": "priced",
-        "priced_hits": 1,
-        "priced_n": 1,
-        "priced_roi": 0.562,
-        "recommended": 2,
-        "registry_processed": 82,
-        "settled": 2
-      },
-      "match_over_15": {
-        "hit_rate": 0.666667,
-        "hits": 10,
-        "price_note": "",
-        "price_source_class": "priced",
-        "priced_hits": 10,
-        "priced_n": 14,
-        "priced_roi": 0.532571,
-        "recommended": 15,
-        "registry_processed": 92,
-        "settled": 15
-      },
-      "match_over_25": {
-        "hit_rate": 0.555556,
-        "hits": 30,
-        "price_note": "",
-        "price_source_class": "priced",
-        "priced_hits": 29,
-        "priced_n": 52,
-        "priced_roi": -0.132885,
-        "recommended": 54,
-        "registry_processed": 832,
-        "settled": 54
-      },
-      "match_under_35": {
-        "hit_rate": 0.5,
-        "hits": 3,
-        "price_note": "",
-        "price_source_class": "priced",
-        "priced_hits": 2,
-        "priced_n": 4,
-        "priced_roi": -0.335,
-        "recommended": 6,
-        "registry_processed": 45,
-        "settled": 6
-      },
-      "match_under_45": {
-        "hit_rate": 0.888889,
-        "hits": 16,
-        "price_note": "",
-        "price_source_class": "priced",
-        "priced_hits": 1,
-        "priced_n": 1,
-        "priced_roi": 0.286,
-        "recommended": 18,
-        "registry_processed": 51,
-        "settled": 18
-      }
-    },
-    "hit_rate": 0.644068,
-    "total_hits": 76,
-    "total_recommended": 118
-  },
   "event_notes_audit": {
     "by_engine": {},
     "by_engine_by_market": {},
@@ -835,13 +671,11 @@
     "settled_picks": 1039,
     "wins": 597
   },
-  "pending_result_picks": 18,
+  "pending_result_picks": 17,
   "population_definitions": {
-    "enhancement_hit_rate": "hits / settled recommended enhancements",
-    "enhancement_priced_roi": "priced enhancement P&L / priced_n",
     "hit_rate": "wins / all settled picks, including unpriced",
     "roi": "priced-leg P&L / valid priced picks",
-    "secondary_stats": "fixture outcomes counted once per settled pick; not enhancement bets"
+    "secondary_stats": "fixture outcomes counted once per settled pick; not bets"
   },
   "regular_only_rows": 0,
   "rescheduled_examples": [
@@ -55737,24 +55571,6 @@
       "rule": "pfc_83891b880d06174983915d75"
     },
     {
-      "away": "Levski Sofia",
-      "away_key_candidates": [
-        "levskisof"
-      ],
-      "bucket": "CAUTION",
-      "date": "2026-11-29",
-      "home": "Septemvri Sofia",
-      "home_key_candidates": [
-        "septemvri"
-      ],
-      "league": "First League",
-      "match": "Septemvri Sofia vs Levski Sofia",
-      "odds": 1.3226,
-      "pick": "away",
-      "reason": "pending_or_unmatched_result",
-      "rule": "pfc_26f7315efeea3f75f7feac53"
-    },
-    {
       "away": "Kickers Emden",
       "away_key_candidates": [
         "kickersem"
@@ -55791,7 +55607,7 @@
       "rule": "pfc_78d1c74ac26cc5ca48b2e952"
     }
   ],
-  "unmatched_result_picks": 18,
+  "unmatched_result_picks": 17,
   "unsafe_regular_ledger_dates": [
     "2026-11-01",
     "2026-11-02",
@@ -56612,6 +56428,26 @@
       "rule": "pfc_923a18ea5d5bae05913c3df3"
     },
     {
+      "away": "Levski Sofia",
+      "away_key_candidates": [
+        "levskisof"
+      ],
+      "bucket": "CAUTION",
+      "date": "2026-11-29",
+      "disposition": "POSTPONED",
+      "home": "Septemvri Sofia",
+      "home_key_candidates": [
+        "septemvri"
+      ],
+      "league": "First League",
+      "match": "Septemvri Sofia vs Levski Sofia",
+      "odds": 1.3226,
+      "origin": "verified_disposition",
+      "pick": "away",
+      "reason": "void_event",
+      "rule": "pfc_26f7315efeea3f75f7feac53"
+    },
+    {
       "away": "FC Eindhoven",
       "away_key_candidates": [
         "eindhoven"
@@ -56632,5 +56468,5 @@
       "rule": "pfc_26f7315efeea3f75f7feac53"
     }
   ],
-  "voided_event_picks": 5
+  "voided_event_picks": 6
 }
