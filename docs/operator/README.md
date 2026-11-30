@@ -59,12 +59,13 @@ The policy decision and its limited retrospective basis are preserved in
 Do not present that searched comparison as untouched forward validation.
 
 The later drawdown is read in the
-[2026-11-30 diagnostic](../edge_loss_diagnostic_2026-11-30.md): Main's
-giveback is the loss rate of the armed 25%-of-bank-per-day stake, ENH's leg
-expectation is negative, and the replay harness has no pool to see the window.
-That review puts the deployment question and the saturation half of the 11-15
-ship in front of the operator; nothing in it changes the armed policy by
-itself.
+[2026-11-30 diagnostic](../edge_loss_diagnostic_2026-11-30.md): Main's selection
+stepped to longer prices in the week of 11-09 and stayed there, the armed
+25%-of-bank-per-day stake set the size of the giveback rather than its cause,
+ENH's leg expectation is negative, and the replay harness has no pool to see any
+of it. That review puts the deployment question, the saturation half of the
+11-15 ship and parking the ENH lane in front of the operator; nothing in it
+changes the armed policy by itself.
 
 ## Run modes and side effects
 

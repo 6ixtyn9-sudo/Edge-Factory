@@ -179,3 +179,41 @@ def test_clv_health_flags_repeated_identical_quotes(tmp_path):
     assert health["differing"] == 1
     assert health["identical_share"] == 0.5
     assert health["same_provider_share"] == 1.0
+
+
+def test_week_table_groups_by_iso_week_and_reports_leg_mix():
+    history = [
+        _day("2026-11-02", 12.5, 0.0, 87.5, [{
+            "odds": 2.0, "won": False,
+            "legs": [{"odds": 1.40, "result": "loss"}, {"odds": 1.40, "result": "win"}],
+        }]),
+        _day("2026-11-09", 25.0, 0.0, 75.0, [{
+            "odds": 3.0, "won": False,
+            "legs": [{"odds": 2.60, "result": "loss"}, {"odds": 1.30, "result": "win"}],
+        }]),
+    ]
+    rows = audit.week_table(history)
+    assert [r["week"] for r in rows] == ["2026-W45", "2026-W46"]
+    assert rows[0]["legs_over_2"] == 0.0
+    assert rows[1]["legs_over_2"] == 0.5
+    assert rows[1]["odds"] == 3.0
+    assert rows[1]["bank"] == 75.0
+
+
+def test_money_roi_and_equal_weight_roi_answer_different_questions():
+    # The money is up because the winning day carried the big stake; the
+    # per-acca selection is down (2 short-priced wins, 4 losses).
+    history = [
+        _day("2026-11-19", 300.0, 450.0, 250.0, [{"odds": 1.50, "won": True},
+                                                 {"odds": 1.50, "won": True}]),
+        _day("2026-11-20", 10.0, 0.0, 240.0, [{"odds": 3.00, "won": False},
+                                              {"odds": 3.00, "won": False}]),
+        _day("2026-11-21", 10.0, 0.0, 230.0, [{"odds": 3.00, "won": False},
+                                              {"odds": 3.00, "won": False}]),
+    ]
+    row = audit.money_vs_equal_weight(history, "2026-11-01", "2026-11-30")
+    assert row["accas"] == 6
+    assert row["staked_pct"] == 320.0
+    assert abs(row["money_roi"] - (450.0 / 320.0 - 1)) < 1e-9
+    assert row["money_roi"] > 0
+    assert row["equal_weight_roi"] == -0.5
