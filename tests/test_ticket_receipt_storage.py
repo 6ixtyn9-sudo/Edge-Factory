@@ -340,3 +340,28 @@ def test_retired_lane_is_removed_ledgered_and_scoped(tmp_path):
     before = (localdata / "phase5_reconciliation" / util.RETIRED_RECEIPT_LEDGER).read_bytes()
     assert util.retire_receipt_families(localdata)["retired"] == 0
     assert (localdata / "phase5_reconciliation" / util.RETIRED_RECEIPT_LEDGER).read_bytes() == before
+
+
+def test_retired_paper_receipt_family_is_removed_from_its_own_directory(tmp_path):
+    """A family with no reader and its own home still goes through the same ledger."""
+    localdata = tmp_path / "localdata"
+    directory = localdata / "phase5_reconciliation" / "ml_paper_receipts"
+    directory.mkdir(parents=True)
+    receipts = [directory / f"autobets_ML_2026-11-2{i}_2026112{i}T110000000000Z.json" for i in range(1, 4)]
+    for index, path in enumerate(receipts):
+        path.write_bytes(b'{"schema":"ml_paper_receipt_v1","index":%d}' % index)
+    audit = directory / "autobets_ML_2026-11-22_audit.txt"
+    audit.write_text("audit\n")
+    keeper = directory / "unrelated.json"
+    keeper.write_bytes(b"{}")
+
+    summary = util.retire_receipt_families(localdata, today=__import__("datetime").date(2026, 11, 30))
+
+    assert summary["retired"] == 4
+    assert not any(path.exists() for path in receipts) and not audit.exists()
+    assert keeper.exists()
+    rows = [json.loads(line) for line in
+            (localdata / "phase5_reconciliation" / util.RETIRED_RECEIPT_LEDGER).read_text().splitlines()]
+    assert len(rows) == 4
+    assert all(row["family"] == "autobets_ML_" and row["role"] == "payload" for row in rows)
+    assert all(row["path"].startswith("phase5_reconciliation/ml_paper_receipts/") for row in rows)

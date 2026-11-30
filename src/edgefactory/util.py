@@ -1113,8 +1113,12 @@ def _record_unsharded_receipt(path):
 # re-derived. Retirement is deliberate and one-way: every removed file is
 # written to a ledger with its hash and the manifest's own identity first, so
 # the fact of the evidence survives even though the bytes do not.
-RETIRED_RECEIPT_FAMILIES = ("autobets_enh_tickets_",)
+RETIRED_RECEIPT_FAMILIES = ("autobets_enh_tickets_", "autobets_ML_")
 RETIRED_RECEIPT_LEDGER = "retired_receipts.jsonl"
+# Paper-trade receipts never had a reader in this repository and were written
+# once per run rather than once per day: 167 of 187 were intra-day re-snapshots
+# of the same portfolio, 86% of the bytes. The family is retired whole.
+ML_PAPER_RECEIPT_SUBDIR = "phase5_reconciliation/ml_paper_receipts"
 
 
 def retire_receipt_families(localdata, *, prefixes=RETIRED_RECEIPT_FAMILIES, today=None):
@@ -1132,13 +1136,13 @@ def retire_receipt_families(localdata, *, prefixes=RETIRED_RECEIPT_FAMILIES, tod
     from pathlib import Path
     base = Path(localdata)
     stamp = today or _date.today()
-    directories = [base, base / TICKET_RECEIPT_SUBDIR]
+    directories = [base, base / TICKET_RECEIPT_SUBDIR, base / ML_PAPER_RECEIPT_SUBDIR]
     candidates = []
     for directory in directories:
         if not directory.is_dir():
             continue
         for prefix in prefixes:
-            for path in sorted(directory.glob(f"{prefix}*_decision*")):
+            for path in sorted(directory.glob(f"{prefix}*")):
                 if not path.is_file() or path.is_symlink():
                     continue
                 match = re.search(r"(20\d{2}-\d{2}-\d{2})", path.name)

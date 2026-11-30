@@ -66,7 +66,13 @@ deliberate and one-way, and it is scoped: canonical `auto_tickets` receipts,
 draft/conflict copies of live lanes, and any receipt dated today are never
 touched.
 
-The 2026-11 ENH lane is retired because its receipts recorded decisions without
+The 2026-11 ENH lane and the ML paper-receipt family are both retired. The ML
+family had no reader anywhere in this repository and was written once per run
+rather than once per day - 167 of 187 receipts sat beyond the largest receipt
+for their own date, 86% of the bytes being intra-day re-snapshots of the same
+portfolio. Retiring it removes 1,924.9 MB across 207 files.
+
+The ENH lane is retired because its receipts recorded decisions without
 outcomes (`known_results` is null for every candidate) at roughly 4000:1
 redundancy - one 81-book price board and one statistical profile copied into all
 1071 candidate rows of a single Champions League day. It cannot be graded, it
