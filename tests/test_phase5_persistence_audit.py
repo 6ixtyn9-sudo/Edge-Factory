@@ -450,7 +450,7 @@ def test_queued_old_sha_new_frozen_cache_race_fixed_by_branch_checkout(tmp_path,
 
     # Former default checkout: the event SHA plus a cache from the preceding run.
     (stale / relative).write_bytes(payload)
-    with pytest.raises(_persistence_module().EvidenceMergeError, match='divergent enhancement financial histories'):
+    with pytest.raises(_persistence_module().EvidenceMergeError, match='divergent financial histories'):
         _persistence_module().restore_committed_localdata(stale)
     assert (stale / relative).read_bytes() == payload
 
@@ -685,14 +685,14 @@ def test_divergent_untracked_format_aliases_remain_visible_as_a_conflict(tmp_pat
     assert {ticket_receipt_bytes(canonical), *(ticket_receipt_bytes(p) for p in conflicts)} == {first, second}
 
 
-def _approved_freeze_fixture(repo, *, lane='main', seed=True):
+def _approved_freeze_fixture(repo, *, seed=True):
     import copy
     import auto_tickets as at
     if seed:
         _seed_repo(repo)
     module = _persistence_module()
-    relative = module.MAIN_STATE if lane == 'main' else module.ENH_STATE
-    prefix = 'auto_tickets' if lane == 'main' else 'autobets_enh_tickets'
+    relative = module.MAIN_STATE
+    prefix = 'auto_tickets'
     day, stamp = '2026-10-28', '2026-10-28T10:13:23+02:00'
     plan = [{'legs':[dict(match='Alpha vs Beta',pick='over',market='match_over_25',odds=1.4),
                      dict(match='Gamma vs Delta',pick='under',market='match_under_35',odds=1.5)],
@@ -711,7 +711,7 @@ def _approved_freeze_fixture(repo, *, lane='main', seed=True):
     cache['open_slips']=[dict(date=day,accas=plan,staked_pct=25.)]
     cache['frozen_by_date']={day:dict(frozen_at=stamp,final=True,lock_source='state')}
     (repo/relative).write_text(json.dumps(cache))
-    context=dict(lane=lane,date=day,build_at='2026-10-28T10:13:23.123456+02:00',bank_total=100.,bank_eff=100.)
+    context=dict(lane='main',date=day,build_at='2026-10-28T10:13:23.123456+02:00',bank_total=100.,bank_eff=100.)
     payload=dict(schema=1,status='frozen',context=context,plan=plan,card_identity=at.ticket_card_identity(plan),
                  execution_provenance=dict(run_id='40647275279',checkout_head_at_capture='abc'))
     payload['sha256']=at._decision_digest(payload)
@@ -722,10 +722,9 @@ def _approved_freeze_fixture(repo, *, lane='main', seed=True):
     return module,relative,head,cache,legacy,card,text
 
 
-@pytest.mark.parametrize('lane',['main','enh'])
-def test_approved_freeze_recovers_from_existing_cache_without_recut_or_history_change(tmp_path,lane):
+def test_approved_freeze_recovers_from_existing_cache_without_recut_or_history_change(tmp_path):
     repo=tmp_path/'repo';repo.mkdir()
-    module,relative,head,cache,legacy,card,text=_approved_freeze_fixture(repo,lane=lane)
+    module,relative,head,cache,legacy,card,text=_approved_freeze_fixture(repo)
     expected=json.loads(legacy.read_text())
     module.restore_committed_localdata(repo)
     recovered=json.loads((repo/relative).read_text())
@@ -738,7 +737,7 @@ def test_approved_freeze_recovers_from_existing_cache_without_recut_or_history_c
     assert not legacy.exists()
     canonical=ticket_receipt_path(repo/'localdata',legacy.name)
     assert json.loads(ticket_receipt_bytes(canonical))==expected
-    assert not ticket_receipt_files(repo/'localdata','auto_tickets' if lane=='main' else 'autobets_enh_tickets',conflicts=True)
+    assert not ticket_receipt_files(repo/'localdata','auto_tickets',conflicts=True)
     # Commit the recovery, then a normal restore is a read/reprint, not a recut.
     _git(repo,'add','-A','localdata');_git(repo,'commit','-qm','recovered original freeze')
     before=(repo/relative).read_bytes(),card.read_bytes(),canonical.read_bytes()
@@ -790,18 +789,6 @@ def test_approved_freeze_recovery_refuses_unknown_changes_before_any_checkout(tm
     with pytest.raises(module.EvidenceMergeError): module.restore_committed_localdata(repo)
     assert before=={p:p.read_bytes() for p in (repo/'localdata').rglob('*') if p.is_file()}
 
-
-
-def test_both_recovery_lanes_validate_before_changing_any_file(tmp_path):
-    repo=tmp_path/'repo';repo.mkdir()
-    module,*_=_approved_freeze_fixture(repo,lane='enh')
-    _,relative,_,cache,*_=_approved_freeze_fixture(repo,lane='main',seed=False)
-    cache['bank']+=1
-    (repo/relative).write_text(json.dumps(cache))
-    before={p:p.read_bytes() for p in (repo/'localdata').rglob('*') if p.is_file()}
-    with pytest.raises(module.EvidenceMergeError,match='unapproved financial change'):
-        module.restore_committed_localdata(repo)
-    assert before=={p:p.read_bytes() for p in (repo/'localdata').rglob('*') if p.is_file()}
 
 
 def test_current_run_recovery_approvals_do_not_change_any_committed_financial_field():
@@ -994,16 +981,15 @@ def _pin_approved_freeze(repo, module, relative, head, cache, *, keep_card=False
     return approval
 
 
-@pytest.mark.parametrize('lane', ['main', 'enh'])
 @pytest.mark.parametrize('multipart', [False, True])
 def test_exact_snapshot_approval_recovers_only_original_freeze_without_money_changes(
-        tmp_path, monkeypatch, lane, multipart):
+        tmp_path, monkeypatch, multipart):
     import random
     import auto_tickets as at
     from edgefactory import util
     repo = tmp_path / 'repo'
     repo.mkdir()
-    module, relative, head, cache, receipt, card, text = _approved_freeze_fixture(repo, lane=lane)
+    module, relative, head, cache, receipt, card, text = _approved_freeze_fixture(repo)
     approval = _pin_approved_freeze(repo, module, relative, head, cache)
     original = receipt.read_bytes()
     if multipart:
@@ -1026,7 +1012,7 @@ def test_exact_snapshot_approval_recovers_only_original_freeze_without_money_cha
     assert module._financial_fingerprint(recovered) == approval['cached_financial_sha256']
     assert recovered['integrity_recovery']['pending_cached_freeze']['status'] == 'recovered'
     assert card.read_text() == text
-    prefix = 'auto_tickets' if lane == 'main' else 'autobets_enh_tickets'
+    prefix = 'auto_tickets'
     canonical = util.ticket_receipt_path(repo / 'localdata', f'{prefix}_2026-10-28_decision.json')
     assert util.ticket_receipt_bytes(canonical) == original
     _git(repo, 'add', '-A', 'localdata')
@@ -1332,7 +1318,7 @@ def test_persist_retains_committed_manifest_whose_shards_predate_the_baseline(tm
         ticket_receipt_bytes(path)  # conflicted evidence, never silently whole
 
 
-@pytest.mark.parametrize('lane', ['main', 'enh'])
+@pytest.mark.parametrize('lane', ['main'])
 @pytest.mark.parametrize('case', [
     'stale_none', 'cached_extension', 'known_conflict', 'bank', 'stake',
     'different_pick', 'different_lock', 'unapproved_cached_result', 'unsettled',
@@ -1344,7 +1330,7 @@ def test_committed_leg_backfills_do_not_relax_financial_restore(tmp_path, lane, 
     repo.mkdir()
     _seed_repo(repo)
     persistence = _persistence_module()
-    relative = persistence.MAIN_STATE if lane == 'main' else persistence.ENH_STATE
+    relative = persistence.MAIN_STATE
     path = repo / relative
     state = {
         'base_pct': 100., 'bank': 90., 'cycle_base': 100., 'events': [],

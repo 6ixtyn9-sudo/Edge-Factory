@@ -6,7 +6,7 @@ import pytest
 from edgefactory.util import finite_probability, pick_probability_pct, format_pick_probability
 from edgefactory.notifier import _tg_pick_card, _format_shadow_pick_line, format_whatsapp_summary
 from edgefactory.scored_candidate_shadow import scored_event
-from scripts import auto_tickets as at, o25_tracker as tracker, picks_today as pt
+from scripts import auto_tickets as at, picks_today as pt
 from scripts.sync_supabase import build_pick_rows, event_source_ref
 
 
@@ -57,58 +57,16 @@ def test_malformed_post_forebet_registry_fails_closed(entries, monkeypatch, tmp_
     assert pt.eval_post_forebet('2026-10-21', {'edges': entries}) == ([], 0, 0, {})
 
 
-def test_tracker_uses_only_target_market_probability():
-    assert tracker.tracked_probability({'avg_p': 90, 'enhancement_label': 'Match Over 2.5'}) is None
-    assert tracker.tracked_probability({'enhancement_probability': .9, 'recommended_enhancement': 'match_under_25'}) is None
-    assert tracker.tracked_probability({'market': 'ou_2.5', 'pick': 'over', 'avg_p': 0}) == 0
-    assert tracker.tracked_probability({'market': 'ou_2.5', 'pick': 'over', 'avg_p': 90,
-                                        'probability_available': False}) is None
-    assert tracker.tracked_probability({'recommended_enhancement': 'match_over_25',
-                                        'enhancement_probability': 0}) == 0
-    assert tracker.tracked_probability({'recommended_enhancement': 'match_under_25',
-                                        'enhancement_probability': .8, 'market': 'ou_2.5',
-                                        'pick': 'over', 'avg_p': 60}) == .6
-
-
-def tracker_root(tmp_path, picks):
-    data = tmp_path / 'localdata'
-    data.mkdir()
-    (data / 'settled_results.json').write_text(json.dumps({'rows': [
-        dict(date='2026-10-20', home='Alpha', away='Bravo', hs=3, gs=1)]}))
-    (data / 'picks_2026-10-20.json').write_text(json.dumps(picks))
-    return tmp_path
-
-
-def test_tracker_unknown_denominator_and_no_cross_market_price(tmp_path, capsys):
-    common = dict(home='Alpha', away='Bravo', enhancement_label='Match Over 2.5',
-                  enhancement_price=2, enhancement_price_source='theoddsapi')
-    root = tracker_root(tmp_path, [dict(common, avg_p=99),
-                                    dict(common, enhancement_probability=.55),
-                                    dict(common, enhancement_probability=0),
-                                    dict(common, enhancement_price=None, odds=99)])
-    tracker.main(root)
-    lines = capsys.readouterr().out.splitlines()
-    all_priced = next(line for line in lines if line.startswith('ALL priced'))
-    assert all_priced.split()[2:] == ['3', '100%', '28%', '2', '+100.0%']
-    band = next(line for line in lines if line.startswith('band 50-60%'))
-    assert band.split()[2] == '1'  # unknowns and measured zero are not in the band
-
-
-def test_tracker_empty_archives_are_honest(tmp_path, capsys):
-    tracker.main(tracker_root(tmp_path, []))
-    text = capsys.readouterr().out
-    assert 'graded 0/0' in text
-    assert 'no listed overs' in text
-
-
 @pytest.mark.parametrize('value', [None, True, '0.5', float('nan'), 1.1])
-def test_enhancement_notifications_do_not_coerce_unknown(value):
+def test_stale_enhancement_fields_never_coerce_into_a_probability(value):
+    # The combo lane is retired; a leftover field must stay invisible rather
+    # than being coerced into a rendered probability.
     pick = dict(home='Alpha', away='Bravo', pick='home', bucket='CAUTION', avg_p=70,
                 enhancement_label='Match Over 2.5', enhancement_probability=value,
                 enhancement_priced=True, enhancement_price=1.8)
-    assert 'unavailable' in _tg_pick_card(pick)
-    assert 'unavailable' in _format_shadow_pick_line(pick)
-    assert 'unavailable' in format_whatsapp_summary('2026-10-21', [pick])
+    for text in (_tg_pick_card(pick), _format_shadow_pick_line(pick),
+                 format_whatsapp_summary('2026-10-21', [pick])):
+        assert 'Match Over 2.5' not in text
 
 
 def test_missing_legacy_overlap_registry_has_no_operating_points(monkeypatch, tmp_path):

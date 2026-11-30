@@ -220,8 +220,7 @@ def test_cli_malformed_or_oversized_card_never_mutates_it(probe, tmp_path):
 
 
 def test_feature_absent_from_production_imports():
-    for path in (ROOT / "scripts/daily.py", ROOT / "scripts/picks_today.py",
-                 ROOT / "src/edgefactory/enh_pricing.py"):
+    for path in (ROOT / "scripts/daily.py", ROOT / "scripts/picks_today.py"):
         assert "betolimp_snapshot" not in path.read_text()
 
 

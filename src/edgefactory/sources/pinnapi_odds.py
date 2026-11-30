@@ -1216,8 +1216,8 @@ def capture_day(day: str, *, localdata: Path | None = None) -> tuple[list[dict[s
 
 # READ-ONLY team-total evidence (approved 2026-10-13). Pinnacle team totals are
 # written to their own shadow file so their value can be compared against the
-# other team-total sources. They never enter the price ledger (``rows``), the
-# enhancement quote list, or the team-under gate.
+# other team-total sources. They never enter the price ledger (``rows``) or
+# the team-under gate.
 TEAM_TOTAL_EVIDENCE_SOURCE = "pinnapi_odds_team_totals"
 
 

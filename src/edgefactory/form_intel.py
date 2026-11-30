@@ -14,7 +14,7 @@ module is the reader. It works only on what is already on disk:
 
 Both are needed: the monthly files stop where they are most recent (their last
 month is nearly empty), while the settlement window reaches back only 90 days;
-neither alone covers the fixtures the enhancement lane actually settled.
+neither alone covers the fixtures the lane actually settled.
 
 Rules this module holds itself to:
 
@@ -727,8 +727,8 @@ def paired_bootstrap_delta(pairs_a: Sequence[tuple[float, bool]],
 # -- every market the archive can score (2026-10-21) -----------------------
 #
 # The original estimator above answers one market (over/under a match total
-# plus BTTS, via MARKET_OUTCOMES). The enhancement lane prices team totals,
-# goal ranges and BTTS, and the main lane prices 1x2. This section answers all
+# plus BTTS, via MARKET_OUTCOMES). Market legs price team totals, goal ranges
+# and BTTS, and the main lane prices 1x2. This section answers all
 # of them from the same archive with the same rules: a Laplace-smoothed rate per
 # component (each team's own history, plus head-to-head once there are
 # H2H_MIN_MEETINGS meetings), equal weight across components, nothing returned

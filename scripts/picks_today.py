@@ -30,7 +30,7 @@ from edgefactory.entities import (
 )
 from edgefactory.identity import source_team_key as _identity_source_team_key
 from edgefactory.util import (
-    finite_probability, pick_probability_pct, format_pick_probability, format_event_note,
+    pick_probability_pct, format_pick_probability, format_event_note,
     canonical_team_key,
     research_ledger_team_key,
     expand_team_token,
@@ -80,13 +80,6 @@ from edgefactory.phase5_k import (
     DECLARED_SOURCE_ORDER as PHASE5_K_SOURCES,
     feature_vector as phase5_feature_vector,
     source_columns as phase5_source_columns,
-)
-from edgefactory.enh_pricing import attach_enhancement_price, load_prices_index
-from edgefactory.enh_registry import (
-    ceiling_for as enh_ceiling_for,
-    clears_floor as enh_clears_floor,
-    floor_for as enh_floor_for,
-    status_for as enh_status_for,
 )
 from edgefactory.source_health import (
     FOREBET_LIVE_LAST_DAY,
@@ -409,8 +402,8 @@ CAUTION_MIN_ODDS = 1.30
 def fetch_historical_profile(con, selection: str, avg_p: float, n_way: int) -> str | None:
     """Describe historical winners, not pre-match chances. Show both goal sides.
 
-    This outcome-conditioned display is deliberately separate from the all-outcome
-    cohort used to select enhancements (fetch_match_cohort).
+    This outcome-conditioned display is deliberately separate from the
+    all-outcome match cohort.
     """
     view_name = "consensus3" if n_way >= 3 else "consensus2"
     try:
@@ -509,178 +502,9 @@ def fetch_historical_profile(con, selection: str, avg_p: float, n_way: int) -> s
 # Notes are tagged engine="hybrid_cohort" | "model" (+ cohort_n) so the audit
 # can grade the engines separately (by-engine table). Display/context layer
 # only: registry, pricing and certification paths are untouched.
-HYBRID_MIN_N = 30        # thinner cohorts cannot authorize an enhancement bet
 # Operator-authorized 2026-10-19: let all cohort-backed markets compete under
 # the existing shared rate/price rules. Default ON; explicit 0 rolls back to
 # legacy market filters. This is an eligibility policy, not proven ROI uplift.
-ENH_COHORT_PARITY_ENV = "EDGE_FACTORY_ENH_COHORT_PARITY"
-
-
-def _hybrid_pick_n_way(pick: dict) -> int:
-    """consensus3 vs consensus2 cohort selection from the pick (default 3)."""
-    try:
-        rule = str(pick.get("edge_rule") or "").strip().lower()
-        if rule.startswith("2way") or rule.startswith("2-way"):
-            return 2
-        return 3
-    except Exception:
-        return 3
-
-
-def fetch_match_cohort(con, selection: str, avg_p: float, n_way: int, *, pick=None,
-                       min_n=None, cache=None) -> dict | None:
-    """Live: exact activated parent recipe, all outcomes, strictly before day.
-
-    Missing/invalid/thin evidence returns None, never a model betting fallback.
-    Without ``pick`` this retains the old SQL for explicitly historical/offline
-    diagnostics only; no production enhancement call uses that legacy path.
-    """
-    if pick is not None:
-        # Production never proxies a dynamic electorate through consensus3/2.
-        # The no-pick SQL below remains for historical/offline diagnostics only.
-        from edgefactory.consensus_contracts import enhancement_cohort, enhancement_ml_inputs, validate_contract
-        try:
-            registry = load_post_forebet_registry()
-            edges = [e for e in (registry or {}).get("edges", [])
-                     if e.get("status") == "certified"
-                     and e.get("contract_id") == pick.get("contract_id")]
-            if len(edges) != 1:
-                return None
-            edge = edges[0]
-            identity = validate_contract(edge)
-            if (pick.get("contract_schema") != edge.get("contract_schema")
-                    or pick.get("market") != edge["market"]
-                    or sorted(pick.get("sources_used", [])) != edge["sources"]
-                    or pick.get("edge_rule") != identity):
-                return None
-            build_cache = cache if cache is not None else {}
-            cohort = enhancement_cohort(con, edge, as_of=pick["date"],
-                                      selection=selection,
-                                      min_n=HYBRID_MIN_N if min_n is None else min_n,
-                                      cache=build_cache,
-                                      fit_ml=os.environ.get('EDGE_FACTORY_ENH_ML', '1') == '1')
-            if cohort and cohort.get('ml_model', {}).get('schema') == 'enh_score_logit_v2':
-                try:
-                    if pick.get('enhancement_input_status') == 'unavailable':
-                        raise ValueError('optional forecast context unavailable at emission')
-                    cohort['ml_inputs'] = enhancement_ml_inputs(con, edge, pick, build_cache,
-                        model_key=cohort['ml_model']['model_key'])
-                    cols = cohort['ml_model']['feature_cols']
-                    cohort['ml_imputed_features'] = [c for c in cols
-                        if cohort['ml_inputs']['values'].get(c) is None]
-                except (KeyError, TypeError, ValueError, AttributeError, ArithmeticError):
-                    # Optional context failure must not erase measured admission.
-                    cohort.pop('ml_model', None)
-                    cohort['ml_status'] = 'input_unavailable'
-            return cohort
-        except (KeyError, TypeError, ValueError):
-            return None
-    view_name = "consensus3" if n_way >= 3 else "consensus2"
-    try:
-        max_p = con.execute(f"SELECT MAX(avg_p) FROM {view_name}").fetchone()[0]
-        is_scaled = max_p is not None and float(max_p) > 1.5
-    except Exception:
-        is_scaled = True
-
-    p_val = float(avg_p)
-    if not is_scaled and p_val > 1.5:
-        p_val /= 100.0
-
-    p_min = p_val - (5.0 if is_scaled else 0.05)
-    p_max = p_val + (5.0 if is_scaled else 0.05)
-
-    sel = str(selection).lower()
-    if sel not in ("home", "away", "draw"):
-        return None
-
-    if view_name == "consensus3":
-        agree_cond = "c.fb_pick = ? AND c.zb_pick = ? AND c.sa_pick = ?"
-        params = [sel, sel, sel]
-    else:
-        agree_cond = "c.fb_pick = ? AND c.zb_pick = ?"
-        params = [sel, sel]
-
-    q = f"""
-        SELECT
-            COUNT(*) AS n,
-            AVG(f.hs + f.gs) AS avg_goals,
-            AVG(CASE WHEN f.hs + f.gs >= 2 THEN 1.0 ELSE 0.0 END) AS over15,
-            AVG(CASE WHEN f.hs + f.gs >= 3 THEN 1.0 ELSE 0.0 END) AS over25,
-            AVG(CASE WHEN f.hs + f.gs >= 4 THEN 1.0 ELSE 0.0 END) AS over35,
-            AVG(CASE WHEN f.hs + f.gs >= 5 THEN 1.0 ELSE 0.0 END) AS over45,
-            AVG(CASE WHEN f.hs > 0 AND f.gs > 0 THEN 1.0 ELSE 0.0 END) AS btts,
-            AVG(CASE WHEN f.hs >= 1 THEN 1.0 ELSE 0.0 END) AS h_o05,
-            AVG(CASE WHEN f.hs >= 2 THEN 1.0 ELSE 0.0 END) AS h_o15,
-            AVG(CASE WHEN f.hs >= 3 THEN 1.0 ELSE 0.0 END) AS h_o25,
-            AVG(CASE WHEN f.hs >= 4 THEN 1.0 ELSE 0.0 END) AS h_o35,
-            AVG(CASE WHEN f.gs >= 1 THEN 1.0 ELSE 0.0 END) AS a_o05,
-            AVG(CASE WHEN f.gs >= 2 THEN 1.0 ELSE 0.0 END) AS a_o15,
-            AVG(CASE WHEN f.gs >= 3 THEN 1.0 ELSE 0.0 END) AS a_o25,
-            AVG(CASE WHEN f.gs >= 4 THEN 1.0 ELSE 0.0 END) AS a_o35
-        FROM {view_name} c
-        JOIN forebet_settled f ON c.date = f.date AND c.home = f.home AND c.away = f.away
-        WHERE {agree_cond}
-          AND c.avg_p BETWEEN ? AND ?
-    """
-    keys = ["n", "avg_goals", "over15", "over25", "over35", "over45", "btts",
-            "h_o05", "h_o15", "h_o25", "h_o35", "a_o05", "a_o15", "a_o25", "a_o35"]
-    try:
-        row = con.execute(q, [*params, p_min, p_max]).fetchone()
-        if not row or not row[0] or int(row[0]) < HYBRID_MIN_N:
-            return None
-        out = dict(zip(keys, row))
-        out["n"] = int(out["n"])
-        return out
-    except Exception:
-        return None
-
-
-def format_contract_profile(profile: dict | None) -> str | None:
-    """Render measured all-outcome rates; never synthesize missing statistics.
-
-    Archived counterfactual replays may supply only some measured markets.
-    Missing fields are omitted, never filled with priors or zeroes.
-    """
-    if not profile or not profile.get("n"):
-        return None
-    stats = []
-    if profile.get("parent_hit_rate") is not None:
-        stats.append(f"Parent hit rate: {profile['parent_hit_rate']:.1%} "
-                     f"({profile['parent_hits']}/{profile['n']})")
-    if profile.get("avg_goals") is not None:
-        stats.append(f"Avg Goals: {profile['avg_goals']:.2f}")
-    for line, key in (("1.5", "over15"), ("2.5", "over25"),
-                      ("3.5", "over35"), ("4.5", "over45")):
-        rate = profile.get(key)
-        if rate is not None:
-            stats.extend((f"Over {line}: {rate:.1%}", f"Under {line}: {1-rate:.1%}"))
-    rate = profile.get('btts')
-    if rate is not None:
-        stats.extend((f"BTTS: {rate:.1%}", f"BTTS-No: {1-rate:.1%}"))
-    for side, prefix in (("Home", "h"), ("Away", "a")):
-        for goals in range(4):
-            rate = profile.get(f'{prefix}_o{goals}5')
-            if rate is not None:
-                stats.extend((f"{side} Over {goals}.5 Goals: {rate:.1%}",
-                              f"{side} Under {goals}.5 Goals: {1-rate:.1%}"))
-    if not stats:
-        return None
-    scope = f"; selection={profile['selection']}" if profile.get('selection') else ""
-    return (f"📊 Exact-contract realized stats (n={profile['n']}{scope}; "
-            f"before {profile['as_of_exclusive']}; {profile['contract_id']}): "
-            + " | ".join(stats)
-            + " | All parent outcomes; descriptive history, not untouched forward validation")
-
-
-def get_statistical_comment(con, pick: str, avg_p: float, n_way: int) -> str | None:
-    if not con:
-        return None
-    try:
-        return fetch_historical_profile(con, pick, avg_p, n_way)
-    except Exception:
-        return None
-
-
 AUDIT_ROLLING_PATH = LOCALDATA / "picks_audit_rolling.json"
 
 
@@ -688,536 +512,11 @@ AUDIT_ROLLING_PATH = LOCALDATA / "picks_audit_rolling.json"
 # "matches like this one" cohort (fetch_match_cohort). Only measured cohort
 # rates enter selection, gates and ranking. Retired raw/model fields stay None;
 # missing evidence never invokes a prior, Poisson estimate or shrinkage.
-COHORT_DIRECT_KEYS = {
-    "match_over_15": "over15", "match_over_25": "over25",
-    "match_over_35": "over35", "match_over_45": "over45",
-    "btts_yes": "btts",
-    "home_over_05": "h_o05", "home_over_15": "h_o15",
-    "home_over_25": "h_o25", "home_over_35": "h_o35",
-    "away_over_05": "a_o05", "away_over_15": "a_o15",
-    "away_over_25": "a_o25", "away_over_35": "a_o35",
-}
-COHORT_COMPLEMENT_KEYS = {
-    "match_under_15": "over15", "match_under_25": "over25",
-    "match_under_35": "over35", "match_under_45": "over45",
-    "btts_no": "btts",
-    "home_under_05": "h_o05", "home_under_15": "h_o15",
-    "home_under_25": "h_o25", "home_under_35": "h_o35",
-    "away_under_05": "a_o05", "away_under_15": "a_o15",
-    "away_under_25": "a_o25", "away_under_35": "a_o35",
-}
-
-
-def cohort_realized_rate(cohort: dict | None, market: str) -> float | None:
-    """Realized rate of `market` in the cohort, or None when the cohort cannot
-    speak to it (no cohort, or a market outside the cohort's columns). An under
-    is the complement of its over/score rate, exact for whole-goal lines."""
-    if not cohort:
-        return None
-    if market in COHORT_DIRECT_KEYS:
-        return finite_probability(cohort.get(COHORT_DIRECT_KEYS[market]))
-    if market in COHORT_COMPLEMENT_KEYS:
-        value = finite_probability(cohort.get(COHORT_COMPLEMENT_KEYS[market]))
-        return None if value is None else 1.0 - value
-    return None
-
-
-def load_enhancement_calibration(audit_path: Path = AUDIT_ROLLING_PATH) -> dict[str, dict]:
-    """Per-market promised->realized calibration from the rolling audit.
-
-    Light ML assist: learns each market's systematic promised-vs-realized gap
-    from the audit's own settled history (n-weighted), so enhancement
-    probabilities can be corrected toward truth. Returns {market: {realized,
-    mean_promised, n}}; empty dict when no data (safe default)."""
-    try:
-        if not audit_path.exists():
-            return {}
-        data = json.loads(audit_path.read_text())
-        by_market = data.get("event_notes_audit", {}).get("by_market", {})
-    except Exception:
-        return {}
-    out = {}
-    for market, slot in by_market.items():
-        if not isinstance(slot, dict):
-            continue
-        n = int(slot.get("n") or 0)
-        realized = slot.get("realized")
-        promised = slot.get("mean_promised")
-        if n <= 0 or realized is None or promised is None or float(promised) <= 0:
-            continue
-        try:
-            out[market] = {
-                "realized": float(realized),
-                "mean_promised": float(promised),
-                "n": n,
-            }
-        except (TypeError, ValueError):
-            continue
-    return out
-
-
-_ENH_PUBLISHED_FIELDS = (
-    "recommended_enhancement", "enhancement_label", "enhancement_probability",
-    "enhancement_stated_probability", "enhancement_cohort_rate",
-    "enhancement_cohort_n", "enhancement_cohort_contract_id",
-    "enhancement_cohort_as_of_exclusive", "enhancement_priced",
-    "enhancement_price", "enhancement_edge_sample", "enhancement_quote_alternatives",
-)
-
-
-def stamp_pick_evidence(picks, *, git_sha, built_at):
-    """Validate/stamp new output only; never backfill retained archive rows.
-
-    A selected enhancement that cannot prove its measured cohort identity is
-    WITHHELD from that row (fields nulled, reason recorded) instead of being
-    published. It must not abort the slate: one unprovable row is a row-level
-    evidence gap, not a reason to lose every other pick of the day. Returns the
-    quarantined (match, market, reason) tuples so the caller can report them.
-    """
-    from edgefactory.enh_registry import enhancement_cohort_evidence
-    quarantined: list[tuple[str, str, str]] = []
+def _stamp_build_provenance(picks, *, git_sha, built_at):
+    """Record which build wrote each row; never backfill retained archives."""
     for pick in picks:
         pick["build_git_sha"] = git_sha
         pick["built_at_utc"] = built_at
-        if not pick.get("recommended_enhancement"):
-            pick["enhancement_probability"] = None
-            continue
-        if enhancement_cohort_evidence(pick) is None:
-            match = str(pick.get("match") or f"{pick.get('home')} vs {pick.get('away')}")
-            market = str(pick.get("recommended_enhancement"))
-            for field in _ENH_PUBLISHED_FIELDS:
-                pick[field] = None
-            pick["enhancement_quarantined"] = (
-                "selected enhancement has no valid measured cohort identity")
-            quarantined.append((match, market, "no_valid_cohort_identity"))
-    return quarantined
-
-
-def load_rolling_audit_hit_rates() -> dict[str, float]:
-    try:
-        if AUDIT_ROLLING_PATH.exists():
-            data = json.loads(AUDIT_ROLLING_PATH.read_text())
-            by_enh = data.get("enhancements_audit", {}).get("by_enhancement", {})
-            out = {}
-            for enh, stats in by_enh.items():
-                if stats.get("recommended", 0) >= 5:
-                    rate = finite_probability(stats.get("hit_rate"))
-                    if rate is not None:
-                        out[enh] = rate
-            return out
-    except Exception:
-        pass
-    return {}
-
-
-# Logging switch. Off = no rows are stored; selection is identical either way
-# (checked by tests/test_enh_candidate_log.py).
-ENH_CANDIDATE_LOG_ENABLED = True
-
-
-def _push_enh_log(enh_log: list, entry: dict | None) -> None:
-    """Store one candidate row. Never raises: a logging failure must not stop the
-    picks run or change the enhancement choice."""
-    if not ENH_CANDIDATE_LOG_ENABLED or entry is None:
-        return
-    try:
-        enh_log.append(entry)
-    except Exception:  # noqa: BLE001 - logging only
-        pass
-
-
-def _enh_log_entry(market: str, label, status: str, reason: str | None, *,
-                   probability=None, raw_probability=None, cohort_rate=None,
-                   engine=None, price=None, price_source=None, price_book=None) -> dict | None:
-    """One enhancement-candidate log row (per pick, per market). Returns None if
-    the row cannot be built; the caller then stores nothing.
-
-    Logged for every candidate the overlay considers, including the ones it
-    rejects, so exclusions can be measured later. Logging only: nothing here
-    changes which candidate is chosen. ``implied_probability`` is the raw
-    1/price (not de-vigged).
-    """
-    try:
-        return _build_enh_log_entry(market, label, status, reason,
-                                    probability=probability, raw_probability=raw_probability,
-                                    cohort_rate=cohort_rate, engine=engine, price=price,
-                                    price_source=price_source, price_book=price_book)
-    except Exception:  # noqa: BLE001 - logging only
-        return None
-
-
-def _build_enh_log_entry(market, label, status, reason, *, probability=None, raw_probability=None,
-                         cohort_rate=None, engine=None, price=None, price_source=None,
-                         price_book=None) -> dict:
-    def _r(x, nd=4):
-        return None if x is None else round(float(x), nd)
-    return {
-        "market": market,
-        "label": label,
-        "status": status,            # excluded | eligible | recommended | eligible_not_selected
-        "reason": reason,            # why excluded, or None when eligible
-        "probability": _r(probability),
-        "raw_probability": _r(raw_probability),
-        "cohort_rate": _r(cohort_rate),
-        "engine": engine,
-        "price": _r(price, 3),
-        "price_source": price_source,
-        "price_book": price_book,
-        "implied_probability": (None if not price else _r(1.0 / float(price))),
-    }
-
-
-def _enh_log_mark_selected(enh_log: list, best_market: str | None) -> None:
-    """Mark the chosen eligible candidate as recommended; others as not selected."""
-    try:
-        marked = False
-        for e in enh_log:
-            if e.get("status") != "eligible":
-                continue
-            if best_market is not None and not marked and e.get("market") == best_market:
-                e["status"] = "recommended"
-                marked = True
-            else:
-                e["status"] = "eligible_not_selected"
-    except Exception:  # noqa: BLE001 - logging only
-        pass
-
-
-def compute_dynamic_enhancement(con, pick: dict, prices_index: dict | None = None,
-                                *, cohort_cache=None) -> dict:
-    """Query the local database to find deep league & team context and determine
-    a descriptive exact-parent shortlist of priced enhancements.
-
-    With prices_index, rank eligible candidates by realized all-outcome cohort
-    rate from the exact validated parent contract, then price. Edge is
-    informational only; an unpriced or sub-minimum market cannot be chosen.
-    Cohort-backed markets share eligibility by default (explicit env 0 restores
-    legacy market filters). No realized cohort means no bet. Broader eligibility is
-    operator-authorized, not an established ROI improvement.
-    """
-    cohort_parity = os.environ.get(ENH_COHORT_PARITY_ENV, "1") == "1"
-    out = {
-        "recommended_enhancement": None,
-        "enhancement_probability": None,
-        "enhancement_stated_probability": None,
-        "enhancement_reason": None,
-        "enhancement_label": None,
-        "event_notes": [],
-        "enhancement_ml_status": ("unavailable_cohort" if os.environ.get(
-            "EDGE_FACTORY_ENH_ML", "1") == "1" else "disabled"),
-    }
-    if pick.get("contract_schema") == "post_forebet_v1":
-        out.update(statistical_profile=None, statistical_comment=None,
-                   statistical_profile_status="unavailable_exact_contract_cohort")
-    if not con:
-        return out
-        
-    home = pick.get("home")
-    away = pick.get("away")
-    if not home or not away:
-        return out
-        
-    # No league/team priors, Poisson defaults or missing-data imputation.
-    # Only the exact observed parent cohort may supply descriptive frequency.
-    cohort = None
-    _cohort_sel = str(pick.get("pick") or "").lower()
-    _cohort_avg_p = pick.get("avg_p")
-    try:
-        numeric_probability = (not isinstance(_cohort_avg_p, bool)
-                               and isinstance(_cohort_avg_p, (int, float))
-                               and math.isfinite(_cohort_avg_p))
-        if _cohort_sel and (numeric_probability or
-                (pick.get("contract_schema") == "post_forebet_v1" and _cohort_avg_p is None)):
-            cohort = fetch_match_cohort(
-                con, _cohort_sel, _cohort_avg_p, _hybrid_pick_n_way(pick),
-                pick=pick, min_n=1, cache=cohort_cache)
-    except Exception:
-        cohort = None
-    if pick.get("contract_schema") == "post_forebet_v1":
-        # Descriptive evidence is independent of executable quotes and bet gates.
-        # A thin sample may be displayed, but cannot authorize an enhancement.
-        out["statistical_profile"] = dict(cohort) if cohort is not None else None
-        out["statistical_comment"] = format_contract_profile(cohort)
-        out["statistical_profile_status"] = (
-            "available" if cohort is not None else "unavailable_exact_contract_cohort")
-    if cohort is not None:
-        out['enhancement_ml_status'] = cohort.get('ml_status', 'disabled')
-    if cohort is not None and cohort["n"] < HYBRID_MIN_N:
-        cohort = None
-    
-    LINE_THRESHOLDS = {
-        "match_over_15": 0.80,
-        "match_under_15": 0.80,
-        "home_over_05": 0.80,
-        "home_over_15": 0.80,
-        "home_under_05": 0.80,
-        "home_under_15": 0.80,
-        "away_over_05": 0.80,
-        "away_over_15": 0.80,
-        "away_under_05": 0.80,
-        "away_under_15": 0.80,
-        "double_chance": 0.80,
-        "btts_yes": 0.35,
-        "btts_no": 0.50,
-        "match_over_25": 0.35,
-        "match_under_25": 0.85,
-        "home_over_25": 0.85,
-        "home_under_25": 0.85,
-        "away_over_25": 0.85,
-        "away_under_25": 0.85,
-        "match_under_35": 0.90,
-        "match_under_45": 0.90,
-        "home_over_35": 0.90,
-        "home_under_35": 0.90,
-        "away_over_35": 0.90,
-        "away_under_35": 0.90,
-        "goal_range_0_1": 0.30,
-        "goal_range_2_3": 0.42,
-        "goal_range_4_5": 0.25,
-        "goal_range_4_6": 0.28,
-        "goal_range_6_plus": 0.15,
-        "goal_range_7_plus": 0.10,
-        "exact_0": 0.10,
-        "exact_1": 0.20,
-        "exact_2": 0.22,
-        "exact_3": 0.22,
-        "exact_4": 0.15,
-        "exact_5": 0.10,
-        "match_over_35": 0.30,
-        "match_over_45": 0.18,
-    }
-
-    # Preserve deterministic market competition order, but never manufacture a
-    # probability for an unmeasured market. Unsupported rates remain unknown.
-    raw_candidates = [
-        ('match_over_15', 'Match Over 1.5 Goals'),
-        ('match_under_15', 'Match Under 1.5 Goals'),
-        ('match_under_25', 'Match Under 2.5 Goals'),
-        ('match_under_35', 'Match Under 3.5 Goals'),
-        ('match_over_25', 'Match Over 2.5 Goals'),
-        ('btts_yes', 'Both Teams to Score - Yes (BTTS-Yes)'),
-        ('btts_no', 'Both Teams to Score - No (BTTS-No)'),
-        ('home_over_05', 'Home Team Over 0.5 Goals'),
-        ('home_over_15', 'Home Team Over 1.5 Goals'),
-        ('home_over_25', 'Home Team Over 2.5 Goals'),
-        ('home_over_35', 'Home Team Over 3.5 Goals'),
-        ('home_under_05', 'Home Team Under 0.5 Goals'),
-        ('home_under_15', 'Home Team Under 1.5 Goals'),
-        ('home_under_25', 'Home Team Under 2.5 Goals'),
-        ('home_under_35', 'Home Team Under 3.5 Goals'),
-        ('away_over_05', 'Away Team Over 0.5 Goals'),
-        ('away_over_15', 'Away Team Over 1.5 Goals'),
-        ('away_over_25', 'Away Team Over 2.5 Goals'),
-        ('away_over_35', 'Away Team Over 3.5 Goals'),
-        ('away_under_05', 'Away Team Under 0.5 Goals'),
-        ('away_under_15', 'Away Team Under 1.5 Goals'),
-        ('away_under_25', 'Away Team Under 2.5 Goals'),
-        ('away_under_35', 'Away Team Under 3.5 Goals'),
-        ('goal_range_0_1', 'Goal Range 0-1'),
-        ('goal_range_2_3', 'Goal Range 2-3'),
-        ('goal_range_4_5', 'Goal Range 4-5'),
-        ('goal_range_4_6', 'Goal Range 4-6'),
-        ('goal_range_6_plus', 'Goal Range 6+'),
-        ('goal_range_7_plus', 'Goal Range 7+'),
-        ('exact_0', 'Exact Goals: 0'),
-        ('exact_1', 'Exact Goals: 1'),
-        ('exact_2', 'Exact Goals: 2'),
-        ('exact_3', 'Exact Goals: 3'),
-        ('exact_4', 'Exact Goals: 4'),
-        ('exact_5', 'Exact Goals: 5'),
-        ('match_over_35', 'Match Over 3.5 Goals'),
-        ('match_over_45', 'Match Over 4.5 Goals'),
-    ]
-    if cohort_parity and cohort is not None:
-        raw_candidates.append(("match_under_45", "Match Under 4.5 Goals"))
-    raw_candidates.append(("double_chance", "Double Chance"))
-
-    candidates = []
-    enh_log: list = []  # candidate log for the audit; see _enh_log_entry
-
-    # One shared eligibility band for all cohort-backed markets, regardless
-    # of goal direction. Model-only priors cannot enter the candidate pool.
-    MIN_PROB = 0.60
-    MAX_PROB = 0.90
-    for market, label in raw_candidates:
-        cohort_rate = cohort_realized_rate(cohort, market)
-        if cohort_rate is None:
-            _push_enh_log(enh_log, _enh_log_entry(market, label, "excluded", "no_realized_cohort",
-                                          raw_probability=None, engine=None))
-            continue  # cohort replaces the stated probability: no realized rate, no candidate
-        engine = "hybrid_cohort"
-        prob_adjusted = cohort_rate
-        # Legacy model thresholds were asymmetric (e.g. O2.5=35%, U2.5=85%)
-        # and silently blocked unders before the shared rate/price gates below.
-        # Operator-authorized default: cohort-backed rates compete equally.
-        # Explicit env 0 restores legacy market filters, NOT model fallback.
-        # No market-specific 85/75 tuning or new EV gate.
-        thr = (MIN_PROB if cohort_parity and cohort_rate is not None
-               else LINE_THRESHOLDS.get(market, 0.80))
-        if prob_adjusted < thr:
-            _push_enh_log(enh_log, _enh_log_entry(market, label, "excluded", "below_line_threshold",
-                                          probability=None, raw_probability=None,
-                                          cohort_rate=cohort_rate, engine=engine))
-        if prob_adjusted >= thr:
-            candidates.append({
-                "market": market,
-                "probability": None,
-                "raw_probability": None,
-                # Realized cohort rate the card ranks on; None when no cohort.
-                "cohort_rate": (round(cohort_rate, 4) if cohort_rate is not None else None),
-                "label": label,
-                "reason": (f"Realized exact-contract {label}: {cohort_rate:.1%}, "
-                           f"n={cohort['n']}; before {cohort.get('as_of_exclusive')}"),
-                # Addendum 17: provenance so the audit can grade engines separately.
-                "engine": engine,
-                "cohort_n": cohort["n"],
-                "cohort_contract_id": cohort.get("contract_id"),
-                "cohort_as_of_exclusive": cohort.get("as_of_exclusive"),
-            })
-
-    if candidates:
-        # BTTS (btts_yes / btts_no) is no longer excluded: the operator lifted
-        # the 2026-08-08 opt-out on 2026-10-14, and BTTS has a captured price
-        # source (enh_pricing, since 2026-08-03). Goal ranges have no captured
-        # price source, so they are excluded here as well: they must never
-        # reach the fallback, which otherwise recommends an unpriced market.
-        EXCLUDED_MARKETS = {
-            "goal_range_0_1", "goal_range_2_3", "goal_range_4_5",
-            "goal_range_4_6", "goal_range_6_plus", "goal_range_7_plus",
-            "exact_0", "exact_1", "exact_2", "exact_3", "exact_4", "exact_5",
-        }
-        # Apply exclusions up-front so both the EV branch and the fallback
-        # see the same filtered candidate set.
-        for c in candidates:
-            if c["market"] in EXCLUDED_MARKETS:
-                _push_enh_log(enh_log, _enh_log_entry(
-                    c["market"], c.get("label"), "excluded", "excluded_market",
-                    probability=c.get("probability"), raw_probability=c.get("raw_probability"),
-                    cohort_rate=c.get("cohort_rate"), engine=c.get("engine")))
-        candidates = [c for c in candidates if c["market"] not in EXCLUDED_MARKETS]
-
-        # Selection rule (operator, 2026-10-14): a candidate is eligible only when
-        # it is priced at or above MIN_LEG_ODDS, the same minimum the slip uses,
-        # and its realized cohort hit rate sits inside [MIN_PROB, MAX_PROB]. The
-        # highest realized hit rate wins. There is no edge gate: an edge test
-        # rewards long prices with low hit rates. Nothing eligible means no
-        # recommendation (no bet). The probability band is a hit-rate band, not
-        # an edge test.
-        _scripts_dir = str(ROOT / "scripts")
-        if _scripts_dir not in sys.path:
-            sys.path.insert(0, _scripts_dir)
-        from auto_tickets import MIN_LEG_ODDS  # one minimum for both lanes
-
-        eligible = []
-        if prices_index is None:
-            for c in candidates:
-                _push_enh_log(enh_log, _enh_log_entry(
-                    c["market"], c.get("label"), "excluded", "no_price_index",
-                    probability=c.get("probability"), raw_probability=c.get("raw_probability"),
-                    cohort_rate=c.get("cohort_rate"), engine=c.get("engine")))
-        if prices_index is not None:
-            for c in candidates:
-                market = c["market"]
-                # Price this candidate in a throwaway probe without mutating the
-                # real pick. Keep fixture/as-of timestamps on the probe so
-                # the secondary receipt is checked for this actual decision.
-                probe = dict(pick)
-                probe["recommended_enhancement"] = market
-                attach_enhancement_price(probe, prices_index)
-                _log_kw = dict(
-                    probability=c.get("probability"), raw_probability=c.get("raw_probability"),
-                    cohort_rate=c.get("cohort_rate"), engine=c.get("engine"),
-                    price_source=probe.get("enhancement_price_source"),
-                    price_book=probe.get("enhancement_price_book"))
-                if not probe.get("enhancement_priced"):
-                    _push_enh_log(enh_log, _enh_log_entry(market, c.get("label"), "excluded", "unpriced", **_log_kw))
-                    continue
-                price = float(probe["enhancement_price"])
-                # A display-preferred quote is not the entire market. Retain
-                # the candidate if another validated book clears the SAME min;
-                # the live leg gate still applies it to each actual quote.
-                alternate_clears_min = any(
-                    isinstance(q, dict) and isinstance(q.get("enhancement_price"), (int, float))
-                    and not isinstance(q["enhancement_price"], bool)
-                    and math.isfinite(q["enhancement_price"]) and q["enhancement_price"] >= MIN_LEG_ODDS
-                    for q in probe.get("enhancement_quote_alternatives") or [])
-                if price < MIN_LEG_ODDS and not alternate_clears_min:
-                    _push_enh_log(enh_log, _enh_log_entry(market, c.get("label"), "excluded", "below_min_leg_odds",
-                                                  price=price, **_log_kw))
-                    continue
-                prob = float(c["cohort_rate"])
-                if prob < MIN_PROB or prob > MAX_PROB:
-                    _push_enh_log(enh_log, _enh_log_entry(market, c.get("label"), "excluded", "prob_outside_band",
-                                                  price=price, **_log_kw))
-                    continue
-                from edgefactory.enh_registry import enhancement_cohort_evidence
-                evidence_probe = dict(probe, recommended_enhancement=market,
-                                      enhancement_probability=None,
-                                      enhancement_cohort_rate=c["cohort_rate"],
-                                      enhancement_cohort_n=c["cohort_n"],
-                                      enhancement_cohort_contract_id=c["cohort_contract_id"],
-                                      enhancement_cohort_as_of_exclusive=c["cohort_as_of_exclusive"],
-                                      event_notes=[c])
-                if enhancement_cohort_evidence(evidence_probe) is None:
-                    _push_enh_log(enh_log, _enh_log_entry(market, c.get("label"), "excluded",
-                                                        "invalid_cohort_provenance", price=price, **_log_kw))
-                    continue
-                c = dict(c)
-                for key in ("enhancement_price", "enhancement_price_source", "enhancement_price_book",
-                            "enhancement_price_at", "enhancement_price_kickoff",
-                            "enhancement_price_provenance", "enhancement_priced", "enhancement_price_rejection",
-                            "enhancement_quote_alternatives"):
-                    c[key] = probe.get(key)
-                # Retain every authentic priced alternative, even on NO BET
-                # days, so the existing audit can score it prospectively.
-                # This is a descriptive candidate shortlist, NOT permission
-                # to stake. The live board/slip resolves the original quote's
-                # cohort payout bound and competes complete tickets over all notes.
-                eligible.append(c)
-                _push_enh_log(enh_log, _enh_log_entry(market, c.get("label"), "eligible", None,
-                                              price=price, **_log_kw))
-
-        from edgefactory.enh_registry import enhancement_ml_probability
-        ml_probe = dict(pick, statistical_profile=out.get('statistical_profile'))
-        for candidate in eligible:
-            candidate['ml_rank_probability'] = enhancement_ml_probability(ml_probe, candidate['market'])
-            candidate['ml_model_key'] = ((cohort or {}).get('ml_model') or {}).get('model_key')
-        # Same separate rank groups as complete ENH pair selection: never
-        # numerically compare a model score against a measured cohort rate.
-        eligible.sort(key=lambda x: (
-            (ml := finite_probability(x.get('ml_rank_probability'))) is not None,
-            ml if ml is not None else x['cohort_rate'],
-            x['cohort_rate'], x['enhancement_price']), reverse=True)
-        out["event_notes"] = eligible
-        _enh_log_mark_selected(enh_log, eligible[0]["market"] if eligible else None)
-        if eligible:
-            best = eligible[0]
-            out.update({
-                "recommended_enhancement": best["market"],
-                # Group frequency is not an individual fixture forecast.
-                "enhancement_probability": None,
-                "enhancement_stated_probability": None,
-                "enhancement_cohort_rate": best.get("cohort_rate"),
-                "enhancement_cohort_n": best.get("cohort_n"),
-                "enhancement_cohort_contract_id": best.get("cohort_contract_id"),
-                "enhancement_cohort_as_of_exclusive": best.get("cohort_as_of_exclusive"),
-                "enhancement_reason": best["reason"],
-                "enhancement_label": best["label"],
-            })
-            # Carry the price metadata through. The subsequent attach_enhancement_price
-            # call in main() is idempotent and re-derives the same fields.
-            for k in ("enhancement_price", "enhancement_price_source",
-                      "enhancement_price_book", "enhancement_edge_sample"):
-                if k in best:
-                    out[k] = best[k]
-
-    # Audit fields (logging only). cluster_id groups every candidate on the same
-    # fixture, so correlated markets on one match are not counted as independent.
-    # Stored on every pick (picks files grow with it). Empty when logging is off.
-    out["enh_candidate_log"] = enh_log if ENH_CANDIDATE_LOG_ENABLED else []
-    out["enh_cluster_id"] = f"{pick.get('date')}|{pick.get('home')}|{pick.get('away')}"
-    return out
-
 
 
 def annotate_market_recommendation(pick: dict):
@@ -1374,7 +673,7 @@ def eval_post_forebet(day, registry, fixture_audit=None):
             if (key, market, source) not in ambiguous:
                 data.setdefault(source, {})[(key[1], key[2])] = vote["row"]
     for edge in edges:
-        for row in contract_rows(observations, ambiguous, resolved, edge, settled=False, enhancement_features=True):
+        for row in contract_rows(observations, ambiguous, resolved, edge, settled=False):
             unstable, _ = fixture_schedule_unstable(*row["source_rows"])
             if unstable:
                 continue
@@ -1384,11 +683,6 @@ def eval_post_forebet(day, registry, fixture_audit=None):
                 "match": f"{home} vs {away}", "home": home, "away": away,
                 "league": row["league"], "kickoff": row["kickoff"], "pick": row["pick"],
                 "avg_p": row["avg_p"],
-                "enhancement_source_features": row["enhancement_source_features"],
-                "enhancement_feature_sources": row["enhancement_feature_sources"],
-                "enhancement_country": row.get("enhancement_country"),
-                "enhancement_country_sources": row.get("enhancement_country_sources", []),
-                "enhancement_input_status": row.get("enhancement_input_status", "available"),
                 "probability_available": row["avg_p"] is not None,
                 "w_score": float(edge["valid"]["wilson_lb"]),
                 "odds": None, "odds_source": None, "bookmaker": None,
@@ -6436,68 +5730,6 @@ def merge_day_archive_rows(existing: list, fresh: list, day: str) -> list:
 _ENH_FLOORS_CACHE: dict[str, dict] = {}
 
 
-def _enh_floor_table(day: str) -> dict:
-    """The day's derived floor table, computed once per render (cached).
-
-    Read-only, and resolved through THIS module's ``LOCALDATA`` at call time —
-    the same constant the picks themselves come from — so a scratch or test root
-    derives from its own registry, never from the repository's. An unreadable
-    registry yields an empty table and every line falls back to the operator's
-    static floor, which is the pre-R2 render.
-    """
-    key = str(day or "")[:10] or date.today().isoformat()
-    if key not in _ENH_FLOORS_CACHE:
-        try:
-            from edgefactory.enh_registry import derive_floors_for_day
-            _ENH_FLOORS_CACHE[key] = derive_floors_for_day(LOCALDATA.parent, key)
-        except Exception:
-            _ENH_FLOORS_CACHE[key] = {"floors": {}, "rows": []}
-    return _ENH_FLOORS_CACHE[key]
-
-
-def enhancement_board_line(p: dict, floors: dict | None = None) -> str | None:
-    """Use the actual slip admission verdict, including quote/source evidence.
-
-    No global-rate EV, derived price-floor or ceiling. All supported priced
-    markets compete. A model/calibrated/legacy/mismatched rate is NO BET, not
-    "realized". Unpriced rows have no actionable enhancement line.
-    """
-    rec_market = p.get("recommended_enhancement")
-    if not rec_market:
-        return None
-    rec_label = p.get("enhancement_label") or str(rec_market).replace("_", " ")
-    # RT-6: archived/legacy picks can carry None or string probabilities —
-    # a formatting crash here would kill the whole render.
-    from edgefactory.enh_registry import enhancement_ml_probability
-    ml_probability = enhancement_ml_probability(p, rec_market)
-    rec_prob_text = (f"ML rank {ml_probability:.1%} (experimental)"
-                     if ml_probability is not None else "fixture probability unavailable")
-    rec_price = p.get("enhancement_price")
-    if not (isinstance(rec_price, (int, float)) and not isinstance(rec_price, bool)
-            and math.isfinite(rec_price) and rec_price > 1.0):
-        return None  # NaN/inf/junk must never render as a price (RT-2)
-    book = f" {p.get('enhancement_price_book')}" if p.get("enhancement_price_book") else ""
-    src = f" [{p.get('enhancement_price_source')}]" if p.get("enhancement_price_source") else ""
-    edge = p.get("enhancement_edge_sample")
-    edge_txt = f" edge {float(edge):+.0%}" if isinstance(edge, (int, float)) else ""
-    # Operator 2026-10-14: no floor and no ceiling. The board gate is the slip's
-    # gate: the shared MIN_LEG_ODDS minimum and valid realized cohort evidence.
-    try:
-        from auto_tickets import MIN_LEG_ODDS, enhancement_legs
-    except ModuleNotFoundError:  # imported as scripts.picks_today in isolated tests
-        from scripts.auto_tickets import MIN_LEG_ODDS, enhancement_legs
-    below_min = rec_price < MIN_LEG_ODDS
-    admitted = any(l.get("market") == rec_market and l.get("verdict") == "fire"
-                   for l in enhancement_legs([p], registry_root=LOCALDATA.parent, execution_safe=True))
-    if not below_min and admitted:
-        return (f"     🔬 {rec_label} {rec_prob_text} @ {rec_price:.2f}{book}"
-                f"{edge_txt}{src} — minimum {MIN_LEG_ODDS:.2f}")
-    why = (f"below minimum {MIN_LEG_ODDS:.2f}" if below_min
-           else "no supported cohort payout or executable quote evidence")
-    return (f"     🚫 {rec_label} {rec_prob_text} @ {rec_price:.2f}{book}"
-            f" — no bet: {why}{src}")
-
-
 def print_buckets(buckets: dict, title_date: str = ""):
     print(f"\nEdge Factory Picks — {title_date}" if title_date else "\nEdge Factory Picks")
     print("=" * 60)
@@ -6573,9 +5805,6 @@ def print_buckets(buckets: dict, title_date: str = ""):
                 # Vetoed core pick -> side-products are shadow research, never advice.
                 shadow_tag = " [SHADOW — paper]" if p.get("bucket") == "SKIPPED_VETO" else ""
                 print(f"     🔥{shadow_tag} Possible Events: {event_text}")
-            rec_line = enhancement_board_line(p)
-            if rec_line:
-                print(rec_line)
         print()
     print("⚠️  Flat stakes only. Best odds inflate ROI (~halve it).")
     print("⚠️  Bet only what you can afford to lose.")
@@ -6855,9 +6084,6 @@ def main():
     except Exception:
         con = None
 
-    # The warehouse is immutable during this build; discard this evidence cache
-    # with this invocation, never persist it into another capture/build phase.
-    cohort_cache = {}
     for day in days:
         ml_scored_before = int(getattr(research_collector, "scored", 0) or 0)
         # Fixture-level audit mirror of the `coverage: scored=` universe
@@ -7027,14 +6253,6 @@ def main():
         else:
             be_stats["status"] = "snapshot_only"
             be_enriched = 0
-
-        # Load the price index AFTER the rescue above, on purpose: the
-        # rescue's fetch writes today's BetExplorer detail ledger, and that
-        # ledger is itself a price source for the enhancement board
-        # (schema 2, merged behind EDGE_FACTORY_ENH_BOARD). Loading the
-        # index earlier would leave a fixture rescued in this very run
-        # unpriced on the board.
-        prices_index = load_prices_index(ROOT, day)
 
         # Shadow stats were captured above, before bundle construction.
         fp_shadow_stats = shadow_stats.get("futbolpronosticos", {})
@@ -7477,25 +6695,9 @@ def main():
             
             annotate_market_recommendation(p)
             
-            if p.get("contract_schema") != "post_forebet_v1":
-                p["statistical_comment"] = get_statistical_comment(
-                    con, p.get("pick"), p.get("avg_p"), p.get("n_way", 3))
-
-            # One exact cohort supplies both the visible statistics and priced
-            # enhancement competition. No second warehouse scan for display.
-            # The same real run-as-of is serialized by operational filtering
-            # below. Make it available BEFORE pricing candidate probes too;
-            # never use a bookmaker clock or a later wall-clock to admit them.
+            # Every price the card shows was captured BEFORE this stamp; never
+            # use a bookmaker clock or a later wall-clock to admit a quote.
             p["as_of"] = as_of.isoformat(timespec="seconds")
-            enh = compute_dynamic_enhancement(con, p, prices_index,
-                                              cohort_cache=cohort_cache)
-            p.update(enh)
-
-            # Real-odds overlay: attach best captured price for mappable markets
-            # (pilot: match o/u 2.5) and the certification state from the registry.
-            # Everything else stays display-only — no unpriced recommendation is real.
-            attach_enhancement_price(p, prices_index)
-            p["enhancement_state"] = enh_status_for(p.get("recommended_enhancement"), ROOT)
             
             day_picks.append(p)
 
@@ -7578,12 +6780,9 @@ def main():
                 ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         except Exception:  # noqa: BLE001 - provenance is not a prerequisite to run
             build_sha = "unavailable"
-        _enh_quarantined = stamp_pick_evidence(
+        _stamp_build_provenance(
             collapsed_day_picks, git_sha=build_sha,
             built_at=datetime.now(timezone.utc).isoformat())
-        for _match, _market, _why in _enh_quarantined:
-            print(f"enhancement withheld {day}: {_match} [{_market}] — {_why}",
-                  file=sys.stderr)
         _day_archive = dated_artifact_path(ROOT / "localdata", f"picks_{day}.json")
         try:
             _day_archive.parent.mkdir(parents=True, exist_ok=True)
