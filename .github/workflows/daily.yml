@@ -57,8 +57,6 @@ jobs:
       ODDSPAPI_MAX_FIXTURES: ${{ secrets.ODDSPAPI_MAX_FIXTURES || '70' }}
       EDGE_FACTORY_CARD_ENRICH_MONTHLY_CALLS: '90'
       EDGE_FACTORY_CARD_ENRICH_RESERVE: '20'
-      EDGE_FACTORY_ENH_BOARD: '1'
-      EDGE_FACTORY_ENH_COHORT_PARITY: '1'
       TZ: 'Africa/Johannesburg'
 
     steps:
@@ -83,13 +81,12 @@ jobs:
 
       - name: Add swap space for memory-heavy ticket builds
         # 2026-11-08 run #1272: the runner lost communication with the server
-        # 48m into `Enhancement tickets`, before any persist step ran, so the
-        # job failed with steps 16-23 pending and nothing was committed. The
-        # ENH decision receipt materialises ~1.3 GB of JSON at a measured peak
-        # RSS of 2.7 GB while the settlement index is resident. This is a
-        # survival buffer, not a performance fix: it turns an OOM kill into
-        # slow progress. It makes no audit or gate pass, and it changes no
-        # threshold, stake, bank or retained evidence.
+        # 48m into a ticket build, before any persist step ran, so the job
+        # failed with steps 16-23 pending and nothing was committed. The
+        # ticket build peaks above 2 GB RSS while the settlement index is
+        # resident. This is a survival buffer, not a performance fix: it turns
+        # an OOM kill into slow progress. It makes no audit or gate pass, and
+        # it changes no threshold, stake, bank or retained evidence.
         run: |
           # 2026-11-08 run #1274: the hosted image ALREADY has /swapfile open,
           # so `fallocate` and the `dd` fallback both failed with "Text file
@@ -136,10 +133,6 @@ jobs:
           python3 scripts/phase5_persistence.py restore
           echo "certified edges present: $(python3 -c "import json;d=json.load(open('localdata/edges_consensus.json'));print(sum(1 for e in d.get('edges',[]) if e.get('status')=='certified'))" 2>/dev/null || echo n/a)"
 
-      - name: Invalidate the approved unplaced enhancement ticket
-        if: inputs.mode == 'recover_and_rebuild'
-        run: PYTHONPATH=src python3 scripts/auto_tickets.py --enhancements --apply-unplaced-resets
-
       - name: Stage current state before historical restore
         id: history_stage
         if: inputs.mode == 'recover_and_rebuild'
@@ -160,7 +153,7 @@ jobs:
       - name: Verify retained prediction history before mining or publication
         run: python3 scripts/phase5_persistence.py history-check
 
-      - name: Recover, validate, activate and rebuild enhancement ticket
+      - name: Recover, validate and activate the consensus registry
         id: recovery
         if: inputs.mode == 'recover_and_rebuild'
         run: |
@@ -171,8 +164,6 @@ jobs:
             PYTHONPATH=src python3 scripts/assay_purity.py
             PYTHONPATH=src python3 scripts/decay_monitor.py
           fi
-          PYTHONPATH=src python3 scripts/auto_tickets.py --enhancements --rebuild-unplaced
-          PYTHONPATH=src python3 scripts/auto_tickets_grade.py --lane enh --no-settle
           python3 scripts/phase5_persistence.py history-check
 
       - name: Contract and replacement evidence in run summary
@@ -187,11 +178,8 @@ jobs:
           root = Path('localdata')
           root.mkdir(exist_ok=True)
           outcome = os.environ.get('RECOVERY_OUTCOME', 'skipped')
-          slip = root / f'autobets_enh_tickets_{date.today().isoformat()}.txt'
-          if outcome != 'success' and not slip.exists():
-              slip.write_text('NO BET — recovery/validation incomplete; no replacement authorised.\nNo stake committed by this attempt.\n')
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
-              out.write(f'### Recovery and enhancement rebuild: {outcome}\n')
+              out.write(f'### Recovery and activation: {outcome}\n')
               out.write('Current registry snapshot follows; research passes alone are not activation.\n')
               try:
                   registry = json.loads((root / 'edges_consensus.json').read_text())
@@ -202,8 +190,6 @@ jobs:
                       out.write('```json\n' + json.dumps(evidence, indent=2) + '\n```\n')
               except (OSError, ValueError) as error:
                   out.write(f'Registry unavailable: {type(error).__name__}\n')
-              if slip.exists():
-                  out.write('### Enhancement artifact (a newer frozen replacement is never overwritten)\n```text\n' + slip.read_text() + '\n```\n')
           PY_EVIDENCE
 
       - name: Execute Autonomous Smart Schedule
@@ -225,29 +211,6 @@ jobs:
             PYTHONPATH=src python3 scripts/daily.py --auto-once
           fi
 
-      - name: Enhancement tickets (generate/freeze)
-        # MEASUREMENT, not mitigation. /usr/bin/time is the PARENT of the build,
-        # so it reports the child's rusage even when the child is SIGKILLed:
-        # "Maximum resident set size" plus "Command terminated by signal 9" is
-        # the line that decides OOM versus a blocked call. Runs #1272 and #1274
-        # both died inside this step and left the cause unknown.
-        if: inputs.mode != 'remine_only' && inputs.mode != 'recover_and_rebuild'
-        continue-on-error: true
-        run: |
-          echo "memory before enhancement build:"
-          free -m
-          PYTHONPATH=src /usr/bin/time -v python3 -u scripts/auto_tickets.py --enhancements
-          echo "memory after enhancement build:"
-          free -m
-          echo "swap after enhancement build:"
-          sudo swapon --show || true
-
-      - name: Enhancement performance report
-        if: inputs.mode != 'remine_only' && inputs.mode != 'recover_and_rebuild'
-        continue-on-error: true
-        run: |
-          PYTHONPATH=src python3 scripts/auto_tickets_grade.py --lane enh
-
       - name: Phase 5 K-contract coverage (read-only diagnostic)
         if: always() && inputs.mode != 'remine_only'
         continue-on-error: true
@@ -259,11 +222,11 @@ jobs:
       # Everything ABOVE this line may still be a judgement call.
       # Everything BELOW it is a read-only diagnostic that must never be
       # able to delay, or be killed before, the writes that keep a frozen
-      # card. The run of 2026-11-08T07:00Z froze 2 ACCAs (MAIN @2.31/@2.03,
-      # ENH @2.26/@1.12) at ~08:50Z, entered the parity diagnostic at
-      # ~09:09Z, took a runner shutdown signal at 09:36Z, and lost the
-      # cache save, the git persist and both artifact uploads — steps that
-      # were queued behind the diagnostic. A cancelled step does not run
+      # card. The run of 2026-11-08T07:00Z froze four ACCAs at ~08:50Z,
+      # entered a read-only diagnostic at ~09:09Z, took a runner shutdown
+      # signal at 09:36Z, and lost the cache save, the git persist and both
+      # artifact uploads — steps that were queued behind the diagnostic. A
+      # cancelled step does not run
       # later "always()" steps, so ordering is the only protection.
       # This barrier does NOT protect against a kill during the mining
       # phase before it, nor during the persist steps themselves.
@@ -336,50 +299,6 @@ jobs:
             localdata/scored_candidate_shadow_*.jsonl
           if-no-files-found: ignore
           retention-days: 30
-
-      - name: Ticket decision replay parity (read-only, flag never gate)
-        # RUNS LAST, ON PURPOSE. This is a read-only audit of retained ENH
-        # decision receipts; it is now scheduled behind every durable write
-        # so that a shutdown signal here can no longer orphan a frozen card.
-        # CONTAINMENT, not a performance fix: a receipt is a ~545-byte
-        # manifest over up to 21 shards (200-607 MB per day, 1.3 GB of JSON
-        # once materialised), so replaying every retained day is unbounded
-        # as history grows. timeout-minutes + --parity-time-budget bound it;
-        # together they still do NOT establish parity, and a green step
-        # proves nothing about MATCH (continue-on-error stays true).
-        # The harness now interrupts a single expensive receipt/result load,
-        # not only the gap between receipts. A separate 150s process deadline
-        # leaves room for a truthful summary before the 3-minute step wall.
-        # A current-run incomplete checkpoint replaces any cached PASS first.
-        if: always() && inputs.mode != 'remine_only'
-        timeout-minutes: 3
-        continue-on-error: true
-        run: |
-          set +e
-          mkdir -p localdata
-          rm -f localdata/replay_parity.json localdata/replay_parity.json.tmp
-          PYTHONPATH=src timeout --signal=TERM --kill-after=10s 150s python3 scripts/replay_harness.py --decision-parity \
-            --parity-window-days 7 \
-            --parity-time-budget 120 \
-            --parity-output localdata/replay_parity.json
-          result=$?
-          echo '### Ticket decision replay parity' >> "$GITHUB_STEP_SUMMARY"
-          if [ ! -f localdata/replay_parity.json ]; then
-            echo '**AUDIT NOT PRODUCED** — the replay wrote no report (killed, or it failed before completion).' >> "$GITHUB_STEP_SUMMARY"
-          else
-            status=$(python3 -c "import json,os; r=json.load(open('localdata/replay_parity.json')); e=r.get('execution',{}); print(r.get('status','UNKNOWN') if e.get('run_id')==os.environ.get('GITHUB_RUN_ID') and e.get('run_attempt')==os.environ.get('GITHUB_RUN_ATTEMPT') else 'STALE_OR_UNBOUND')" 2>/dev/null || echo UNREADABLE)
-            case "$status" in
-              PASS)   echo '**parity PASS for the audited window** (see scope; a narrow window is not full-history parity).' >> "$GITHUB_STEP_SUMMARY" ;;
-              INCOMPLETE_TIME_BUDGET) echo '**AUDIT INCOMPLETE — time budget exhausted. This is NOT a parity MATCH.**' >> "$GITHUB_STEP_SUMMARY" ;;
-              INCOMPLETE_INTERRUPTED) echo '**AUDIT INTERRUPTED — no completed verdict for this run. This is NOT a parity MATCH.**' >> "$GITHUB_STEP_SUMMARY" ;;
-              FAIL)   echo '**AUDIT FAILED — a receipt replayed to a different ticket. This is NOT a MATCH.**' >> "$GITHUB_STEP_SUMMARY" ;;
-              *)      echo "**AUDIT STATUS: ${status}** — not a parity MATCH." >> "$GITHUB_STEP_SUMMARY" ;;
-            esac
-            echo '```json' >> "$GITHUB_STEP_SUMMARY"
-            cat localdata/replay_parity.json >> "$GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
-          fi
-          exit "$result"
 
       - name: Retain replay parity report
         # Step 24 runs AFTER the cache save and git persist by design: that
