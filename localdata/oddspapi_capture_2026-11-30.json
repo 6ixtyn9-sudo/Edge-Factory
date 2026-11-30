@@ -1,13 +1,7 @@
 {
-  "added": 2049,
-  "attempted": 1,
-  "attempted_fixtures": [
-    {
-      "away": "Israel",
-      "fixture_id": "id1000074675824896",
-      "home": "Wales"
-    }
-  ],
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
   "budget": {
     "day": "2026-11-30",
     "keys": 3,
@@ -16,134 +10,16 @@
     "remaining_today": 0,
     "spent_today": 24
   },
-  "budget_deferred": 8,
-  "captured_at": "2026-11-30T04:28:00+00:00",
+  "captured_at": "2026-11-30T07:29:28+00:00",
   "date": "2026-11-30",
   "errors": [],
-  "excluded_nonprematch_fixtures": 0,
-  "excluded_srl_fixtures": 5,
-  "excluded_wrong_sport_fixtures": 0,
-  "fixtures": 154,
-  "future_slate_fixtures": 1,
+  "fixtures": 0,
   "keys": 3,
-  "market_census": "oddspapi_market_census_2026-11.json",
-  "market_census_distinct": 201,
-  "markets": {
-    "1x2": 366,
-    "btts": 128,
-    "dc": 321,
-    "dnb": 140,
-    "ou_0.5": 35,
-    "ou_1.5": 69,
-    "ou_2": 18,
-    "ou_2.25": 34,
-    "ou_2.5": 178,
-    "ou_2.75": 40,
-    "ou_3": 70,
-    "ou_3.25": 46,
-    "ou_3.5": 135,
-    "ou_3.75": 34,
-    "ou_4": 18,
-    "ou_4.25": 16,
-    "ou_4.5": 81,
-    "ou_5": 18,
-    "ou_5.5": 48,
-    "ou_6.5": 2,
-    "tt_away_0.5": 30,
-    "tt_away_1": 24,
-    "tt_away_1.5": 48,
-    "tt_away_2": 18,
-    "tt_away_2.5": 4,
-    "tt_home_0.5": 4,
-    "tt_home_1.5": 74,
-    "tt_home_1.75": 6,
-    "tt_home_2": 18,
-    "tt_home_2.5": 22,
-    "tt_home_3.5": 2,
-    "tt_home_4.5": 2
-  },
-  "markets_source": "cache",
-  "matched": 1,
-  "odds_vocabulary": "unchanged",
-  "parse_skips": {
-    "alt_line_skipped": 5,
-    "market_unsupported_clean_sheet": 10,
-    "market_unsupported_corners": 140,
-    "market_unsupported_correct_score": 119,
-    "market_unsupported_early_payout": 9,
-    "market_unsupported_handicap": 337,
-    "market_unsupported_market_type": 312,
-    "market_unsupported_non_goal": 18,
-    "market_unsupported_odd_even": 93,
-    "market_unsupported_period": 1393,
-    "market_unsupported_win_to_nil": 18,
-    "outcome_inactive": 96
-  },
-  "parse_skips_classified": {
-    "expected": {
-      "alt_line_skipped": 5,
-      "outcome_inactive": 96
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_clean_sheet": 10,
-      "market_unsupported_corners": 140,
-      "market_unsupported_correct_score": 119,
-      "market_unsupported_early_payout": 9,
-      "market_unsupported_handicap": 337,
-      "market_unsupported_market_type": 312,
-      "market_unsupported_non_goal": 18,
-      "market_unsupported_odd_even": 93,
-      "market_unsupported_period": 1393,
-      "market_unsupported_win_to_nil": 18
-    }
-  },
-  "pending_fixtures": 9,
-  "quoted_fixtures": [
-    {
-      "away": "Israel",
-      "fixture_id": "id1000074675824896",
-      "home": "Wales"
-    }
-  ],
-  "reserved_requests": 1,
-  "rows": 2049,
+  "markets": {},
+  "matched": 0,
+  "quoted_fixtures": [],
+  "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 6,
-  "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 0,
-  "slate_provider_overlap_fixtures": 1,
-  "slate_unmatched_fixtures": [
-    {
-      "away": "Famalic\u00e3o",
-      "home": "Benfica",
-      "league": "Liga Portugal",
-      "normalized_pair": "benfica|famalicao"
-    },
-    {
-      "away": "Alashkert",
-      "home": "Gandzasar",
-      "league": "Premier League",
-      "normalized_pair": "alashkert|gandzasar"
-    },
-    {
-      "away": "CSM R\u00e2mnicu V\u00e2lcea",
-      "home": "Chindia T\u00e2rgovi\u015fte",
-      "league": "Liga 2",
-      "normalized_pair": "chindia targoviste|csm ramnicu valcea"
-    },
-    {
-      "away": "Omonia Nicosia",
-      "home": "Nea Salamis",
-      "league": "1. Division",
-      "normalized_pair": "nea salamis|omonia nicosia"
-    },
-    {
-      "away": "Sporting Braga",
-      "home": "Casa Pia",
-      "league": "Liga Portugal",
-      "normalized_pair": "casa pia|sporting braga"
-    }
-  ],
   "source": "oddspapi_odds",
-  "status": "reserved"
+  "status": "budget"
 }
