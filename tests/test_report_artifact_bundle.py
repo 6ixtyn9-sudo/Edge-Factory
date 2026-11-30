@@ -192,4 +192,6 @@ def test_manual_workflow_has_full_fallback_and_preserves_the_durability_barrier(
     for pattern in _persistence_module().REPORT_ARTIFACT_PATTERNS:
         assert pattern in fallback["with"]["path"]
     assert names.index("Persist pipeline state to git (single source of truth)") < names.index("Prepare lossless report recovery bundle")
-    assert names.index("Ticket decision replay parity (read-only, flag never gate)") > names.index(fallback["name"])
+    # 2026-11-30: the ENH decision-parity audit followed the bundle; both the audit
+    # and the lane are retired, so the bundle step is simply last among these.
+    assert "Ticket decision replay parity (read-only, flag never gate)" not in names

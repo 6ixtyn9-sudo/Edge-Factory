@@ -12,7 +12,7 @@ from edgefactory.enh_pricing import MARKET_PRICE_MAP, attach_enhancement_price, 
 from edgefactory.kickoff_corroboration import load_schedule_witnesses
 from scripts import auto_tickets as at
 from enhancement_fixtures import with_evidence
-from test_enh_pricing import BE_DAY, FULL_BE_MARKETS, _be_block, _be_row, _be_fixture, _be_pick, _write_be_ledger
+from betexplorer_fixtures import BE_DAY, FULL_BE_MARKETS, _be_block, _be_row, _be_fixture, _be_pick, _write_be_ledger
 
 
 # Synthetic prices isolate market wiring from payout differences. Every market

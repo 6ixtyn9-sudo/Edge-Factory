@@ -92,9 +92,10 @@ is recoverable from Git; its 16 October total is not a live balance.
 
 ## Unplaced withdrawals are narrow exceptions
 
-The [20 October unplaced ENH withdrawal](withdrawn-tickets/README.md) retains its
-original card, pre-reset reports and approval receipt. The operator confirmed
-none were placed. Only the named unplaced commitment/locks were removable;
-settled history, bank/base/cycle/events and Main stayed protected. A newer frozen
-replacement, unknown artifact, malformed approval or settled history fails closed.
-Never generalize that approval into a settlement undo or a bank reset.
+The 20 October unplaced ENH withdrawal (card, pre-reset reports and approval
+receipt) was retained with the enhancement lane and left with it when the lane
+was retired; Git history retains those blobs. The operator confirmed none were
+placed. Only the named unplaced commitment/locks were removable; settled
+history, bank/base/cycle/events and Main stayed protected. A newer frozen
+replacement, unknown artifact, malformed approval or settled history fails
+closed. Never generalize that approval into a settlement undo or a bank reset.

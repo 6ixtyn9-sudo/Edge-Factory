@@ -138,16 +138,16 @@ def test_card_diff_days_flags_the_dead_volume_gate():
     assert rh.card_diff_days(u, a, b) == 0, \
         "pool gate is a proven no-op: any diff means the audit needs redoing"
     # the per-acca gate does reach the card. The acca gate fires only on saturated
-    # days, and SATURATED_ACCAS=5 (ARMED 2026-11-15) pairs barbell-wide over pool[:10]:
-    # a monotone-descending prob spread puts a sub-0.70 leg in EVERY acca -> all 5 die
-    # -> card-completeness fallback restores the card -> no-op. A gate-reach probe needs
-    # the sub-threshold block to pair with ITSELF: legs with probs in the barbell joint
-    # (ranked indices 6..9) sit below 0.70, so accas (0,9),(1,8),(2,7),(3,6) die and
-    # only (4,5) survives -- a materially reshaped card on every saturated day.
+    # days, and with SATURATED_ACCAS retired (2026-11-30) a saturated day still
+    # pairs only MAX_ACCAS=2 barbell over pool[:4] -- so a gate-reach probe needs a
+    # sub-threshold leg inside that window (rank 3, paired with rank 0) while a
+    # clean pair survives: acca (0,3) dies, acca (1,2) rides -> reshaped card.
+    # (The retired 5-acca era needed ranks 6..9 to die instead; see Git history.)
     def gate_universe(n_days=3):
-        probs = [0.78, 0.77, 0.76, 0.72, 0.71, 0.705,   # ranked 0-5, all clear 0.70
-                 0.655, 0.65, 0.647, 0.645,              # ranked 6-9, the dead block
-                 0.62, 0.61, 0.60, 0.59]                 # beyond pool[:10]
+        probs = [0.78, 0.77, 0.76, 0.60,                # ranked 0-3: rank 3 is dead
+                 0.59, 0.58, 0.575, 0.57,                # the rest of the pool is dead
+                 0.56, 0.55, 0.545, 0.54,
+                 0.53, 0.52]                            # >= VOLUME_POOL(12) -> saturated
         out = {}
         for d in range(n_days):
             legs = [_leg(f"g{d}_{i}", probs[i], 1.40 + i * 0.03, "win") for i in range(14)]
@@ -174,9 +174,11 @@ def test_paired_bootstrap_detects_a_real_difference():
     u = _universe()
     worse = {"stake_frac": 0.95}          # wildly over-Kelly on this universe
     r = rh.paired_bootstrap(u, {}, worse, n=300)
-    assert r["p_b_higher"] > 0.5        # 2026-11-15 remap: high delta-variance of the
-                                        # 25%-cap (fattest one-quarter days) dominates;
-                                        # the pinned direction, not the sign, is the pin
+    # 2026-11-30: the retired SATURATED_ACCAS=5 card was the high-delta-variance
+    # case (a 5-way split of the 25% cap moved the daily bank on every resample),
+    # which left the pinned direction ambiguous. On the shipped 2-acca card the
+    # over-Kelly arm loses on every resample, so the pin is the sign.
+    assert r["p_b_higher"] == 0.0 and r["median"] < 0
 
 
 # ---------------- metrics ----------------------------------------------------
@@ -207,10 +209,11 @@ def test_replay_routes_sizing_through_plan_day(monkeypatch):
     monkeypatch.setattr(at, "plan_day", recording_plan)   # cap arithmetic
     days = rh.replay(u, {"stake_mode": "per_acca", "stake_per_acca": 0.07})
     assert calls == [(100.0, {"stake_mode": "per_acca", "stake_per_acca": 0.07})]
-    assert days["2026-08-01"]["stake_pct"] == [5.0] * 5  # SATURATED_ACCAS=5 (ARMED 2026-11-15):
-    # the 14-leg day is saturated volume, so the 5-acca route deploys 0.07*5=35%
-    # requested but clamps to STAKE_FRAC=25% total => 25/5 = 5.0% per acca; this is
-    # the live saturated production arithmetic (cap arithmetic pin, not x3)
+    assert days["2026-08-01"]["stake_pct"] == [7.0] * 3
+    # the 14-leg day is saturated volume, but SATURATED_ACCAS is retired (2026-11-30:
+    # ranks 4-5 were 1/12 live and the A/B was a 0/57 no-op), so the patched
+    # MAX_ACCAS=3 applies. 0.07*3=21% requested sits under the 25% total cap =>
+    # 7.0% per acca, priced by the same cap arithmetic as before.
 
 
 def test_summarise_final_bank_is_the_product_of_daily_growth():
@@ -373,11 +376,11 @@ def test_drop_pending_days_excludes_ungradeable_days_pairsafe(monkeypatch):
     assert s["mean_log"] == pytest.approx((math.log(1.5) + math.log(0.5)) / 2)
 
 
-def test_armed_floor_and_saturated_constants_flow_into_bare_plan_day():
+def test_armed_floor_and_retired_saturation_flow_into_bare_plan_day():
     # 2026-11-15 ship receipt (era-ladder A/B, P=98%): bare plan_day MUST see
     # the armed constants, or live tickets and parity snapshots diverge.
     assert at.MIN_LEG_ODDS == 1.25
-    assert at.SATURATED_ACCAS == 5
+    assert at.SATURATED_ACCAS is None      # retired 2026-11-30 (was 5)
 
     def leg(i, odds, prob):
         return {"match": f"Pin Home{i} vs Pin Away{i}", "pick": "HOME",
@@ -389,11 +392,12 @@ def test_armed_floor_and_saturated_constants_flow_into_bare_plan_day():
     two = at.rank_legs([leg(0, 1.27, 0.80), leg(1, 1.27, 0.79)])
     plan = at.plan_day(two, 100.0)
     assert len(plan) == 1 and min(l["odds"] for a in plan for l in a["legs"]) == 1.27
-    # Saturation: pool of 14 >= VOLUME_POOL(12) -> up to 5 accas, not MAX_ACCAS=2.
+    # Saturation: pool of 14 >= VOLUME_POOL(12), but the retired SATURATED_ACCAS
+    # override is gone -> the day plans the plain MAX_ACCAS card.
     pool = at.rank_legs([leg(i, round(1.30 + 0.05 * (i % 7), 2), 0.90 - i / 100)
                          for i in range(14)])
     plan = at.plan_day(pool, 100.0)
-    assert len(plan) == 5
+    assert len(plan) == at.MAX_ACCAS == 2
 
 
 def test_acca_veto_zero_cap_means_no_combined_cap_not_kill_everything():
