@@ -142,7 +142,9 @@ def test_interrupted_publication_preserves_old_complete_receipt(
 
 
 def test_compaction_converts_oversized_cached_gzip_without_recompressing(tmp_path, small_limit):
-    path = util.ticket_receipt_path(tmp_path, 'autobets_enh_tickets_2026-11-01_decision.json')
+    # A live family: the retired ENH lane is removed before this loop runs, so
+    # using it here would test retirement instead of gzip conversion.
+    path = util.ticket_receipt_path(tmp_path, 'autobets_tickets_2026-11-01_decision.json')
     path.parent.mkdir(parents=True)
     # Noncanonical gzip timestamp/compression: even those original bytes survive.
     raw = payload()
@@ -297,3 +299,44 @@ def test_corrupt_single_part_orphan_is_kept_and_reported_not_adopted(tmp_path):
     assert summary["adopted"] == 0 and summary["orphans"] == 1
     assert not (directory / "auto_tickets_2026-11-05_decision.json.gz").exists()
     assert shard.read_bytes() == garbage
+
+
+def test_retired_lane_is_removed_ledgered_and_scoped(tmp_path):
+    """Retire one dead family; never touch the live lane, today, or a conflict copy of it."""
+    localdata = tmp_path / "localdata"
+    directory = localdata / "phase5_reconciliation" / "ticket_decisions"
+    directory.mkdir(parents=True)
+    shards = [b"part-one" * 64, b"part-two" * 64]
+    for part in shards:
+        (directory / f"autobets_enh_tickets_2026-11-07_decision.json.gz.part-{hashlib.sha256(part).hexdigest()}").write_bytes(part)
+    manifest = directory / "autobets_enh_tickets_2026-11-07_decision.json.gz"
+    manifest.write_bytes(util._TICKET_RECEIPT_PARTS_MAGIC
+                         + json.dumps(_manifest_for(None, shards)).encode())
+    conflict = directory / f"autobets_enh_tickets_2026-11-07_decision_cache_conflict_{'a' * 64}.json.gz"
+    conflict.write_bytes(b"conflict manifest")
+    sidecar = directory / "autobets_enh_tickets_2026-11-07_decision.json.gz.unsharded.json"
+    sidecar.write_bytes(b'{"missing": []}')
+    live = directory / "auto_tickets_2026-11-07_decision.json.gz"
+    live.write_bytes(b"live lane receipt")
+    today = directory / "autobets_enh_tickets_2026-11-30_decision.json.gz"
+    today.write_bytes(b"written by the current run")
+
+    summary = util.retire_receipt_families(localdata, today=__import__("datetime").date(2026, 11, 30))
+
+    assert summary["retired"] == 5  # manifest, two shards, conflict copy, sidecar
+    assert not manifest.exists() and not conflict.exists() and not sidecar.exists()
+    assert all(not p.exists() for p in directory.glob("autobets_enh_tickets_2026-11-07*"))
+    assert live.exists() and today.exists()  # out of scope, untouched
+    rows = [json.loads(line) for line in
+            (localdata / "phase5_reconciliation" / util.RETIRED_RECEIPT_LEDGER).read_text().splitlines()]
+    assert len(rows) == 5
+    manifest_row = next(row for row in rows if row["role"] == "manifest")
+    assert manifest_row["parts"] == 2
+    assert manifest_row["part_bytes"] == sum(len(part) for part in shards)
+    assert all(row["family"] == "autobets_enh_tickets_" for row in rows)
+    assert all(len(row["sha256"]) == 64 for row in rows)
+
+    # Idempotent: nothing left to retire, ledger unchanged.
+    before = (localdata / "phase5_reconciliation" / util.RETIRED_RECEIPT_LEDGER).read_bytes()
+    assert util.retire_receipt_families(localdata)["retired"] == 0
+    assert (localdata / "phase5_reconciliation" / util.RETIRED_RECEIPT_LEDGER).read_bytes() == before

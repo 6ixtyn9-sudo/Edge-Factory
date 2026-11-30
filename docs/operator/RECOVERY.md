@@ -57,7 +57,29 @@ with every receipt compaction and writes
 each retained shard by path, SHA256, size and the receipt it claims. A
 single-part orphan whose bytes still decompress to JSON is adopted under a
 fresh manifest and becomes readable again; everything else is retained exactly
-as found. The index is deterministic, so an unchanged shard population writes
+as found. ### Retired receipt families
+
+A lane can be retired rather than quarantined. `RETIRED_RECEIPT_FAMILIES` names
+those families and `retire_receipt_families` removes them during compaction -
+manifests, shards, conflict copies and unsharded sidecars alike. This is
+deliberate and one-way, and it is scoped: canonical `auto_tickets` receipts,
+draft/conflict copies of live lanes, and any receipt dated today are never
+touched.
+
+The 2026-11 ENH lane is retired because its receipts recorded decisions without
+outcomes (`known_results` is null for every candidate) at roughly 4000:1
+redundancy - one 81-book price board and one statistical profile copied into all
+1071 candidate rows of a single Champions League day. It cannot be graded, it
+cannot be re-derived, and it accounted for ~3.7 GiB of report payload. Every
+removed file is written to
+`localdata/phase5_reconciliation/retired_receipts.jsonl` with its path, size,
+SHA256, role and, for a manifest, the receipt identity and part count - ledger
+first, delete second, so an interrupted retirement can never lose a file without
+recording that it existed. The fact of the evidence survives; the bytes do not.
+Removal from the working tree does not rewrite Git history: any previously
+committed receipt blob remains in the repository's history.
+
+The index is deterministic, so an unchanged shard population writes
 identical bytes and creates no Git churn. The report bundle reports the same
 population as `totals.orphan_shard_files` / `totals.orphan_shard_bytes` rather
 than folding unaddressable bytes into a family total.
