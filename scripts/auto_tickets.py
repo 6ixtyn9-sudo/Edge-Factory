@@ -4620,6 +4620,68 @@ def _identity_graded_leg_result(slip_date, leg, settled, entries_by_date):
     return r
 
 
+def load_event_dispositions(*, root=None):
+    """Positive terminal no-score facts: POSTPONED / CANCELLED / ABANDONED.
+
+    Two sources, the operator's audited fact first:
+
+    * ``Config/verified_event_dispositions.json`` - a checked terminal status
+      ("Operator-supplied Sofascore event page marked Postponed");
+    * the ``dispositions`` block of ``localdata/settled_results.json`` - source
+      status columns exported by ``export_settled_results.py``.
+
+    A scheduled, live, blank or missing status is never a void; that rule is
+    ``edgefactory.settlement.terminal_event_disposition``, which both inputs
+    already pass through before they are written.
+    """
+    from edgefactory.settlement import is_void_disposition
+
+    base = Path(root) if root is not None else ROOT
+    localdata = (base / "localdata") if root is not None else LOCALDATA
+    out: list[dict] = []
+    try:
+        payload = json.loads((base / "Config" / "verified_event_dispositions.json").read_text())
+        rows = payload.get("rows") or []
+    except (OSError, ValueError):
+        rows = []
+    for row in rows:
+        if isinstance(row, dict):
+            out.append({**row, "src": row.get("src") or row.get("source")
+                        or "verified_disposition"})
+    try:
+        payload = json.loads((localdata / "settled_results.json").read_text())
+        rows = payload.get("dispositions") or []
+    except (OSError, ValueError):
+        rows = []
+    for row in rows:
+        if isinstance(row, dict):
+            out.append(row)
+    return [row for row in out
+            if str(row.get("date") or "")[:10]
+            and row.get("home") and row.get("away")
+            and is_void_disposition(row.get("disposition"))]
+
+
+def _leg_void_disposition(day, leg, dispositions):
+    """The terminal no-score fact for this leg's fixture, or None.
+
+    Identity is the same deterministic club test the rest of settlement uses,
+    on both sides and on the fixture's own day, so a postponed fixture cannot
+    void a neighbour that merely shares a key fragment.
+    """
+    home, away = _leg_fixture_names(leg)
+    if not home or not away:
+        return None
+    want = str(day)[:10]
+    for row in dispositions:
+        if str(row.get("date") or "")[:10] != want:
+            continue
+        if (_same_club_names(home, row.get("home"))
+                and _same_club_names(away, row.get("away"))):
+            return row
+    return None
+
+
 def _identity_grade(slip, leg, settled, entries_by_date, conflicts, lines):
     """Grade one leg from its own identity, recording and journaling it."""
     r = _identity_graded_leg_result(slip["date"], leg, settled, entries_by_date)
@@ -4639,7 +4701,8 @@ def _identity_grade(slip, leg, settled, entries_by_date, conflicts, lines):
 
 
 def settle_open_slips(st, settled, archives=None, entries_by_date=None,
-                      lane: "Lane | None" = None, scores=None):
+                      lane: "Lane | None" = None, scores=None,
+                      dispositions=None):
     """Grade every acca whose outcome is decided; the bank moves per acca.
 
     An acca settles as soon as all its legs resolve — a single stuck leg no
@@ -4663,6 +4726,8 @@ def settle_open_slips(st, settled, archives=None, entries_by_date=None,
                            else load_settled_entries())
     if scores is None and isinstance(settled, _SettledOutcomes):
         scores = settled.scores
+    if dispositions is None:
+        dispositions = load_event_dispositions()
     index = {}
     for p in archives:
         day = str(p.get("date") or p.get("_archive_day") or "")[:10]
@@ -4670,6 +4735,7 @@ def settle_open_slips(st, settled, archives=None, entries_by_date=None,
     lines, still_open = [], []
     run_hits = run_refusals = 0
     identity_before = len(IDENTITY_GRADES)
+    run_voids = 0
     withheld = []
     for slip in st["open_slips"]:
         # ONLY A FROZEN CARD IS A PLACED BET. A slip drafted at 00:00 SAST and
@@ -4777,6 +4843,25 @@ def settle_open_slips(st, settled, archives=None, entries_by_date=None,
                         anchor = kt if kt is not None else _slip_day_anchor(slip["date"])
                         if anchor is not None and (datetime.now(TZ) - anchor).days >= 5:
                             r = "void"
+                if r is None and dispositions:
+                    # Positive terminal no-score evidence is a DECIDED
+                    # outcome, not a pending one: a postponed, cancelled or
+                    # abandoned fixture will never produce a score for that
+                    # date, so the bet on it is void. Without this the leg
+                    # waits out the 5-day timer and holds the day's stake
+                    # open over a fact the sources already published
+                    # (2026-11-29 Septemvri Sofia vs Levski Sofia: SofaScore
+                    # "Postponed", no donor row anywhere).
+                    disp = _leg_void_disposition(
+                        _history_leg_day(l, slip["date"]), l, dispositions)
+                    if disp is not None:
+                        r = "void"
+                        run_voids += 1
+                        lines.append(
+                            f"voided {slip['date']} {l.get('match')}: "
+                            f"{disp.get('disposition')} "
+                            f"({disp.get('src') or 'unattributed'}) - no score "
+                            f"will exist for this date")
                 legres.append(r)
             a = dict(a)
             a["results"] = legres
@@ -4842,6 +4927,9 @@ def settle_open_slips(st, settled, archives=None, entries_by_date=None,
     # fixture's name, and that must be visible on every run.
     print(f"settlement_identity_graded={len(IDENTITY_GRADES) - identity_before}",
           file=sys.stderr)
+    # Zero-included like every settlement run scalar: a void booked on a
+    # published terminal status is a settlement event, and its absence too.
+    print(f"settlement_void_disposition={run_voids}", file=sys.stderr)
     # Zero-included for the same reason as the counter above: "an unfrozen slip
     # was withheld" must be readable off the run log, and its absence too.
     print("settlement_unfrozen_withheld="
