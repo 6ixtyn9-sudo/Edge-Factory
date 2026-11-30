@@ -283,3 +283,19 @@ def test_root_financial_snapshot_never_becomes_git_or_history_reference(tmp_path
     restored = tmp_path / "recovered"
     module.restore_report_artifact(repo, bundle_path(repo), restored)
     assert (restored / snapshot.relative_to(repo)).read_bytes() == money
+
+
+def test_bundle_reports_orphan_shard_bytes_separately_from_families(tmp_path):
+    """Unaddressable retained shards get their own figure, never a silent share."""
+    _seed_repo(tmp_path)
+    directory = tmp_path / "localdata" / "phase5_reconciliation" / "ticket_decisions"
+    directory.mkdir(parents=True, exist_ok=True)
+    index = {"schema": 1, "shards": 9, "referenced": 4, "orphans": 5, "adopted": 1,
+             "orphan_bytes": 3 * 1024 * 1024, "retained": []}
+    (directory / "orphan_shards.json").write_text(json.dumps(index))
+
+    manifest = _persistence_module().prepare_report_artifact(tmp_path, bundle_path(tmp_path))
+    totals = manifest["totals"]
+    assert totals["orphan_shard_files"] == 5
+    assert totals["orphan_shard_bytes"] == 3 * 1024 * 1024
+    assert entries_by_path(manifest)["localdata/phase5_reconciliation/ticket_decisions/orphan_shards.json"]
