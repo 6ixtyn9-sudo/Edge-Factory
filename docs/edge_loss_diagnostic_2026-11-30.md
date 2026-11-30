@@ -1,24 +1,28 @@
 # Lane drawdown diagnostic — 2026-11-30
 
 **Question:** Main (autobets) and ENH are both in drawdown. Where did we go
-wrong, and should we run the replay harness to see if the machine can be saved?
+wrong, should we run the replay harness to see if the machine can be saved, and
+should ENH be retired?
 
-**Short answer.** Main's collapse is not a settlement bug and not one bad gate:
-it is a jackpot day (2026-11-19) that tripled the bank, immediately followed by
-the ordinary loss rate of a 25%-of-bank-per-day five-double program. ENH is
-different and worse — it never had an edge and is now a zombie at 23% of base.
-The selection side did drift: the engine moved to longer prices in the window
-where the model's stated probability is measurably over-optimistic, and the
-saturation tail (ranks 4–5) is 1 win in 12. **The harness cannot answer this
-question**: it needs a morning pick pool per day and the pool archive ends
-2026-10-31, so the whole drawdown window replays as `0 candidate-days`. What
-needs saving is the measurement layer, not another recipe search.
+**Short answer.** The break is a **selection** break and it is datable: in the
+week of 2026-11-09 the card's price mix stepped from 0–4% of legs above 2.0 to
+25%, average acca odds went 2.42 → 3.07, and the doubles stopped landing
+(50% → 20% hit). That is the international break of the
+[11-15 diagnostic §2b](edge_loss_diagnostic_2026-11-15.md), and it has not
+reverted: W48 still runs 8.8% of legs above 2.0 against a 0–4% pre-break
+baseline. Staking is **not** the cause — it is the amplifier that sets how much
+of the bank each bad card costs, and at 25% of bank per day a −1%-on-stake
+window still prints a −63.5% drawdown. Both statements are in §2C, reconciled.
 
-Evidence is the committed ledger: `localdata/auto_tickets_state.json`,
-`localdata/enhancement_tickets_state.json`, `localdata/auto_tickets_slice_ledger.jsonl`
-and `localdata/clv_snapshots_2026-11.csv.gz`, all read by
-[`scripts/audit_lane_drawdown.py`](../scripts/audit_lane_drawdown.py)
-(read-only; every table below is reproducible with one command).
+ENH should be **parked, not deleted**, on evidence of no demonstrated edge plus
+correlated exposure (§2E). The replay harness cannot help: it has no pool for
+the window (§3).
+
+Evidence is the committed ledger — `localdata/auto_tickets_state.json`,
+`localdata/enhancement_tickets_state.json`, `localdata/auto_tickets_slice_ledger.jsonl`,
+`localdata/clv_snapshots_2026-11.csv.gz` — all read by
+[`scripts/audit_lane_drawdown.py`](../scripts/audit_lane_drawdown.py). Every
+table below is reproduced by that one command; it is read-only.
 
 ---
 
@@ -30,20 +34,14 @@ and `localdata/clv_snapshots_2026-11.csv.gz`, all read by
 | peak | 676.8% on 11-19 | 101.2% on 10-16 |
 | drawdown from peak | **−63.5%** | **−77.2%** |
 | record | 99W/95L (51.0%) | 36W/44L (45.0%) |
-| acca unit ROI (flat stake) | **+5.71% ±17.2%** (95%), t=+0.65 | **−11.14% ±21.9%**, t=−1.00 |
+| acca unit ROI (equal weight) | **+5.71% ±17.2%** (95%), t=+0.65 | **−11.14% ±21.9%**, t=−1.00 |
 | leg unit ROI | +1.44% ±10.9%, n=194 | −8.33% ±10.9%, n=155 |
 | leg hit vs market-implied | 66.5% vs 65.5% | 64.5% vs **69.3%** |
 | hit rate needed at its own prices | 48.5% (got 51.0%) | 46.5% (got 45.0%) |
 
-Two facts to hold on to:
-
-1. **Main's measured edge is indistinguishable from zero.** +5.71% per acca has
-   a 95% interval of −11.5% to +22.9%. It is not evidence of an edge and not
-   evidence against one. Everything below therefore has to be argued from
-   structure and risk, not from "the edge broke".
-2. **ENH's is negative at the leg level with n=155** (−8.3%), and its legs hit
-   64.5% when its own prices imply 69.3%. That is the classic
-   paying-the-vig signature, not variance.
+Neither lane's whole-history interval excludes zero, so nothing here is a
+significance claim. What follows is about *structure* — where the losses sit,
+when they started, and what sets their size.
 
 ### Day concentration (Main)
 
@@ -56,59 +54,49 @@ Two facts to hold on to:
 | 2026-11-21 | −126.9 |
 | 2026-11-20 | **−169.2** |
 
-The best day is 258% of the entire net day-sum (+146.9%). On 11-19 both accas
-won — a @9.64 (containing a @4.19 leg) and a @2.50 — a combined market price of
-1 in 24. That day is why the peak exists. It is not a repeatable engine
-output and it should not be allowed to size the next week's stakes.
+The best day is 258% of the entire net day-sum. On 11-19 both accas won — a
+@9.64 (containing a @4.19 leg) and a @2.50, a 1-in-24 combined price. That day
+built the peak; it is not a repeatable engine output.
 
 ---
 
-## 2. Where the money left — the causes, separated
+## 2. Where it broke
 
-### 2A. Compounding at 25% of bank per day (Main) — a design property, not a bug
+### 2A. The break is dated — and it is a selection regime change
 
-Stake is 25% of *free bank*, split evenly across up to 5 accas. Recorded
-deployment is therefore always exactly a quarter of the bank at open
-(11-20: 169.2% of capital on a 676.8% bank; 11-27: 82.8% on 331.3%). Four
-total-loss bet-days in eight is what that stake costs:
+| week | bet-days | accas | hit | equal-weight ROI | avg acca odds | legs > 2.0 | bank |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| W42 (10-12→10-18) | 7 | 13 | 46.2% | −12.77% | 2.06 | 0.0% | 164.7% |
+| W43 | 7 | 12 | 66.7% | +28.33% | 1.98 | 0.0% | 215.2% |
+| W44 | 7 | 12 | 66.7% | +31.17% | 1.94 | 4.2% | 317.9% |
+| W45 (11-02→11-08) | 6 | 12 | 50.0% | +25.58% | 2.42 | 0.0% | **455.1%** |
+| **W46 (11-09→11-15)** | 5 | 10 | **20.0%** | **−59.30%** | **3.07** | **25.0%** | 193.3% |
+| W47 (11-16→11-22) | 7 | 26 | 30.8% | +11.23% | 3.38 | 19.2% | 329.3% |
+| W48 (11-23→11-29) | 5 | 17 | 35.3% | −29.71% | 2.49 | 8.8% | 246.9% |
 
-| day | accas | outcome | bank |
-|---|---|---|---:|
-| 11-20 | 2.68 / 8.05 / 3.28 / 2.06 / 3.79 | 0W/5L | 507.6% |
-| 11-21 | 1.84 / 7.10 / 3.24 / 2.91 / 3.16 | 0W/5L | 380.7% |
-| 11-22 | 2.85 / 2.82 / 2.66 / 2.30 / 3.12 | 1W/4L | 329.3% |
-| 11-27 | 2.65 / 2.95 / 6.08 / 3.90 / 2.72 | 0W/5L | 248.5% |
+Read the last four columns together: the price mix and the acca price stepped
+up together in W46 and **stayed** up. W44–W45 bought 0–4% longshots; W46 bought
+a quarter; W47–W48 still buy 9–19%. Hit rate fell from 50–67% to 20–35% and has
+not recovered.
 
-Monte Carlo at the live recipe (5 accas, odds 2.283, 25% of bank/day, 87
-bet-days, 20k paths, seeded):
+Two caveats, stated plainly:
 
-| true acca hit rate | deployment | median final | 10th pct | median maxDD | 90th pct maxDD | P(DD ≥ 1/3) |
-|---|---:|---:|---:|---:|---:|---:|
-| 0.49 (lower CI region) | 25% | 6.44× | 1.42× | **52%** | 72% | 95% |
-| 0.51 (measured) | 25% | 17.2× | 3.81× | **45%** | 63% | 87% |
-| 0.51 (measured) | 12.5% | 4.97× | 2.33× | 25% | 37% | 17% |
-| 0.45 (ENH measured) | 25% | **0.89×** | 0.19× | 72% | 90% | 100% |
+* Leg-level price detail only survives from W42 (2026-10-12), so the "0–4%
+  baseline" is five weeks, not the whole history.
+* The trigger is a **supply** change, not a code change: `scripts/auto_tickets.py`
+  is unchanged between 2026-10-14 and the 11-15 ship, and no model activation
+  happened in November (`localdata/phase5_activation/active_era.json` is dated
+  2026-10-07). A thin slate makes the miner reach into internationals and
+  uncovered micro-leagues; those legs are longer, thinner-priced and
+  worse-predicted. That mechanism is documented in §2b of the 11-15 diagnostic;
+  the weekly table above is the same event, dated to the week rather than the day.
 
-At the measured hit rate, the observed path (2.47× final, 63.5% max drawdown)
-sits at the **5th and 10th percentile** — unlucky but entirely consistent with
-the stake. At a true rate of 0.49 it is the 21st/23rd percentile, i.e. ordinary.
-**The armed stake makes a ≥50% drawdown a 36%-likely event within 87 bet-days
-even if the edge is real.** The 11-15 tripwire treated the earlier −45% slide as
-evidence of failure; at this stake that slide is the median behaviour.
+**New fact this window adds:** the drift outlived its trigger. Club football
+returned around 11-21/22 and the card is still buying ~9% longshots with 35%
+accas. Whatever else changes, the engine does not currently return to its
+pre-break price mix on its own.
 
-### 2B. Price drift to the band where the model is wrong (Main)
-
-Average acca odds and leg prices drifted up while the hit rate fell:
-
-| era | accas | hit | unit ROI | ±95% | avg acca odds |
-|---|---:|---:|---:|---:|---:|
-| to 11-08 | 141 | 58.9% | **+13.57%** | 16.5% | 2.00 |
-| 11-09..11-14 | 8 | 25.0% | −49.12% | 66.5% | 2.93 |
-| 11-15..11-30 (post-ship) | 45 | 31.1% | **−9.18%** | 51.4% | **3.06** |
-
-Leg price mix (Main, settled legs): mean 1.44 and 0% above 2.5 before 11-09;
-mean 1.74 with 16.7% above 2.0 and 6.7% above 2.5 after. The engine started
-buying longer prices exactly when its doubles stopped landing.
+### 2B. The drift landed in the band where the model is wrong
 
 Price-band calibration (Main legs, realized hit vs vig-free implied):
 
@@ -116,22 +104,17 @@ Price-band calibration (Main legs, realized hit vs vig-free implied):
 |---|---:|---:|---:|---:|---:|
 | 1.0–1.4 | 69 | 81.2% | 75.2% | **+6.0%** | **+7.68%** |
 | 1.4–1.7 | 81 | 65.4% | 66.3% | −0.8% | −0.88% |
-| 1.7–2.5 | 38 | 47.4% | 51.6% | −4.2% | −7.06% |
+| 1.7–2.5 | 38 | 47.4% | 51.6% | −4.2% | **−7.06%** |
 | 2.5+ | 6 | 33.3% | 30.2% | +3.1% | +14.83% |
 
-The one band that pays is the deep band the 11-15 floor widening admitted
-(`MIN_LEG_ODDS 1.30 → 1.25`). The mid band — where most of the drift went —
-loses. Away legs are the sharpest version of this (see §13 of the
-[11-15 diagnostic](edge_loss_diagnostic_2026-11-15.md), unchanged here):
-AWAY 1.4–1.7 −9.10% (n=20), AWAY 1.7–2.5 −19.29% (n=9), while AWAY 1.0–1.4 is
-+8.84% (n=22).
+The only band that pays is the deep one the 11-15 floor widening admitted
+(`MIN_LEG_ODDS 1.30 → 1.25`). Everything the drift added sits in 1.4–2.5, which
+is flat-to-negative. Away legs are the sharpest form of the same cell (§13 of
+the 11-15 diagnostic, unchanged here): AWAY 1.4–1.7 −9.10% (n=20), AWAY 1.7–2.5
+−19.29% (n=9), AWAY 1.0–1.4 +8.84% (n=22).
 
-### 2C. The ranking optimises a cell that now loses (Main)
-
-The engine ranks by stated probability, so it prefers the legs where the model
-disagrees upward with the market. On the full live sample that cell is the worst
-one, and the sign is the reverse of the 24-leg reading that produced the
-§13 gate rule:
+The ranking makes this worse, because it sorts by stated probability and so
+prefers exactly the legs where the model disagrees upward with the market:
 
 | model − market | n | hit | ROI |
 |---|---:|---:|---:|
@@ -139,24 +122,53 @@ one, and the sign is the reverse of the 24-leg reading that produced the
 | within 5pp | 95 | 68.4% | +0.62% |
 | model ≤ market − 5pp | 52 | **76.9%** | **+8.61%** |
 
-Stated-probability calibration, Main:
+That is the reverse of the 24-leg reading that produced the §13 gate rule. And
+the printed probabilities at the long end are not probabilities: 20% of the 140
+printed Main legs in November carry `prob × odds > 1.15`, tailing to 3.3× —
+"EMPOLI vs PISA HOME @ 4.20 (stated 77%)", "INVERNESS vs AYR UNITED AWAY @ 5.26
+(stated 63%)", "BOSTON RIVER vs MALDONADO HOME @ 4.19 (stated 74%)". A 77% shot
+at 4.20 is a 223% claimed edge on a 1X2 market.
 
-| stated | n | hit | stated | delta | ROI |
+### 2C. Staking is the amplifier: it sets the size, not the sign
+
+Two different ROI questions, both correct, often conflated:
+
+| window | accas | equal-weight acca ROI | money ROI on recorded stake |
+|---|---:|---:|---:|
+| full history | 194 | +5.71% | **+3.59%** on 4,090% staked |
+| post-ship | 45 | **−9.18%** | **−1.06%** on 1,024% staked |
+
+Equal weight answers *"is the selection good?"*. Money answers *"what did the
+bank do?"*. Post-ship they disagree by eight points because 11-19 carried 74.6%
+of capital at stake and returned 453% — a single day that outweighs thirteen
+days of drift in a stake-weighted average. **So: the selection decay is real
+(−9.18% per acca equal-weight), and the money over the window was roughly flat
+(−1.06%).** The −63.5% is neither: it is the *path* — three 0-for-5 days in a
+row, each at 25% of bank, immediately after the peak.
+
+That is what the stake decides. Monte Carlo at the live recipe (5 accas, odds
+2.283, 87 bet-days, 20k seeded paths):
+
+| true acca hit rate | deployment | median final | 10th pct | median maxDD | 90th pct maxDD |
 |---|---:|---:|---:|---:|---:|
-| <60% | 27 | 59.3% | 50.7% | +8.5% | +6.33% |
-| 60–69% | 82 | 62.2% | 64.7% | −2.5% | **−6.91%** |
-| 70%+ | 85 | 72.9% | 73.5% | −0.5% | +7.94% |
+| 0.438 (true zero edge at these prices) | 25% | **0.49×** | 0.11× | **79%** | 93% |
+| 0.438 (true zero edge) | 12.5% | 0.84× | 0.39× | 50% | 70% |
+| 0.485 | 25% | 5.07× | 1.11× | 54% | 74% |
+| 0.510 (measured) | 25% | 17.2× | 3.81× | **45%** | 63% |
+| 0.510 (measured) | 12.5% | 4.97× | 2.33× | 25% | 37% |
 
-The printed slips also contain probabilities that cannot be probabilities:
-20% of the 140 printed Main legs in November carry `prob × odds > 1.15`, and the
-tail runs to 3.3× — "EMPOLI vs PISA HOME @ 4.20 (stated 77%)", "INVERNESS vs AYR
-UNITED AWAY @ 5.26 (stated 63%)", "BOSTON RIVER vs MALDONADO HOME @ 4.19 (stated
-74%)". A 77% shot priced at 4.20 is a 223% claimed edge on a 1X2 market. Whether
-or not those three legs won, a ranking key built on that number is not ordering
-by anything real. It is at minimum a display defect and at worst the reason the
-engine reaches for longshots.
+Read the first two rows against the last two. **If selection is fine, 25% makes
+a ~45–63% drawdown ordinary; if selection is broken, no stake setting fixes it —
+it only decides how fast the bank finds out.** The observed path (2.47× final,
+63.5% max DD) is the 5th/10th percentile under the measured edge and the 21st
+percentile under a 0.49 edge.
 
-### 2D. Saturation (ranks 4–5) is the one armed lever with a live loss record
+So the honest ordering is: **selection decay is the cause; the stake is why one
+week of it cost 63% of the bank instead of 15%.** Candidates that only reduce
+the stake buy time without touching the cause — which is exactly why the next
+section matters more.
+
+### 2D. Saturation put the extra money on the worst part of the drift
 
 Rank-slot attribution on settled Main accas:
 
@@ -168,50 +180,72 @@ Rank-slot attribution on settled Main accas:
 | 4 | 7 | 14.3% | **−67.14%** | 64.4% |
 | 5 | 5 | **0.0%** | **−100.00%** | — |
 
-Slots 4–5 exist only because `SATURATED_ACCAS = 5` shipped on 11-15. They are
-**1 win in 12 bets**. Post-ship alone, slots 1–3 are +22.7% / +12.1% / +15.0%
-while slot 4 is −67.1% and slot 5 is −100%. Over the 13 post-ship bet-days Main
-churned 1,024% of capital through the book and booked −10.9%.
+Slots 4–5 exist only because `SATURATED_ACCAS = 5` shipped on 11-15; they are
+**1 win in 12**. Post-ship alone, slots 1–3 are +22.7% / +12.1% / +15.0% while
+slot 4 is −67.1% and slot 5 is −100%. The cap fires on the days the pool is
+deepest — i.e. it adds cards precisely when the ranking has already run past the
+prices that pay.
 
-### 2E. ENH: never an edge; the parity window was the worst stretch
+### 2E. ENH: no demonstrated edge, correlated with Main, and too small to matter
 
-| era | accas | hit | unit ROI | ±95% |
-|---|---:|---:|---:|---:|
-| to 11-08 | 52 | 38.5% | **−20.92%** | 27.7% |
-| 11-15..11-30 | 26 | 57.7% | +7.54% | 36.5% |
+| era | accas | hit | unit ROI | ±95% | legs: hit vs implied |
+|---|---:|---:|---:|---:|---|
+| to 11-08 | 52 | 38.5% | **−20.92%** | 27.7% | 61.2% vs 69.3% (n=103) |
+| 11-15→11-30 | 26 | 57.7% | +7.54% | 36.5% | 71.2% vs 72.3% (n=52) |
 
-`EDGE_FACTORY_ENH_COHORT_PARITY=1` has been set in the installed workflow and is
-the default in `picks_today.py` since 2026-10-19. In that window
-(10-19 → 11-08) the lane's legs hit 57.1% against 67.4% implied — **−16.78% ROI
-on 77 legs** — and 39 accas returned −27.08%. The lane was already negative
-before the switch (13 accas, −2.46%), so parity is a suspect, not a proven
-cause; either way its leg-level expectation is negative across the whole
-recorded history.
+* Leg expectation is **−8.33% ± 10.9%** over n=155; the lane has never printed a
+  positive whole-history interval on either acca or leg ROI.
+* Its bands repeat Main's failure at tighter prices: 1.4–1.7 = −12.44% (n=76),
+  1.7–2.5 = −28.55% (n=15); only 1.0–1.4 is not bleeding (+2.90%, n=63).
+* `EDGE_FACTORY_ENH_COHORT_PARITY=1` is set in the workflow and defaults on in
+  `picks_today.py` since 2026-10-19. In that window legs hit 57.1% against 67.4%
+  implied — **−16.78% ROI on 77 legs**. The lane was already negative before the
+  switch (13 accas, −2.46%), so parity is a suspect, not a proven cause; it does
+  mean the live history cannot be read as one policy.
+* **26% of ENH legs sit on fixtures Main bets the same day** (40 of 155). The
+  markets differ (ENH is totals/over-under, Main is 1x2) but the underlying
+  scores are shared, so the lanes are positively correlated on overlap days.
+  ENH adds no independent bet stream where it overlaps; it adds a second way to
+  be wrong about the same match.
+* At 23.1% of base, 25% of free bank is 2–3% of capital per day. Over the last
+  12 bet-days it staked 55.5% of capital and netted −0.4%. It can no longer move
+  the bank in either direction — which removes the only reason to keep it live
+  while it is unproven.
 
-ENH's bands repeat Main's failure with tighter prices: 1.4–1.7 = −12.44% (n=76),
-1.7–2.5 = −28.55% (n=15), 1.0–1.4 = +2.90% (n=63). Only the deep band is not
-bleeding. At 23.1% of base, 25% of free bank is now 2–3% of capital per day, so
-the lane cannot recover even while it prints near-break-even: it is a zombie
-that keeps a losing selection rule in production for no stake of consequence.
+**Recommendation: park it, do not delete it.** The switch already exists and is
+documented as inert: `ENH_BOARD_FLAG = EDGE_FACTORY_ENH_BOARD` — *"Unset, nothing
+about the existing pipeline changes: no lane state is read, no artifact is
+written."* Parking is one workflow line (`EDGE_FACTORY_ENH_BOARD: '1'` → `'0'`),
+keeps every receipt and the registry code for a later decision, and can be
+reversed in a minute.
+
+Do not delete it yet, for two reasons: (1) post-11-15 it is *near*
+break-even (+7.54% per acca, n=26), so "proven loser" would overstate the
+evidence — "unproven and correlated" is what the data supports; (2) deleting
+means removing the only consumer of `enh_registry`/`enh_pricing` (~150 KB of
+code plus tests), which is a separate, larger decision than "stop placing
+money". The 11-23 ML-lane retirement is the precedent for the deletion path.
+
+A re-entry bar that is not a vibe: at least 100 settled accas under **one**
+stated policy (parity question settled first), with the lower bound of acca ROI
+above 0 — and paper/shadow output only until then.
 
 ### 2F. The instruments that should have caught this are broken
 
 * **No replayable pools since 2026-10-31.** `localdata/archive/picks_morning/`
-  (the archive the harness consumes) stops at 10-31, and `picks/` at 10-31.
-  Every day of this drawdown is replay-invisible.
+  (what the harness consumes) stops at 10-31, as does `picks/`. Every day of
+  this drawdown is replay-invisible.
 * **CLV is measuring nothing.** Of 1,067 pick pairs in
   `clv_snapshots_2026-11.csv.gz`, **98.9% are the identical quote from the same
   provider** (1,055 identical, 12 differing). The rolling "beat-later-price rate
-  = 0.8%" is therefore arithmetic over unchanged numbers, not closing-line
-  value. The only decay detector on the machine is blind, which is why a
-  −63.5% giveback had to be noticed by hand.
+  = 0.8%" is arithmetic over unchanged numbers, not closing-line value.
 
 ---
 
 ## 3. Should we run the harness? No — and here is the proof
 
 The harness rebuilds each day from that day's morning pool and re-runs the live
-selection code. Two facts decide the question:
+selection code. Two runs decide the question.
 
 **Run 1 — the drawdown window is empty.**
 
@@ -225,8 +259,7 @@ REPLAY UNIVERSE: 0 candidate-days (selection precedes result grading)
 live settings (reference)  log/day +0.0000  final 100%  days 0  accas 0  hit 0%
 ```
 
-Zero. Not "no difference", not "small n" — no inputs. A harness run cannot see
-the question that was asked.
+Zero. Not "no difference", not "small n" — no inputs.
 
 **Run 2 — the lever the harness shipped is a no-op on the data it can see.**
 
@@ -245,20 +278,14 @@ NO-OP: the two variants produce IDENTICAL cards AND identical daily growth
 ```
 
 (`--drop-pending-days` excludes 6 pending days, leaving 46 graded of 57
-candidate-days; the bootstrap refuses both arms because nothing differs.)
+candidate-days.) The saturation cap changes **zero of 57 days** in the whole
+window the harness can reach, against 1-for-12 live. Running it again would
+re-price a lever it cannot see firing — and it cannot see the selection drift at
+all, because the drift is a property of a pool the archive no longer contains.
 
-The saturation cap — the half of the 11-15 ship that is 1-for-12 live — changes
-**zero of 57 days** in the whole era window the harness can reach. The §22
-certification ("P(B>A)=98%, 3 differ-days") was carried by a handful of days
-that do not reproduce once the pool doctrine is live-faithful. Running the
-harness again would not find the November problem; it would only re-price a
-lever it cannot see firing.
-
-**What the harness is still good for** (all operator-gated): the era ladder and
-`--kelly`/`--slots` reads on the reachable universe as *relative* comparisons,
-and `--parity` as an integration test. It is not a rescue tool, and a variant
-that looks good on 43 pre-recovery bet-days is exactly the object that produced
-this drawdown.
+**What it is still good for** (operator-gated): relative A/B reads and
+`--parity` as an integration test on the reachable universe. It is not a rescue
+tool.
 
 ---
 
@@ -266,60 +293,58 @@ this drawdown.
 
 §23 pre-authorized a revert of the shipped bundle (`MIN_LEG_ODDS 1.30`,
 `SATURATED_ACCAS None`) if live forward growth over ~15 graded bet-days was
-"materially below the baseline trajectory". The window is now 13 graded bet-days
-old (11-15 → 11-29).
+"materially below the baseline trajectory". The window is 13 graded bet-days old
+(11-15 → 11-29).
 
-**The literal test passes — and that is the problem.** Bank went 193.3% →
-246.9% (+27.7%), because one 1-in-24 day is inside the window. Remove 11-19 and
-the same window runs 298.5% → 246.9% (**−17.3%**), with the peak −63.5%. A
-tripwire denominated in a single bank number cannot distinguish "the lever
-works" from "one jackpot masked four 0%-return days". Any replacement should be
-denominated in per-slot ROI and drawdown percentile, not in the bank.
+**The literal test passes — and that is the flaw.** Bank went 193.3% → 246.9%
+(+27.7%) because one 1-in-24 day is inside the window. Remove 11-19 and the same
+window runs 298.5% → 246.9% (**−17.3%**). A tripwire denominated in one bank
+number cannot separate "the lever works" from "one jackpot masked four
+0%-return days". A replacement should be denominated in equal-weight acca ROI
+and drawdown percentile.
 
-The two halves of the bundle have opposite live evidence, so they should not be
-reverted together:
+The two halves have opposite live evidence:
 
 | lever | live evidence | verdict |
 |---|---|---|
-| `MIN_LEG_ODDS 1.25` | 1.0–1.4 band: 81.2% hit vs 75.2% implied, +7.68% ROI (n=69) | **keep** |
-| `SATURATED_ACCAS = 5` | ranks 4–5: 1 win in 12, −67%/−100% ROI; harness: no-op on 57 days | **revert to `None`** |
+| `MIN_LEG_ODDS 1.25` | 1.0–1.4: 81.2% hit vs 75.2% implied, +7.68% ROI (n=69) | **keep** |
+| `SATURATED_ACCAS = 5` | ranks 4–5: 1 win in 12, −67%/−100%; harness no-op on 57 days | **revert to `None`** |
 
-I have **not** changed either constant. §23 is an operator decision and
-splitting it is a new one.
+I have changed neither constant.
 
 ---
 
-## 5. Recommendations, in the order the money is at risk
+## 5. Decisions, in the order they attack the cause
 
-1. **Revert the saturation cap** (`SATURATED_ACCAS = 5` → `None` in
-   `scripts/auto_tickets.py`, resolved in `select_accas` defaults). Keeps the
-   floor widening, removes the lever with a 1-for-12 live record and a no-op
-   replay record. Nothing else about the recipe moves.
-2. **Cut total daily deployment.** 25% of bank/day on ~2.3-odds doubles makes
-   a ≥50% drawdown a 36%-likely event inside ~3 months of bet-days (§2A). On
-   the same recorded tickets, a 12.5% cap returns 199.8% with a 38.2% max
-   drawdown instead of
-   234.1% with 65.4%; 6.25% returns 154.9% with 20.8%. The handbook's "manual
-   15-graded-bet-day review" of deployment is now due — this is that review's
-   input, and the answer it supports is "halve it until the live edge has a
-   positive interval".
-3. **Stop ENH.** −8.3% per leg at n=155 with a shrinking bank is not a lane to
-   tune; retire it the way the ML paper lane was retired, or move it to
-   paper-only until any cohort has a positive live leg interval. Keeping it at
-   2–3% of capital costs little money and a lot of credibility.
-4. **Do not re-search the recipe with the harness.** The next engine change
-   should be pre-registered with a minimum evidence size (the 24-leg
-   model-vs-market cell, and the 3-differ-day saturation cell, both inverted at
-   live n) and judged on forward data only.
-5. **Repair the two blind instruments before anything else is certified.**
-   (a) Resume committing the morning pick pool (the writers still run;
-   persistence is what broke — see §23's capture-resume note), so the next
-   drawdown is replayable. (b) Fix CLV so the second snapshot is a genuinely
-   later quote from a different observation — otherwise delete the beat-rate
-   from the reports rather than quote a number that cannot move.
-6. **Cap the displayed probability at something defensible.** A slip that
-   prints "77%" next to 4.20 invites the next operator decision to be made on a
-   number that is not a probability. Either calibrate it or print it as a score.
+**Now, no new evidence needed:**
+
+1. **Revert the saturation cap** (`SATURATED_ACCAS = 5` → `None`). Removes the
+   one lever with a live loss record and no replay support. Keeps the floor.
+2. **Park ENH** (`EDGE_FACTORY_ENH_BOARD: '1'` → `'0'`). Stops a lane with no
+   demonstrated edge and partial overlap with Main; keeps every receipt and the
+   re-entry bar in §2E.
+3. **Halve total deployment** (25% → 12.5% of bank per bet-day) *while* the
+   selection question is open. This does not fix selection — §2C is explicit
+   that it cannot — but it halves the cost of finding out, and the same recorded
+   tickets would have ended at 199.8% with a 38.2% max drawdown instead of
+   234.1% with 65.4%. The handbook's 15-bet-day deployment review is due; this
+   is its input.
+
+**Next, attacks the selection drift itself:**
+
+4. **Narrow admission to the band that pays until the rest re-earns its place.**
+   The live data supports 1.0–1.7 (81.2%/65.4% hit vs 75.2%/66.3% implied) and
+   rejects 1.7–2.5 (−7.06%). A pre-registered rule of the form "no leg above
+   1.70 until the 1.7+ band shows positive ROI at n ≥ 100" directly addresses
+   the drift; it also shrinks the slate, so it must be paired with an explicit
+   abstain — the handbook already treats `NO BET` as a valid outcome.
+5. **Repair the instruments before certifying anything.** Resume committing the
+   morning pick pool (writers still run; persistence broke) so the next drift is
+   replayable, and either make the CLV second snapshot a genuinely later quote
+   or drop the beat-rate from the reports.
+6. **Stop certifying levers on tiny cells.** Both the 24-leg model-vs-market
+   cell and the 3-differ-day saturation cell inverted at live n. A minimum
+   evidence size and a forward-only judgement would have caught both.
 
 ---
 
@@ -332,10 +357,10 @@ PYTHONPATH=src python3 scripts/audit_lane_drawdown.py --json /tmp/dd.json
 PYTHONPATH=src:scripts:tests python3 -m pytest tests/test_audit_lane_drawdown.py -q
 ```
 
-Read-only: it opens the two lane states, the slice ledger and the CLV snapshot
-archive, prints tables and writes nothing unless `--json`/`--md` is given. The
-Monte Carlo is seeded (`seed=7`) and assumes independent accas, which is
-optimistic — real drawdowns are at least as frequent as §2A reports.
+Read-only: opens the two lane states, the slice ledger and the CLV archive,
+prints tables, writes nothing unless `--json`/`--md` is given. The Monte Carlo
+is seeded (`seed=7`) and assumes independent accas — optimistic, since live
+accas share slates and model error, so real drawdowns are at least as frequent.
 
 ---
 
@@ -343,12 +368,14 @@ optimistic — real drawdowns are at least as frequent as §2A reports.
 
 * It does not show Main has no edge. +5.71% ±17.2% is compatible with −11% and
   with +23%.
-* It does not show the saturated cap *caused* the November slide; ranks 1–3 also
-  lost on those days. It shows the cap bought 12 live bets, won 1, and cannot be
-  validated by replay.
+* It does not prove the drift is *supply* rather than something unmeasured in
+  the pipeline. The dated step change, the unchanged code, and the unchanged
+  model activation are consistent with the break-week mechanism; they are not a
+  controlled experiment.
+* It does not show the saturated cap caused the November slide; ranks 1–3 also
+  lost. It shows the cap bought 12 live bets, won 1, and cannot be validated.
 * It does not attribute ENH's collapse to cohort parity — the lane was already
-  negative across its first 13 accas.
-* It says nothing about settlement integrity. Every figure here comes from the
-  committed finance as booked; if a result is mis-booked, this audit inherits
-  it. Orphaned-leg healing is a separate, already-documented process
-  ([§24](edge_loss_diagnostic_2026-11-15.md)).
+  negative over its first 13 accas.
+* It says nothing about settlement integrity. Every figure comes from committed
+  finance as booked; a mis-booked result would be inherited here. Orphaned-leg
+  healing is separate and already documented (§24 of the 11-15 diagnostic).

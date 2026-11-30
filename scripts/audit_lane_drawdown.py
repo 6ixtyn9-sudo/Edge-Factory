@@ -230,6 +230,62 @@ def era_table(history: list[dict], eras: list[tuple[str, str, str]]) -> list[dic
     return out
 
 
+def week_table(history: list[dict]) -> list[dict]:
+    """Selection drift by ISO week: hit, equal-weight ROI, prices, and leg mix.
+
+    Equal-weight (one unit per acca) is the selection measure; the recorded
+    money is stake-weighted and dominated by whichever day happened to carry
+    the largest bank, so the two answer different questions.
+    """
+    import datetime as _dt
+
+    weeks: dict[tuple[int, int], list[dict]] = {}
+    for day in history:
+        year, month, dom = (int(part) for part in day["date"].split("-"))
+        weeks.setdefault(_dt.date(year, month, dom).isocalendar()[:2], []).append(day)
+    rows = []
+    for key in sorted(weeks):
+        days = weeks[key]
+        accas = [a for d in days for a in (d.get("accas") or []) if a.get("won") is not None]
+        if not accas:
+            continue
+        legs = [float(leg["odds"]) for d in days for a in (d.get("accas") or [])
+                for leg in (a.get("legs") or []) if leg.get("odds")]
+        row = unit_roi([{"odds": float(a["odds"]), "won": bool(a["won"])} for a in accas])
+        rows.append({
+            "week": f"{key[0]}-W{key[1]:02d}",
+            "first": days[0]["date"],
+            "last": days[-1]["date"],
+            "bet_days": len(days),
+            "n": row["n"],
+            "hit": row["wins"] / row["n"],
+            "roi": row["mean"],
+            "odds": row["odds"],
+            "legs_over_2": (sum(1 for o in legs if o > 2.0) / len(legs)) if legs else None,
+            "bank": float(days[-1].get("bank_pct") or 0.0),
+        })
+    return rows
+
+
+def money_vs_equal_weight(history: list[dict], lo: str, hi: str) -> dict:
+    """Reconcile per-acca ROI (selection) with ROI on recorded stake (money)."""
+    days = [d for d in history if lo <= d["date"] <= hi]
+    staked = sum(float(d.get("staked_pct") or 0.0) for d in days)
+    returned = sum(float(d.get("returned_pct") or 0.0) for d in days)
+    accas = [{"odds": float(a["odds"]), "won": bool(a["won"])}
+             for d in days for a in (d.get("accas") or []) if a.get("won") is not None]
+    row = unit_roi(accas)
+    return {
+        "window": f"{lo}..{hi}",
+        "bet_days": len(days),
+        "accas": row["n"],
+        "equal_weight_roi": row["mean"],
+        "staked_pct": staked,
+        "returned_pct": returned,
+        "money_roi": (returned / staked - 1.0) if staked else None,
+    }
+
+
 def band_table(bets: list[dict]) -> list[dict]:
     rows = []
     for lo, hi in PRICE_BANDS:
@@ -423,6 +479,23 @@ def report_lane(name: str, state: dict, probs: dict, eras: list[tuple[str, str, 
             f" {pct(row['mean'])} {1.96 * row['se']:7.1%} {row['odds']:8.2f}"
         )
 
+    print("\n-- selection drift by week (accas + settled legs) " + "-" * 27)
+    print(f"{'week':10s} {'days':>4s} {'accas':>5s} {'hit':>7s} {'eqROI':>8s}"
+          f" {'avgodds':>7s} {'legs>2.0':>8s} {'bank':>8s}")
+    for row in week_table(history):
+        share = "      --" if row["legs_over_2"] is None else f"{row['legs_over_2']:8.1%}"
+        print(f"{row['week']:10s} {row['bet_days']:4d} {row['n']:5d} {row['hit']:7.1%}"
+              f" {pct(row['roi'])} {row['odds']:7.2f} {share} {row['bank']:8.1f}")
+
+    print("\n-- selection vs money (equal-weight acca ROI vs recorded stake) " + "-" * 16)
+    for label, lo, hi in (("full history", "2026-01-01", "2026-12-31"),
+                          ("post-ship", "2026-11-15", "2026-12-31")):
+        row = money_vs_equal_weight(history, lo, hi)
+        if not row["accas"]:
+            continue
+        print(f"{label:14s} accas {row['accas']:3d} · equal-weight ROI {pct(row['equal_weight_roi'])}"
+              f" · money ROI {pct(row['money_roi'])} on {row['staked_pct']:.0f}% staked")
+
     print("\n-- rank-slot attribution (accas) " + "-" * 45)
     print(f"{'slot':6s} {'n':>4s} {'hit':>7s} {'unitROI':>9s} {'±95%':>7s} {'avgodds':>8s}")
     for row in slot_table(history):
@@ -516,6 +589,7 @@ def report_lane(name: str, state: dict, probs: dict, eras: list[tuple[str, str, 
         "acca_roi": acca_roi,
         "leg_roi": leg_roi,
         "eras": era_table(history, eras),
+        "weeks": week_table(history),
         "slots": slot_table(history),
         "bands": band_table(legs),
         "staking": sims,
