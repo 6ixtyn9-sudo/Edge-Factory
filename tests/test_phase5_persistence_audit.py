@@ -948,12 +948,20 @@ def test_committed_multipart_freeze_restores_from_head_and_retains_conflicts(
 
 
 def test_persistence_refuses_missing_part_before_staging_financial_changes(tmp_path, monkeypatch):
+    """A receipt dated TODAY may be this run's own write: refuse to entrench it.
+
+    Historical manifests (shards lost in an earlier cache generation) are a
+    different case now: they are recorded beside the manifest and the run
+    continues, so an old receipt can never block publication of the money again.
+    """
+    from datetime import date
     from edgefactory import util
     _multipart_receipt_limits(monkeypatch)
     repo = tmp_path / 'repo'
     repo.mkdir()
     _seed_repo(repo)
-    path = util.ticket_receipt_path(repo / 'localdata', 'auto_tickets_2026-10-27_decision.json')
+    path = util.ticket_receipt_path(
+        repo / 'localdata', f'auto_tickets_{date.today().isoformat()}_decision.json')
     util.write_ticket_receipt(path, _large_decision_blob())
     next(path.parent.glob(path.name + '.part-*')).unlink()
     financial = repo / 'localdata/auto_tickets_state.json'
