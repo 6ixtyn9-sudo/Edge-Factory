@@ -83,6 +83,15 @@ door: regenerate, never restore into git.
 | `RUNTIME-OBSERVED` | seen in a production run; the log or output is not retained here |
 | the purge section below | the artifact's bytes were retired from git history by the 2026-11-14 lean-baseline purge (ac66c942) -- raw dumps and dated caches now live in the actions/cache and workflow-artifact lanes; the retention record is the only committable evidence that remains |
 
+Only the **backing** column is a demand on disk. `persist` refuses to publish
+pipeline state while a cited path is missing, so it reads the backing column and
+nothing else: a row may quote an artifact in its claim - especially the purge
+rows above, which name the file whose bytes left - and that quotation is not a
+promise that the bytes are still there. Basenames are treated more broadly: a
+file named anywhere in this ledger is never a candidate for a backlog purge, so
+the two readings answer two different questions and neither is allowed to
+quietly become the other.
+
 `OPERATOR-RELAYED` is not a failure and does not need fixing. It needs
 labelling, so the next reader knows the difference between a receipt and a
 recollection.

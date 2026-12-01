@@ -90,6 +90,10 @@ operation instead. Every removed file is written to
 and the ledger is flushed before the first unlink, so the record survives an
 interrupted run. Files dated on or after the cutoff, families outside
 `DATED_ARCHIVE_FAMILIES`, and anything whose name does not parse all stay put.
+A file that `docs/operator/DATED-CLAIMS.md` names is never a candidate, in
+either column. The claims ledger is a promise that a claim's bytes can be
+resolved, and a backlog purge is not entitled to break it; if that ledger cannot
+be read the purge fails closed instead of guessing.
 
 The call sits before `_validate_cached_dated_archives` on purpose: those files
 are still committed in older revisions, so a cache-only copy would otherwise
