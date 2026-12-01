@@ -3,7 +3,7 @@
   "attempted": 0,
   "attempted_fixtures": [],
   "candidate_fixtures": 10,
-  "captured_at": "2026-12-01T13:10:46+00:00",
+  "captured_at": "2026-12-01T16:14:23+00:00",
   "date": "2026-12-01",
   "due_reasons": {},
   "errors": [],
@@ -22,7 +22,8 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 10
+    "kickoff_already_passed": 2,
+    "retry_cooldown": 8
   },
   "skipped": [
     "Ukraine W|England W (retry cooldown (6h after failed attempt))",
@@ -32,8 +33,8 @@
     "NAC Breda|Genemuiden (retry cooldown (6h after failed attempt))",
     "Inter|Genoa (retry cooldown (6h after failed attempt))",
     "Slovenia W|Netherlands W (retry cooldown (6h after failed attempt))",
-    "Petrolul Ploiesti|Sepsi OSK Sfantu Gheorghe (retry cooldown (6h after failed attempt))",
-    "Dunav Ruse|CSKA Sofia (retry cooldown (6h after failed attempt))",
+    "Petrolul Ploiesti|Sepsi OSK Sfantu Gheorghe (kickoff already passed)",
+    "Dunav Ruse|CSKA Sofia (kickoff already passed)",
     "Leatherhead|Eastbourne Borough (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
