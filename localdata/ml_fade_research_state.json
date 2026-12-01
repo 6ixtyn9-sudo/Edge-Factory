@@ -1,6 +1,6 @@
 {
  "checkpoint_frozen_at": "2026-09-20",
- "eval_count": 23,
+ "eval_count": 24,
  "history": [
   {
    "due_reasons": [
@@ -409,10 +409,28 @@
     "UNRESOLVED CONFLICTS (ml-meta): 1 row(s) hold contradictory result claims \u2014 human review required, never auto-resolved",
     "UNRESOLVED CONFLICTS (ml-fade): 1 row(s) hold contradictory result claims \u2014 human review required, never auto-resolved"
    ]
+  },
+  {
+   "due_reasons": [
+    "monthly checkpoint (last 2026-11, now 2026-12)"
+   ],
+   "eval_at": "2026-12-01T09:13:00+02:00",
+   "report_file": "/home/runner/work/Edge-Factory/Edge-Factory/localdata/ml_fade_research_report_2026-12-01.md",
+   "rule_candidate": "observing",
+   "settled_fade": 2200,
+   "studies": {
+    "contexts": "/home/runner/work/Edge-Factory/Edge-Factory/localdata/ml_fade_checkpoint_contexts_2026-12-01.txt"
+   },
+   "warnings": [
+    "FADE PRICE COVERAGE LOW (zb-only): 13% of settled fade rows carry a first-seen zb-only quote (< 90% threshold)",
+    "FADE PRICE COVERAGE LOW (fb-only): 17% of settled fade rows carry a first-seen fb-only quote (< 90% threshold)",
+    "UNRESOLVED CONFLICTS (ml-meta): 1 row(s) hold contradictory result claims \u2014 human review required, never auto-resolved",
+    "UNRESOLVED CONFLICTS (ml-fade): 1 row(s) hold contradictory result claims \u2014 human review required, never auto-resolved"
+   ]
   }
  ],
- "last_eval_active_day": "2026-11-01",
- "last_eval_at": "2026-11-01T11:31:33+02:00",
+ "last_eval_active_day": "2026-12-01",
+ "last_eval_at": "2026-12-01T09:13:00+02:00",
  "last_eval_settled_fade": 2200,
  "model_drift": {
   "drifted": false,
