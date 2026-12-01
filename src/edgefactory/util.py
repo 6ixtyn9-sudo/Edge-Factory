@@ -1129,6 +1129,11 @@ def retire_dated_archive(localdata, *, before=None, ledger=None):
     candidates, and only when the name carries a parseable day earlier than the
     cutoff. Financial state, monthly source CSVs and unknown layouts are never
     touched - this retires a backlog, it does not reinterpret the layout.
+
+    A file the dated-claims ledger names is never a candidate: the ledger is a
+    promise that the bytes a claim rests on can be resolved, and a backlog purge
+    is not entitled to break that promise. When the ledger cannot be read the
+    purge fails closed rather than guess.
     """
     import hashlib
     import json
@@ -1150,6 +1155,9 @@ def retire_dated_archive(localdata, *, before=None, ledger=None):
     archive = base / "archive"
     if not archive.is_dir():
         return {"retired": 0, "bytes": 0}
+    cited = cited_basenames(ledger=resolve_dated_claims_ledger(base))
+    if cited is None:
+        raise ValueError("archive retirement needs a readable dated-claims ledger")
     victims = []
     for family, extensions in DATED_ARCHIVE_FAMILIES.items():
         for path in sorted((archive / family).glob("*/*/*")):
@@ -1158,6 +1166,8 @@ def retire_dated_archive(localdata, *, before=None, ledger=None):
             match = _DATED_ARTIFACT_RE.fullmatch(path.name)
             if match is None or match["family"] != family or match["ext"] not in extensions:
                 continue
+            if path.name in cited:
+                continue  # a claim rests on these bytes; retirement does not own them
             try:
                 day = _date.fromisoformat(match["day"])
             except ValueError:
@@ -1714,8 +1724,29 @@ def cited_basenames(ledger=None):
     return {Path(match).name for match in _CITED_PATH.findall(text)}
 
 
+def _ledger_backing_cells(text):
+    """Yield the ``backing`` cell of each ledger row.
+
+    A row is ``| file | claim | backing |``.  Only the backing column is a
+    demand on disk; the claim column quotes the date and the artifact by name,
+    and a purged row's prose ("was ``localdata/...``") must not turn a retired
+    artifact into a permanent missing-evidence error.
+    """
+    for line in text.splitlines():
+        if not line.startswith("| `") and not line.startswith("| src"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) == 3:
+            yield cells[2]
+
+
 def cited_paths(ledger=None):
-    """Relative paths the dated-claims ledger cites as backing evidence.
+    """Relative paths the dated-claims ledger names as backing evidence.
+
+    Only the ``backing`` column counts. Prose in the claim column may quote an
+    artifact path to say what a claim came from, including rows that record the
+    bytes as purged; demanding those exist would make a documented purge
+    unsayable.
 
     Returns None when the ledger exists but cannot be read (fails closed).
     Returns an empty set when the ledger does not exist.
@@ -1728,7 +1759,8 @@ def cited_paths(ledger=None):
     except OSError as exc:
         print(f"  citation guard unavailable ({exc}); failing closed")
         return None
-    return set(_CITED_PATH.findall(text))
+    return {match for backing in _ledger_backing_cells(text)
+            for match in _CITED_PATH.findall(backing)}
 
 
 def archive_dated_artifacts(localdata, *, today=None, keep_days=DATED_ARCHIVE_KEEP_DAYS,

@@ -336,9 +336,11 @@ def test_retired_lane_is_removed_ledgered_and_scoped(tmp_path):
     assert all(row["family"] == "autobets_enh_tickets_" for row in rows)
     assert all(len(row["sha256"]) == 64 for row in rows)
 
-    # Idempotent: nothing left to retire, ledger unchanged.
+    # Idempotent: nothing left to retire, ledger unchanged. The same clock as
+    # the first call, or yesterday's "today" receipt is simply yesterday's.
     before = (localdata / "phase5_reconciliation" / util.RETIRED_RECEIPT_LEDGER).read_bytes()
-    assert util.retire_receipt_families(localdata)["retired"] == 0
+    again = util.retire_receipt_families(localdata, today=__import__("datetime").date(2026, 11, 30))
+    assert again["retired"] == 0
     assert (localdata / "phase5_reconciliation" / util.RETIRED_RECEIPT_LEDGER).read_bytes() == before
 
 
@@ -401,3 +403,33 @@ def test_dated_archive_backlog_is_retired_and_recent_days_survive(tmp_path):
     before = (localdata / util.RETIRED_ARCHIVE_LEDGER).read_bytes()
     assert util.retire_dated_archive(localdata)["retired"] == 0  # no marker, no rule
     assert (localdata / util.RETIRED_ARCHIVE_LEDGER).read_bytes() == before
+
+
+def test_dated_archive_never_retires_evidence_a_claim_rests_on(tmp_path):
+    """A ledger row that names a file protects it; the purge is not entitled to it."""
+    localdata = tmp_path / "localdata"
+    archive = localdata / "archive" / "picks" / "2026" / "10"
+    archive.mkdir(parents=True)
+    cited = archive / "picks_2026-10-04.json"
+    cited.write_bytes(b'{"rows":1}')
+    uncited = archive / "picks_2026-10-03.json"
+    uncited.write_bytes(b'{"rows":2}')
+    ledger = tmp_path / "docs" / "operator" / "DATED-CLAIMS.md"
+    ledger.parent.mkdir(parents=True)
+    ledger.write_text(
+        "| file | claim | backing |\n"
+        "|---|---|---|\n"
+        "| `tests/test_example.py` | renderings verbatim from the 2026-10-03 "
+        "picks file (cited bytes purged 2026-11-14; was "
+        "`localdata/archive/picks/2026/10/picks_2026-10-04.json`) "
+        "| `docs/operator/DATED-CLAIMS.md` |\n")
+
+    (localdata / util.ARCHIVE_RETIRE_MARKER).write_text('{"before": "2026-11-02"}')
+    summary = util.retire_dated_archive(localdata)
+
+    assert summary["retired"] == 1
+    assert cited.exists()          # the ledger names this file, so it is not a candidate
+    assert not uncited.exists()
+    rows = [json.loads(line) for line in
+            (localdata / util.RETIRED_ARCHIVE_LEDGER).read_text().splitlines()]
+    assert [row["path"] for row in rows] == ["archive/picks/2026/10/picks_2026-10-03.json"]

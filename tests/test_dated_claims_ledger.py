@@ -87,6 +87,37 @@ def test_a_backing_that_names_a_file_resolves(row):
         "that does not resolve is exactly the defect this file exists for.")
 
 
+def test_only_the_backing_column_is_a_demand_on_disk():
+    """A row may quote a purged artifact in its claim; that is not a promise.
+
+    `persist` refuses to publish pipeline state when a cited path is missing.
+    Reading the whole ledger as citations made every row that records
+    "cited bytes purged ...; was `localdata/archive/...`" a permanent failure
+    once the purge did happen, so the purge could not be completed.
+    """
+    from edgefactory import util
+
+    ledger = ROOT / ".cache" / "cited-paths-ledger.md"
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    ledger.write_text(
+        "| file | claim | backing |\n"
+        "|---|---|---|\n"
+        "| `tests/test_a.py` | observed 2026-10-03 (was `localdata/archive/picks_2026-10-03.json`) "
+        "| `localdata/betminer_probe_2026-11-15.json` |\n"
+        "| `tests/test_b.py` | observed 2026-10-10 (was `localdata/gone_2026-10-10.json`) "
+        "| OPERATOR-RELAYED |\n",
+        encoding="utf-8")
+    try:
+        paths = util.cited_paths(ledger)
+        basenames = util.cited_basenames(ledger)
+    finally:
+        ledger.unlink()
+    assert paths == {"localdata/betminer_probe_2026-11-15.json"}
+    # The protection set stays broad: prose that names a file still protects it
+    # from a backlog purge, which is a different question from demanding it.
+    assert "picks_2026-10-03.json" in basenames and "gone_2026-10-10.json" in basenames
+
+
 def test_the_ledger_states_its_own_blind_spot():
     """It cannot catch a confident claim about our own behaviour."""
     text = LEDGER.read_text(encoding="utf-8")
