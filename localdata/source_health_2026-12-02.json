@@ -42,7 +42,7 @@
     },
     "betexplorer": {
       "be_matched": 0,
-      "be_raw": 0,
+      "be_raw": 3,
       "be_usable": 0,
       "blocker": "no pre-build BetExplorer rows",
       "can_fetch_today": false,
@@ -147,15 +147,14 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 166,
+      "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 5975,
-        "market_unsupported": 3054,
-        "no_pick_for_fixture": 4941
+        "fixture_key_miss": 12112,
+        "market_unsupported": 3214
       },
-      "op_matched": 1,
-      "op_raw": 14136,
-      "op_usable": 14136,
+      "op_matched": 0,
+      "op_raw": 15326,
+      "op_usable": 15326,
       "reason": null,
       "status": "cache_only"
     },
@@ -172,12 +171,12 @@
       "coherence_withheld_fixtures": 0,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 9,
+      "join_matched_rows": 8,
       "join_miss_counts": {
-        "fixture_key_miss": 14410,
-        "no_pick_for_fixture": 156
+        "fixture_key_miss": 14427,
+        "no_pick_for_fixture": 140
       },
-      "pa_matched": 8,
+      "pa_matched": 7,
       "pa_raw": 14575,
       "pa_scored": 14575,
       "reason": null,
