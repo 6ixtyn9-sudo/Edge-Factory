@@ -1,12 +1,101 @@
 {
   "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "attempted": 12,
+  "attempted_fixtures": [
+    {
+      "away": "Trist\u00e1n Su\u00e1rez",
+      "date": "2026-12-02",
+      "home": "Club Atletico Col\u00f3n",
+      "kickoff": "2026-12-02T23:00:00Z",
+      "league": "Primera B Nacional"
+    },
+    {
+      "away": "Atlanta",
+      "date": "2026-12-02",
+      "home": "Deportivo Madryn",
+      "kickoff": "2026-12-02T22:00:00Z",
+      "league": "Primera B Nacional"
+    },
+    {
+      "away": "De Treffers",
+      "date": "2026-12-02",
+      "home": "SC Heerenveen",
+      "kickoff": "2026-12-02T17:45:00Z",
+      "league": "KNVB Beker"
+    },
+    {
+      "away": "Tenerife",
+      "date": "2026-12-02",
+      "home": "Eldense",
+      "kickoff": "2026-12-02T19:00:00Z",
+      "league": "Copa Del Rey"
+    },
+    {
+      "away": "Moldova W",
+      "date": "2026-12-02",
+      "home": "Montenegro W",
+      "kickoff": "2026-12-02T12:00:00Z",
+      "league": "Friendly International Women"
+    },
+    {
+      "away": "Millonarios",
+      "date": "2026-12-02",
+      "home": "Am\u00e9rica de Cali",
+      "kickoff": "2026-12-02T01:30:00Z",
+      "league": "Liga BetPlay"
+    },
+    {
+      "away": "Dundee United",
+      "date": "2026-12-02",
+      "home": "Rangers",
+      "kickoff": "2026-12-02T19:45:00Z",
+      "league": "Premiership"
+    },
+    {
+      "away": "Celta de Vigo",
+      "date": "2026-12-02",
+      "home": "Arosa",
+      "kickoff": "2026-12-02T20:00:00Z",
+      "league": "Copa Del Rey"
+    },
+    {
+      "away": "Villarreal",
+      "date": "2026-12-02",
+      "home": "Sestao River",
+      "kickoff": "2026-12-02T20:00:00Z",
+      "league": "Copa del Rey"
+    },
+    {
+      "away": "Independiente Medell\u00edn",
+      "date": "2026-12-02",
+      "home": "Once Caldas",
+      "kickoff": "2026-12-02T23:20:00Z",
+      "league": "Liga BetPlay"
+    },
+    {
+      "away": "Sporting Gij\u00f3n",
+      "date": "2026-12-02",
+      "home": "Sabadell",
+      "kickoff": "2026-12-02T19:00:00Z",
+      "league": "Copa Del Rey"
+    },
+    {
+      "away": "Ban\u00edk Ostrava",
+      "date": "2026-12-02",
+      "home": "FC Slovan Liberec",
+      "kickoff": "2026-12-02T17:00:00Z",
+      "league": "Czech First League"
+    }
+  ],
   "candidate_fixtures": 12,
-  "captured_at": "2026-12-02T16:13:38+00:00",
+  "captured_at": "2026-12-02T19:13:37+00:00",
   "date": "2026-12-02",
-  "due_reasons": {},
-  "errors": [],
+  "due_reasons": {
+    "first_at": 12
+  },
+  "errors": [
+    "KeysExhausted"
+  ],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -21,24 +110,9 @@
   ],
   "rows": 0,
   "schema": 1,
-  "skip_reasons": {
-    "retry_cooldown": 12
-  },
-  "skipped": [
-    "Club Atletico Col\u00f3n|Trist\u00e1n Su\u00e1rez (retry cooldown (6h after failed attempt))",
-    "Deportivo Madryn|Atlanta (retry cooldown (6h after failed attempt))",
-    "SC Heerenveen|De Treffers (retry cooldown (6h after failed attempt))",
-    "Eldense|Tenerife (retry cooldown (6h after failed attempt))",
-    "Montenegro W|Moldova W (retry cooldown (6h after failed attempt))",
-    "Am\u00e9rica de Cali|Millonarios (retry cooldown (6h after failed attempt))",
-    "Rangers|Dundee United (retry cooldown (6h after failed attempt))",
-    "Arosa|Celta de Vigo (retry cooldown (6h after failed attempt))",
-    "Sestao River|Villarreal (retry cooldown (6h after failed attempt))",
-    "Once Caldas|Independiente Medell\u00edn (retry cooldown (6h after failed attempt))",
-    "Sabadell|Sporting Gij\u00f3n (retry cooldown (6h after failed attempt))",
-    "FC Slovan Liberec|Ban\u00edk Ostrava (retry cooldown (6h after failed attempt))"
-  ],
+  "skip_reasons": {},
+  "skipped": [],
   "source": "theoddsapi",
-  "status": "not_due",
+  "status": "error",
   "unmatched_reasons": {}
 }
