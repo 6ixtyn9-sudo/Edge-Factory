@@ -1,0 +1,376 @@
+{
+  "added": 144419,
+  "attempted": 20,
+  "attempted_fixtures": [
+    {
+      "away": "Philadelphia Union",
+      "fixture_id": "id1000024277287410",
+      "home": "New England Revolution"
+    },
+    {
+      "away": "Managua FC",
+      "fixture_id": "id1001924277367754",
+      "home": "Unan Managua"
+    },
+    {
+      "away": "Chapecoense SC",
+      "fixture_id": "id1000032566887218",
+      "home": "CR Flamengo RJ"
+    },
+    {
+      "away": "EC Vitoria BA",
+      "fixture_id": "id1000032566887220",
+      "home": "CR Vasco da Gama RJ"
+    },
+    {
+      "away": "Botafogo FR RJ",
+      "fixture_id": "id1000032566887222",
+      "home": "Santos FC SP"
+    },
+    {
+      "away": "Coritiba FC PR",
+      "fixture_id": "id1000032566887224",
+      "home": "SE Palmeiras SP"
+    },
+    {
+      "away": "Fluminense FC RJ",
+      "fixture_id": "id1000032566887226",
+      "home": "Red Bull Bragantino SP"
+    },
+    {
+      "away": "SC Internacional RS",
+      "fixture_id": "id1000032566887228",
+      "home": "Cruzeiro EC MG"
+    },
+    {
+      "away": "Mirassol FC SP",
+      "fixture_id": "id1000032566887230",
+      "home": "Gremio FB Porto Alegrense RS"
+    },
+    {
+      "away": "Sao Paulo FC SP",
+      "fixture_id": "id1000032566887232",
+      "home": "CA Paranaense PR"
+    },
+    {
+      "away": "Atletico Mineiro MG",
+      "fixture_id": "id1000032566887234",
+      "home": "EC Bahia BA"
+    },
+    {
+      "away": "SC Corinthians SP",
+      "fixture_id": "id1000032566887236",
+      "home": "Clube do Remo PA"
+    },
+    {
+      "away": "CD Antofagasta",
+      "fixture_id": "id1000124077288166",
+      "home": "San Marcos de Arica"
+    },
+    {
+      "away": "Club Bolivar",
+      "fixture_id": "id1003398075449132",
+      "home": "Oriente Petrolero"
+    },
+    {
+      "away": "FC Motagua Tegucigalpa",
+      "fixture_id": "id1002741477364220",
+      "home": "Lobos UPNFM"
+    },
+    {
+      "away": "Liga Deportiva Alajuelense",
+      "fixture_id": "id1004024976241784",
+      "home": "CS Cartagines"
+    },
+    {
+      "away": "Los Angeles FC",
+      "fixture_id": "id1000024277287398",
+      "home": "Saint Louis City SC"
+    },
+    {
+      "away": "Independiente Santa Fe",
+      "fixture_id": "id1002707076990490",
+      "home": "Atletico Nacional"
+    },
+    {
+      "away": "Diriangen FC Diriamba",
+      "fixture_id": "id1001924277367756",
+      "home": "Real Esteli FC"
+    },
+    {
+      "away": "CSD Xelaju MC",
+      "fixture_id": "id1002739677298150",
+      "home": "CD Guastatoya"
+    }
+  ],
+  "budget": {
+    "day": "2026-12-03",
+    "keys": 3,
+    "month_budget": 750,
+    "month_spent": 70,
+    "remaining_today": 2,
+    "spent_today": 22
+  },
+  "budget_deferred": 2,
+  "captured_at": "2026-12-02T22:17:06+00:00",
+  "date": "2026-12-03",
+  "errors": [],
+  "excluded_nonprematch_fixtures": 0,
+  "excluded_srl_fixtures": 1,
+  "excluded_wrong_sport_fixtures": 0,
+  "fixtures": 158,
+  "future_slate_fixtures": 2,
+  "keys": 3,
+  "market_census": "oddspapi_market_census_2026-12.json",
+  "market_census_distinct": 914,
+  "markets": {
+    "1x2": 13365,
+    "btts": 7600,
+    "dc": 12031,
+    "dnb": 6463,
+    "ou_0.5": 4637,
+    "ou_0.75": 364,
+    "ou_1": 799,
+    "ou_1.25": 636,
+    "ou_1.5": 6587,
+    "ou_1.75": 1428,
+    "ou_2": 2406,
+    "ou_2.25": 2636,
+    "ou_2.5": 7428,
+    "ou_2.75": 3202,
+    "ou_3": 3507,
+    "ou_3.25": 2826,
+    "ou_3.5": 6828,
+    "ou_3.75": 1958,
+    "ou_4": 1854,
+    "ou_4.25": 866,
+    "ou_4.5": 5957,
+    "ou_4.75": 658,
+    "ou_5": 901,
+    "ou_5.25": 461,
+    "ou_5.5": 4069,
+    "ou_5.75": 270,
+    "ou_6": 237,
+    "ou_6.25": 183,
+    "ou_6.5": 2015,
+    "ou_6.75": 116,
+    "ou_7": 120,
+    "ou_7.25": 100,
+    "ou_7.5": 743,
+    "ou_7.75": 80,
+    "ou_8": 80,
+    "ou_8.25": 80,
+    "ou_8.5": 342,
+    "tt_away_0.5": 5112,
+    "tt_away_0.75": 294,
+    "tt_away_1": 396,
+    "tt_away_1.25": 300,
+    "tt_away_1.5": 5053,
+    "tt_away_1.75": 264,
+    "tt_away_2": 331,
+    "tt_away_2.25": 150,
+    "tt_away_2.5": 4105,
+    "tt_away_2.75": 66,
+    "tt_away_3": 98,
+    "tt_away_3.25": 10,
+    "tt_away_3.5": 1974,
+    "tt_away_3.75": 8,
+    "tt_away_4": 9,
+    "tt_away_4.5": 462,
+    "tt_away_5": 7,
+    "tt_away_5.5": 52,
+    "tt_home_0.5": 4380,
+    "tt_home_0.75": 196,
+    "tt_home_1": 370,
+    "tt_home_1.25": 274,
+    "tt_home_1.5": 5250,
+    "tt_home_1.75": 270,
+    "tt_home_2": 368,
+    "tt_home_2.25": 214,
+    "tt_home_2.5": 4649,
+    "tt_home_2.75": 84,
+    "tt_home_3": 182,
+    "tt_home_3.25": 40,
+    "tt_home_3.5": 3227,
+    "tt_home_3.75": 36,
+    "tt_home_4": 41,
+    "tt_home_4.25": 16,
+    "tt_home_4.5": 1571,
+    "tt_home_5": 25,
+    "tt_home_5.5": 502,
+    "tt_home_6": 2,
+    "tt_home_6.5": 105,
+    "tt_home_7.5": 93
+  },
+  "markets_source": "fetch",
+  "matched": 20,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "alt_line_skipped": 47,
+    "market_inactive": 1086,
+    "market_unsupported_cards": 18255,
+    "market_unsupported_clean_sheet": 2372,
+    "market_unsupported_corners": 44043,
+    "market_unsupported_correct_score": 8486,
+    "market_unsupported_early_payout": 656,
+    "market_unsupported_handicap": 44281,
+    "market_unsupported_market_type": 28718,
+    "market_unsupported_non_goal": 12978,
+    "market_unsupported_odd_even": 8539,
+    "market_unsupported_period": 175637,
+    "market_unsupported_win_to_nil": 4807,
+    "outcome_inactive": 10546
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "alt_line_skipped": 47,
+      "market_inactive": 1086,
+      "outcome_inactive": 10546
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_cards": 18255,
+      "market_unsupported_clean_sheet": 2372,
+      "market_unsupported_corners": 44043,
+      "market_unsupported_correct_score": 8486,
+      "market_unsupported_early_payout": 656,
+      "market_unsupported_handicap": 44281,
+      "market_unsupported_market_type": 28718,
+      "market_unsupported_non_goal": 12978,
+      "market_unsupported_odd_even": 8539,
+      "market_unsupported_period": 175637,
+      "market_unsupported_win_to_nil": 4807
+    }
+  },
+  "pending_fixtures": 22,
+  "quoted_fixtures": [
+    {
+      "away": "Philadelphia Union",
+      "fixture_id": "id1000024277287410",
+      "home": "New England Revolution"
+    },
+    {
+      "away": "Managua FC",
+      "fixture_id": "id1001924277367754",
+      "home": "Unan Managua"
+    },
+    {
+      "away": "Chapecoense SC",
+      "fixture_id": "id1000032566887218",
+      "home": "CR Flamengo RJ"
+    },
+    {
+      "away": "EC Vitoria BA",
+      "fixture_id": "id1000032566887220",
+      "home": "CR Vasco da Gama RJ"
+    },
+    {
+      "away": "Botafogo FR RJ",
+      "fixture_id": "id1000032566887222",
+      "home": "Santos FC SP"
+    },
+    {
+      "away": "Coritiba FC PR",
+      "fixture_id": "id1000032566887224",
+      "home": "SE Palmeiras SP"
+    },
+    {
+      "away": "Fluminense FC RJ",
+      "fixture_id": "id1000032566887226",
+      "home": "Red Bull Bragantino SP"
+    },
+    {
+      "away": "SC Internacional RS",
+      "fixture_id": "id1000032566887228",
+      "home": "Cruzeiro EC MG"
+    },
+    {
+      "away": "Mirassol FC SP",
+      "fixture_id": "id1000032566887230",
+      "home": "Gremio FB Porto Alegrense RS"
+    },
+    {
+      "away": "Sao Paulo FC SP",
+      "fixture_id": "id1000032566887232",
+      "home": "CA Paranaense PR"
+    },
+    {
+      "away": "Atletico Mineiro MG",
+      "fixture_id": "id1000032566887234",
+      "home": "EC Bahia BA"
+    },
+    {
+      "away": "SC Corinthians SP",
+      "fixture_id": "id1000032566887236",
+      "home": "Clube do Remo PA"
+    },
+    {
+      "away": "CD Antofagasta",
+      "fixture_id": "id1000124077288166",
+      "home": "San Marcos de Arica"
+    },
+    {
+      "away": "Club Bolivar",
+      "fixture_id": "id1003398075449132",
+      "home": "Oriente Petrolero"
+    },
+    {
+      "away": "FC Motagua Tegucigalpa",
+      "fixture_id": "id1002741477364220",
+      "home": "Lobos UPNFM"
+    },
+    {
+      "away": "Liga Deportiva Alajuelense",
+      "fixture_id": "id1004024976241784",
+      "home": "CS Cartagines"
+    },
+    {
+      "away": "Los Angeles FC",
+      "fixture_id": "id1000024277287398",
+      "home": "Saint Louis City SC"
+    },
+    {
+      "away": "Independiente Santa Fe",
+      "fixture_id": "id1002707076990490",
+      "home": "Atletico Nacional"
+    },
+    {
+      "away": "Diriangen FC Diriamba",
+      "fixture_id": "id1001924277367756",
+      "home": "Real Esteli FC"
+    },
+    {
+      "away": "CSD Xelaju MC",
+      "fixture_id": "id1002739677298150",
+      "home": "CD Guastatoya"
+    }
+  ],
+  "reserved_requests": 2,
+  "rows": 144419,
+  "schema": 1,
+  "slate_candidate_fixtures": 5,
+  "slate_match_mode": "exact_normalized_pair",
+  "slate_priority_fixtures": 0,
+  "slate_provider_overlap_fixtures": 2,
+  "slate_unmatched_fixtures": [
+    {
+      "away": "Pe\u00f1arol",
+      "home": "Liverpool",
+      "league": "Primera Division",
+      "normalized_pair": "liverpool|penarol"
+    },
+    {
+      "away": "Ludogorets",
+      "home": "Levski Sofia",
+      "league": "First League",
+      "normalized_pair": "levski sofia|ludogorets"
+    },
+    {
+      "away": "Corinthians",
+      "home": "Remo",
+      "league": "Serie A",
+      "normalized_pair": "corinthians|remo"
+    }
+  ],
+  "source": "oddspapi_odds",
+  "status": "reserved"
+}
