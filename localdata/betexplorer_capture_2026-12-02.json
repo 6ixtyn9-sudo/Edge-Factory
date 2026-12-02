@@ -1,5 +1,5 @@
 {
-  "attempted": 2,
+  "attempted": 3,
   "attempted_fixtures": [
     {
       "avg_p": 78.35541343079032,
@@ -20,18 +20,28 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.8189
+    },
+    {
+      "avg_p": 75.67158531971245,
+      "away": "Celta de Vigo",
+      "date": "2026-12-02",
+      "home": "Arosa",
+      "league": "Copa Del Rey",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.8189
     }
   ],
   "be_429": 2,
-  "be_cached": 1,
+  "be_cached": 2,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 1,
+  "cache_only": 2,
   "candidate_fixtures": 5,
-  "captured_at": "2026-12-02T04:09:52.608592+00:00",
+  "captured_at": "2026-12-02T07:08:48.085125+00:00",
   "date": "2026-12-02",
-  "deferred_fixtures": 3,
+  "deferred_fixtures": 2,
   "errors": [],
   "fixtures_with_rows": 0,
   "market_budget_stop": false,
@@ -51,7 +61,7 @@
   "max_fixtures": 12,
   "network_attempted": 1,
   "quoted_fixtures": [],
-  "requests": 5,
+  "requests": 4,
   "rows": 0,
   "schema": 1,
   "status": "empty"
