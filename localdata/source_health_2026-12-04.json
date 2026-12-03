@@ -21,7 +21,7 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
         "market_unsupported": 10,
@@ -29,7 +29,7 @@
         "selection_unmapped": 39
       },
       "reason": null,
-      "status": "ok"
+      "status": "cache_only"
     },
     "betclan": {
       "blocker": "not reliably fetched/observed today",
@@ -57,7 +57,7 @@
       "status": "absent"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-04\\/2026-12-04' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -169,20 +169,18 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "coherence_excluded_rows": 6,
-      "coherence_reason_counts": {
-        "withheld_mixed_events_one_x_two": 6
-      },
-      "coherence_withheld_fixtures": 1,
+      "coherence_excluded_rows": 0,
+      "coherence_reason_counts": null,
+      "coherence_withheld_fixtures": 0,
       "event_type": "prematch",
       "freshness_h": 0.0,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "out_of_window": 13339
+        "out_of_window": 13153
       },
       "pa_matched": 0,
-      "pa_raw": 714,
-      "pa_scored": 13339,
+      "pa_raw": 705,
+      "pa_scored": 13153,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
@@ -232,51 +230,40 @@
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 6,
-        "board_league_count": 6,
+        "board_fixtures": 7,
+        "board_league_count": 4,
         "board_leagues": {
-          "bolivia_-_primera_division": 31,
-          "chile_-_cup": 3,
-          "chile_-_primera_b": 8,
-          "concacaf_-_championship_women": 148,
-          "spain_-_copa_del_rey": 6,
-          "spain_-_la_liga": 4
+          "bolivia_-_primera_division": 50,
+          "brazil_-_serie_a": 67,
+          "colombia_-_primera_a": 8,
+          "usa_-_major_league_soccer": 75
         },
-        "board_non_prematch_rows": 169,
+        "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
         "board_team_count": 12,
         "board_team_names": {
-          "Atletico Madrid": 4,
-          "Barcelona": 4,
-          "CF Rayo Majadahonda": 6,
-          "Colo Colo": 3,
-          "Deportes Recoleta": 8,
-          "Haiti (W)": 148,
-          "Mallorca": 6,
-          "Nacional Potosi": 31,
-          "O Higgins": 3,
-          "Panama (W)": 148,
-          "San Luis de Quillota": 8,
-          "The Strongest": 31
+          "Athletico-PR": 48,
+          "Atl Paranaense": 19,
+          "Club Bolivar": 50,
+          "Ind Medellin": 6,
+          "Indepen Medellin": 2,
+          "NE Revolution": 42,
+          "New England Revolution": 33,
+          "Once Caldas": 8,
+          "Oriente Petrolero": 50,
+          "PHI Union": 42,
+          "Philadelphia": 33,
+          "Sao Paulo": 67
         },
         "board_truncated": false,
-        "canonicalization_drop_reasons": {
-          "unknown_market:1st_half_asian_handicap": 6,
-          "unknown_market:1st_half_asian_total_goals": 6,
-          "unknown_market:1st_half_moneyline": 3,
-          "unknown_market:2nd_half_asian_total_goals": 6,
-          "unknown_market:2nd_half_moneyline": 3,
-          "unknown_market:asian_total_goals": 3,
-          "unsupported_market:asian_handicap": 4
-        },
         "card_fixture_count": 0,
         "card_fixtures_on_board": 0,
         "card_fixtures_reversed": 0,
         "card_priced_rows": 0,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
-          "live_price": 169
+          "live_price": 200
         },
         "requested_limit": 1000
       },
@@ -285,7 +272,7 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "reason": "all_rows_unmappable",
+      "reason": "all_rows_live_or_stale",
       "sa_matched": 0,
       "sa_raw": 0,
       "sa_scored": 0,
