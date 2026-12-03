@@ -22409,20 +22409,20 @@
         "since_activation_unavailable_reason": null
       },
       "pfc_fbfcc3e0a01e57822e16ea2b": {
-        "activated_as_of": "2026-12-02",
+        "activated_as_of": "2026-12-03",
         "historical_validation": {
           "metrics": {
-            "avg_odds": 1.647,
-            "hit": 0.6471,
-            "n": 170,
-            "n_priced": 170,
-            "roi": 0.0044,
-            "wilson_lb": 0.5727,
-            "wins": 110
+            "avg_odds": 1.641,
+            "hit": 0.6474,
+            "n": 173,
+            "n_priced": 173,
+            "roi": 0.0027,
+            "wilson_lb": 0.5737,
+            "wins": 112
           },
           "mining_window": {
-            "as_of_exclusive": "2026-12-02",
-            "split": "2026-11-04",
+            "as_of_exclusive": "2026-12-03",
+            "split": "2026-11-05",
             "start": "2026-06-13"
           },
           "price_basis": "retrospective_same_side_donor; live prices require existing evidence gates",
@@ -22481,14 +22481,13 @@
           "start": "2026-11-04",
           "wins": 0
         },
-        "registry_status": "candidate",
+        "registry_status": "certified",
         "since_activation": {
-          "archive_days_available": 1,
-          "archive_days_expected": 1,
+          "archive_days_available": 0,
+          "archive_days_expected": 0,
           "archive_receipt": {
             "empty_regular_ledger_dates": [],
             "unsafe_regular_ledger_dates": [
-              "2026-12-02",
               "2026-12-03"
             ]
           },
@@ -22503,7 +22502,7 @@
           "pricing_coverage": null,
           "roi": null,
           "settled_picks": 0,
-          "start": "2026-12-02",
+          "start": "2026-12-03",
           "wins": 0
         },
         "since_activation_unavailable_reason": null

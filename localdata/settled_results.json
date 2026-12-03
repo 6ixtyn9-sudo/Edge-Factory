@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-03T06:03:50",
+ "generated_at": "2026-12-03T09:05:03",
  "window_days": 90,
  "rows": [
   {
@@ -392425,6 +392425,15 @@
   },
   {
    "date": "2026-12-02",
+   "home": "Heart Of Midlothian",
+   "away": "Aberdeen",
+   "hs": 4,
+   "gs": 1,
+   "outcome": "home",
+   "src": "zulubet_settled"
+  },
+  {
+   "date": "2026-12-02",
    "home": "Hearts",
    "away": "Aberdeen",
    "hs": 4,
@@ -392888,6 +392897,15 @@
   {
    "date": "2026-12-02",
    "home": "Newcastle",
+   "away": "Manchester United",
+   "hs": 2,
+   "gs": 1,
+   "outcome": "home",
+   "src": "zulubet_settled"
+  },
+  {
+   "date": "2026-12-02",
+   "home": "Newcastle",
    "away": "Manchester Utd",
    "hs": 2,
    "gs": 1,
@@ -393047,6 +393065,15 @@
    "gs": 0,
    "outcome": "home",
    "src": "bettingclosed_settled"
+  },
+  {
+   "date": "2026-12-02",
+   "home": "Palazzolo",
+   "away": "Club Milano",
+   "hs": 0,
+   "gs": 1,
+   "outcome": "away",
+   "src": "statarea_settled"
   },
   {
    "date": "2026-12-02",
@@ -393674,8 +393701,7 @@
    "hs": 1,
    "gs": 1,
    "outcome": "draw",
-   "src": "scoutingstats_settled",
-   "status": "FT"
+   "src": "zulubet_settled"
   }
  ],
  "period_holds": [
