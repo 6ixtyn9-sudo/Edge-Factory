@@ -8,6 +8,10 @@ forebet/statarea/zulubet on (date, norm(home), norm(away)).
 from __future__ import annotations
 
 import re
+import json
+import os
+import urllib.request
+from datetime import date as local_date
 
 from edgefactory.sources import public_relay
 
@@ -72,7 +76,41 @@ def _get(url: str) -> str:
             # Relay URLs may carry sensitive details; never include them.
             errors.append("relay=invalid_or_empty_predictions")
     errors.extend(relay_errors)
+    if (os.environ.get("EDGE_FACTORY_PREDICTZ_BROWSER", "").lower() == "on"
+            and url.endswith(f"/predictions/{local_date.today():%Y%m%d}/")):
+        try:
+            return _validate_html(_browser_get(url))
+        except Exception:  # fail closed without leaking relay URL, token or response
+            errors.append("browser=unavailable_or_invalid")
     raise RuntimeError(f"PredictZ GET failed {url}: {', '.join(errors)}")
+
+
+def _browser_get(url: str) -> str:
+    """Call the first operator relay's explicit, opt-in browser operation."""
+    relay = next(iter(public_relay._urls()), None)
+    token = os.environ.get(public_relay.TOKEN_ENV, "").strip()
+    if not relay or not token:
+        raise RuntimeError("browser relay not configured")
+    payload = json.dumps({"token": token, "operation": "predictz_browser", "url": url}).encode()
+    request = urllib.request.Request(relay, data=payload, method="POST",
+                                     headers={"Content-Type": "application/json"})
+    # Longer than the worker's 20-second navigation timeout; allows browser
+    # acquisition and envelope transfer. No automatic retries or extra relays.
+    with urllib.request.urlopen(request, timeout=70) as response:
+        raw = response.read(public_relay.MAX_RESPONSE_BYTES + 1)
+    if len(raw) > public_relay.MAX_RESPONSE_BYTES:
+        raise ValueError("browser envelope too large")
+    envelope = json.loads(raw.decode("utf-8", "replace"))
+    if not isinstance(envelope, dict) or (
+        envelope.get("operation") != "predictz_browser"
+        or envelope.get("transport") != "cloudflare_browser_rendering"
+        or envelope.get("source_url") != url
+        or envelope.get("final_url") != url
+        or envelope.get("status") != 200
+        or not isinstance(envelope.get("body"), str)
+    ):
+        raise ValueError("invalid browser envelope")
+    return envelope["body"]
 
 
 def _parse(html: str, date: str) -> list[dict]:

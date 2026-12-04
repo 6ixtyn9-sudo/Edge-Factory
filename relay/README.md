@@ -463,3 +463,30 @@ SoccerVista remains homepage-only. The Python adapter now treats a branded but t
 3. Confirm Script Property `RELAY_TOKEN` is still set.
 4. Deploy a new Web App version with the same access settings as before.
 5. Keep the `/exec` URL in `EDGE_FACTORY_RELAY_URLS` after the Worker URL.
+
+### PredictZ Browser Run fallback (opt-in)
+
+The Python adapter tries direct access and ordinary relays first. When
+`EDGE_FACTORY_PREDICTZ_BROWSER=on`, it makes at most one additional request to
+the **first** configured relay for the current Johannesburg date only. The
+Worker must be deployed with the `predictz_browser` operation, `BROWSER` and
+`BROWSER_DIAGNOSTIC_KV` bindings, and the existing `RELAY_TOKEN`. Set the
+GitHub Actions workflow defaults this variable to `on`; set the repository
+variable `EDGE_FACTORY_PREDICTZ_BROWSER` to `off` to disable it. The Python
+adapter defaults to `off` outside that workflow. Review Browser Run pricing
+and quota before deployment. Revert the Worker deployment separately if needed.
+PredictZ's existing stored rows do not record per-fixture observation times,
+so capture-time versus kickoff provenance remains unverified; enabling this
+fallback does not by itself fix that limitation.
+
+The authenticated operation checks its exact date URL, Browser Run limits and
+an additional one-claim-per-SAST-day KV budget before launching. **KV is
+not an atomic rate limiter and is eventually consistent**: concurrent callers
+or regions can exceed one launch. The daily Actions concurrency group and
+Cloudflare account limits provide separate bounds; do not expose or share the
+relay token. A failed attempt consumes the day's claim. Browser navigation is
+bounded; cross-host requests and redirects are blocked, page JavaScript is
+disabled, only an HTTP 200 on the exact final URL can be returned, and Python
+still validates actual prediction rows. It cannot solve an interactive
+challenge and may still receive a 403. Do not assume live recovery until the
+current-day capture produces usable rows through the deployed path.

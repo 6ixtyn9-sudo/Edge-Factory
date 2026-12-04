@@ -2,6 +2,7 @@ import puppeteer from "@cloudflare/puppeteer";
 import {runForebetBrowserDiagnostic} from "./browser-diagnostic.js";
 import {FOREBET_GETRS_OPERATION, runForebetGetrsBrowser} from "./forebet-browser.js";
 import {allowed, headersFor} from "./allowlist.js";
+import {OPERATION as PREDICTZ_BROWSER, runPredictzBrowser} from "./predictz-browser.js";
 
 const MAX_BODY = 12 * 1024 * 1024;
 const MAX_REQUEST_BODY = 64 * 1024;
@@ -34,6 +35,11 @@ export default {
     if (input.operation === FOREBET_GETRS_OPERATION) {
       const result = await runForebetGetrsBrowser(env, puppeteer, input);
       return reply(result.payload, result.httpResponseStatus || 200);
+    }
+
+    if (input.operation === PREDICTZ_BROWSER) {
+      const result = await runPredictzBrowser(env, puppeteer, input);
+      return reply(result.payload, result.httpResponseStatus);
     }
 
     let source;

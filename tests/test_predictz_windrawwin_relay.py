@@ -128,3 +128,69 @@ def test_predictz_failed_transports_keep_bounded_status_without_secrets(monkeypa
     assert 'direct=http_403' in str(exc.value)
     assert 'relay_1=http_502_upstream_403' in str(exc.value)
     assert 'secret-text' not in str(exc.value)
+
+
+def test_predictz_browser_is_opt_in_today_only_and_uses_validated_page(monkeypatch):
+    from datetime import date, timedelta
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _: (_ for _ in ()).throw(RuntimeError('HTTP 403')))
+    monkeypatch.setattr(public_relay, 'fetches', lambda *a, **k: iter([]))
+    calls = []
+    monkeypatch.setattr(predictz, '_browser_get', lambda url: calls.append(url) or PREDICTZ_HTML)
+    monkeypatch.delenv('EDGE_FACTORY_PREDICTZ_BROWSER', raising=False)
+    with pytest.raises(RuntimeError): predictz.fetch_day(date.today().isoformat())
+    assert not calls
+    monkeypatch.setenv('EDGE_FACTORY_PREDICTZ_BROWSER', 'on')
+    with pytest.raises(RuntimeError): predictz.fetch_day((date.today() - timedelta(days=1)).isoformat())
+    assert not calls
+    assert predictz.fetch_day(date.today().isoformat())[0]['pick'] == 'home'
+    assert len(calls) == 1
+
+
+def test_predictz_browser_envelope_provenance_and_auth(monkeypatch):
+    import json
+    source = 'https://www.predictz.com/predictions/20261204/'
+    monkeypatch.setenv(public_relay.URLS_ENV, 'https://worker/private-secret')
+    monkeypatch.setenv(public_relay.TOKEN_ENV, 'token-secret')
+    class Response:
+        def __init__(self, envelope): self.envelope = envelope
+        def __enter__(self): return self
+        def __exit__(self, *_): pass
+        def read(self, _): return json.dumps(self.envelope).encode()
+    good = {'operation': 'predictz_browser', 'transport': 'cloudflare_browser_rendering',
+            'source_url': source, 'final_url': source, 'status': 200, 'body': PREDICTZ_HTML}
+    def opener(req, timeout):
+        assert timeout == 70
+        assert json.loads(req.data) == {'token': 'token-secret', 'operation': 'predictz_browser', 'url': source}
+        return Response(good)
+    monkeypatch.setattr(predictz.urllib.request, 'urlopen', opener)
+    assert predictz._browser_get(source) == PREDICTZ_HTML
+    for key, value in [('source_url', source+'bad'), ('final_url', 'https://evil.example'),
+                       ('status', 403), ('operation', 'wrong'), ('body', None)]:
+        envelope = dict(good, **{key: value})
+        monkeypatch.setattr(predictz.urllib.request, 'urlopen', lambda *_a, **_k: Response(envelope))
+        with pytest.raises(ValueError): predictz._browser_get(source)
+
+
+def test_predictz_browser_failed_fetch_does_not_leak_error(monkeypatch):
+    from datetime import date
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _: (_ for _ in ()).throw(RuntimeError('HTTP 403')))
+    monkeypatch.setattr(public_relay, 'fetches', lambda *a, **k: iter([]))
+    monkeypatch.setenv('EDGE_FACTORY_PREDICTZ_BROWSER', 'on')
+    monkeypatch.setattr(predictz, '_browser_get', lambda _: (_ for _ in ()).throw(RuntimeError('secret-token')))
+    with pytest.raises(RuntimeError) as exc: predictz.fetch_day(date.today().isoformat())
+    assert 'browser=unavailable_or_invalid' in str(exc.value)
+    assert 'secret-token' not in str(exc.value)
+
+
+def test_predictz_browser_rejects_challenge_and_direct_success_skips_browser(monkeypatch):
+    from datetime import date
+    today = date.today().isoformat()
+    monkeypatch.setenv('EDGE_FACTORY_PREDICTZ_BROWSER', 'on')
+    monkeypatch.setattr(public_relay, 'fetches', lambda *a, **k: iter([]))
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _: (_ for _ in ()).throw(RuntimeError('HTTP 403')))
+    monkeypatch.setattr(predictz, '_browser_get', lambda _: '<html>PredictZ captcha</html>')
+    with pytest.raises(RuntimeError, match='browser=unavailable_or_invalid'):
+        predictz.fetch_day(today)
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _: PREDICTZ_HTML)
+    monkeypatch.setattr(predictz, '_browser_get', lambda _: pytest.fail('must not use browser'))
+    assert predictz.fetch_day(today)[0]['pick'] == 'home'
