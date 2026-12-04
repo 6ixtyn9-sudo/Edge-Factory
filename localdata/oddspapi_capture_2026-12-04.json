@@ -10,8 +10,8 @@
     "remaining_today": 4,
     "spent_today": 20
   },
-  "budget_deferred": 31,
-  "captured_at": "2026-12-04T05:22:43+00:00",
+  "budget_deferred": 79,
+  "captured_at": "2026-12-04T06:44:20+00:00",
   "date": "2026-12-04",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
@@ -30,12 +30,12 @@
     "expected": {},
     "loss_or_diagnosis": {}
   },
-  "pending_fixtures": 31,
+  "pending_fixtures": 79,
   "quoted_fixtures": [],
   "reserved_requests": 4,
   "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 9,
+  "slate_candidate_fixtures": 10,
   "slate_match_mode": "exact_normalized_pair",
   "slate_priority_fixtures": 0,
   "slate_provider_overlap_fixtures": 5,
@@ -45,6 +45,12 @@
       "home": "Slavia Sofia",
       "league": "First League",
       "normalized_pair": "botev vratsa|slavia sofia"
+    },
+    {
+      "away": "Espanyol",
+      "home": "Deportivo Alav\u00e9s",
+      "league": "La Liga",
+      "normalized_pair": "deportivo alaves|espanyol"
     },
     {
       "away": "Feirense",
