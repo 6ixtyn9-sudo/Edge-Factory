@@ -33,7 +33,13 @@ SCHEDULE_CAPTURE_COLUMNS = ["captured_at", "source", "kickoff_origin", "fixture_
 
 
 def stamp_schedule_capture(source: str, rows: list[dict], *, captured_at: str) -> list[dict]:
-    """Receipt for the response just fetched, never a kickoff-derived timestamp."""
+    """Receipt for the response just fetched, never a kickoff-derived timestamp.
+
+    Bzzoiro's captured_at is the provider's creation time, not our receipt.
+    Preserve it and record our observation separately for future replay.
+    """
+    if source == "bzzoiro":
+        return [dict(row, observed_at_utc=captured_at) for row in rows]
     if source not in SCHEDULE_CAPTURE_SOURCES:
         return rows
     return [dict(row, captured_at=captured_at, source=source,
@@ -82,7 +88,18 @@ def dedup_key(row: dict, columns: list[str]):
         str(row.get("away", "")).lower(),
     )
 
-def read_existing(path: Path):
+def bzzoiro_dedup_key(row: dict, columns: list[str]):
+    # A reused event id or a changed fixture must not overwrite the old
+    # observation. Keep both, allowing consensus ambiguity checks to quarantine
+    # conflicts. Identical fixtures retain the existing latest-update behavior.
+    event = str(row.get("event_id") or "").strip()
+    if event:
+        return (event, *(str(row.get(field) or "").strip()
+                         for field in ("date", "home", "away", "kickoff")))
+    return dedup_key(row, columns)
+
+
+def read_existing(path: Path, *, key_fn=dedup_key):
     if not path.exists():
         return {}
     try:
@@ -92,7 +109,7 @@ def read_existing(path: Path):
             # build key map
             out = {}
             for r in rows:
-                k = dedup_key(r, reader.fieldnames or [])
+                k = key_fn(r, reader.fieldnames or [])
                 out[k] = r
             return out
     except Exception:
@@ -221,11 +238,12 @@ def main():
             if not rows:
                 continue
             path = LOCALDATA / f"{source_key}_{month}.csv.gz"
-            existing = read_existing(path)
+            key_fn = bzzoiro_dedup_key if source_key == "bzzoiro" else dedup_key
+            existing = read_existing(path, key_fn=key_fn)
             # merge
             file_columns = columns or sorted({k for r in rows for k in r.keys()})
             for r in rows:
-                k = dedup_key(r, file_columns)
+                k = key_fn(r, file_columns)
                 # stringify all values for csv
                 current = {col: "" if r.get(col) is None else str(r.get(col, "")) for col in file_columns}
                 existing[k] = retain_schedule_history(existing.get(k, {}), current)
@@ -303,12 +321,21 @@ def main():
                             file=sys.stderr,
                         )
                 if rows:
-                    # ensure date field is set
+                    # Bzzoiro's single requested day returns fixtures weeks
+                    # ahead. Bucket these by event month, not request month, so
+                    # updates across a month boundary merge by event_id into
+                    # the same file rather than creating conflicting votes.
+                    # Other adapters retain their existing request-month layout.
                     for r in rows:
                         if "date" not in r or not r["date"]:
                             r["date"] = d.isoformat()
-                    month = d.strftime("%Y-%m")
-                    buf.setdefault(month, []).extend(rows)
+                        month = d.strftime("%Y-%m")
+                        if source_key == "bzzoiro":
+                            try:
+                                month = date.fromisoformat(str(r["date"])[:10]).strftime("%Y-%m")
+                            except (TypeError, ValueError):
+                                pass
+                        buf.setdefault(month, []).append(r)
                     n_rows += len(rows)
                 else:
                     if source_key.endswith("_odds"):

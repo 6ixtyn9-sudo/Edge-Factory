@@ -30,16 +30,18 @@ def _parse_pred(text: str) -> tuple[str | None, str | None]:
     return m.group(1).lower(), m.group(2) or None
 
 
-def _validate_html(html: str | None) -> str | None:
-    if html is None:
-        return None
+def _validate_html(html: str | None) -> str:
+    # An empty response is not evidence of an empty slate. Raise so _get
+    # tries configured relays and local_backfill leaves failures retryable.
+    if not html or not html.strip():
+        raise RuntimeError("predictz: empty response")
     lower = html.lower()
     if "predictz" not in lower and "pttr ptcnt" not in lower:
         raise RuntimeError("predictz: brand marker missing")
     return html
 
 
-def _get(url: str) -> str | None:
+def _get(url: str) -> str:
     errors: list[str] = []
     try:
         return _validate_html(cffi_get(url))
@@ -58,8 +60,6 @@ def fetch_day(date: str) -> list[dict]:
         return []
     ymd = date.replace("-", "")
     html = _get(f"https://www.predictz.com/predictions/{ymd}/")
-    if not html:
-        return []
     out = []
     league = None
     # league headers appear in the chunk BEFORE each table's rows
@@ -85,6 +85,11 @@ def fetch_day(date: str) -> list[dict]:
             )
         if lm:
             league = lm[-1].strip().removesuffix(" Tips")
+    # A branded response alone cannot distinguish an empty slate from a
+    # changed layout or challenge page. Keep the date retryable rather than
+    # silently declaring a successful capture with no usable predictions.
+    if not out or not any(row["pick"] for row in out):
+        raise RuntimeError("predictz: no usable predictions; empty slate not verified")
     return out
 
 
