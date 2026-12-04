@@ -361,8 +361,12 @@ def main():
                 if phase5_forward_request:
                     phase5_failed_calls += 1
                     phase5_error_classes.append(type(e).__name__)
-                # Permanently unavailable historical pages are an honest absence.
-                if "410" in msg or "404" in msg or "Gone" in msg:
+                # A PredictZ error aggregates direct and relay failures. A 404
+                # can refer to a relay endpoint or an unverified dated page,
+                # not proof that the prediction day is permanently absent.
+                # Keep it retryable even if an error contains 404/410.
+                # Preserve the existing historical-absence policy for other sources.
+                if source_key != "predictz" and ("410" in msg or "404" in msg or "Gone" in msg):
                     done.add(d.isoformat())
                     failures.pop(d.isoformat(), None)
                 else:

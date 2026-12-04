@@ -389,3 +389,43 @@ def test_predictz_relay_rescue_writes_vote_and_clears_retry_state(monkeypatch, t
         _, observations, ambiguous, _, _ = collect_observations(con, start=date, as_of='2026-12-05')
     assert not ambiguous
     assert observations[((date, 'alpha', 'bravo'), '1x2')]['predictz']['side'] == 'home'
+
+
+@pytest.mark.parametrize('relay_diagnostic', [
+    'relay_1=http_404',
+    'relay_1=http_502_upstream_410',
+])
+def test_predictz_relay_http_absence_is_retryable(monkeypatch, tmp_path, relay_diagnostic):
+    from edgefactory.sources import predictz, public_relay
+    date = '2026-12-04'
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _url: (_ for _ in ()).throw(RuntimeError('HTTP 403')))
+    def relay(_url, *, diagnostics):
+        diagnostics.append(relay_diagnostic)
+        return iter([])
+    monkeypatch.setattr(public_relay, 'fetches', relay)
+    monkeypatch.setattr(local_backfill, 'LOCALDATA', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['local_backfill.py', 'predictz', date, date])
+    with pytest.raises(SystemExit) as exc:
+        local_backfill.main()
+    assert exc.value.code == 1
+    state = json.loads((tmp_path / 'state_predictz.json').read_text())
+    assert state['done'] == []
+    assert relay_diagnostic in state['failures'][date]
+
+
+def test_predictz_missing_direct_page_still_tries_relay_and_retries(monkeypatch, tmp_path):
+    from edgefactory.sources import predictz, public_relay
+    date = '2026-12-04'
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _url: None)
+    seen = []
+    def relay(url, *, diagnostics):
+        seen.append(url)
+        return iter([])
+    monkeypatch.setattr(public_relay, 'fetches', relay)
+    monkeypatch.setattr(local_backfill, 'LOCALDATA', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['local_backfill.py', 'predictz', date, date])
+    with pytest.raises(SystemExit):
+        local_backfill.main()
+    state = json.loads((tmp_path / 'state_predictz.json').read_text())
+    assert len(seen) == 1
+    assert state['done'] == [] and date in state['failures']
