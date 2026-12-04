@@ -43,7 +43,7 @@
     },
     "betexplorer": {
       "be_matched": 0,
-      "be_raw": 0,
+      "be_raw": 3,
       "be_usable": 0,
       "blocker": "no pre-build BetExplorer rows",
       "can_fetch_today": false,
@@ -54,7 +54,7 @@
       "join_matched_rows": 0,
       "join_miss_counts": {},
       "reason": null,
-      "status": "absent"
+      "status": "empty"
     },
     "betminer": {
       "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
@@ -176,12 +176,12 @@
       "coherence_withheld_fixtures": 0,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 3,
+      "join_matched_rows": 4,
       "join_miss_counts": {
-        "fixture_key_miss": 13053,
-        "no_pick_for_fixture": 97
+        "fixture_key_miss": 13017,
+        "no_pick_for_fixture": 132
       },
-      "pa_matched": 3,
+      "pa_matched": 9,
       "pa_raw": 13153,
       "pa_scored": 13153,
       "reason": null,
@@ -262,7 +262,7 @@
           "unsupported_market:correct_score": 78,
           "unsupported_market:team_total_odd_even": 4
         },
-        "card_fixture_count": 9,
+        "card_fixture_count": 10,
         "league_filter_requested": false,
         "requested_limit": 1000
       },

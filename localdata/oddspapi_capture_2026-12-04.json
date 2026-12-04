@@ -10,8 +10,8 @@
     "remaining_today": 4,
     "spent_today": 20
   },
-  "budget_deferred": 22,
-  "captured_at": "2026-12-04T04:48:17+00:00",
+  "budget_deferred": 31,
+  "captured_at": "2026-12-04T05:22:43+00:00",
   "date": "2026-12-04",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
@@ -30,12 +30,12 @@
     "expected": {},
     "loss_or_diagnosis": {}
   },
-  "pending_fixtures": 22,
+  "pending_fixtures": 31,
   "quoted_fixtures": [],
   "reserved_requests": 4,
   "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 7,
+  "slate_candidate_fixtures": 9,
   "slate_match_mode": "exact_normalized_pair",
   "slate_priority_fixtures": 0,
   "slate_provider_overlap_fixtures": 5,
@@ -51,6 +51,18 @@
       "home": "Leix\u00f5es",
       "league": "Liga Portugal 2",
       "normalized_pair": "feirense|leixoes"
+    },
+    {
+      "away": "Kenya W",
+      "home": "Tanzania W",
+      "league": "Friendly International Women",
+      "normalized_pair": "kenya w|tanzania w"
+    },
+    {
+      "away": "Nantes",
+      "home": "Montpellier",
+      "league": "Ligue 2",
+      "normalized_pair": "montpellier|nantes"
     }
   ],
   "source": "oddspapi_odds",
