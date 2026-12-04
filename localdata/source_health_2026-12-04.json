@@ -57,7 +57,7 @@
       "status": "absent"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-04\\/2026-12-04' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -152,15 +152,14 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 190,
+      "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 17520,
-        "market_unsupported": 6675,
-        "no_pick_for_fixture": 5677
+        "fixture_key_miss": 51445,
+        "market_unsupported": 15628
       },
-      "op_matched": 1,
-      "op_raw": 30062,
-      "op_usable": 30062,
+      "op_matched": 0,
+      "op_raw": 67073,
+      "op_usable": 67073,
       "reason": null,
       "status": "cache_only"
     },
@@ -177,12 +176,12 @@
       "coherence_withheld_fixtures": 0,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 4,
+      "join_matched_rows": 3,
       "join_miss_counts": {
-        "fixture_key_miss": 13052,
+        "fixture_key_miss": 13053,
         "no_pick_for_fixture": 97
       },
-      "pa_matched": 4,
+      "pa_matched": 3,
       "pa_raw": 13153,
       "pa_scored": 13153,
       "reason": null,
@@ -293,7 +292,7 @@
       "status": null
     },
     "sportytrader_odds": {
-      "blocker": "sportytrader: Cloudflare/challenge response",
+      "blocker": "sportytrader: Cloudflare/challenge markers detected",
       "can_fetch_today": false,
       "can_price": false,
       "can_vote": false,

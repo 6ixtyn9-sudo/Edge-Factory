@@ -1,27 +1,68 @@
 {
-  "added": 5306,
-  "attempted": 2,
+  "added": 37011,
+  "attempted": 10,
   "attempted_fixtures": [
     {
-      "away": "Mekelle 70 Enderta FC",
-      "fixture_id": "id1005117277400878",
-      "home": "Dire Dawa Kenema"
+      "away": "Isenmulang Kalteng FC",
+      "fixture_id": "id1000101573576758",
+      "home": "Persik Kediri"
     },
     {
-      "away": "Thailand",
-      "fixture_id": "id1000085276915652",
-      "home": "Albania"
+      "away": "PSM Makassar",
+      "fixture_id": "id1000101573576760",
+      "home": "Bali United"
+    },
+    {
+      "away": "Bangladesh Police FC",
+      "fixture_id": "id1002782175395136",
+      "home": "Mohammedan SC Dhaka"
+    },
+    {
+      "away": "Sydney United 58 FC",
+      "fixture_id": "id1004850777321690",
+      "home": "Preston Lions FC"
+    },
+    {
+      "away": "Kedah FA",
+      "fixture_id": "id1004312573714866",
+      "home": "Bunga Raya FC"
+    },
+    {
+      "away": "Royal Dagon FC",
+      "fixture_id": "id1005369475811898",
+      "home": "Junior Lion"
+    },
+    {
+      "away": "Enjoy Brother FC",
+      "fixture_id": "id1005369475811900",
+      "home": "Asia Lion FC"
+    },
+    {
+      "away": "Kawasaki Frontale",
+      "fixture_id": "id1000019672149934",
+      "home": "FC Tokyo"
+    },
+    {
+      "away": "FC Spaeri",
+      "fixture_id": "id1000070467912906",
+      "home": "FC Dila Gori"
+    },
+    {
+      "away": "FC Gori",
+      "fixture_id": "id1000072667843516",
+      "home": "FC Kolkheti-1913 Poti"
     }
   ],
   "budget": {
     "day": "2026-12-04",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 81,
-    "remaining_today": 15,
-    "spent_today": 9
+    "month_spent": 91,
+    "remaining_today": 5,
+    "spent_today": 19
   },
-  "captured_at": "2026-12-04T01:10:15+00:00",
+  "budget_deferred": 9,
+  "captured_at": "2026-12-04T04:08:40+00:00",
   "date": "2026-12-04",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
@@ -31,117 +72,174 @@
   "future_slate_fixtures": 5,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 265,
+  "market_census_distinct": 586,
   "markets": {
-    "1x2": 708,
-    "btts": 237,
-    "dc": 609,
-    "dnb": 245,
-    "ou_0.5": 103,
-    "ou_0.75": 10,
-    "ou_1": 26,
-    "ou_1.25": 44,
-    "ou_1.5": 239,
-    "ou_1.75": 70,
-    "ou_2": 112,
-    "ou_2.25": 74,
-    "ou_2.5": 283,
-    "ou_2.75": 108,
-    "ou_3": 104,
-    "ou_3.25": 128,
-    "ou_3.5": 283,
-    "ou_3.75": 74,
-    "ou_4": 94,
-    "ou_4.25": 40,
-    "ou_4.5": 228,
-    "ou_4.75": 22,
-    "ou_5": 44,
-    "ou_5.25": 16,
-    "ou_5.5": 179,
-    "ou_5.75": 10,
-    "ou_6": 14,
-    "ou_6.25": 10,
-    "ou_6.5": 38,
-    "ou_6.75": 10,
-    "ou_7": 10,
-    "ou_7.25": 10,
-    "ou_7.5": 34,
-    "ou_7.75": 5,
-    "ou_8": 5,
-    "ou_8.25": 5,
-    "ou_8.5": 27,
-    "tt_away_0.5": 133,
-    "tt_away_0.75": 6,
-    "tt_away_1": 38,
-    "tt_away_1.5": 146,
-    "tt_away_2": 32,
-    "tt_away_2.5": 89,
-    "tt_away_3.5": 57,
-    "tt_away_4.5": 10,
-    "tt_away_5.5": 3,
-    "tt_home_0.5": 56,
-    "tt_home_1": 22,
-    "tt_home_1.5": 144,
-    "tt_home_2": 38,
-    "tt_home_2.25": 6,
-    "tt_home_2.5": 137,
-    "tt_home_3.5": 90,
-    "tt_home_4.5": 24,
-    "tt_home_5.5": 11,
-    "tt_home_6.5": 6
+    "1x2": 4280,
+    "btts": 2086,
+    "dc": 4000,
+    "dnb": 1924,
+    "ou_0.5": 788,
+    "ou_0.75": 40,
+    "ou_1": 176,
+    "ou_1.25": 110,
+    "ou_1.5": 1555,
+    "ou_1.75": 212,
+    "ou_2": 474,
+    "ou_2.25": 528,
+    "ou_2.5": 2132,
+    "ou_2.75": 792,
+    "ou_3": 953,
+    "ou_3.25": 832,
+    "ou_3.5": 2095,
+    "ou_3.75": 554,
+    "ou_4": 492,
+    "ou_4.25": 222,
+    "ou_4.5": 1530,
+    "ou_4.75": 181,
+    "ou_5": 296,
+    "ou_5.25": 122,
+    "ou_5.5": 962,
+    "ou_5.75": 56,
+    "ou_6": 62,
+    "ou_6.25": 42,
+    "ou_6.5": 258,
+    "ou_6.75": 30,
+    "ou_7": 30,
+    "ou_7.25": 30,
+    "ou_7.5": 103,
+    "ou_7.75": 20,
+    "ou_8": 20,
+    "ou_8.25": 20,
+    "ou_8.5": 51,
+    "tt_away_0.5": 1242,
+    "tt_away_0.75": 112,
+    "tt_away_1": 180,
+    "tt_away_1.25": 106,
+    "tt_away_1.5": 1107,
+    "tt_away_1.75": 74,
+    "tt_away_2": 152,
+    "tt_away_2.25": 22,
+    "tt_away_2.5": 705,
+    "tt_away_2.75": 32,
+    "tt_away_3": 2,
+    "tt_away_3.5": 254,
+    "tt_away_4": 1,
+    "tt_away_4.5": 50,
+    "tt_away_5.5": 19,
+    "tt_home_0.5": 759,
+    "tt_home_0.75": 24,
+    "tt_home_1": 90,
+    "tt_home_1.25": 90,
+    "tt_home_1.5": 1295,
+    "tt_home_1.75": 124,
+    "tt_home_2": 130,
+    "tt_home_2.25": 112,
+    "tt_home_2.5": 1116,
+    "tt_home_2.75": 60,
+    "tt_home_3": 76,
+    "tt_home_3.25": 6,
+    "tt_home_3.5": 613,
+    "tt_home_3.75": 2,
+    "tt_home_4": 2,
+    "tt_home_4.5": 289,
+    "tt_home_5.5": 107
   },
   "markets_source": "cache",
-  "matched": 2,
+  "matched": 10,
   "odds_vocabulary": "unchanged",
   "parse_skips": {
-    "alt_line_skipped": 5,
-    "market_inactive": 10,
-    "market_unsupported_clean_sheet": 34,
-    "market_unsupported_correct_score": 302,
-    "market_unsupported_early_payout": 16,
-    "market_unsupported_handicap": 1082,
-    "market_unsupported_market_type": 792,
-    "market_unsupported_non_goal": 31,
-    "market_unsupported_odd_even": 228,
-    "market_unsupported_period": 3070,
-    "market_unsupported_win_to_nil": 42,
-    "outcome_inactive": 312
+    "alt_line_skipped": 10,
+    "market_inactive": 147,
+    "market_unsupported_cards": 168,
+    "market_unsupported_clean_sheet": 390,
+    "market_unsupported_corners": 4152,
+    "market_unsupported_correct_score": 2092,
+    "market_unsupported_early_payout": 107,
+    "market_unsupported_handicap": 8460,
+    "market_unsupported_market_type": 6241,
+    "market_unsupported_non_goal": 431,
+    "market_unsupported_odd_even": 1871,
+    "market_unsupported_period": 30541,
+    "market_unsupported_win_to_nil": 916,
+    "outcome_inactive": 2543
   },
   "parse_skips_classified": {
     "expected": {
-      "alt_line_skipped": 5,
-      "market_inactive": 10,
-      "outcome_inactive": 312
+      "alt_line_skipped": 10,
+      "market_inactive": 147,
+      "outcome_inactive": 2543
     },
     "loss_or_diagnosis": {
-      "market_unsupported_clean_sheet": 34,
-      "market_unsupported_correct_score": 302,
-      "market_unsupported_early_payout": 16,
-      "market_unsupported_handicap": 1082,
-      "market_unsupported_market_type": 792,
-      "market_unsupported_non_goal": 31,
-      "market_unsupported_odd_even": 228,
-      "market_unsupported_period": 3070,
-      "market_unsupported_win_to_nil": 42
+      "market_unsupported_cards": 168,
+      "market_unsupported_clean_sheet": 390,
+      "market_unsupported_corners": 4152,
+      "market_unsupported_correct_score": 2092,
+      "market_unsupported_early_payout": 107,
+      "market_unsupported_handicap": 8460,
+      "market_unsupported_market_type": 6241,
+      "market_unsupported_non_goal": 431,
+      "market_unsupported_odd_even": 1871,
+      "market_unsupported_period": 30541,
+      "market_unsupported_win_to_nil": 916
     }
   },
-  "pending_fixtures": 2,
+  "pending_fixtures": 19,
   "quoted_fixtures": [
     {
-      "away": "Mekelle 70 Enderta FC",
-      "fixture_id": "id1005117277400878",
-      "home": "Dire Dawa Kenema"
+      "away": "Isenmulang Kalteng FC",
+      "fixture_id": "id1000101573576758",
+      "home": "Persik Kediri"
     },
     {
-      "away": "Thailand",
-      "fixture_id": "id1000085276915652",
-      "home": "Albania"
+      "away": "PSM Makassar",
+      "fixture_id": "id1000101573576760",
+      "home": "Bali United"
+    },
+    {
+      "away": "Bangladesh Police FC",
+      "fixture_id": "id1002782175395136",
+      "home": "Mohammedan SC Dhaka"
+    },
+    {
+      "away": "Sydney United 58 FC",
+      "fixture_id": "id1004850777321690",
+      "home": "Preston Lions FC"
+    },
+    {
+      "away": "Kedah FA",
+      "fixture_id": "id1004312573714866",
+      "home": "Bunga Raya FC"
+    },
+    {
+      "away": "Royal Dagon FC",
+      "fixture_id": "id1005369475811898",
+      "home": "Junior Lion"
+    },
+    {
+      "away": "Enjoy Brother FC",
+      "fixture_id": "id1005369475811900",
+      "home": "Asia Lion FC"
+    },
+    {
+      "away": "Kawasaki Frontale",
+      "fixture_id": "id1000019672149934",
+      "home": "FC Tokyo"
+    },
+    {
+      "away": "FC Spaeri",
+      "fixture_id": "id1000070467912906",
+      "home": "FC Dila Gori"
+    },
+    {
+      "away": "FC Gori",
+      "fixture_id": "id1000072667843516",
+      "home": "FC Kolkheti-1913 Poti"
     }
   ],
   "reserved_requests": 5,
-  "rows": 5306,
+  "rows": 37011,
   "schema": 1,
-  "slate_candidate_fixtures": 8,
+  "slate_candidate_fixtures": 7,
   "slate_match_mode": "exact_normalized_pair",
   "slate_priority_fixtures": 0,
   "slate_provider_overlap_fixtures": 5,
@@ -157,13 +255,8 @@
       "home": "Leix\u00f5es",
       "league": "Liga Portugal 2",
       "normalized_pair": "feirense|leixoes"
-    },
-    {
-      "away": "Guadalajara",
-      "home": "Monterrey",
-      "league": "Liga MX",
-      "normalized_pair": "guadalajara|monterrey"
     }
   ],
-  "source": "oddspapi_odds"
+  "source": "oddspapi_odds",
+  "status": "reserved"
 }
