@@ -194,3 +194,31 @@ def test_predictz_browser_rejects_challenge_and_direct_success_skips_browser(mon
     monkeypatch.setattr(predictz, 'cffi_get', lambda _: PREDICTZ_HTML)
     monkeypatch.setattr(predictz, '_browser_get', lambda _: pytest.fail('must not use browser'))
     assert predictz.fetch_day(today)[0]['pick'] == 'home'
+
+
+def test_predictz_worker_error_classification_is_bounded_and_never_leaks(monkeypatch):
+    import io
+    import json
+    import urllib.error
+    from datetime import date
+    monkeypatch.setenv(public_relay.URLS_ENV, 'https://worker/private-secret')
+    monkeypatch.setenv(public_relay.TOKEN_ENV, 'token-secret')
+    monkeypatch.setenv('EDGE_FACTORY_PREDICTZ_BROWSER', 'on')
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _: (_ for _ in ()).throw(RuntimeError('HTTP 403')))
+    monkeypatch.setattr(public_relay, 'fetches', lambda *a, **k: iter([]))
+    url = f'https://www.predictz.com/predictions/{date.today():%Y%m%d}/'
+    envelope = {'operation': 'predictz_browser', 'transport': 'cloudflare_browser_rendering',
+                'source_url': url, 'error': 'navigation_rejected', 'status': 403}
+    def reject(body):
+        def send(*_a, **_k):
+            raise urllib.error.HTTPError('https://worker/private-secret', 502, 'secret', {}, io.BytesIO(body))
+        monkeypatch.setattr(predictz.urllib.request, 'urlopen', send)
+        with pytest.raises(RuntimeError) as exc:
+            predictz.fetch_day(date.today().isoformat())
+        assert 'private-secret' not in str(exc.value)
+        assert 'token-secret' not in str(exc.value)
+        return str(exc.value)
+    assert 'browser=navigation_rejected_upstream_403' in reject(json.dumps(envelope).encode())
+    envelope['error'] = 'token-secret'
+    assert 'browser=unavailable_or_invalid' in reject(json.dumps(envelope).encode())
+    assert 'browser=unavailable_or_invalid' in reject(b'x' * 5000)

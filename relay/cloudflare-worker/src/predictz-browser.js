@@ -28,7 +28,7 @@ export async function runPredictzBrowser(env, client, input = {}, now = new Date
   if (input.url !== url) return result("source_not_allowed", 403);
   if (!env?.BROWSER || !env?.BROWSER_DIAGNOSTIC_KV) return result("missing_binding", 503);
   try {
-    const limits = await bounded(env.BROWSER.limits(), 3000);
+    const limits = await bounded(client.limits(env.BROWSER), 3000);
     if (limits?.allowedBrowserAcquisitions === 0 ||
         (Number(limits?.maxConcurrentSessions) > 0 && Array.isArray(limits?.activeSessions) &&
          limits.activeSessions.length >= Number(limits.maxConcurrentSessions))) {

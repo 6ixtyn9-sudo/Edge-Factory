@@ -11,6 +11,7 @@ import re
 import json
 import os
 import urllib.request
+import urllib.error
 from datetime import date as local_date
 
 from edgefactory.sources import public_relay
@@ -80,9 +81,25 @@ def _get(url: str) -> str:
             and url.endswith(f"/predictions/{local_date.today():%Y%m%d}/")):
         try:
             return _validate_html(_browser_get(url))
+        except BrowserRelayError as exc:
+            errors.append(f"browser={exc.reason}")
         except Exception:  # fail closed without leaking relay URL, token or response
             errors.append("browser=unavailable_or_invalid")
     raise RuntimeError(f"PredictZ GET failed {url}: {', '.join(errors)}")
+
+
+# Fixed vocabulary only: never log arbitrary response bodies or exception text.
+_BROWSER_ERRORS = frozenset({
+    "source_not_allowed", "missing_binding", "browser_quota_exhausted",
+    "daily_budget_used", "budget_check_failed", "navigation_rejected",
+    "invalid_or_oversized_body", "no_prediction_markup", "browser_fetch_failed",
+})
+
+
+class BrowserRelayError(RuntimeError):
+    def __init__(self, reason: str):
+        self.reason = reason
+        super().__init__(reason)
 
 
 def _browser_get(url: str) -> str:
@@ -96,8 +113,30 @@ def _browser_get(url: str) -> str:
                                      headers={"Content-Type": "application/json"})
     # Longer than the worker's 20-second navigation timeout; allows browser
     # acquisition and envelope transfer. No automatic retries or extra relays.
-    with urllib.request.urlopen(request, timeout=70) as response:
-        raw = response.read(public_relay.MAX_RESPONSE_BYTES + 1)
+    try:
+        with urllib.request.urlopen(request, timeout=70) as response:
+            raw = response.read(public_relay.MAX_RESPONSE_BYTES + 1)
+    except urllib.error.HTTPError as exc:
+        # Read only the small, structured Worker error envelope. Do not log
+        # arbitrary error strings, URLs, response bodies, or credentials.
+        reason = "unavailable_or_invalid"
+        try:
+            with exc:
+                raw_error = exc.read(4097)
+            if len(raw_error) <= 4096:
+                error = json.loads(raw_error.decode("utf-8"))
+                if (isinstance(error, dict)
+                        and error.get("operation") == "predictz_browser"
+                        and error.get("transport") == "cloudflare_browser_rendering"
+                        and error.get("error") in _BROWSER_ERRORS):
+                    reason = error["error"]
+                    status = error.get("status")
+                    if (reason == "navigation_rejected" and error.get("source_url") == url
+                            and type(status) is int and 100 <= status <= 599):
+                        reason += f"_upstream_{status}"
+        except (ValueError, TypeError, OSError):
+            pass
+        raise BrowserRelayError(reason) from None
     if len(raw) > public_relay.MAX_RESPONSE_BYTES:
         raise ValueError("browser envelope too large")
     envelope = json.loads(raw.decode("utf-8", "replace"))
