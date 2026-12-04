@@ -53,6 +53,8 @@ ACCEPTED = {
     "SHARPAPI_SPORT": "code default is empty on purpose: fail closed until configured",
     # Off by default in code, switched on for the scheduled run.
     "EDGE_FACTORY_ODDSPAPI_PRICES": "feature flag: off in code, enabled by the deployment",
+    # User opted the daily workflow in; other callers stay off unless configured.
+    "EDGE_FACTORY_PREDICTZ_BROWSER": "daily workflow opted in; code remains off for other callers",
 }
 
 # Divergences that are NOT accepted - they are known defects awaiting a
