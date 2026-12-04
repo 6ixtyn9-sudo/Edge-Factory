@@ -38,6 +38,11 @@ def _validate_html(html: str | None) -> str:
     lower = html.lower()
     if "predictz" not in lower and "pttr ptcnt" not in lower:
         raise RuntimeError("predictz: brand marker missing")
+    # A branded challenge or shell is not a usable prediction page. Validate
+    # before accepting a transport so a broken direct response can fall back
+    # to the configured relays, rather than failing only after _get returns.
+    if not any(row["pick"] for row in _parse(html, "")):
+        raise RuntimeError("predictz: no usable predictions; empty slate not verified")
     return html
 
 
@@ -46,20 +51,31 @@ def _get(url: str) -> str:
     try:
         return _validate_html(cffi_get(url))
     except Exception as exc:  # noqa: BLE001 - fall through to independent relays
-        errors.append(f"direct={type(exc).__name__}")
-    for relay_name, raw in public_relay.fetches(url):
+        # cffi_http includes an upstream HTTP code, but not all error strings
+        # are safe to log. Emit only bounded classifications, never raw bodies.
+        status = re.search(r"\bHTTP ([1-5][0-9]{2})\b", str(exc))
+        if status:
+            errors.append(f"direct=http_{status.group(1)}")
+        elif str(exc) == "predictz: no usable predictions; empty slate not verified":
+            errors.append("direct=no_usable_predictions")
+        elif str(exc) == "predictz: empty response":
+            errors.append("direct=empty_or_not_found")
+        elif str(exc) == "predictz: brand marker missing":
+            errors.append("direct=invalid_page")
+        else:
+            errors.append("direct=transport_error")
+    relay_errors: list[str] = []
+    for _, raw in public_relay.fetches(url, diagnostics=relay_errors):
         try:
             return _validate_html(raw.decode("utf-8", "replace"))
-        except Exception as exc:  # noqa: BLE001 - try next configured relay
-            errors.append(f"operator:{relay_name}={type(exc).__name__}")
+        except Exception:  # noqa: BLE001 - try next configured relay
+            # Relay URLs may carry sensitive details; never include them.
+            errors.append("relay=invalid_or_empty_predictions")
+    errors.extend(relay_errors)
     raise RuntimeError(f"PredictZ GET failed {url}: {', '.join(errors)}")
 
 
-def fetch_day(date: str) -> list[dict]:
-    if date < MIN_DATE:
-        return []
-    ymd = date.replace("-", "")
-    html = _get(f"https://www.predictz.com/predictions/{ymd}/")
+def _parse(html: str, date: str) -> list[dict]:
     out = []
     league = None
     # league headers appear in the chunk BEFORE each table's rows
@@ -85,12 +101,15 @@ def fetch_day(date: str) -> list[dict]:
             )
         if lm:
             league = lm[-1].strip().removesuffix(" Tips")
-    # A branded response alone cannot distinguish an empty slate from a
-    # changed layout or challenge page. Keep the date retryable rather than
-    # silently declaring a successful capture with no usable predictions.
-    if not out or not any(row["pick"] for row in out):
-        raise RuntimeError("predictz: no usable predictions; empty slate not verified")
     return out
+
+
+def fetch_day(date: str) -> list[dict]:
+    if date < MIN_DATE:
+        return []
+    ymd = date.replace("-", "")
+    html = _get(f"https://www.predictz.com/predictions/{ymd}/")
+    return _parse(html, date)
 
 
 COLUMNS = ["date", "league", "home", "away", "pick", "pred_score",

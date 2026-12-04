@@ -302,7 +302,7 @@ def test_predictz_unparseable_branded_response_remains_retryable(monkeypatch, tm
     assert exc.value.code == 1
     state = json.loads((tmp_path / 'state_predictz.json').read_text())
     assert state['done'] == []
-    assert 'empty slate not verified' in state['failures']['2026-12-04']
+    assert 'direct=no_usable_predictions' in state['failures']['2026-12-04']
 
 
 
@@ -356,3 +356,36 @@ def test_bzzoiro_existing_cross_month_conflict_stays_quarantined(monkeypatch, tm
                   'TRY_CAST(px AS DOUBLE) AS px, TRY_CAST(p2 AS DOUBLE) AS p2')
         _, _, ambiguous, _, _ = collect_observations(con, start='2026-12-04', as_of='2026-12-05')
     assert any(market == '1x2' and source == 'bzzoiro' for _, market, source in ambiguous)
+
+
+def test_predictz_relay_rescue_writes_vote_and_clears_retry_state(monkeypatch, tmp_path):
+    import csv
+    import gzip
+    import duckdb
+    from edgefactory.sources import predictz, public_relay
+    from edgefactory.warehouse import _src_view
+    from edgefactory.consensus_contracts import collect_observations
+
+    date = '2026-12-04'
+    # First attempt records the real failed day rather than marking it complete.
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _url: '<html>PredictZ challenge</html>')
+    monkeypatch.setattr(public_relay, 'fetches', lambda *args, **kwargs: iter([]))
+    monkeypatch.setattr(local_backfill, 'LOCALDATA', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['local_backfill.py', 'predictz', date, date])
+    with pytest.raises(SystemExit):
+        local_backfill.main()
+    # A later relay response must flow through the actual backfill, CSV and
+    # consensus reader, rather than merely passing a parser unit test.
+    html = b'''<html>PredictZ<div class="pttr ptcnt"><div class="pttd ptgame"><a>Alpha v Bravo</a></div><div class="ptpredboxsml">Home 2-1</div></div></html>'''
+    monkeypatch.setattr(public_relay, 'fetches', lambda *args, **kwargs: iter([('relay', html)]))
+    local_backfill.main()
+    state = json.loads((tmp_path / 'state_predictz.json').read_text())
+    assert state['done'] == [date] and not state['failures']
+    path = tmp_path / 'predictz_2026-12.csv.gz'
+    with gzip.open(path, 'rt', newline='') as f:
+        assert next(csv.DictReader(f))['pick'] == 'home'
+    with duckdb.connect(':memory:') as con:
+        _src_view(con, 'predictz', str(path), 'date, home, away, pick')
+        _, observations, ambiguous, _, _ = collect_observations(con, start=date, as_of='2026-12-05')
+    assert not ambiguous
+    assert observations[((date, 'alpha', 'bravo'), '1x2')]['predictz']['side'] == 'home'

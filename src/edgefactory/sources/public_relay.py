@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import urllib.request
+import urllib.error
 from typing import Iterator
 
 URLS_ENV = "EDGE_FACTORY_RELAY_URLS"
@@ -23,7 +24,8 @@ def _urls() -> list[str]:
     return [url.strip() for url in os.environ.get(URLS_ENV, "").split(",") if url.strip()]
 
 
-def fetches(source_url: str, *, timeout: int = 40) -> Iterator[tuple[str, bytes]]:
+def fetches(source_url: str, *, timeout: int = 40,
+            diagnostics: list[str] | None = None) -> Iterator[tuple[str, bytes]]:
     """Yield validated relay responses in configured order.
 
     Individual relay failures are skipped so Cloudflare and Apps Script form
@@ -31,10 +33,12 @@ def fetches(source_url: str, *, timeout: int = 40) -> Iterator[tuple[str, bytes]
     relay; an HTTP success with the wrong provenance is rejected.
     """
     token = os.environ.get(TOKEN_ENV, "").strip()
-    if not token:
+    if not token or not _urls():
+        if diagnostics is not None:
+            diagnostics.append("relay_not_configured")
         return
     payload = json.dumps({"token": token, "url": source_url}).encode()
-    for relay_url in _urls():
+    for index, relay_url in enumerate(_urls(), 1):
         try:
             request = urllib.request.Request(
                 relay_url,
@@ -49,8 +53,36 @@ def fetches(source_url: str, *, timeout: int = 40) -> Iterator[tuple[str, bytes]
             envelope = json.loads(raw.decode("utf-8", "replace"))
             if not isinstance(envelope, dict) or envelope.get("source_url") != source_url:
                 raise ValueError("relay source URL mismatch")
-            if int(envelope.get("status", 0)) != 200 or not isinstance(envelope.get("body"), str):
+            status_value = envelope.get("status")
+            try:
+                status = int(status_value) if not isinstance(status_value, bool) else 0
+            except (TypeError, ValueError):
+                status = 0
+            if 100 <= status <= 599 and status != 200:
+                if diagnostics is not None:
+                    diagnostics.append(f"relay_{index}=upstream_{status}")
+                continue
+            if status != 200 or not isinstance(envelope.get("body"), str):
                 raise ValueError("relay upstream failure")
             yield relay_url, envelope["body"].encode()
-        except Exception:
+        except Exception as exc:
+            if diagnostics is not None:
+                # Never include URLs, response bodies, exception strings or
+                # relay tokens in logs. A Worker returns an upstream status in
+                # its error envelope; only use it when provenance matches.
+                detail = "transport_error"
+                if isinstance(exc, urllib.error.HTTPError):
+                    detail = f"http_{exc.code}"
+                    try:
+                        raw = exc.read(MAX_RESPONSE_BYTES + 1)
+                        envelope = json.loads(raw.decode("utf-8", "replace")) if len(raw) <= MAX_RESPONSE_BYTES else None
+                        if isinstance(envelope, dict) and envelope.get("source_url") == source_url:
+                            status = envelope.get("status")
+                            if type(status) is int and 100 <= status <= 599:
+                                detail += f"_upstream_{status}"
+                    except Exception:  # diagnostics must never interrupt relay failover
+                        pass
+                elif isinstance(exc, ValueError):
+                    detail = "invalid_response"
+                diagnostics.append(f"relay_{index}={detail}")
             continue
