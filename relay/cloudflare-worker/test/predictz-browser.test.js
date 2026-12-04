@@ -7,10 +7,12 @@ const URL = "https://www.predictz.com/predictions/20261204/";
 const HTML = '<html>PredictZ<div class="pttr ptcnt"><div class="pttd ptgame"><a>Alpha v Bravo</a></div><div class="ptpredboxsml">Home 2-1</div></div></html>';
 function setup({status=200, body=HTML, final=URL, limits={allowedBrowserAcquisitions: 1}, old=false} = {}) {
   const calls = []; let claimed = old; let handler;
-  const env = {BROWSER: {limits: async () => limits}, BROWSER_DIAGNOSTIC_KV: {
+  // Cloudflare's binding exposes fetch; limits is on the Puppeteer client.
+  const env = {BROWSER: {fetch: async () => {throw new Error('unexpected binding fetch');}}, BROWSER_DIAGNOSTIC_KV: {
     get: async () => claimed, put: async () => { claimed = true; calls.push('claim'); },
   }};
-  const client = {launch: async () => { calls.push('launch'); return {
+  const client = {limits: async (binding) => {assert.equal(binding, env.BROWSER); return limits;},
+    launch: async () => { calls.push('launch'); return {
     newPage: async () => ({setJavaScriptEnabled: async (enabled) => assert.equal(enabled, false), setRequestInterception: async () => {}, on: (_event, fn) => {handler = fn;},
       goto: async (url) => {assert.equal(url, URL); return {status: () => status};},
       url: () => final, content: async () => body}),
@@ -81,4 +83,18 @@ test('navigation exception returns no body and closes browser', async () => {
   assert.equal(r.payload.body,undefined);
   assert.ok(!JSON.stringify(r).includes('secret'));
   assert.deepEqual(s.calls,['claim','close']);
+});
+
+test('uses actual Puppeteer limits API on fetch-only Cloudflare binding', async () => {
+  const {default: puppeteer} = await import('@cloudflare/puppeteer');
+  const s = setup();
+  let endpoint = '';
+  s.env.BROWSER = {fetch: async (url) => {
+    endpoint = url;
+    return new Response(JSON.stringify({allowedBrowserAcquisitions: 0}), {status: 200});
+  }};
+  const r = await runPredictzBrowser(s.env, puppeteer, {url: URL}, NOW);
+  assert.equal(r.payload.error, 'browser_quota_exhausted');
+  assert.ok(endpoint.endsWith('/v1/limits'));
+  assert.deepEqual(s.calls, []);
 });
