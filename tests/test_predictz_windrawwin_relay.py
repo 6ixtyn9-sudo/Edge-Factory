@@ -72,3 +72,28 @@ def test_windrawwin_rejects_unvalidated_relay_body(monkeypatch):
 
     with pytest.raises(RuntimeError, match="WinDrawWin GET failed"):
         windrawwin._get("https://www.windrawwin.com/predictions/today/")
+
+
+def test_predictz_empty_direct_response_tries_relay(monkeypatch):
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _url: None)
+    monkeypatch.setattr(public_relay, 'fetches', lambda *args, **kwargs:
+                        iter([('relay', PREDICTZ_HTML.encode())]))
+    assert predictz.fetch_day('2026-12-04')[0]['pick'] == 'home'
+
+
+def test_predictz_empty_response_without_relay_fails_retryably(monkeypatch):
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _url: '')
+    monkeypatch.setattr(public_relay, 'fetches', lambda *args, **kwargs: iter([]))
+    with pytest.raises(RuntimeError, match='PredictZ GET failed'):
+        predictz.fetch_day('2026-12-04')
+
+
+def test_predictz_branded_page_without_predictions_is_not_marked_success(monkeypatch):
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _url: '<html>PredictZ</html>')
+    with pytest.raises(RuntimeError, match='empty slate not verified'):
+        predictz.fetch_day('2026-12-04')
+
+
+def test_predictz_pre_archive_date_still_returns_empty(monkeypatch):
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _url: pytest.fail('should not request'))
+    assert predictz.fetch_day('2025-01-01') == []

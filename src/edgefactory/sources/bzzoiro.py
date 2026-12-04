@@ -98,7 +98,7 @@ def fetch_day(date: str) -> list[dict]:
         raise RuntimeError("bzzoiro: BZZOIRO_TOKEN missing")
     return fetch_all()
 
-COLUMNS = ["date", "kickoff", "captured_at", "league", "home", "away",
+COLUMNS = ["date", "kickoff", "captured_at", "observed_at_utc", "league", "home", "away",
            "event_id", "p1", "px", "p2", "predicted", "xg_home", "xg_away",
            "p_o15", "p_o25", "p_o35", "p_gg", "pred_score",
            "rec_bet_favorite", "rec_winner", "confidence", "model_version"]

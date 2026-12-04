@@ -220,3 +220,139 @@ def test_schedule_history_does_not_duplicate_prediction_units_or_retimestamp_leg
     history = json.loads(rows[0]['schedule_history'])
     assert len(history) == 1 and 'p1' not in history[0]
     assert history[0]['captured_at'] and history[0]['kickoff'] == rows[0]['kickoff']
+
+
+def test_bzzoiro_forward_snapshots_are_bucketed_by_event_month_across_boundary(monkeypatch, tmp_path):
+    import csv
+    import gzip
+
+    def fetch(day):
+        return [
+            {'date': '2026-12-04', 'home': 'Alpha', 'away': 'Bravo',
+             'event_id': '101', 'p1': '0.6' if day == '2026-11-30' else '0.7'},
+            {'date': '2027-01-02', 'home': 'Gamma', 'away': 'Delta',
+             'event_id': '202', 'p1': '0.8'},
+        ]
+
+    module = _install_source(monkeypatch, 'bzzoiro', fetch)
+    module.COLUMNS += ['event_id', 'p1']
+    monkeypatch.setattr(local_backfill, 'LOCALDATA', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['local_backfill.py', 'bzzoiro', '2026-11-30', '2026-12-01'])
+    local_backfill.main()
+    assert not (tmp_path / 'bzzoiro_2026-11.csv.gz').exists()
+    with gzip.open(tmp_path / 'bzzoiro_2026-12.csv.gz', 'rt') as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 1 and rows[0]['event_id'] == '101' and rows[0]['p1'] == '0.7'
+    with gzip.open(tmp_path / 'bzzoiro_2027-01.csv.gz', 'rt') as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 1 and rows[0]['event_id'] == '202'
+
+
+def test_other_sources_keep_requested_month_bucket(monkeypatch, tmp_path):
+    source = 'unit_forward'
+    _install_source(monkeypatch, source, lambda day: [dict(date='2026-12-04', home='Alpha', away='Bravo')])
+    monkeypatch.setattr(local_backfill, 'LOCALDATA', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['local_backfill.py', source, '2026-11-30', '2026-11-30'])
+    local_backfill.main()
+    assert (tmp_path / f'{source}_2026-11.csv.gz').exists()
+    assert not (tmp_path / f'{source}_2026-12.csv.gz').exists()
+
+
+def test_bzzoiro_observation_receipt_does_not_overwrite_vendor_timestamp():
+    row = {'date': '2026-12-04', 'home': 'Alpha', 'away': 'Bravo',
+           'captured_at': '2026-11-29T02:15:18Z'}
+    stamped = local_backfill.stamp_schedule_capture(
+        'bzzoiro', [row], captured_at='2026-12-01T04:00:00+00:00')[0]
+    assert stamped['captured_at'] == row['captured_at']
+    assert stamped['observed_at_utc'] == '2026-12-01T04:00:00+00:00'
+    assert 'observed_at_utc' not in row
+
+
+def test_bzzoiro_observation_receipt_is_written_through_csv_and_warehouse(monkeypatch, tmp_path):
+    import csv
+    import gzip
+    import duckdb
+    from edgefactory.sources.bzzoiro import COLUMNS
+    from edgefactory.warehouse import _src_view
+    module = _install_source(monkeypatch, 'bzzoiro', lambda day: [dict(
+        date='2026-12-04', home='Alpha', away='Bravo', event_id='1',
+        captured_at='2026-11-29T02:15:18Z')])
+    module.COLUMNS = COLUMNS
+    monkeypatch.setattr(local_backfill, 'LOCALDATA', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['local_backfill.py', 'bzzoiro', '2026-11-30', '2026-11-30'])
+    local_backfill.main()
+    csv_path = tmp_path / 'bzzoiro_2026-12.csv.gz'
+    with gzip.open(csv_path, 'rt') as f:
+        row = next(csv.DictReader(f))
+    assert row['captured_at'] == '2026-11-29T02:15:18Z'
+    assert row['observed_at_utc']
+    with duckdb.connect(':memory:') as con:
+        _src_view(con, 'bzzoiro', str(csv_path), 'date, captured_at')
+        result = con.execute('SELECT captured_at, observed_at_utc FROM bzzoiro').fetchone()
+    assert result == (row['captured_at'], row['observed_at_utc'])
+
+
+def test_predictz_unparseable_branded_response_remains_retryable(monkeypatch, tmp_path):
+    from edgefactory.sources import predictz
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _url: '<html>PredictZ</html>')
+    monkeypatch.setattr(local_backfill, 'LOCALDATA', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['local_backfill.py', 'predictz', '2026-12-04', '2026-12-04'])
+    with pytest.raises(SystemExit) as exc:
+        local_backfill.main()
+    assert exc.value.code == 1
+    state = json.loads((tmp_path / 'state_predictz.json').read_text())
+    assert state['done'] == []
+    assert 'empty slate not verified' in state['failures']['2026-12-04']
+
+
+
+def test_bzzoiro_changed_fixture_is_not_overwritten_by_reused_id(monkeypatch, tmp_path):
+    import csv
+    import gzip
+    from edgefactory.sources.bzzoiro import COLUMNS
+
+    fixture = dict(date='2026-12-04', home='Alpha', away='Bravo',
+                   kickoff='2026-12-04T18:00:00Z', event_id='101', p1='0.6')
+    module = _install_source(monkeypatch, 'bzzoiro', lambda day: [dict(fixture)])
+    module.COLUMNS = COLUMNS
+    monkeypatch.setattr(local_backfill, 'LOCALDATA', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['local_backfill.py', 'bzzoiro', '2026-11-30', '2026-11-30'])
+    local_backfill.main()
+    (tmp_path / 'state_bzzoiro.json').unlink()
+    module.fetch_day = lambda day: [dict(fixture, kickoff='2026-12-04T19:00:00Z', p1='0.7')]
+    local_backfill.main()
+    (tmp_path / 'state_bzzoiro.json').unlink()
+    local_backfill.main()  # both retained on subsequent reads too
+    with gzip.open(tmp_path / 'bzzoiro_2026-12.csv.gz', 'rt') as f:
+        rows = list(csv.DictReader(f))
+    assert {(r['kickoff'], r['p1']) for r in rows} == {
+        ('2026-12-04T18:00:00Z', '0.6'), ('2026-12-04T19:00:00Z', '0.7')}
+
+
+def test_bzzoiro_existing_cross_month_conflict_stays_quarantined(monkeypatch, tmp_path):
+    import csv
+    import gzip
+    import duckdb
+    from edgefactory.sources.bzzoiro import COLUMNS
+    from edgefactory.consensus_contracts import collect_observations
+    from edgefactory.warehouse import _src_view
+
+    old = dict(date='2026-12-04', home='Alpha', away='Bravo',
+               kickoff='2026-12-04T18:00:00Z', event_id='101', p1='0.60', px='0.25', p2='0.15')
+    legacy = tmp_path / 'bzzoiro_2026-11.csv.gz'
+    with gzip.open(legacy, 'wt', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=COLUMNS)
+        writer.writeheader(); writer.writerow(old)
+    original = legacy.read_bytes()
+    module = _install_source(monkeypatch, 'bzzoiro', lambda day: [dict(old, p1='0.70', px='0.20', p2='0.10')])
+    module.COLUMNS = COLUMNS
+    monkeypatch.setattr(local_backfill, 'LOCALDATA', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['local_backfill.py', 'bzzoiro', '2026-12-01', '2026-12-01'])
+    local_backfill.main()
+    assert legacy.read_bytes() == original
+    with duckdb.connect(':memory:') as con:
+        _src_view(con, 'bzzoiro', str(tmp_path / 'bzzoiro_*.csv.gz'),
+                  'date, home, away, kickoff, TRY_CAST(p1 AS DOUBLE) AS p1, '
+                  'TRY_CAST(px AS DOUBLE) AS px, TRY_CAST(p2 AS DOUBLE) AS p2')
+        _, _, ambiguous, _, _ = collect_observations(con, start='2026-12-04', as_of='2026-12-05')
+    assert any(market == '1x2' and source == 'bzzoiro' for _, market, source in ambiguous)
