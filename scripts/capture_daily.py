@@ -34,7 +34,10 @@ JOBS = [
     ("statarea", D30, TODAY),
     ("vitibet", D30, TOMORROW),          # archive serves results; probs only live
     ("scoutingstats", D30, TODAY),
-    ("predictz", D30, TODAY),
+
+    # PredictZ is captured for today's decisions; historical gaps can still
+    # be retrieved explicitly via local_backfill when needed.
+    ("predictz", TODAY, TODAY),
 
     # capture-forward only
     ("windrawwin", TODAY, TOMORROW),
@@ -211,7 +214,10 @@ def main() -> None:
     failures = []
     summaries = []
     for source, start, end in jobs:
-        reset_recent_state(source, window)
+        # Do not reopen old PredictZ dates outside its forward-only window.
+        # Keep historical state available for an explicit backfill instead.
+        reset_days = [day for day in window if start <= day <= end] if source == "predictz" else window
+        reset_recent_state(source, reset_days)
         cmd = [
             sys.executable,
             str(ROOT / "scripts" / "local_backfill.py"),

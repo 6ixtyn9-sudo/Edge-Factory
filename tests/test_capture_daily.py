@@ -68,3 +68,44 @@ def test_forward_recapture_does_not_refetch_completed_result_donor_day(monkeypat
     assert len(calls) == 1
     assert calls[0][2:5] == ['prosoccer', capture_daily.TODAY, capture_daily.TOMORROW]
     assert capture_daily.YESTERDAY not in resets[0][1]
+
+
+def test_predictz_scheduled_capture_only_requests_today_and_preserves_past_state(monkeypatch, tmp_path):
+    import json
+    from types import SimpleNamespace
+
+    state_dir = tmp_path / 'localdata'
+    state_dir.mkdir()
+    state_path = state_dir / 'state_predictz.json'
+    state_path.write_text(json.dumps({
+        'done': [capture_daily.YESTERDAY, capture_daily.TODAY],
+        'failures': {capture_daily.D30: 'historical gap', capture_daily.TODAY: 'retry me'},
+    }))
+    monkeypatch.setattr(capture_daily, 'ROOT', tmp_path)
+    monkeypatch.setattr(capture_daily.sys, 'argv', [
+        'capture_daily.py', '--sources', 'predictz', '--skip-build'])
+    calls = []
+    def run(cmd, **_kwargs):
+        calls.append(cmd)
+        return SimpleNamespace(returncode=0)
+    monkeypatch.setattr(capture_daily.subprocess, 'run', run)
+
+    capture_daily.main()
+
+    assert len(calls) == 1
+    assert calls[0][2:5] == ['predictz', capture_daily.TODAY, capture_daily.TODAY]
+    state = json.loads(state_path.read_text())
+    assert state['done'] == [capture_daily.YESTERDAY]
+    assert state['failures'] == {capture_daily.D30: 'historical gap'}
+
+
+def test_predictz_forward_flag_still_captures_today_only(monkeypatch):
+    from types import SimpleNamespace
+    calls = []
+    monkeypatch.setattr(capture_daily.sys, 'argv', [
+        'capture_daily.py', '--sources', 'predictz', '--skip-build', '--forward-only'])
+    monkeypatch.setattr(capture_daily.subprocess, 'run',
+                        lambda cmd, **kwargs: calls.append(cmd) or SimpleNamespace(returncode=0))
+    monkeypatch.setattr(capture_daily, 'reset_recent_state', lambda *_: None)
+    capture_daily.main()
+    assert calls[0][2:5] == ['predictz', capture_daily.TODAY, capture_daily.TODAY]
