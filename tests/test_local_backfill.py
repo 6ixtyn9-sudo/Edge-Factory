@@ -429,3 +429,44 @@ def test_predictz_missing_direct_page_still_tries_relay_and_retries(monkeypatch,
     state = json.loads((tmp_path / 'state_predictz.json').read_text())
     assert len(seen) == 1
     assert state['done'] == [] and date in state['failures']
+
+
+def test_predictz_browser_fallback_persists_and_votes(monkeypatch, tmp_path):
+    import csv
+    import gzip
+    import json as json_module
+    from datetime import date, timedelta
+    import duckdb
+    from edgefactory.sources import predictz, public_relay
+    from edgefactory.warehouse import _src_view
+    from edgefactory.consensus_contracts import collect_observations
+
+    today = date.today()
+    day = today.isoformat()
+    monkeypatch.setenv('EDGE_FACTORY_PREDICTZ_BROWSER', 'on')
+    monkeypatch.setenv(public_relay.URLS_ENV, 'https://operator-worker')
+    monkeypatch.setenv(public_relay.TOKEN_ENV, 'token')
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _: (_ for _ in ()).throw(RuntimeError('HTTP 403')))
+    monkeypatch.setattr(public_relay, 'fetches', lambda *a, **k: iter([]))
+    html = '<html>PredictZ<div class="pttr ptcnt"><div class="pttd ptgame"><a>Alpha v Bravo</a></div><div class="ptpredboxsml">Home 2-1</div></div></html>'
+    class Response:
+        def __init__(self, req): self.source = json_module.loads(req.data)['url']
+        def __enter__(self): return self
+        def __exit__(self, *_): pass
+        def read(self, _): return json_module.dumps({'operation':'predictz_browser',
+            'transport':'cloudflare_browser_rendering', 'source_url':self.source,
+            'final_url':self.source, 'status':200, 'body':html}).encode()
+    monkeypatch.setattr(predictz.urllib.request, 'urlopen', lambda req, timeout: Response(req))
+    monkeypatch.setattr(local_backfill, 'LOCALDATA', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['local_backfill.py', 'predictz', day, day])
+    local_backfill.main()
+    state = json.loads((tmp_path / 'state_predictz.json').read_text())
+    assert state['done'] == [day] and not state['failures']
+    path = tmp_path / f'predictz_{today:%Y-%m}.csv.gz'
+    with gzip.open(path, 'rt', newline='') as f:
+        assert next(csv.DictReader(f))['pick'] == 'home'
+    with duckdb.connect(':memory:') as con:
+        _src_view(con, 'predictz', str(path), 'date, home, away, pick')
+        _, observations, ambiguous, _, _ = collect_observations(con, start=day, as_of=(today+timedelta(days=1)).isoformat())
+    assert not ambiguous
+    assert observations[((day, 'alpha', 'bravo'), '1x2')]['predictz']['side'] == 'home'
