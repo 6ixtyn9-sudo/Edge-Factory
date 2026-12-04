@@ -33,6 +33,14 @@ def test_no_unreviewed_divergence_between_workflow_and_code():
         "record it in ACCEPTED with a reason:\n  " + "\n  ".join(unreviewed))
 
 
+def test_predictz_browser_accepted_divergence_is_the_reviewed_pair():
+    """Do not let the name-only allowlist approve a different configuration."""
+    rows = [(pinned, value, loc.split(':')[0], where.split(':')[0])
+            for name, pinned, value, loc, where in audit.drift()
+            if name == 'EDGE_FACTORY_PREDICTZ_BROWSER']
+    assert rows == [('on', '', 'src/edgefactory/sources/predictz.py', 'daily.yml')]
+
+
 def test_every_accepted_divergence_carries_a_reason():
     """An allowlist without reasons becomes a place to hide the next bug."""
     for name, reason in audit.ACCEPTED.items():
