@@ -1,0 +1,209 @@
+{
+  "added": 32854,
+  "attempted": 6,
+  "attempted_fixtures": [
+    {
+      "away": "Colon de Santa Fe",
+      "fixture_id": "id1000070377360266",
+      "home": "CSD Tristan Suarez"
+    },
+    {
+      "away": "Real Esteli FC",
+      "fixture_id": "id1001924277367760",
+      "home": "Diriangen FC Diriamba"
+    },
+    {
+      "away": "CS Cartagines",
+      "fixture_id": "id1004024976241786",
+      "home": "Liga Deportiva Alajuelense"
+    },
+    {
+      "away": "SV River Plate Aruba",
+      "fixture_id": "id1005104677465058",
+      "home": "SV Caiquetio"
+    },
+    {
+      "away": "Boca Juniors",
+      "fixture_id": "id1000015577358556",
+      "home": "CA Rosario Central"
+    },
+    {
+      "away": "CF Monterrey",
+      "fixture_id": "id1002746477357952",
+      "home": "CD Guadalajara"
+    }
+  ],
+  "budget": {
+    "day": "2026-12-07",
+    "keys": 3,
+    "month_budget": 750,
+    "month_spent": 152,
+    "remaining_today": 16,
+    "spent_today": 8
+  },
+  "captured_at": "2026-12-06T22:16:38+00:00",
+  "date": "2026-12-07",
+  "errors": [],
+  "excluded_nonprematch_fixtures": 0,
+  "excluded_srl_fixtures": 4,
+  "excluded_wrong_sport_fixtures": 0,
+  "fixtures": 123,
+  "future_slate_fixtures": 2,
+  "keys": 3,
+  "market_census": "oddspapi_market_census_2026-12.json",
+  "market_census_distinct": 723,
+  "markets": {
+    "1x2": 3556,
+    "btts": 1924,
+    "dc": 3244,
+    "dnb": 1713,
+    "ou_0.5": 1257,
+    "ou_0.75": 126,
+    "ou_1": 294,
+    "ou_1.25": 312,
+    "ou_1.5": 1702,
+    "ou_1.75": 626,
+    "ou_2": 767,
+    "ou_2.25": 734,
+    "ou_2.5": 1878,
+    "ou_2.75": 604,
+    "ou_3": 592,
+    "ou_3.25": 404,
+    "ou_3.5": 1665,
+    "ou_3.75": 188,
+    "ou_4": 283,
+    "ou_4.25": 142,
+    "ou_4.5": 1186,
+    "ou_4.75": 79,
+    "ou_5": 100,
+    "ou_5.25": 42,
+    "ou_5.5": 574,
+    "ou_5.75": 30,
+    "ou_6": 35,
+    "ou_6.25": 35,
+    "ou_6.5": 238,
+    "ou_6.75": 25,
+    "ou_7": 25,
+    "ou_7.25": 25,
+    "ou_7.5": 67,
+    "ou_7.75": 25,
+    "ou_8": 25,
+    "ou_8.25": 25,
+    "ou_8.5": 41,
+    "tt_away_0.5": 1254,
+    "tt_away_0.75": 54,
+    "tt_away_1": 106,
+    "tt_away_1.25": 42,
+    "tt_away_1.5": 1204,
+    "tt_away_1.75": 38,
+    "tt_away_2": 88,
+    "tt_away_2.25": 36,
+    "tt_away_2.5": 797,
+    "tt_away_2.75": 20,
+    "tt_away_3": 2,
+    "tt_away_3.5": 270,
+    "tt_away_4": 2,
+    "tt_away_4.5": 33,
+    "tt_away_5": 1,
+    "tt_away_5.5": 8,
+    "tt_home_0.5": 1120,
+    "tt_home_0.75": 52,
+    "tt_home_1": 82,
+    "tt_home_1.25": 40,
+    "tt_home_1.5": 1282,
+    "tt_home_1.75": 48,
+    "tt_home_2": 92,
+    "tt_home_2.25": 40,
+    "tt_home_2.5": 971,
+    "tt_home_2.75": 6,
+    "tt_home_3": 5,
+    "tt_home_3.25": 2,
+    "tt_home_3.5": 410,
+    "tt_home_3.75": 2,
+    "tt_home_4": 2,
+    "tt_home_4.5": 142,
+    "tt_home_5": 1,
+    "tt_home_5.5": 14
+  },
+  "markets_source": "fetch",
+  "matched": 6,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "alt_line_skipped": 5,
+    "market_inactive": 158,
+    "market_unsupported_cards": 1855,
+    "market_unsupported_clean_sheet": 516,
+    "market_unsupported_corners": 6511,
+    "market_unsupported_correct_score": 1859,
+    "market_unsupported_early_payout": 136,
+    "market_unsupported_handicap": 8486,
+    "market_unsupported_market_type": 6306,
+    "market_unsupported_non_goal": 1831,
+    "market_unsupported_odd_even": 1860,
+    "market_unsupported_period": 31637,
+    "market_unsupported_win_to_nil": 1080,
+    "outcome_inactive": 1606
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "alt_line_skipped": 5,
+      "market_inactive": 158,
+      "outcome_inactive": 1606
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_cards": 1855,
+      "market_unsupported_clean_sheet": 516,
+      "market_unsupported_corners": 6511,
+      "market_unsupported_correct_score": 1859,
+      "market_unsupported_early_payout": 136,
+      "market_unsupported_handicap": 8486,
+      "market_unsupported_market_type": 6306,
+      "market_unsupported_non_goal": 1831,
+      "market_unsupported_odd_even": 1860,
+      "market_unsupported_period": 31637,
+      "market_unsupported_win_to_nil": 1080
+    }
+  },
+  "pending_fixtures": 6,
+  "quoted_fixtures": [
+    {
+      "away": "Colon de Santa Fe",
+      "fixture_id": "id1000070377360266",
+      "home": "CSD Tristan Suarez"
+    },
+    {
+      "away": "Real Esteli FC",
+      "fixture_id": "id1001924277367760",
+      "home": "Diriangen FC Diriamba"
+    },
+    {
+      "away": "CS Cartagines",
+      "fixture_id": "id1004024976241786",
+      "home": "Liga Deportiva Alajuelense"
+    },
+    {
+      "away": "SV River Plate Aruba",
+      "fixture_id": "id1005104677465058",
+      "home": "SV Caiquetio"
+    },
+    {
+      "away": "Boca Juniors",
+      "fixture_id": "id1000015577358556",
+      "home": "CA Rosario Central"
+    },
+    {
+      "away": "CF Monterrey",
+      "fixture_id": "id1002746477357952",
+      "home": "CD Guadalajara"
+    }
+  ],
+  "reserved_requests": 2,
+  "rows": 32854,
+  "schema": 1,
+  "slate_candidate_fixtures": 2,
+  "slate_match_mode": "exact_normalized_pair",
+  "slate_priority_fixtures": 0,
+  "slate_provider_overlap_fixtures": 2,
+  "slate_unmatched_fixtures": [],
+  "source": "oddspapi_odds"
+}
