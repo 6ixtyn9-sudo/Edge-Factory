@@ -24,9 +24,8 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 1,
         "market_unsupported": 36,
-        "out_of_window": 19,
+        "out_of_window": 20,
         "selection_unmapped": 129
       },
       "reason": null,
@@ -54,7 +53,7 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 3
+        "out_of_window": 3
       },
       "reason": null,
       "status": "cache_only"
@@ -94,7 +93,7 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 3,
+        "out_of_window": 3,
         "selection_unsupported": 2
       },
       "reason": null,
@@ -158,8 +157,8 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 73984,
-        "market_unsupported": 23706
+        "market_unsupported": 23706,
+        "out_of_window": 73984
       },
       "op_matched": 0,
       "op_raw": 97690,
@@ -182,12 +181,11 @@
       "coherence_withheld_fixtures": 1,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 1,
+      "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 19341,
-        "no_pick_for_fixture": 16
+        "out_of_window": 19358
       },
-      "pa_matched": 4,
+      "pa_matched": 0,
       "pa_raw": 19358,
       "pa_scored": 19358,
       "reason": null,
@@ -276,7 +274,7 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 17
+        "out_of_window": 17
       },
       "reason": "cache_rows_pending_join",
       "sa_matched": 0,

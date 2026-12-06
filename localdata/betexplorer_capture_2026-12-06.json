@@ -1,5 +1,5 @@
 {
-  "attempted": 1,
+  "attempted": 3,
   "attempted_fixtures": [
     {
       "avg_p": 71.50000000000001,
@@ -10,20 +10,40 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.5936
+    },
+    {
+      "avg_p": 62.74276284434277,
+      "away": "CD Toluca",
+      "date": "2026-12-06",
+      "home": "Cruz Azul",
+      "league": "Liga MX Apertura",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5796
+    },
+    {
+      "avg_p": 47.65,
+      "away": "Columbus Crew",
+      "date": "2026-12-06",
+      "home": "New England Revolution",
+      "league": "MLS",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5742
     }
   ],
   "be_429": 0,
-  "be_cached": 1,
+  "be_cached": 3,
   "be_cooling_down": false,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 1,
-  "candidate_fixtures": 1,
-  "captured_at": "2026-12-06T10:14:10.514612+00:00",
+  "cache_only": 3,
+  "candidate_fixtures": 3,
+  "captured_at": "2026-12-06T13:13:09.483758+00:00",
   "date": "2026-12-06",
   "deferred_fixtures": 0,
   "errors": [],
-  "fixtures_with_rows": 0,
+  "fixtures_with_rows": 1,
   "market_budget_stop": false,
   "market_requests": 0,
   "match_detail": {
@@ -40,9 +60,20 @@
   },
   "max_fixtures": 12,
   "network_attempted": 0,
-  "quoted_fixtures": [],
+  "quoted_fixtures": [
+    {
+      "avg_p": 62.74276284434277,
+      "away": "CD Toluca",
+      "date": "2026-12-06",
+      "home": "Cruz Azul",
+      "league": "Liga MX Apertura",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5796
+    }
+  ],
   "requests": 0,
-  "rows": 0,
+  "rows": 3,
   "schema": 1,
-  "status": "empty"
+  "status": "ok"
 }
