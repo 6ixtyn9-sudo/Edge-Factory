@@ -1,12 +1,38 @@
 {
   "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "attempted": 3,
+  "attempted_fixtures": [
+    {
+      "away": "Levski Sofia",
+      "date": "2026-12-06",
+      "home": "Lokomotiv Plovdiv",
+      "kickoff": "2026-12-06T13:15:00Z",
+      "league": "Parva Liga"
+    },
+    {
+      "away": "CD Toluca",
+      "date": "2026-12-06",
+      "home": "Cruz Azul",
+      "kickoff": "2026-12-06T03:00:00Z",
+      "league": "Liga MX Apertura"
+    },
+    {
+      "away": "Columbus Crew",
+      "date": "2026-12-06",
+      "home": "New England Revolution",
+      "kickoff": "2026-12-06T00:30:00Z",
+      "league": "MLS"
+    }
+  ],
   "candidate_fixtures": 3,
-  "captured_at": "2026-12-06T16:14:59+00:00",
+  "captured_at": "2026-12-06T19:14:14+00:00",
   "date": "2026-12-06",
-  "due_reasons": {},
-  "errors": [],
+  "due_reasons": {
+    "first_at": 3
+  },
+  "errors": [
+    "KeysExhausted"
+  ],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -21,15 +47,9 @@
   ],
   "rows": 0,
   "schema": 1,
-  "skip_reasons": {
-    "retry_cooldown": 3
-  },
-  "skipped": [
-    "Lokomotiv Plovdiv|Levski Sofia (retry cooldown (6h after failed attempt))",
-    "Cruz Azul|CD Toluca (retry cooldown (6h after failed attempt))",
-    "New England Revolution|Columbus Crew (retry cooldown (6h after failed attempt))"
-  ],
+  "skip_reasons": {},
+  "skipped": [],
   "source": "theoddsapi",
-  "status": "not_due",
+  "status": "error",
   "unmatched_reasons": {}
 }
