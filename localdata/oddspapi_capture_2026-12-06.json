@@ -1,113 +1,7 @@
 {
-  "added": 97690,
-  "attempted": 21,
-  "attempted_fixtures": [
-    {
-      "away": "Columbus Crew",
-      "fixture_id": "id1000024276760650",
-      "home": "New England Revolution"
-    },
-    {
-      "away": "Unan Managua",
-      "fixture_id": "id1001924277367758",
-      "home": "Managua FC"
-    },
-    {
-      "away": "Millonarios FC",
-      "fixture_id": "id1002707077389068",
-      "home": "CA Bucaramanga"
-    },
-    {
-      "away": "America de Cali",
-      "fixture_id": "id1002707077389070",
-      "home": "Deportivo Cali"
-    },
-    {
-      "away": "CD Luis Angel Firpo Usulutan",
-      "fixture_id": "id1002708877369244",
-      "home": "Inter Santa Tecla"
-    },
-    {
-      "away": "CA Juventud de Las Piedras",
-      "fixture_id": "id1003712777399714",
-      "home": "Club Nacional de Football"
-    },
-    {
-      "away": "Portmore United",
-      "fixture_id": "id1004025176244864",
-      "home": "Mount Pleasant FC"
-    },
-    {
-      "away": "Ponce FC",
-      "fixture_id": "id1004876977377800",
-      "home": "Academia Quintana"
-    },
-    {
-      "away": "SV Notch",
-      "fixture_id": "id1005118277376602",
-      "home": "Coronie Boys"
-    },
-    {
-      "away": "SV Racing Club Aruba",
-      "fixture_id": "id1005104677465056",
-      "home": "Sporting Aruba"
-    },
-    {
-      "away": "Ferrymead Bays",
-      "fixture_id": "id1000059474873510",
-      "home": "Auckland City FC"
-    },
-    {
-      "away": "Birkenhead United AFC",
-      "fixture_id": "id1000059474873512",
-      "home": "Auckland United FC"
-    },
-    {
-      "away": "Wellington Phoenix FC Reserve",
-      "fixture_id": "id1000059474873514",
-      "home": "Miramar Rangers"
-    },
-    {
-      "away": "Napier City Rovers AFC",
-      "fixture_id": "id1000059474873516",
-      "home": "Wellington Olympic"
-    },
-    {
-      "away": "Auckland FC Reserves",
-      "fixture_id": "id1000059474873518",
-      "home": "Eastern Suburbs AFC"
-    },
-    {
-      "away": "Lobos UPNFM",
-      "fixture_id": "id1002741477364224",
-      "home": "FC Motagua Tegucigalpa"
-    },
-    {
-      "away": "CD Mictlan",
-      "fixture_id": "id1004800077125906",
-      "home": "Nueva Santa Rosa Cdf"
-    },
-    {
-      "away": "Cuilco Femenino FC",
-      "fixture_id": "id1005377477375716",
-      "home": "Csd Municipal"
-    },
-    {
-      "away": "Adelaide United FC",
-      "fixture_id": "id1000013676691964",
-      "home": "Wellington Phoenix FC"
-    },
-    {
-      "away": "AD Isidro Metapan",
-      "fixture_id": "id1002708877406024",
-      "home": "CD FAS Santa Ana"
-    },
-    {
-      "away": "Deportivo Toluca FC",
-      "fixture_id": "id1002746477357954",
-      "home": "CF Cruz Azul"
-    }
-  ],
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
   "budget": {
     "day": "2026-12-06",
     "keys": 3,
@@ -116,8 +10,8 @@
     "remaining_today": 1,
     "spent_today": 23
   },
-  "budget_deferred": 8,
-  "captured_at": "2026-12-05T22:15:33+00:00",
+  "budget_deferred": 32,
+  "captured_at": "2026-12-06T01:11:33+00:00",
   "date": "2026-12-06",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
@@ -127,233 +21,24 @@
   "future_slate_fixtures": 1,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 774,
-  "markets": {
-    "1x2": 11024,
-    "btts": 5490,
-    "dc": 10068,
-    "dnb": 5075,
-    "ou_0.5": 2561,
-    "ou_0.75": 191,
-    "ou_1": 568,
-    "ou_1.25": 396,
-    "ou_1.5": 4118,
-    "ou_1.75": 954,
-    "ou_2": 1750,
-    "ou_2.25": 1536,
-    "ou_2.5": 5483,
-    "ou_2.75": 2000,
-    "ou_3": 2256,
-    "ou_3.25": 1646,
-    "ou_3.5": 5588,
-    "ou_3.75": 1272,
-    "ou_4": 1218,
-    "ou_4.25": 748,
-    "ou_4.5": 4331,
-    "ou_4.75": 372,
-    "ou_5": 711,
-    "ou_5.25": 264,
-    "ou_5.5": 2334,
-    "ou_5.75": 141,
-    "ou_6": 195,
-    "ou_6.25": 99,
-    "ou_6.5": 825,
-    "ou_6.75": 77,
-    "ou_7": 75,
-    "ou_7.25": 75,
-    "ou_7.5": 269,
-    "ou_7.75": 60,
-    "ou_8": 60,
-    "ou_8.25": 60,
-    "ou_8.5": 94,
-    "tt_away_0.5": 3326,
-    "tt_away_0.75": 224,
-    "tt_away_1": 336,
-    "tt_away_1.25": 240,
-    "tt_away_1.5": 3044,
-    "tt_away_1.75": 196,
-    "tt_away_2": 266,
-    "tt_away_2.25": 110,
-    "tt_away_2.5": 1901,
-    "tt_away_2.75": 42,
-    "tt_away_3": 43,
-    "tt_away_3.25": 4,
-    "tt_away_3.5": 824,
-    "tt_away_4": 3,
-    "tt_away_4.5": 112,
-    "tt_away_5.5": 18,
-    "tt_home_0.5": 2607,
-    "tt_home_0.75": 116,
-    "tt_home_1": 272,
-    "tt_home_1.25": 168,
-    "tt_home_1.5": 3445,
-    "tt_home_1.75": 218,
-    "tt_home_2": 262,
-    "tt_home_2.25": 188,
-    "tt_home_2.5": 2981,
-    "tt_home_2.75": 106,
-    "tt_home_3": 118,
-    "tt_home_3.25": 62,
-    "tt_home_3.5": 1574,
-    "tt_home_3.75": 4,
-    "tt_home_4": 57,
-    "tt_home_4.5": 666,
-    "tt_home_5.5": 173
-  },
-  "markets_source": "fetch",
-  "matched": 21,
+  "market_census_distinct": 0,
+  "markets": {},
+  "markets_source": "cache",
+  "matched": 0,
   "odds_vocabulary": "unchanged",
-  "parse_skips": {
-    "alt_line_skipped": 34,
-    "market_inactive": 683,
-    "market_unsupported_cards": 4063,
-    "market_unsupported_clean_sheet": 1193,
-    "market_unsupported_corners": 13597,
-    "market_unsupported_correct_score": 5446,
-    "market_unsupported_early_payout": 329,
-    "market_unsupported_handicap": 23193,
-    "market_unsupported_market_type": 17198,
-    "market_unsupported_non_goal": 3648,
-    "market_unsupported_odd_even": 5265,
-    "market_unsupported_period": 82407,
-    "market_unsupported_win_to_nil": 2664,
-    "outcome_inactive": 7737
-  },
   "parse_skips_classified": {
-    "expected": {
-      "alt_line_skipped": 34,
-      "market_inactive": 683,
-      "outcome_inactive": 7737
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_cards": 4063,
-      "market_unsupported_clean_sheet": 1193,
-      "market_unsupported_corners": 13597,
-      "market_unsupported_correct_score": 5446,
-      "market_unsupported_early_payout": 329,
-      "market_unsupported_handicap": 23193,
-      "market_unsupported_market_type": 17198,
-      "market_unsupported_non_goal": 3648,
-      "market_unsupported_odd_even": 5265,
-      "market_unsupported_period": 82407,
-      "market_unsupported_win_to_nil": 2664
-    }
+    "expected": {},
+    "loss_or_diagnosis": {}
   },
-  "pending_fixtures": 29,
-  "quoted_fixtures": [
-    {
-      "away": "Columbus Crew",
-      "fixture_id": "id1000024276760650",
-      "home": "New England Revolution"
-    },
-    {
-      "away": "Unan Managua",
-      "fixture_id": "id1001924277367758",
-      "home": "Managua FC"
-    },
-    {
-      "away": "Millonarios FC",
-      "fixture_id": "id1002707077389068",
-      "home": "CA Bucaramanga"
-    },
-    {
-      "away": "America de Cali",
-      "fixture_id": "id1002707077389070",
-      "home": "Deportivo Cali"
-    },
-    {
-      "away": "CD Luis Angel Firpo Usulutan",
-      "fixture_id": "id1002708877369244",
-      "home": "Inter Santa Tecla"
-    },
-    {
-      "away": "CA Juventud de Las Piedras",
-      "fixture_id": "id1003712777399714",
-      "home": "Club Nacional de Football"
-    },
-    {
-      "away": "Portmore United",
-      "fixture_id": "id1004025176244864",
-      "home": "Mount Pleasant FC"
-    },
-    {
-      "away": "Ponce FC",
-      "fixture_id": "id1004876977377800",
-      "home": "Academia Quintana"
-    },
-    {
-      "away": "SV Notch",
-      "fixture_id": "id1005118277376602",
-      "home": "Coronie Boys"
-    },
-    {
-      "away": "SV Racing Club Aruba",
-      "fixture_id": "id1005104677465056",
-      "home": "Sporting Aruba"
-    },
-    {
-      "away": "Ferrymead Bays",
-      "fixture_id": "id1000059474873510",
-      "home": "Auckland City FC"
-    },
-    {
-      "away": "Birkenhead United AFC",
-      "fixture_id": "id1000059474873512",
-      "home": "Auckland United FC"
-    },
-    {
-      "away": "Wellington Phoenix FC Reserve",
-      "fixture_id": "id1000059474873514",
-      "home": "Miramar Rangers"
-    },
-    {
-      "away": "Napier City Rovers AFC",
-      "fixture_id": "id1000059474873516",
-      "home": "Wellington Olympic"
-    },
-    {
-      "away": "Auckland FC Reserves",
-      "fixture_id": "id1000059474873518",
-      "home": "Eastern Suburbs AFC"
-    },
-    {
-      "away": "Lobos UPNFM",
-      "fixture_id": "id1002741477364224",
-      "home": "FC Motagua Tegucigalpa"
-    },
-    {
-      "away": "CD Mictlan",
-      "fixture_id": "id1004800077125906",
-      "home": "Nueva Santa Rosa Cdf"
-    },
-    {
-      "away": "Cuilco Femenino FC",
-      "fixture_id": "id1005377477375716",
-      "home": "Csd Municipal"
-    },
-    {
-      "away": "Adelaide United FC",
-      "fixture_id": "id1000013676691964",
-      "home": "Wellington Phoenix FC"
-    },
-    {
-      "away": "AD Isidro Metapan",
-      "fixture_id": "id1002708877406024",
-      "home": "CD FAS Santa Ana"
-    },
-    {
-      "away": "Deportivo Toluca FC",
-      "fixture_id": "id1002746477357954",
-      "home": "CF Cruz Azul"
-    }
-  ],
+  "pending_fixtures": 32,
+  "quoted_fixtures": [],
   "reserved_requests": 1,
-  "rows": 97690,
+  "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 3,
+  "slate_candidate_fixtures": 2,
   "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 1,
-  "slate_provider_overlap_fixtures": 2,
+  "slate_priority_fixtures": 0,
+  "slate_provider_overlap_fixtures": 1,
   "slate_unmatched_fixtures": [
     {
       "away": "CD Toluca",

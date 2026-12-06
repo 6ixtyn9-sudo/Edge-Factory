@@ -21,7 +21,7 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
         "market_unsupported": 30,
@@ -29,7 +29,7 @@
         "selection_unmapped": 80
       },
       "reason": null,
-      "status": "ok"
+      "status": "cache_only"
     },
     "betclan": {
       "blocker": "not reliably fetched/observed today",
@@ -57,7 +57,7 @@
       "status": "absent"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-07\\/2026-12-07' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -178,11 +178,11 @@
       "freshness_h": 0.0,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "out_of_window": 14342
+        "out_of_window": 14731
       },
       "pa_matched": 0,
-      "pa_raw": 793,
-      "pa_scored": 14342,
+      "pa_raw": 814,
+      "pa_scored": 14731,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
@@ -232,27 +232,36 @@
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 4,
-        "board_league_count": 4,
+        "board_fixtures": 9,
+        "board_league_count": 5,
         "board_leagues": {
-          "belgium_-_cup": 18,
-          "chile_-_primera_division": 119,
-          "england_-_fa_cup": 23,
-          "portugal_-_primeira_liga": 40
+          "aruba_-_divison_di_honor": 8,
+          "colombia_-_primera_a": 38,
+          "concacaf_-_championship_women": 89,
+          "el_salvador_-_primera_division": 62,
+          "usa_-_major_league_soccer": 3
         },
         "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
-        "board_team_count": 8,
+        "board_team_count": 16,
         "board_team_names": {
-          "Arouca": 40,
-          "Barrow": 23,
-          "Braga": 40,
-          "Deportes Concepcion": 119,
-          "Deportes Limache": 119,
-          "Kidderminster": 23,
-          "RAAL La Louviere": 18,
-          "Standard": 18
+          "America de Cali": 6,
+          "America de Cali S.A": 22,
+          "Atletico Bucaramanga": 10,
+          "CD Luis Angel Firpo": 62,
+          "Canada (W)": 84,
+          "Canada [W]": 5,
+          "Columbus Crew": 3,
+          "Deportivo Cali": 28,
+          "Internacional Santa Tecla": 62,
+          "Jamaica (W)": 84,
+          "Jamaica [W]": 5,
+          "Millonarios": 3,
+          "Millonarios Bogota": 7,
+          "NE Revolution": 3,
+          "Racing Club Aruba": 8,
+          "SV Sporting Aruba": 8
         },
         "board_truncated": false,
         "card_fixture_count": 0,
