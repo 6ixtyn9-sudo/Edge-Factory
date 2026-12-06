@@ -10,8 +10,8 @@
     "remaining_today": 1,
     "spent_today": 23
   },
-  "budget_deferred": 32,
-  "captured_at": "2026-12-06T01:11:33+00:00",
+  "budget_deferred": 70,
+  "captured_at": "2026-12-06T04:11:19+00:00",
   "date": "2026-12-06",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
@@ -30,23 +30,16 @@
     "expected": {},
     "loss_or_diagnosis": {}
   },
-  "pending_fixtures": 32,
+  "pending_fixtures": 70,
   "quoted_fixtures": [],
   "reserved_requests": 1,
   "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 2,
+  "slate_candidate_fixtures": 1,
   "slate_match_mode": "exact_normalized_pair",
   "slate_priority_fixtures": 0,
   "slate_provider_overlap_fixtures": 1,
-  "slate_unmatched_fixtures": [
-    {
-      "away": "CD Toluca",
-      "home": "Cruz Azul",
-      "league": "Liga MX Apertura",
-      "normalized_pair": "cd toluca|cruz azul"
-    }
-  ],
+  "slate_unmatched_fixtures": [],
   "source": "oddspapi_odds",
   "status": "reserved"
 }

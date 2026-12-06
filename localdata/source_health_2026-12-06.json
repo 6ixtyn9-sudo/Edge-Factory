@@ -43,7 +43,7 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 9,
+      "be_matched": 0,
       "be_raw": 3,
       "be_usable": 3,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
@@ -52,9 +52,9 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 1,
+      "join_matched_rows": 0,
       "join_miss_counts": {
-        "no_pick_for_fixture": 2
+        "fixture_key_miss": 3
       },
       "reason": null,
       "status": "cache_only"
@@ -156,13 +156,12 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 242,
+      "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 68055,
-        "market_unsupported": 23706,
-        "no_pick_for_fixture": 5687
+        "fixture_key_miss": 73984,
+        "market_unsupported": 23706
       },
-      "op_matched": 9,
+      "op_matched": 0,
       "op_raw": 97690,
       "op_usable": 97690,
       "reason": null,
@@ -183,12 +182,12 @@
       "coherence_withheld_fixtures": 1,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 2,
+      "join_matched_rows": 1,
       "join_miss_counts": {
-        "fixture_key_miss": 19324,
-        "no_pick_for_fixture": 32
+        "fixture_key_miss": 19341,
+        "no_pick_for_fixture": 16
       },
-      "pa_matched": 13,
+      "pa_matched": 4,
       "pa_raw": 19358,
       "pa_scored": 19358,
       "reason": null,

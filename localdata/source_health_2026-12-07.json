@@ -157,13 +157,8 @@
       "status": "empty"
     },
     "pinnapi_odds": {
-      "auth_attempts": [
-        {
-          "auth": "header",
-          "status": 200
-        }
-      ],
-      "auth_mechanism": "header",
+      "auth_attempts": [],
+      "auth_mechanism": null,
       "blocker": null,
       "can_fetch_today": true,
       "can_price": true,
@@ -175,18 +170,18 @@
       },
       "coherence_withheld_fixtures": 2,
       "event_type": "prematch",
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
         "out_of_window": 14731
       },
       "pa_matched": 0,
-      "pa_raw": 814,
+      "pa_raw": 14731,
       "pa_scored": 14731,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
-      "status": "ok",
+      "status": "cache_only",
       "zero_row_kind": null
     },
     "predictiq": {
@@ -232,36 +227,18 @@
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 9,
-        "board_league_count": 5,
+        "board_fixtures": 1,
+        "board_league_count": 1,
         "board_leagues": {
-          "aruba_-_divison_di_honor": 8,
-          "colombia_-_primera_a": 38,
-          "concacaf_-_championship_women": 89,
-          "el_salvador_-_primera_division": 62,
-          "usa_-_major_league_soccer": 3
+          "mexico_-_liga_mx": 200
         },
         "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
-        "board_team_count": 16,
+        "board_team_count": 2,
         "board_team_names": {
-          "America de Cali": 6,
-          "America de Cali S.A": 22,
-          "Atletico Bucaramanga": 10,
-          "CD Luis Angel Firpo": 62,
-          "Canada (W)": 84,
-          "Canada [W]": 5,
-          "Columbus Crew": 3,
-          "Deportivo Cali": 28,
-          "Internacional Santa Tecla": 62,
-          "Jamaica (W)": 84,
-          "Jamaica [W]": 5,
-          "Millonarios": 3,
-          "Millonarios Bogota": 7,
-          "NE Revolution": 3,
-          "Racing Club Aruba": 8,
-          "SV Sporting Aruba": 8
+          "Cruz Azul": 200,
+          "Toluca": 200
         },
         "board_truncated": false,
         "card_fixture_count": 0,

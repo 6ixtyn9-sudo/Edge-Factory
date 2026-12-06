@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T03:04:04",
+ "generated_at": "2026-12-06T06:04:23",
  "window_days": 90,
  "rows": [
   {
@@ -357541,6 +357541,15 @@
   },
   {
    "date": "2026-12-05",
+   "home": "2 De Mayo",
+   "away": "Club Nacional",
+   "hs": 1,
+   "gs": 2,
+   "outcome": "away",
+   "src": "statarea_settled"
+  },
+  {
+   "date": "2026-12-05",
    "home": "2 de Mayo",
    "away": "Nacional Asunci\u00f3n",
    "hs": 1,
@@ -359262,8 +359271,8 @@
    "home": "Deportivo Cali",
    "away": "America de Cali",
    "hs": 2,
-   "gs": 1,
-   "outcome": "home",
+   "gs": 2,
+   "outcome": "draw",
    "src": "bettingclosed_settled"
   },
   {
@@ -359277,13 +359286,12 @@
   },
   {
    "date": "2026-12-05",
-   "home": "Deportivo T\u00e1chira",
-   "away": "Carabobo",
+   "home": "Deportivo Tachira FC",
+   "away": "Carabobo FC",
    "hs": 0,
    "gs": 1,
    "outcome": "away",
-   "src": "scoutingstats_settled",
-   "status": "FT"
+   "src": "zulubet_settled"
   },
   {
    "date": "2026-12-05",
@@ -359573,6 +359581,15 @@
    "gs": 1,
    "outcome": "away",
    "src": "statarea_settled"
+  },
+  {
+   "date": "2026-12-05",
+   "home": "Estrella",
+   "away": "Dakota",
+   "hs": 0,
+   "gs": 8,
+   "outcome": "away",
+   "src": "bettingclosed_settled"
   },
   {
    "date": "2026-12-05",
@@ -367425,6 +367442,13 @@
   },
   {
    "date": "2026-12-05",
+   "home": "Floridsdorfer AC",
+   "away": "Voitsberg",
+   "disposition": "POSTPONED",
+   "src": "source_status:scoutingstats"
+  },
+  {
+   "date": "2026-12-05",
    "home": "Olympiacos F.C.",
    "away": "AEK Athens",
    "disposition": "POSTPONED",
@@ -367434,6 +367458,13 @@
    "date": "2026-12-05",
    "home": "Rude\u0161",
    "away": "Istra 1961",
+   "disposition": "POSTPONED",
+   "src": "source_status:scoutingstats"
+  },
+  {
+   "date": "2026-12-05",
+   "home": "Slaven Koprivnica",
+   "away": "Hajduk Split",
    "disposition": "POSTPONED",
    "src": "source_status:scoutingstats"
   }
