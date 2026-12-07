@@ -2,7 +2,55 @@
   "base_pct": 100.0,
   "bank": 296.28950199999997,
   "cycle_base": 456.154568,
-  "open_slips": [],
+  "open_slips": [
+    {
+      "date": "2026-12-07",
+      "accas": [
+        {
+          "legs": [
+            {
+              "match": "I\u011fd\u0131r FK vs Sivasspor",
+              "pick": "HOME",
+              "prob": 0.6778068307014322,
+              "odds": 1.45,
+              "result": null,
+              "market": "1x2",
+              "price_book": "matchbook",
+              "price_source": "oddspapi_odds",
+              "fixture_key": [
+                "2026-12-07",
+                "I\u011fd\u0131r FK",
+                "Sivasspor"
+              ]
+            },
+            {
+              "match": "Sevilla vs M\u00e1laga CF",
+              "pick": "HOME",
+              "prob": 0.6607638482589412,
+              "odds": 1.46,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-07",
+                "Sevilla",
+                "M\u00e1laga CF"
+              ]
+            }
+          ],
+          "odds": 2.12,
+          "stake_pct": 37.0362,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
+        }
+      ],
+      "staked_pct": 37.0362
+    }
+  ],
   "history": [
     {
       "date": "2026-08-28",
@@ -4667,6 +4715,11 @@
     },
     "2026-11-30": {
       "frozen_at": "2026-11-30T09:46:21+02:00",
+      "final": true,
+      "lock_source": "state"
+    },
+    "2026-12-07": {
+      "frozen_at": "2026-12-07T12:15:39+02:00",
       "final": true,
       "lock_source": "state"
     }
