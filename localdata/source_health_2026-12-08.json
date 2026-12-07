@@ -32,12 +32,12 @@
       "status": "cache_only"
     },
     "betclan": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
+      "blocker": null,
+      "can_fetch_today": true,
       "can_price": false,
-      "can_vote": false,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     },
@@ -54,7 +54,7 @@
       "join_matched_rows": 0,
       "join_miss_counts": {},
       "reason": null,
-      "status": "absent"
+      "status": "empty"
     },
     "betminer": {
       "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
@@ -81,16 +81,20 @@
     },
     "boggio": {
       "bg_matched": 0,
-      "bg_raw": 0,
-      "bg_scored": 0,
-      "blocker": "boggio: snapshot schema not recognized; raw sample retained",
-      "can_fetch_today": false,
-      "can_price": false,
+      "bg_raw": 1,
+      "bg_scored": 1,
+      "blocker": null,
+      "can_fetch_today": true,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
+      "join_matched_rows": 0,
+      "join_miss_counts": {
+        "selection_unsupported": 1
+      },
       "reason": null,
-      "status": "unavailable"
+      "status": "ok"
     },
     "bzzoiro": {
       "blocker": null,
@@ -142,19 +146,22 @@
       "status": null
     },
     "oddspapi_odds": {
-      "blocker": "no pre-build OddsPAPI rows",
+      "blocker": "cache-only pre-build snapshot; selection does not fetch provider",
       "can_fetch_today": false,
-      "can_price": false,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
       "join_matched_rows": 0,
-      "join_miss_counts": {},
+      "join_miss_counts": {
+        "fixture_key_miss": 5941,
+        "market_unsupported": 1135
+      },
       "op_matched": 0,
-      "op_raw": 0,
-      "op_usable": 0,
-      "reason": "http_200_zero_rows_after_parse",
-      "status": "empty"
+      "op_raw": 7076,
+      "op_usable": 7076,
+      "reason": null,
+      "status": "cache_only"
     },
     "pinnapi_odds": {
       "auth_attempts": [],
@@ -171,11 +178,12 @@
       "coherence_withheld_fixtures": 5,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 0,
+      "join_matched_rows": 3,
       "join_miss_counts": {
-        "out_of_window": 11652
+        "fixture_key_miss": 11591,
+        "no_pick_for_fixture": 58
       },
-      "pa_matched": 0,
+      "pa_matched": 4,
       "pa_raw": 11652,
       "pa_scored": 11652,
       "reason": null,
@@ -215,12 +223,12 @@
       "status": null
     },
     "scoutingstats": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
-      "can_price": false,
-      "can_vote": false,
+      "blocker": null,
+      "can_fetch_today": true,
+      "can_price": true,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     },
@@ -255,7 +263,7 @@
           "unsupported_market:correct_score": 56,
           "unsupported_market:team_total_odd_even": 4
         },
-        "card_fixture_count": 0,
+        "card_fixture_count": 4,
         "league_filter_requested": false,
         "requested_limit": 1000
       },
@@ -266,7 +274,7 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "out_of_window": 21
+        "fixture_key_miss": 21
       },
       "reason": "cache_rows_pending_join",
       "sa_matched": 0,
@@ -297,12 +305,12 @@
       "status": null
     },
     "statarea": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
+      "blocker": null,
+      "can_fetch_today": true,
       "can_price": false,
-      "can_vote": false,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     },
@@ -342,12 +350,12 @@
       "status": null
     },
     "zulubet": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
-      "can_price": false,
-      "can_vote": false,
+      "blocker": null,
+      "can_fetch_today": true,
+      "can_price": true,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     }

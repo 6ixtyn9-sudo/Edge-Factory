@@ -1,0 +1,172 @@
+{
+  "added": 7076,
+  "attempted": 2,
+  "attempted_fixtures": [
+    {
+      "away": "SV Britannia",
+      "fixture_id": "id1005104677465060",
+      "home": "La Fama"
+    },
+    {
+      "away": "Cavalier FC",
+      "fixture_id": "id1000189277471500",
+      "home": "Racing United FC"
+    }
+  ],
+  "budget": {
+    "day": "2026-12-08",
+    "keys": 3,
+    "month_budget": 750,
+    "month_spent": 172,
+    "remaining_today": 20,
+    "spent_today": 4
+  },
+  "captured_at": "2026-12-07T22:13:11+00:00",
+  "date": "2026-12-08",
+  "errors": [],
+  "excluded_nonprematch_fixtures": 0,
+  "excluded_srl_fixtures": 9,
+  "excluded_wrong_sport_fixtures": 0,
+  "fixtures": 189,
+  "future_slate_fixtures": 1,
+  "keys": 3,
+  "market_census": "oddspapi_market_census_2026-12.json",
+  "market_census_distinct": 283,
+  "markets": {
+    "1x2": 969,
+    "btts": 444,
+    "dc": 909,
+    "dnb": 392,
+    "ou_0.5": 136,
+    "ou_0.75": 20,
+    "ou_1": 44,
+    "ou_1.25": 20,
+    "ou_1.5": 364,
+    "ou_1.75": 42,
+    "ou_2": 140,
+    "ou_2.25": 108,
+    "ou_2.5": 534,
+    "ou_2.75": 162,
+    "ou_3": 184,
+    "ou_3.25": 110,
+    "ou_3.5": 482,
+    "ou_3.75": 62,
+    "ou_4": 96,
+    "ou_4.25": 52,
+    "ou_4.5": 258,
+    "ou_4.75": 20,
+    "ou_5": 44,
+    "ou_5.25": 20,
+    "ou_5.5": 141,
+    "ou_5.75": 20,
+    "ou_6": 20,
+    "ou_6.25": 20,
+    "ou_6.5": 28,
+    "ou_6.75": 15,
+    "ou_7": 15,
+    "ou_7.25": 15,
+    "ou_7.5": 15,
+    "ou_7.75": 10,
+    "ou_8": 10,
+    "ou_8.25": 10,
+    "ou_8.5": 10,
+    "tt_away_0.5": 102,
+    "tt_away_1": 32,
+    "tt_away_1.25": 2,
+    "tt_away_1.5": 298,
+    "tt_away_1.75": 2,
+    "tt_away_2": 18,
+    "tt_away_2.5": 81,
+    "tt_away_3.5": 19,
+    "tt_away_4.5": 10,
+    "tt_away_5.5": 6,
+    "tt_home_0.5": 102,
+    "tt_home_1": 34,
+    "tt_home_1.25": 14,
+    "tt_home_1.5": 286,
+    "tt_home_1.75": 2,
+    "tt_home_2": 16,
+    "tt_home_2.5": 81,
+    "tt_home_3.5": 16,
+    "tt_home_4.5": 8,
+    "tt_home_5.5": 6
+  },
+  "markets_source": "fetch",
+  "matched": 2,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "alt_line_skipped": 1,
+    "market_inactive": 16,
+    "market_unsupported_clean_sheet": 62,
+    "market_unsupported_corners": 79,
+    "market_unsupported_correct_score": 312,
+    "market_unsupported_early_payout": 22,
+    "market_unsupported_handicap": 1512,
+    "market_unsupported_market_type": 962,
+    "market_unsupported_non_goal": 28,
+    "market_unsupported_odd_even": 276,
+    "market_unsupported_period": 3785,
+    "market_unsupported_win_to_nil": 110,
+    "outcome_inactive": 694
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "alt_line_skipped": 1,
+      "market_inactive": 16,
+      "outcome_inactive": 694
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_clean_sheet": 62,
+      "market_unsupported_corners": 79,
+      "market_unsupported_correct_score": 312,
+      "market_unsupported_early_payout": 22,
+      "market_unsupported_handicap": 1512,
+      "market_unsupported_market_type": 962,
+      "market_unsupported_non_goal": 28,
+      "market_unsupported_odd_even": 276,
+      "market_unsupported_period": 3785,
+      "market_unsupported_win_to_nil": 110
+    }
+  },
+  "pending_fixtures": 2,
+  "quoted_fixtures": [
+    {
+      "away": "SV Britannia",
+      "fixture_id": "id1005104677465060",
+      "home": "La Fama"
+    },
+    {
+      "away": "Cavalier FC",
+      "fixture_id": "id1000189277471500",
+      "home": "Racing United FC"
+    }
+  ],
+  "reserved_requests": 1,
+  "rows": 7076,
+  "schema": 1,
+  "slate_candidate_fixtures": 4,
+  "slate_match_mode": "exact_normalized_pair",
+  "slate_priority_fixtures": 0,
+  "slate_provider_overlap_fixtures": 1,
+  "slate_unmatched_fixtures": [
+    {
+      "away": "SK Slavia Praha",
+      "home": "FC Bayern M\u00fcnchen",
+      "league": "Champions League",
+      "normalized_pair": "bayern munchen|slavia praha"
+    },
+    {
+      "away": "Sabah FK",
+      "home": "Villarreal",
+      "league": "Champions League",
+      "normalized_pair": "sabah|villarreal"
+    },
+    {
+      "away": "Slavia Praha",
+      "home": "Bayern Munich",
+      "league": "International,Champions League",
+      "normalized_pair": "bayern munich|slavia praha"
+    }
+  ],
+  "source": "oddspapi_odds"
+}

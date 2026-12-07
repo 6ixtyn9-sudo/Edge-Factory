@@ -1,23 +1,18 @@
 {
-  "generated_at": "2026-12-07T21:21:06",
+  "generated_at": "2026-12-08T00:19:29",
   "lane": "main",
   "unit": "percent_of_capital",
   "base_pct": 100.0,
-  "bank_pct": 296.28950199999997,
-  "multiple": 2.9628950199999995,
+  "bank_pct": 337.770046,
+  "multiple": 3.37770046,
   "cycle_base_pct": 456.154568,
   "next_take_profit_pct": 912.31,
-  "bet_days": 88,
+  "bet_days": 89,
   "accas": {
-    "wins": 102,
+    "wins": 103,
     "losses": 95
   },
-  "open_slips": [
-    {
-      "date": "2026-12-07",
-      "staked_pct": 37.0362
-    }
-  ],
+  "open_slips": [],
   "events": [
     {
       "date": "2026-10-11",
@@ -4422,6 +4417,51 @@
       ],
       "bank_pct": 296.2895,
       "close_pct": 296.2895
+    },
+    {
+      "date": "2026-12-07",
+      "staked_pct": 37.0362,
+      "returned_pct": 78.5167,
+      "accas": [
+        {
+          "odds": 2.12,
+          "won": true,
+          "stake_pct": 37.0362,
+          "returned_pct": 78.5167,
+          "legs": [
+            {
+              "match": "I\u011fd\u0131r FK vs Sivasspor",
+              "pick": "HOME",
+              "odds": 1.45,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "matchbook",
+              "price_source": "oddspapi_odds",
+              "fixture_key": [
+                "2026-12-07",
+                "I\u011fd\u0131r FK",
+                "Sivasspor"
+              ]
+            },
+            {
+              "match": "Sevilla vs M\u00e1laga CF",
+              "pick": "HOME",
+              "odds": 1.46,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-07",
+                "Sevilla",
+                "M\u00e1laga CF"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 337.77,
+      "close_pct": 337.77
     }
   ]
 }
