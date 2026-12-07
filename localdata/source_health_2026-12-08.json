@@ -21,7 +21,7 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
         "market_unsupported": 4,
@@ -29,7 +29,7 @@
         "selection_unmapped": 13
       },
       "reason": null,
-      "status": "ok"
+      "status": "cache_only"
     },
     "betclan": {
       "blocker": "not reliably fetched/observed today",
@@ -57,7 +57,7 @@
       "status": "absent"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-08\\/2026-12-08' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -178,11 +178,11 @@
       "freshness_h": 0.0,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "out_of_window": 11712
+        "out_of_window": 11652
       },
       "pa_matched": 0,
-      "pa_raw": 624,
-      "pa_scored": 11712,
+      "pa_raw": 621,
+      "pa_scored": 11652,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
@@ -232,29 +232,35 @@
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 6,
-        "board_league_count": 3,
+        "board_fixtures": 9,
+        "board_league_count": 4,
         "board_leagues": {
-          "chile_-_primera_division": 147,
-          "portugal_-_primeira_liga": 47,
-          "usa_-_major_league_soccer": 6
+          "argentina_-_primera_nacional": 47,
+          "chile_-_primera_b": 11,
+          "colombia_-_primera_a": 102,
+          "usa_-_major_league_soccer": 40
         },
         "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
-        "board_team_count": 11,
+        "board_team_count": 16,
         "board_team_names": {
-          "Academico de Viseu": 47,
-          "Cobresal": 89,
-          "Colo Colo": 89,
-          "Coquimbo Unido": 44,
-          "FC Dallas": 6,
-          "Famalicao": 47,
-          "O Higgins": 6,
-          "OHiggins": 38,
-          "St Louis City SC": 6,
-          "Uni De Chile": 14,
-          "Union La Calera": 14
+          "Antofagasta": 11,
+          "Atletico Nacional": 2,
+          "Atletico Nacional Medellin": 41,
+          "Colon": 36,
+          "Colon de Santa": 11,
+          "Deportivo Tristan Suarez": 11,
+          "Ind Medellin": 41,
+          "Indepen Medellin": 2,
+          "Indepen Santa Fe": 10,
+          "Once Caldas": 59,
+          "SJ Earthquakes": 27,
+          "San Jose Earthquakes": 13,
+          "San Marcos Arica": 11,
+          "Santa Fe": 49,
+          "Tristan Suarez": 36,
+          "Vancouver Whitecaps": 40
         },
         "board_truncated": false,
         "card_fixture_count": 0,
