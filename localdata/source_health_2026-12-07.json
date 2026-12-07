@@ -42,22 +42,24 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 0,
+      "be_matched": 1,
       "be_raw": 3,
-      "be_usable": 0,
-      "blocker": "no pre-build BetExplorer rows",
+      "be_usable": 3,
+      "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
-      "can_price": false,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 0,
-      "join_miss_counts": {},
+      "join_matched_rows": 1,
+      "join_miss_counts": {
+        "no_pick_for_fixture": 2
+      },
       "reason": null,
-      "status": "empty"
+      "status": "cache_only"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-07\\/2026-12-07' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -88,14 +90,14 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
         "fixture_key_miss": 5,
         "selection_unsupported": 3
       },
       "reason": null,
-      "status": "ok"
+      "status": "cache_only"
     },
     "bzzoiro": {
       "blocker": null,
@@ -155,12 +157,12 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 25076,
-        "market_unsupported": 8397
+        "fixture_key_miss": 34046,
+        "market_unsupported": 9978
       },
       "op_matched": 0,
-      "op_raw": 33473,
-      "op_usable": 33473,
+      "op_raw": 44024,
+      "op_usable": 44024,
       "reason": null,
       "status": "cache_only"
     },
@@ -234,61 +236,57 @@
       "status": null
     },
     "sharpapi_odds": {
-      "blocker": "fetch returned zero rows",
+      "blocker": null,
       "board_summary": {
-        "board_fixtures": 9,
-        "board_league_count": 6,
+        "board_fixtures": 2,
+        "board_league_count": 1,
         "board_leagues": {
-          "argentina_-_primera_nacional": 66,
-          "chile_-_primera_b": 3,
-          "colombia_-_primera_a": 54,
-          "concacaf_-_central_american_cup": 4,
-          "nicaragua_-_primera_division": 23,
-          "usa_-_major_league_soccer": 50
+          "azerbaijan_-_premier_league": 200
         },
-        "board_non_prematch_rows": 200,
-        "board_priced_rows": 0,
+        "board_non_prematch_rows": 0,
+        "board_priced_rows": 21,
         "board_rows": 200,
-        "board_team_count": 16,
+        "board_team_count": 4,
         "board_team_names": {
-          "Alajuelense": 4,
-          "Cartagins": 4,
-          "Colon": 64,
-          "Colon de Santa": 2,
-          "Deportes Recoleta": 3,
-          "Deportivo Tristan Suarez": 2,
-          "Diriangen FC": 23,
-          "Indepen Santa Fe": 13,
-          "Once Caldas": 54,
-          "Real Esteli FC": 23,
-          "SJ Earthquakes": 18,
-          "San Jose Earthquakes": 32,
-          "San Luis de Quillota": 3,
-          "Santa Fe": 41,
-          "Tristan Suarez": 64,
-          "Vancouver Whitecaps": 50
+          "Araz Nakhchivan PFK": 71,
+          "Araz Naxcivan": 129,
+          "FK Qarabag": 129,
+          "Qarabag FK": 71
         },
         "board_truncated": false,
+        "canonicalization_drop_reasons": {
+          "unknown_market:1st_half_asian_handicap": 6,
+          "unknown_market:1st_half_asian_total_goals": 8,
+          "unknown_market:1st_half_correct_score": 36,
+          "unknown_market:1st_half_moneyline": 6,
+          "unknown_market:1st_half_team_total": 12,
+          "unknown_market:1st_half_total_goals": 12,
+          "unknown_market:asian_total_goals": 4,
+          "unknown_market:halftime_fulltime": 9,
+          "unsupported_market:correct_score": 56,
+          "unsupported_market:team_total_odd_even": 4
+        },
         "card_fixture_count": 2,
         "card_fixtures_on_board": 0,
         "card_fixtures_reversed": 0,
         "card_priced_rows": 0,
         "league_filter_requested": false,
-        "prematch_drop_reasons": {
-          "live_price": 200
-        },
         "requested_limit": 1000
       },
       "can_fetch_today": true,
-      "can_price": false,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
-      "reason": "card_fixtures_unmatched_on_board",
+      "freshness_h": 0.0,
+      "join_matched_rows": 0,
+      "join_miss_counts": {
+        "fixture_key_miss": 21
+      },
+      "reason": null,
       "sa_matched": 0,
-      "sa_raw": 0,
-      "sa_scored": 0,
-      "status": "empty"
+      "sa_raw": 2,
+      "sa_scored": 21,
+      "status": "ok"
     },
     "soccervista": {
       "blocker": "not reliably fetched/observed today",
