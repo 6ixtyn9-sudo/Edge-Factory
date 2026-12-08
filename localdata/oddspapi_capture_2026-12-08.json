@@ -1,31 +1,247 @@
 {
-  "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "added": 18223,
+  "attempted": 11,
+  "attempted_fixtures": [
+    {
+      "away": "Persik Kediri",
+      "fixture_id": "id1000101573577200",
+      "home": "PSM Makassar"
+    },
+    {
+      "away": "Persis Solo",
+      "fixture_id": "id1002056073929380",
+      "home": "Persiba Balikpapan"
+    },
+    {
+      "away": "Rahmatganj MFS",
+      "fixture_id": "id1002725474930194",
+      "home": "Fakirapool Young Men"
+    },
+    {
+      "away": "Abahani Limited Dhaka",
+      "fixture_id": "id1002725474930196",
+      "home": "Brothers Union"
+    },
+    {
+      "away": "Fortis FC",
+      "fixture_id": "id1002725474930198",
+      "home": "Chattogram City Football Club"
+    },
+    {
+      "away": "FC Pyunik Yerevan 2",
+      "fixture_id": "id1000067275879044",
+      "home": "FC BKMA Vagharshapat 2"
+    },
+    {
+      "away": "FC Ararat-Armenia 2",
+      "fixture_id": "id1000067275879046",
+      "home": "FC Ararat Yerevan 2"
+    },
+    {
+      "away": "Olympia Yerevan",
+      "fixture_id": "id1000067275879048",
+      "home": "FC Urartu Yerevan 2"
+    },
+    {
+      "away": "Zaqatala FK",
+      "fixture_id": "id1000073673927268",
+      "home": "Baku Sporting"
+    },
+    {
+      "away": "Livyi Bereh Kyiv U21",
+      "fixture_id": "id1000089273301498",
+      "home": "Veres Rivne U21"
+    },
+    {
+      "away": "Rasisalai United",
+      "fixture_id": "id1005370277119212",
+      "home": "Burapha United"
+    }
+  ],
   "budget": {
     "day": "2026-12-08",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 172,
-    "remaining_today": 20,
-    "spent_today": 4
+    "month_spent": 183,
+    "remaining_today": 9,
+    "spent_today": 15
   },
-  "captured_at": "2026-12-08T01:12:53+00:00",
+  "captured_at": "2026-12-08T04:11:09+00:00",
   "date": "2026-12-08",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
   "excluded_srl_fixtures": 9,
   "excluded_wrong_sport_fixtures": 0,
   "fixtures": 189,
+  "future_slate_fixtures": 1,
   "keys": 3,
-  "markets": {},
-  "matched": 0,
-  "pending_fixtures": 0,
-  "quoted_fixtures": [],
-  "rows": 0,
+  "market_census": "oddspapi_market_census_2026-12.json",
+  "market_census_distinct": 419,
+  "markets": {
+    "1x2": 2666,
+    "btts": 1101,
+    "dc": 2453,
+    "dnb": 1057,
+    "ou_0.5": 323,
+    "ou_0.75": 62,
+    "ou_1": 126,
+    "ou_1.25": 94,
+    "ou_1.5": 882,
+    "ou_1.75": 120,
+    "ou_2": 264,
+    "ou_2.25": 224,
+    "ou_2.5": 1303,
+    "ou_2.75": 424,
+    "ou_3": 424,
+    "ou_3.25": 286,
+    "ou_3.5": 1217,
+    "ou_3.75": 160,
+    "ou_4": 267,
+    "ou_4.25": 100,
+    "ou_4.5": 545,
+    "ou_4.75": 94,
+    "ou_5": 134,
+    "ou_5.25": 62,
+    "ou_5.5": 308,
+    "ou_5.75": 60,
+    "ou_6": 60,
+    "ou_6.25": 60,
+    "ou_6.5": 88,
+    "ou_6.75": 40,
+    "ou_7": 40,
+    "ou_7.25": 40,
+    "ou_7.5": 45,
+    "ou_7.75": 30,
+    "ou_8": 30,
+    "ou_8.25": 30,
+    "ou_8.5": 33,
+    "tt_away_0.5": 268,
+    "tt_away_0.75": 28,
+    "tt_away_1": 72,
+    "tt_away_1.25": 44,
+    "tt_away_1.5": 614,
+    "tt_away_1.75": 36,
+    "tt_away_2": 54,
+    "tt_away_2.25": 20,
+    "tt_away_2.5": 242,
+    "tt_away_3.5": 58,
+    "tt_away_4.5": 29,
+    "tt_away_5.5": 12,
+    "tt_home_0.5": 438,
+    "tt_home_0.75": 36,
+    "tt_home_1": 108,
+    "tt_home_1.25": 42,
+    "tt_home_1.5": 423,
+    "tt_home_1.75": 22,
+    "tt_home_2": 56,
+    "tt_home_2.25": 28,
+    "tt_home_2.5": 211,
+    "tt_home_2.75": 4,
+    "tt_home_3.5": 89,
+    "tt_home_4.5": 25,
+    "tt_home_5.5": 12
+  },
+  "markets_source": "cache",
+  "matched": 11,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "alt_line_skipped": 5,
+    "market_inactive": 54,
+    "market_unsupported_clean_sheet": 96,
+    "market_unsupported_corners": 443,
+    "market_unsupported_correct_score": 875,
+    "market_unsupported_early_payout": 52,
+    "market_unsupported_handicap": 3818,
+    "market_unsupported_market_type": 1953,
+    "market_unsupported_non_goal": 143,
+    "market_unsupported_odd_even": 780,
+    "market_unsupported_period": 10184,
+    "market_unsupported_win_to_nil": 260,
+    "outcome_inactive": 798
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "alt_line_skipped": 5,
+      "market_inactive": 54,
+      "outcome_inactive": 798
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_clean_sheet": 96,
+      "market_unsupported_corners": 443,
+      "market_unsupported_correct_score": 875,
+      "market_unsupported_early_payout": 52,
+      "market_unsupported_handicap": 3818,
+      "market_unsupported_market_type": 1953,
+      "market_unsupported_non_goal": 143,
+      "market_unsupported_odd_even": 780,
+      "market_unsupported_period": 10184,
+      "market_unsupported_win_to_nil": 260
+    }
+  },
+  "pending_fixtures": 11,
+  "quoted_fixtures": [
+    {
+      "away": "Persik Kediri",
+      "fixture_id": "id1000101573577200",
+      "home": "PSM Makassar"
+    },
+    {
+      "away": "Persis Solo",
+      "fixture_id": "id1002056073929380",
+      "home": "Persiba Balikpapan"
+    },
+    {
+      "away": "Rahmatganj MFS",
+      "fixture_id": "id1002725474930194",
+      "home": "Fakirapool Young Men"
+    },
+    {
+      "away": "Abahani Limited Dhaka",
+      "fixture_id": "id1002725474930196",
+      "home": "Brothers Union"
+    },
+    {
+      "away": "Fortis FC",
+      "fixture_id": "id1002725474930198",
+      "home": "Chattogram City Football Club"
+    },
+    {
+      "away": "FC Pyunik Yerevan 2",
+      "fixture_id": "id1000067275879044",
+      "home": "FC BKMA Vagharshapat 2"
+    },
+    {
+      "away": "FC Ararat-Armenia 2",
+      "fixture_id": "id1000067275879046",
+      "home": "FC Ararat Yerevan 2"
+    },
+    {
+      "away": "Olympia Yerevan",
+      "fixture_id": "id1000067275879048",
+      "home": "FC Urartu Yerevan 2"
+    },
+    {
+      "away": "Zaqatala FK",
+      "fixture_id": "id1000073673927268",
+      "home": "Baku Sporting"
+    },
+    {
+      "away": "Livyi Bereh Kyiv U21",
+      "fixture_id": "id1000089273301498",
+      "home": "Veres Rivne U21"
+    },
+    {
+      "away": "Rasisalai United",
+      "fixture_id": "id1005370277119212",
+      "home": "Burapha United"
+    }
+  ],
+  "reserved_requests": 1,
+  "rows": 18223,
   "schema": 1,
   "slate_candidate_fixtures": 4,
   "slate_match_mode": "exact_normalized_pair",
+  "slate_priority_fixtures": 0,
   "slate_provider_overlap_fixtures": 1,
   "slate_unmatched_fixtures": [
     {
@@ -47,6 +263,5 @@
       "normalized_pair": "bayern munich|slavia praha"
     }
   ],
-  "source": "oddspapi_odds",
-  "status": "nothing_pending"
+  "source": "oddspapi_odds"
 }
