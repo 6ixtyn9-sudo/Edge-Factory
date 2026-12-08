@@ -1,5 +1,5 @@
 {
-  "attempted": 2,
+  "attempted": 4,
   "attempted_fixtures": [
     {
       "avg_p": 83.36676646706587,
@@ -20,29 +20,49 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.7202
+    },
+    {
+      "avg_p": 78.5,
+      "away": "Slavia Praha",
+      "date": "2026-12-08",
+      "home": "Bayern Munich",
+      "league": "International,Champions League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7214
+    },
+    {
+      "avg_p": 70.39896728203254,
+      "away": "Sutton United",
+      "date": "2026-12-08",
+      "home": "Boreham Wood",
+      "league": "National League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7202
     }
   ],
-  "be_429": 2,
-  "be_cached": 0,
-  "be_cooling_down": true,
+  "be_429": 0,
+  "be_cached": 2,
+  "be_cooling_down": false,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 0,
+  "cache_only": 2,
   "candidate_fixtures": 4,
-  "captured_at": "2026-12-07T22:13:11.422116+00:00",
+  "captured_at": "2026-12-08T01:12:53.084535+00:00",
   "date": "2026-12-08",
-  "deferred_fixtures": 2,
+  "deferred_fixtures": 0,
   "errors": [],
-  "fixtures_with_rows": 0,
+  "fixtures_with_rows": 1,
   "market_budget_stop": false,
-  "market_requests": 0,
+  "market_requests": 5,
   "match_detail": {
-    "bookmakers": 0,
+    "bookmakers": 6,
     "challenge_pages": 0,
-    "fixtures": 0,
-    "market_rows": 0,
-    "markets": 0,
-    "named_rows": 0,
+    "fixtures": 1,
+    "market_rows": 6,
+    "markets": 6,
+    "named_rows": 6,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
@@ -50,9 +70,20 @@
   },
   "max_fixtures": 12,
   "network_attempted": 2,
-  "quoted_fixtures": [],
-  "requests": 5,
-  "rows": 0,
+  "quoted_fixtures": [
+    {
+      "avg_p": 70.39896728203254,
+      "away": "Sutton United",
+      "date": "2026-12-08",
+      "home": "Boreham Wood",
+      "league": "National League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7202
+    }
+  ],
+  "requests": 10,
+  "rows": 3,
   "schema": 1,
-  "status": "empty"
+  "status": "ok"
 }

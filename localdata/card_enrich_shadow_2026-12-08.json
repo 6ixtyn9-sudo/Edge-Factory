@@ -14,14 +14,14 @@
       "unresolved_id": 3
     },
     "free_listing_recorded_today": true,
-    "ledger_entries": 73,
+    "ledger_entries": 74,
     "listing": {
       "charged": false,
       "outcome": "not_planned",
       "reason": "free_listing_present_zero_matches",
       "resolved_pairs": 0
     },
-    "retained_pairs": 0,
+    "retained_pairs": 1,
     "shadow_file_present": true,
     "unresolved": [
       {
@@ -50,12 +50,12 @@
   },
   "preflight": {
     "allowance_by_key": {
-      "5b6ed40a": 39
+      "5b6ed40a": 38
     },
     "allowed_calls": 0,
     "budget_env": "EDGE_FACTORY_CARD_ENRICH_MONTHLY_CALLS",
     "budget_monthly": 90,
-    "math": "calls=0 (h2h=0 + listing=0) x 1 family-unit vs spendable=39 [pools=2 cap=90 reserve=20 spent=0 month=2026-12] -> approved",
+    "math": "calls=0 (h2h=0 + listing=0) x 1 family-unit vs spendable=38 [pools=2 cap=90 reserve=20 spent=0 month=2026-12] -> approved",
     "month": "2026-12",
     "month_spend_by_key": {},
     "need_h2h": 0,
@@ -67,7 +67,7 @@
     },
     "reserve_per_key": 20,
     "ring_keys": 2,
-    "spendable": 39,
+    "spendable": 38,
     "verdict": "approved"
   },
   "provenance": {
