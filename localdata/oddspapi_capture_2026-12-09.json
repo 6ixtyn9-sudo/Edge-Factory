@@ -1,22 +1,93 @@
 {
-  "added": 2810,
-  "attempted": 1,
+  "added": 56376,
+  "attempted": 15,
   "attempted_fixtures": [
     {
-      "away": "Taiwan Power Company",
-      "fixture_id": "id1002691275725074",
-      "home": "New Taipei Hang Yuan"
+      "away": "Java United FC",
+      "fixture_id": "id1000101573577206",
+      "home": "Arema FC"
+    },
+    {
+      "away": "PSS Sleman",
+      "fixture_id": "id1000101573577212",
+      "home": "Psim Yogyakarta"
+    },
+    {
+      "away": "Phnom Penh Crown FC",
+      "fixture_id": "id1003623377588308",
+      "home": "Phnom Penh City FC"
+    },
+    {
+      "away": "Boeung Ket Angkor FC",
+      "fixture_id": "id1003623377648758",
+      "home": "Lion King FC"
+    },
+    {
+      "away": "Urawa Red Diamonds",
+      "fixture_id": "id1000032375661414",
+      "home": "Gamba Osaka"
+    },
+    {
+      "away": "FC Hradec Kralove U19",
+      "fixture_id": "id1000232476642942",
+      "home": "Kairat Almaty U19"
+    },
+    {
+      "away": "Yangon United",
+      "fixture_id": "id1001924877616592",
+      "home": "Hantharwady United"
+    },
+    {
+      "away": "Hakkarigucu Spor",
+      "fixture_id": "id1004874173873810",
+      "home": "Fenerbahce Istanbul"
+    },
+    {
+      "away": "Bursa Yildirim SK U19",
+      "fixture_id": "id1005365475372418",
+      "home": "Beyoglu Yeni Carsi AS U19"
+    },
+    {
+      "away": "Amasyaspor FK U19",
+      "fixture_id": "id1005365475407908",
+      "home": "Sebat SK U19"
+    },
+    {
+      "away": "Tokyo Verdy",
+      "fixture_id": "id1000032375661408",
+      "home": "FC Machida Zelvia"
+    },
+    {
+      "away": "Shimizu S-Pulse",
+      "fixture_id": "id1000032375661400",
+      "home": "Vissel Kobe"
+    },
+    {
+      "away": "Cerezo Osaka",
+      "fixture_id": "id1000032375661402",
+      "home": "Kashima Antlers"
+    },
+    {
+      "away": "FC Tokyo",
+      "fixture_id": "id1000032375661404",
+      "home": "Yokohama FC"
+    },
+    {
+      "away": "Yokohama F. Marinos",
+      "fixture_id": "id1000032375661406",
+      "home": "Kawasaki Frontale"
     }
   ],
   "budget": {
     "day": "2026-12-09",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 201,
-    "remaining_today": 15,
-    "spent_today": 9
+    "month_spent": 216,
+    "remaining_today": 0,
+    "spent_today": 24
   },
-  "captured_at": "2026-12-09T01:10:51+00:00",
+  "budget_deferred": 13,
+  "captured_at": "2026-12-09T04:13:51+00:00",
   "date": "2026-12-09",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
@@ -26,99 +97,197 @@
   "future_slate_fixtures": 0,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 218,
+  "market_census_distinct": 504,
   "markets": {
-    "1x2": 447,
-    "btts": 166,
-    "dc": 405,
-    "dnb": 139,
-    "ou_0.5": 89,
-    "ou_1": 22,
-    "ou_1.5": 157,
-    "ou_1.75": 20,
-    "ou_2": 44,
-    "ou_2.25": 42,
-    "ou_2.5": 225,
-    "ou_2.75": 84,
-    "ou_3": 48,
-    "ou_3.25": 42,
-    "ou_3.5": 175,
-    "ou_3.75": 20,
-    "ou_4": 24,
-    "ou_4.5": 104,
-    "ou_5": 2,
-    "ou_5.5": 54,
-    "ou_6.5": 6,
-    "ou_7.5": 1,
-    "ou_8.5": 1,
-    "tt_away_0.5": 87,
-    "tt_away_0.75": 8,
-    "tt_away_1": 18,
-    "tt_away_1.25": 2,
-    "tt_away_1.5": 60,
-    "tt_away_1.75": 2,
-    "tt_away_2.5": 9,
-    "tt_away_3.5": 4,
-    "tt_home_0.5": 63,
-    "tt_home_0.75": 2,
-    "tt_home_1": 18,
-    "tt_home_1.25": 2,
-    "tt_home_1.5": 86,
-    "tt_home_1.75": 8,
-    "tt_home_2": 18,
-    "tt_home_2.25": 2,
-    "tt_home_2.5": 58,
-    "tt_home_2.75": 2,
-    "tt_home_3": 18,
-    "tt_home_3.5": 24,
-    "tt_home_4.5": 2
+    "1x2": 6034,
+    "btts": 3248,
+    "dc": 5496,
+    "dnb": 2886,
+    "ou_0.5": 1485,
+    "ou_0.75": 107,
+    "ou_1": 493,
+    "ou_1.25": 226,
+    "ou_1.5": 2361,
+    "ou_1.75": 384,
+    "ou_2": 934,
+    "ou_2.25": 752,
+    "ou_2.5": 3064,
+    "ou_2.75": 1070,
+    "ou_3": 1370,
+    "ou_3.25": 916,
+    "ou_3.5": 3090,
+    "ou_3.75": 594,
+    "ou_4": 844,
+    "ou_4.25": 378,
+    "ou_4.5": 2326,
+    "ou_4.75": 276,
+    "ou_5": 444,
+    "ou_5.25": 172,
+    "ou_5.5": 1392,
+    "ou_5.75": 75,
+    "ou_6": 69,
+    "ou_6.25": 70,
+    "ou_6.5": 524,
+    "ou_6.75": 50,
+    "ou_7": 50,
+    "ou_7.25": 50,
+    "ou_7.5": 88,
+    "ou_7.75": 45,
+    "ou_8": 45,
+    "ou_8.25": 45,
+    "ou_8.5": 54,
+    "tt_away_0.5": 1797,
+    "tt_away_0.75": 146,
+    "tt_away_1": 220,
+    "tt_away_1.25": 192,
+    "tt_away_1.5": 2060,
+    "tt_away_1.75": 170,
+    "tt_away_2": 208,
+    "tt_away_2.25": 92,
+    "tt_away_2.5": 1355,
+    "tt_away_2.75": 40,
+    "tt_away_3": 56,
+    "tt_away_3.25": 2,
+    "tt_away_3.5": 512,
+    "tt_away_3.75": 2,
+    "tt_away_4": 2,
+    "tt_away_4.5": 160,
+    "tt_away_5.5": 17,
+    "tt_home_0.5": 1521,
+    "tt_home_0.75": 134,
+    "tt_home_1": 204,
+    "tt_home_1.25": 176,
+    "tt_home_1.5": 2198,
+    "tt_home_1.75": 190,
+    "tt_home_2": 228,
+    "tt_home_2.25": 150,
+    "tt_home_2.5": 1607,
+    "tt_home_2.75": 26,
+    "tt_home_3": 110,
+    "tt_home_3.25": 2,
+    "tt_home_3.5": 811,
+    "tt_home_4.5": 389,
+    "tt_home_5.5": 86,
+    "tt_home_6.5": 6
   },
   "markets_source": "cache",
-  "matched": 1,
+  "matched": 14,
   "odds_vocabulary": "unchanged",
   "parse_skips": {
-    "market_unsupported_clean_sheet": 12,
-    "market_unsupported_correct_score": 169,
-    "market_unsupported_early_payout": 11,
-    "market_unsupported_handicap": 413,
-    "market_unsupported_market_type": 380,
-    "market_unsupported_non_goal": 21,
-    "market_unsupported_odd_even": 120,
-    "market_unsupported_period": 1685,
-    "market_unsupported_win_to_nil": 38,
-    "outcome_inactive": 121
+    "alt_line_skipped": 6,
+    "market_inactive": 188,
+    "market_unsupported_clean_sheet": 833,
+    "market_unsupported_corners": 4970,
+    "market_unsupported_correct_score": 3256,
+    "market_unsupported_early_payout": 129,
+    "market_unsupported_handicap": 13512,
+    "market_unsupported_market_type": 10479,
+    "market_unsupported_non_goal": 609,
+    "market_unsupported_odd_even": 2927,
+    "market_unsupported_period": 49605,
+    "market_unsupported_win_to_nil": 1818,
+    "outcome_inactive": 2389
   },
   "parse_skips_classified": {
     "expected": {
-      "outcome_inactive": 121
+      "alt_line_skipped": 6,
+      "market_inactive": 188,
+      "outcome_inactive": 2389
     },
     "loss_or_diagnosis": {
-      "market_unsupported_clean_sheet": 12,
-      "market_unsupported_correct_score": 169,
-      "market_unsupported_early_payout": 11,
-      "market_unsupported_handicap": 413,
-      "market_unsupported_market_type": 380,
-      "market_unsupported_non_goal": 21,
-      "market_unsupported_odd_even": 120,
-      "market_unsupported_period": 1685,
-      "market_unsupported_win_to_nil": 38
+      "market_unsupported_clean_sheet": 833,
+      "market_unsupported_corners": 4970,
+      "market_unsupported_correct_score": 3256,
+      "market_unsupported_early_payout": 129,
+      "market_unsupported_handicap": 13512,
+      "market_unsupported_market_type": 10479,
+      "market_unsupported_non_goal": 609,
+      "market_unsupported_odd_even": 2927,
+      "market_unsupported_period": 49605,
+      "market_unsupported_win_to_nil": 1818
     }
   },
-  "pending_fixtures": 1,
+  "pending_fixtures": 28,
   "quoted_fixtures": [
     {
-      "away": "Taiwan Power Company",
-      "fixture_id": "id1002691275725074",
-      "home": "New Taipei Hang Yuan"
+      "away": "Java United FC",
+      "fixture_id": "id1000101573577206",
+      "home": "Arema FC"
+    },
+    {
+      "away": "PSS Sleman",
+      "fixture_id": "id1000101573577212",
+      "home": "Psim Yogyakarta"
+    },
+    {
+      "away": "Phnom Penh Crown FC",
+      "fixture_id": "id1003623377588308",
+      "home": "Phnom Penh City FC"
+    },
+    {
+      "away": "Urawa Red Diamonds",
+      "fixture_id": "id1000032375661414",
+      "home": "Gamba Osaka"
+    },
+    {
+      "away": "FC Hradec Kralove U19",
+      "fixture_id": "id1000232476642942",
+      "home": "Kairat Almaty U19"
+    },
+    {
+      "away": "Yangon United",
+      "fixture_id": "id1001924877616592",
+      "home": "Hantharwady United"
+    },
+    {
+      "away": "Hakkarigucu Spor",
+      "fixture_id": "id1004874173873810",
+      "home": "Fenerbahce Istanbul"
+    },
+    {
+      "away": "Bursa Yildirim SK U19",
+      "fixture_id": "id1005365475372418",
+      "home": "Beyoglu Yeni Carsi AS U19"
+    },
+    {
+      "away": "Amasyaspor FK U19",
+      "fixture_id": "id1005365475407908",
+      "home": "Sebat SK U19"
+    },
+    {
+      "away": "Tokyo Verdy",
+      "fixture_id": "id1000032375661408",
+      "home": "FC Machida Zelvia"
+    },
+    {
+      "away": "Shimizu S-Pulse",
+      "fixture_id": "id1000032375661400",
+      "home": "Vissel Kobe"
+    },
+    {
+      "away": "Cerezo Osaka",
+      "fixture_id": "id1000032375661402",
+      "home": "Kashima Antlers"
+    },
+    {
+      "away": "FC Tokyo",
+      "fixture_id": "id1000032375661404",
+      "home": "Yokohama FC"
+    },
+    {
+      "away": "Yokohama F. Marinos",
+      "fixture_id": "id1000032375661406",
+      "home": "Kawasaki Frontale"
     }
   ],
   "reserved_requests": 0,
-  "rows": 2810,
+  "rows": 56376,
   "schema": 1,
   "slate_candidate_fixtures": 0,
   "slate_match_mode": "exact_normalized_pair",
   "slate_priority_fixtures": 0,
   "slate_provider_overlap_fixtures": 0,
   "slate_unmatched_fixtures": [],
-  "source": "oddspapi_odds"
+  "source": "oddspapi_odds",
+  "status": "budget"
 }
