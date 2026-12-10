@@ -672,10 +672,16 @@ def eval_post_forebet(day, registry, fixture_audit=None):
         for source, vote in votes.items():
             if (key, market, source) not in ambiguous:
                 data.setdefault(source, {})[(key[1], key[2])] = vote["row"]
+    # Rejection-stage tally across the whole certified fleet. Pure diagnostics:
+    # the predicates live in contract_rows, so the counters cannot drift from
+    # what actually emitted, and nothing here alters a decision.
+    stages: dict[str, int] = {}
     for edge in edges:
-        for row in contract_rows(observations, ambiguous, resolved, edge, settled=False):
+        for row in contract_rows(observations, ambiguous, resolved, edge, settled=False,
+                                 stats=stages):
             unstable, _ = fixture_schedule_unstable(*row["source_rows"])
             if unstable:
+                stages["schedule_unstable"] = stages.get("schedule_unstable", 0) + 1
                 continue
             home, away = canonical_display_team(row["home"]), canonical_display_team(row["away"])
             picks.append({
@@ -711,6 +717,16 @@ def eval_post_forebet(day, registry, fixture_audit=None):
     picks.sort(key=lambda r: (-r["w_score"], -(r["avg_p"] if r["avg_p"] is not None else -math.inf), r["rule"]))
     print(f"POST_FOREBET_SELECTION {day}: contracts={len(edges)} candidates={len(picks)} "
           f"ambiguous_votes={len(ambiguous)}", file=sys.stderr)
+    # Where the slate actually died, in pipeline order. With a small fleet a
+    # single stage dominating (e.g. threshold_failed on a strict avg_p floor)
+    # is the difference between picks and silence, and was previously
+    # unobservable behind a bare candidates=0.
+    stage_order = (
+        "fixtures_in_market_window", "electorate_incomplete", "strategy_not_satisfied",
+        "threshold_failed", "completed_fixture_skipped", "schedule_unstable", "emitted",
+    )
+    print(f"POST_FOREBET_STAGES {day}: " + " ".join(
+        f"{name}={stages.get(name, 0)}" for name in stage_order), file=sys.stderr)
     if ambiguous:
         # Name what the ambiguity blocked, without payloads: a fixture whose
         # source republished a different side/probability/kickoff loses the

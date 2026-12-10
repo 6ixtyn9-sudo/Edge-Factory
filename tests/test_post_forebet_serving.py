@@ -508,3 +508,28 @@ def test_revalidation_grace_env_override_and_bench_priority(prepared, monkeypatc
     # A bench is never resurrected or re-stamped by the grace path.
     assert saved in after["edges"]
     assert all(p["rule"] != saved["rule"] for p in picker.run_day(DAY, {}, None, None)[0])
+
+
+def test_selection_prints_the_rejection_stage_counts(prepared, capsys):
+    """candidates=0 must say WHERE the slate died, not only that it died.
+
+    2026-12-10 printed a bare `candidates=0 ambiguous_votes=5`; the operator
+    could not tell an electorate gap from a threshold knife-edge from a price
+    outage. The stages line is printed from the same predicates that emitted
+    (contract_rows stats), so it cannot drift from the decision.
+    """
+    registry = activate(prepared)
+    assert registry["operating_contract"] == cc.SCHEMA
+    picks, _, _, _ = picker.run_day(DAY, {}, None, None)
+    err = capsys.readouterr().err
+    stages = [line for line in err.splitlines()
+              if line.startswith(f"POST_FOREBET_STAGES {DAY}:")]
+    assert stages, "stages line must accompany every selection"
+    fields = dict(part.split("=", 1) for part in stages[0].split(": ", 1)[1].split(" "))
+    assert set(fields) == {
+        "fixtures_in_market_window", "electorate_incomplete", "strategy_not_satisfied",
+        "threshold_failed", "completed_fixture_skipped", "schedule_unstable", "emitted",
+    }
+    assert all(value.isdigit() for value in fields.values())
+    assert int(fields["fixtures_in_market_window"]) >= int(fields["emitted"]) >= 1
+    assert len(picks) >= 1

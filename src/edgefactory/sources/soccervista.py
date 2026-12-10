@@ -29,6 +29,7 @@ import urllib.request
 from datetime import date as _date
 
 from edgefactory.sources import public_relay
+from . import cffi_http
 
 HEADERS = {
     "User-Agent": (
@@ -197,6 +198,10 @@ def _urllib_get(url: str) -> str | None:
     except urllib.error.HTTPError as e:
         if e.code in (404, 410):
             return None
+        if e.code in cffi_http.DENIAL_STATUSES:
+            # Explicit refusal: stop instead of walking the identity ladder or
+            # the relays (docs/operator/SOURCES.md stop-on-denial).
+            raise cffi_http.SourceDenied(e.code) from None
         raise
 
 
@@ -207,6 +212,8 @@ def _cffi_get(url: str, impersonate: str) -> str | None:
     r = cr.get(url, impersonate=impersonate, timeout=30, headers=headers)
     if r.status_code in (404, 410):
         return None
+    if r.status_code in cffi_http.DENIAL_STATUSES:
+        raise cffi_http.SourceDenied(r.status_code)
     if r.status_code != 200:
         raise RuntimeError(f"HTTP {r.status_code}")
     return r.text
@@ -231,6 +238,10 @@ def _get(url: str, retries: int = 3) -> str:
     for attempt, (name, request) in enumerate(transports[:attempt_limit]):
         try:
             return _validate_transport_html(request())
+        except cffi_http.SourceDenied:
+            # The source refused this client: no further identities and no
+            # relay fallback. The denial propagates to the capture receipt.
+            raise
         except Exception as exc:  # noqa: BLE001 - retry with a distinct transport
             errors.append(f"{name}={type(exc).__name__}")
             if attempt + 1 < attempt_limit:
