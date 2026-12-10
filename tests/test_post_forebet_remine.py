@@ -402,3 +402,28 @@ def test_incomplete_or_corrupted_notice_transport_is_rejected(publication_report
     packet["chunks"] += 1
     with pytest.raises(AssertionError):
         notices(lines[0].split("::", 2)[0] + "::" + lines[0].split("::", 2)[1] + "::" + json.dumps(packet))
+
+
+def test_scale_corrupted_donor_prices_never_reach_the_gates(con):
+    """A percent-scale donor quote (133 for 1.33) must not fabricate ROI.
+
+    2026-12: predictz rows carried prices above 100, producing a certified
+    contract with avg_odds 118.5 and a demoted candidate with +46.2 validation
+    ROI. Fixed-odds soccer sides this pipeline prices never exceed ~51, so
+    anything larger is unusable evidence, not a longshot.
+    """
+    from edgefactory.consensus_contracts import _remine_odds, REMINE_ODDS_MAX
+    rows = [{"odd1": 1.7}, {"odd1": 133.0}]
+    assert _remine_odds(rows, "1x2", "home") == 1.7  # sane minimum still wins
+    assert _remine_odds([{"odd1": 133.0}], "1x2", "home") is None
+    assert _remine_odds([{"odd1": REMINE_ODDS_MAX}], "1x2", "home") == REMINE_ODDS_MAX
+    assert _remine_odds([{"odd1": REMINE_ODDS_MAX + 1}], "1x2", "home") is None
+    assert _remine_odds([{"odd1": 1.0}], "1x2", "home") is None  # not a price
+
+
+def test_mined_report_never_carries_scale_corrupted_pick_odds(con):
+    table(con, "scoutingstats", [row(hs=2, gs=1, odd1=180.0)])
+    report = mine(con)
+    for edge in report["edges"]:
+        assert edge["train"]["n_priced"] == 0
+        assert edge["train"]["roi"] is None

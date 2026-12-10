@@ -421,3 +421,90 @@ def test_revalidation_snapshot_does_not_certify_preserved_historical_stats(prepa
     assert check['status'] == 'reproduced_at_revalidation'
     assert check['train']['roi'] != saved['train']['roi']
     assert check['input_snapshot_id'] in after['input_snapshots']
+
+
+def test_revalidation_grace_demotes_only_after_sustained_failure(prepared):
+    """One sub-zero sliding-window day must not silence a serving contract.
+
+    2026-12: 63 of 73 demoted contracts still passed every gate on their
+    stored stats (median validation ROI +0.41%); the daily revalidation cliff
+    collapsed the certified fleet from 11 to 2 and picks to zero. The grace
+    window demotes only after consecutive failed revalidations.
+    """
+    registry = activate(prepared)
+    db, path, report, _ = prepared
+    contracts = [e for e in registry["edges"] if e.get("contract_schema") == cc.SCHEMA]
+    assert {e["market"] for e in contracts} == {"1x2", "ou_1.5", "ou_2.5", "ou_3.5", "btts"}
+    # Today's revalidation report keeps only the 1x2 recipe: every other
+    # market's incumbent misses revalidation and enters the grace path.
+    report["edges"] = [e for e in report["edges"] if e["market"] == "1x2"]
+    report["as_of_exclusive"] = DAY
+
+    class NextDate(date):
+        @classmethod
+        def today(cls):
+            return cls.fromisoformat(DAY)
+
+    miner.date = NextDate  # restored by the fixture's monkeypatch teardown
+    with duckdb.connect(str(db)) as con:
+        assert miner.activate_post_forebet_contracts(con, report)
+    after = json.loads(path.read_text())
+
+    def by_market(snapshot):
+        return {e["market"]: e for e in snapshot["edges"]
+                if e.get("contract_schema") == cc.SCHEMA}
+
+    live = by_market(after)
+    for market in ("ou_1.5", "ou_2.5", "ou_3.5", "btts"):
+        assert live[market]["status"] == "certified"
+        assert live[market]["holds"] == ["revalidation_grace_active"]
+        assert live[market]["revalidation_failures"] == 1
+    passing = live["1x2"]
+    assert passing["status"] == "certified" and passing["holds"] == []
+    assert "revalidation_failures" not in passing
+
+    # Consecutive failures exhaust the grace window (default three days).
+    for _ in range(2):
+        path.write_text(json.dumps(after))
+        with duckdb.connect(str(db)) as con:
+            assert miner.activate_post_forebet_contracts(con, report)
+        after = json.loads(path.read_text())
+    live = by_market(after)
+    for market in ("ou_1.5", "ou_2.5", "ou_3.5", "btts"):
+        assert live[market]["status"] == "candidate"
+        assert live[market]["holds"] == ["current_revalidation_not_passed"]
+    assert live["1x2"]["status"] == "certified" and live["1x2"]["holds"] == []
+
+    # A demoted candidate is never silently revived by the grace path.
+    path.write_text(json.dumps(after))
+    with duckdb.connect(str(db)) as con:
+        assert miner.activate_post_forebet_contracts(con, report)
+    after = json.loads(path.read_text())
+    live = by_market(after)
+    for market in ("ou_1.5", "ou_2.5", "ou_3.5", "btts"):
+        assert live[market]["status"] == "candidate"
+
+
+def test_revalidation_grace_env_override_and_bench_priority(prepared, monkeypatch):
+    registry = activate(prepared)
+    db, path, report, _ = prepared
+    contract = next(e for e in registry["edges"] if e.get("contract_schema") == cc.SCHEMA)
+    contract.update(status="benched", benched_at=END, decay={"verdict": "DEAD"})
+    saved = deepcopy(contract)
+    path.write_text(json.dumps(registry))
+    report["edges"] = [e for e in report["edges"] if e["market"] != contract["market"]]
+    report["as_of_exclusive"] = DAY
+
+    class NextDate(date):
+        @classmethod
+        def today(cls):
+            return cls.fromisoformat(DAY)
+
+    miner.date = NextDate
+    monkeypatch.setenv("EDGE_FACTORY_REVALIDATION_GRACE_DAYS", "1")
+    with duckdb.connect(str(db)) as con:
+        assert miner.activate_post_forebet_contracts(con, report)
+    after = json.loads(path.read_text())
+    # A bench is never resurrected or re-stamped by the grace path.
+    assert saved in after["edges"]
+    assert all(p["rule"] != saved["rule"] for p in picker.run_day(DAY, {}, None, None)[0])
