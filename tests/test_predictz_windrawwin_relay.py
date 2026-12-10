@@ -23,7 +23,10 @@ WDW_HTML = """
 
 
 def test_predictz_falls_back_to_operator_relay(monkeypatch):
-    monkeypatch.setattr(predictz, "cffi_get", lambda _url: (_ for _ in ()).throw(RuntimeError("HTTP 403")))
+    # Non-denial transport failure: the source never answered, so the
+    # operator-configured relay stays the opted-in path. An explicit denial
+    # (401/403/429/challenge) is terminal - see test_source_denial_terminal.py.
+    monkeypatch.setattr(predictz, "cffi_get", lambda _url: (_ for _ in ()).throw(RuntimeError("connection reset by peer")))
     monkeypatch.setattr(
         public_relay,
         "fetches",
@@ -37,7 +40,7 @@ def test_predictz_falls_back_to_operator_relay(monkeypatch):
 
 
 def test_predictz_rejects_unvalidated_relay_body(monkeypatch):
-    monkeypatch.setattr(predictz, "cffi_get", lambda _url: (_ for _ in ()).throw(RuntimeError("HTTP 403")))
+    monkeypatch.setattr(predictz, "cffi_get", lambda _url: (_ for _ in ()).throw(RuntimeError("connection reset by peer")))
     monkeypatch.setattr(
         public_relay,
         "fetches",
@@ -49,7 +52,7 @@ def test_predictz_rejects_unvalidated_relay_body(monkeypatch):
 
 
 def test_windrawwin_falls_back_to_operator_relay(monkeypatch):
-    monkeypatch.setattr(windrawwin, "cffi_get", lambda _url: (_ for _ in ()).throw(RuntimeError("HTTP 403")))
+    monkeypatch.setattr(windrawwin, "cffi_get", lambda _url: (_ for _ in ()).throw(RuntimeError("connection reset by peer")))
     monkeypatch.setattr(
         public_relay,
         "fetches",
@@ -63,7 +66,7 @@ def test_windrawwin_falls_back_to_operator_relay(monkeypatch):
 
 
 def test_windrawwin_rejects_unvalidated_relay_body(monkeypatch):
-    monkeypatch.setattr(windrawwin, "cffi_get", lambda _url: (_ for _ in ()).throw(RuntimeError("HTTP 403")))
+    monkeypatch.setattr(windrawwin, "cffi_get", lambda _url: (_ for _ in ()).throw(RuntimeError("connection reset by peer")))
     monkeypatch.setattr(
         public_relay,
         "fetches",
@@ -118,21 +121,21 @@ def test_predictz_rejects_unusable_relay_and_tries_next(monkeypatch):
 
 def test_predictz_failed_transports_keep_bounded_status_without_secrets(monkeypatch):
     monkeypatch.setattr(predictz, 'cffi_get', lambda _url: (_ for _ in ()).throw(
-        RuntimeError('GET failed HTTP 403 secret-text')))
+        RuntimeError('GET failed HTTP 502 secret-text')))
     def failed(_url, *, diagnostics):
         diagnostics.append('relay_1=http_502_upstream_403')
         return iter([])
     monkeypatch.setattr(public_relay, 'fetches', failed)
     with pytest.raises(RuntimeError) as exc:
         predictz.fetch_day('2026-12-04')
-    assert 'direct=http_403' in str(exc.value)
+    assert 'direct=http_502' in str(exc.value)
     assert 'relay_1=http_502_upstream_403' in str(exc.value)
     assert 'secret-text' not in str(exc.value)
 
 
 def test_predictz_browser_is_opt_in_today_only_and_uses_validated_page(monkeypatch):
     from datetime import date, timedelta
-    monkeypatch.setattr(predictz, 'cffi_get', lambda _: (_ for _ in ()).throw(RuntimeError('HTTP 403')))
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _: (_ for _ in ()).throw(RuntimeError('HTTP 503')))
     monkeypatch.setattr(public_relay, 'fetches', lambda *a, **k: iter([]))
     calls = []
     monkeypatch.setattr(predictz, '_browser_get', lambda url: calls.append(url) or PREDICTZ_HTML)
@@ -173,7 +176,7 @@ def test_predictz_browser_envelope_provenance_and_auth(monkeypatch):
 
 def test_predictz_browser_failed_fetch_does_not_leak_error(monkeypatch):
     from datetime import date
-    monkeypatch.setattr(predictz, 'cffi_get', lambda _: (_ for _ in ()).throw(RuntimeError('HTTP 403')))
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _: (_ for _ in ()).throw(RuntimeError('HTTP 503')))
     monkeypatch.setattr(public_relay, 'fetches', lambda *a, **k: iter([]))
     monkeypatch.setenv('EDGE_FACTORY_PREDICTZ_BROWSER', 'on')
     monkeypatch.setattr(predictz, '_browser_get', lambda _: (_ for _ in ()).throw(RuntimeError('secret-token')))
@@ -187,7 +190,7 @@ def test_predictz_browser_rejects_challenge_and_direct_success_skips_browser(mon
     today = date.today().isoformat()
     monkeypatch.setenv('EDGE_FACTORY_PREDICTZ_BROWSER', 'on')
     monkeypatch.setattr(public_relay, 'fetches', lambda *a, **k: iter([]))
-    monkeypatch.setattr(predictz, 'cffi_get', lambda _: (_ for _ in ()).throw(RuntimeError('HTTP 403')))
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _: (_ for _ in ()).throw(RuntimeError('HTTP 503')))
     monkeypatch.setattr(predictz, '_browser_get', lambda _: '<html>PredictZ captcha</html>')
     with pytest.raises(RuntimeError, match='browser=unavailable_or_invalid'):
         predictz.fetch_day(today)
@@ -204,7 +207,7 @@ def test_predictz_worker_error_classification_is_bounded_and_never_leaks(monkeyp
     monkeypatch.setenv(public_relay.URLS_ENV, 'https://worker/private-secret')
     monkeypatch.setenv(public_relay.TOKEN_ENV, 'token-secret')
     monkeypatch.setenv('EDGE_FACTORY_PREDICTZ_BROWSER', 'on')
-    monkeypatch.setattr(predictz, 'cffi_get', lambda _: (_ for _ in ()).throw(RuntimeError('HTTP 403')))
+    monkeypatch.setattr(predictz, 'cffi_get', lambda _: (_ for _ in ()).throw(RuntimeError('HTTP 503')))
     monkeypatch.setattr(public_relay, 'fetches', lambda *a, **k: iter([]))
     url = f'https://www.predictz.com/predictions/{date.today():%Y%m%d}/'
     envelope = {'operation': 'predictz_browser', 'transport': 'cloudflare_browser_rendering',

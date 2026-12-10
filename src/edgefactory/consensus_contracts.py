@@ -349,23 +349,47 @@ def validate_contract(edge):
     return identity
 
 
-def contract_rows(observations, ambiguous, resolved, edge, *, settled=True):
-    """Project an exact recipe; never substitute votes, sides, lines or prices."""
+def contract_rows(observations, ambiguous, resolved, edge, *, settled=True, stats=None):
+    """Project an exact recipe; never substitute votes, sides, lines or prices.
+
+    ``stats`` is an optional diagnostics accumulator (dict). When provided, the
+    per-fixture rejection stage is counted so an operator can see WHERE a day's
+    slate died - fixture/market window, electorate completeness, strategy
+    satisfaction, probability threshold, completed-fixture exclusion or
+    emission - without changing a single acceptance decision. Counts are
+    aggregated across the whole call; they never leak fixtures, prices or
+    payloads.
+    """
     sources, market = edge["sources"], edge["market"]
+
+    def _count(stage: str) -> None:
+        if stats is not None:
+            stats[stage] = stats.get(stage, 0) + 1
+
     for (key, observed_market), all_votes in observations.items():
         if key[0] < edge.get("mining_window", {}).get("start", POST_FOREBET_START):
             continue
         if observed_market != market:
             continue
+        _count("fixtures_in_market_window")
         votes = {s: v for s, v in all_votes.items() if (key, market, s) not in ambiguous}
+        missing = [s for s in sources if s not in votes]
         projected = project_votes(votes, sources, edge["strategy"], edge.get("follow_source"))
         if projected is None:
+            # Missing/ambiguous members cannot be replaced; a complete
+            # electorate that fails the strategy predicate is a disagreement.
+            if missing:
+                _count("electorate_incomplete")
+            else:
+                _count("strategy_not_satisfied")
             continue
         side, probability = projected
         if edge["threshold"] and (probability is None or probability < edge["threshold"]):
+            _count("threshold_failed")
             continue
         outcome = _remine_outcome(resolved.get(key, {}), market)
         if settled and outcome is None:
+            _count("outcome_missing")
             continue
         rows = [votes[s]["row"] for s in sources]
         # Live emission may not resurface completed fixtures, even if the
@@ -373,7 +397,9 @@ def contract_rows(observations, ambiguous, resolved, edge, *, settled=True):
         if not settled and any(_score_pair(r) is not None or
                                str(r.get("status", "")).upper() in ("FT", "FINISHED", "AET", "PEN")
                                for r in rows):
+            _count("completed_fixture_skipped")
             continue
+        _count("emitted")
         anchor = rows[0]
         emitted = {"date": key[0], "home": anchor["home"], "away": anchor["away"],
                "league": anchor.get("league"), "kickoff": anchor.get("kickoff") or anchor.get("time"),

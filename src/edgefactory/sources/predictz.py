@@ -16,7 +16,7 @@ from datetime import date as local_date
 
 from edgefactory.sources import public_relay
 
-from .cffi_http import get as cffi_get
+from .cffi_http import SourceDenied, get as cffi_get, is_challenge_body
 
 MIN_DATE = "2026-01-01"  # archive serves nothing before ~this
 
@@ -35,6 +35,29 @@ def _parse_pred(text: str) -> tuple[str | None, str | None]:
     return m.group(1).lower(), m.group(2) or None
 
 
+# Cloudflare interstitials are detected by the shared marker check in
+# cffi_http (is_challenge_body): a protection-layer body is the source
+# answering "no", not a prediction page.
+
+
+class PredictZDenied(RuntimeError):
+    """PredictZ explicitly refused the request (HTTP 401/403/429 or challenge).
+
+    Terminal under docs/operator/SOURCES.md stop-on-denial policy: callers must
+    not retry with another identity or escalate to relays/browser rendering.
+    ``reason`` carries only a bounded classification (``http_<code>`` or
+    ``challenge_page``) - never a URL, header or response body.
+    """
+
+    def __init__(self, reason: str):
+        self.reason = reason
+        super().__init__(f"predictz: source denied ({reason}); stop-on-denial policy forbids alternate transports")
+
+
+def _challenge_body(html: str) -> bool:
+    return is_challenge_body(html)
+
+
 def _validate_html(html: str | None) -> str:
     # An empty response is not evidence of an empty slate. Raise so _get
     # tries configured relays and local_backfill leaves failures retryable.
@@ -51,24 +74,42 @@ def _validate_html(html: str | None) -> str:
     return html
 
 
+def _direct_error(exc: Exception) -> str:
+    """Bounded classification of a direct-transport failure. Never raw bodies."""
+    if str(exc) == "predictz: no usable predictions; empty slate not verified":
+        return "direct=no_usable_predictions"
+    if str(exc) == "predictz: empty response":
+        return "direct=empty_or_not_found"
+    if str(exc) == "predictz: brand marker missing":
+        return "direct=invalid_page"
+    status = re.search(r"\bHTTP ([1-5][0-9]{2})\b", str(exc))
+    if status:
+        return f"direct=http_{status.group(1)}"
+    return "direct=transport_error"
+
+
 def _get(url: str) -> str:
     errors: list[str] = []
+    # Denials terminate before any fallback is considered: an explicit
+    # 401/403/429 (or a challenge interstitial) is the source refusing this
+    # client, and relays/browser rendering exist to render pages the source
+    # refuses to serve (docs/operator/SOURCES.md: "No solver, paid proxy or
+    # silent alternate transport"). Transport failures below are different:
+    # there the source never answered, so the configured relays remain the
+    # operator's opted-in path.
     try:
-        return _validate_html(cffi_get(url))
+        html = cffi_get(url)
+    except SourceDenied as exc:
+        raise PredictZDenied(f"http_{exc.status}") from None
     except Exception as exc:  # noqa: BLE001 - fall through to independent relays
-        # cffi_http includes an upstream HTTP code, but not all error strings
-        # are safe to log. Emit only bounded classifications, never raw bodies.
-        status = re.search(r"\bHTTP ([1-5][0-9]{2})\b", str(exc))
-        if status:
-            errors.append(f"direct=http_{status.group(1)}")
-        elif str(exc) == "predictz: no usable predictions; empty slate not verified":
-            errors.append("direct=no_usable_predictions")
-        elif str(exc) == "predictz: empty response":
-            errors.append("direct=empty_or_not_found")
-        elif str(exc) == "predictz: brand marker missing":
-            errors.append("direct=invalid_page")
-        else:
-            errors.append("direct=transport_error")
+        errors.append(_direct_error(exc))
+    else:
+        if html and _challenge_body(html):
+            raise PredictZDenied("challenge_page")
+        try:
+            return _validate_html(html)
+        except Exception as exc:  # noqa: BLE001 - fall through to independent relays
+            errors.append(_direct_error(exc))
     relay_errors: list[str] = []
     for _, raw in public_relay.fetches(url, diagnostics=relay_errors):
         try:

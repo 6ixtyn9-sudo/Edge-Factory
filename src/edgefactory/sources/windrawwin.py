@@ -13,7 +13,7 @@ from datetime import date as _date
 
 from edgefactory.sources import public_relay
 
-from .cffi_http import get as cffi_get
+from .cffi_http import SourceDenied, get as cffi_get, is_challenge_body
 
 _ROW = re.compile(r'(?=<div class="wttr">)')
 _FIX = re.compile(r'class="wtdesklnk">([^<]+?)\s*</a>')
@@ -35,12 +35,33 @@ def _validate_html(html: str | None) -> str | None:
     return html
 
 
+class WindrawwinDenied(RuntimeError):
+    """WinDrawWin explicitly refused the request (401/403/429 or challenge).
+
+    Terminal under docs/operator/SOURCES.md stop-on-denial policy: relays are
+    an alternate transport and must not be used to get around a refusal.
+    ``reason`` carries only a bounded classification.
+    """
+
+    def __init__(self, reason: str):
+        self.reason = reason
+        super().__init__(f"windrawwin: source denied ({reason}); stop-on-denial policy forbids alternate transports")
+
+
 def _get(url: str) -> str | None:
     errors: list[str] = []
     try:
-        return _validate_html(cffi_get(url))
+        html = cffi_get(url)
+    except SourceDenied as exc:
+        # An explicit refusal is the source answering "no": escalating to the
+        # configured relays would render pages the source refuses to serve.
+        raise WindrawwinDenied(f"http_{exc.status}") from None
     except Exception as exc:  # noqa: BLE001 - fall through to independent relays
         errors.append(f"direct={type(exc).__name__}")
+    else:
+        if is_challenge_body(html):
+            raise WindrawwinDenied("challenge_page")
+        return _validate_html(html)
     for relay_name, raw in public_relay.fetches(url):
         try:
             return _validate_html(raw.decode("utf-8", "replace"))

@@ -427,3 +427,83 @@ def test_mined_report_never_carries_scale_corrupted_pick_odds(con):
     for edge in report["edges"]:
         assert edge["train"]["n_priced"] == 0
         assert edge["train"]["roi"] is None
+
+
+# ---------------------------------------------------------------------------
+# Rejection-stage counters (diagnostics only; acceptance is unchanged).
+# ---------------------------------------------------------------------------
+
+STAGE_KEYS = {"fixtures_in_market_window", "electorate_incomplete",
+              "strategy_not_satisfied", "threshold_failed", "outcome_missing",
+              "completed_fixture_skipped", "emitted"}
+
+
+def _collect(con, start=START, as_of=END + "T23:59"):
+    from edgefactory.consensus_contracts import collect_observations
+    coverage, observations, ambiguous, resolved, extra = collect_observations(
+        con, start=start, as_of=as_of)
+    return observations, ambiguous, resolved
+
+
+def _unanimous_edge(report, threshold):
+    return next(e for e in report["edges"] if e["strategy"] == "unanimous"
+                and e["sources"] == ["statarea", "zulubet"] and e["threshold"] == threshold
+                and e["market"] == "1x2")
+
+
+def test_stage_counters_show_where_a_slate_dies_threshold(con):
+    from edgefactory import consensus_contracts as cc
+    table(con, "zulubet_settled", [row("2026-09-01", p1=.7),
+                                   row("2026-10-01", p1=.6, px=.25, p2=.15)])
+    table(con, "statarea_settled", [row("2026-09-01", p1=.7),
+                                    row("2026-10-01", p1=.6, px=.25, p2=.15)])
+    observations, ambiguous, resolved = _collect(con)
+    edge = _unanimous_edge(mine(con), 65)
+    stats: dict = {}
+    emitted_rows = list(cc.contract_rows(observations, ambiguous, resolved, edge,
+                                         settled=True, stats=stats))
+    assert len(emitted_rows) == 1 and emitted_rows[0]["date"] == "2026-09-01"
+    assert stats == {"fixtures_in_market_window": 2, "threshold_failed": 1, "emitted": 1}
+
+
+def test_stage_counters_show_incomplete_electorate(con):
+    from edgefactory import consensus_contracts as cc
+    table(con, "zulubet_settled", [row("2026-09-01", p1=.7), row("2026-10-01", p1=.7)])
+    table(con, "statarea_settled", [row("2026-09-01", p1=.7)])  # day 2 has one voter only
+    observations, ambiguous, resolved = _collect(con)
+    edge = _unanimous_edge(mine(con), 65)
+    stats: dict = {}
+    rows = list(cc.contract_rows(observations, ambiguous, resolved, edge,
+                                 settled=True, stats=stats))
+    assert [r["date"] for r in rows] == ["2026-09-01"]
+    assert stats == {"fixtures_in_market_window": 2,
+                     "electorate_incomplete": 1, "emitted": 1}
+
+
+def test_stage_counters_show_strategy_disagreement(con):
+    from edgefactory import consensus_contracts as cc
+    # Complete electorate, opposite sides: unanimity fails, threshold never runs.
+    table(con, "zulubet_settled", [row("2026-09-01", p1=.7), row("2026-10-01", p1=.7)])
+    table(con, "statarea_settled", [row("2026-09-01", p1=.7),
+                                    row("2026-10-01", p1=.1, px=.2, p2=.7)])
+    observations, ambiguous, resolved = _collect(con)
+    edge = _unanimous_edge(mine(con), 0)
+    stats: dict = {}
+    rows = list(cc.contract_rows(observations, ambiguous, resolved, edge,
+                                 settled=True, stats=stats))
+    assert [r["date"] for r in rows] == ["2026-09-01"]
+    assert stats == {"fixtures_in_market_window": 2,
+                     "strategy_not_satisfied": 1, "emitted": 1}
+
+
+def test_stage_counters_are_pure_diagnostics_without_stats(con):
+    from edgefactory import consensus_contracts as cc
+    # Omitting stats must not change what is emitted.
+    table(con, "zulubet_settled", [row("2026-09-01", p1=.7)])
+    table(con, "statarea_settled", [row("2026-09-01", p1=.7)])
+    observations, ambiguous, resolved = _collect(con)
+    edge = _unanimous_edge(mine(con), 65)
+    with_stats = list(cc.contract_rows(observations, ambiguous, resolved, edge,
+                                       settled=True, stats={}))
+    without = list(cc.contract_rows(observations, ambiguous, resolved, edge, settled=True))
+    assert [r["date"] for r in with_stats] == [r["date"] for r in without]
