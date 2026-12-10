@@ -359,6 +359,21 @@ def connect(db: str | None = None) -> duckdb.DuckDBPyConnection:
             " TRY_CAST(hs AS INT) AS provider_hs, TRY_CAST(gs AS INT) AS provider_gs"
         )
 
+    # Feedinco's grid is a categorical published tip plus confidence in that
+    # tip, not a normalized 1X2 triple. Keep its tip odds separate; the shared
+    # contract miner consumes pick/p_pick, while settlement still uses an
+    # independent results donor.
+    if _glob.glob(f"{LOCALDATA}/feedinco_*.csv.gz"):
+        _src_view(
+            con, "feedinco", f"{LOCALDATA}/feedinco_*.csv.gz",
+            f"'soccer' AS sport, date, kickoff, league, home, away, {nh} AS hkey, {na} AS akey,"
+            " lower(pick) AS pick, lower(tip) AS tip,"
+            " TRY_CAST(chance AS DOUBLE) AS chance,"
+            " TRY_CAST(p_pick AS DOUBLE) AS p_pick,"
+            " TRY_CAST(tip_odds AS DOUBLE) AS tip_odds,"
+            " TRY_CAST(hs AS INT) AS hs, TRY_CAST(gs AS INT) AS gs"
+        )
+
     # soccervista: categorical 1X2 pick + avg odds + goals/score tips, no probs
     # and no scores — settlement joins a results donor in the miner
     # (windrawwin-style confirmation lever).

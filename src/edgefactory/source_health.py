@@ -97,6 +97,7 @@ DAILY_SOURCES = (
     "bzzoiro", "bzzoiro_odds", "zulubet", "statarea", "vitibet",
     "scoutingstats", "betclan", "bettingclosed", "prosoccer", "predictz",
     "windrawwin", "freesupertips", "afootballreport", "soccervista", "soccerpredictions",
+    "feedinco",
     "betexplorer", "theoddsapi", "oddspapi_odds", "forebet",
     # Verified shadow-only candidates. They are explicit health rows, but
     # neither enters consensus weights nor the pick path by default.
@@ -310,11 +311,11 @@ def build_daily_source_health(
                 "never corroborates (docs/operator/SOURCES.md#predictiq)"
             )
         if name == "soccerpredictions":
-            # Approved for bounded research capture only. Do not grant voting
-            # or pricing capability through adapter observations.
+            # Its probabilities can vote; its tip odds never price a 1X2 bet.
             can_price = False
-            can_vote = False
-            blocker = "research-only source; no operational voice or price credit"
+        if name == "feedinco":
+            # Confidence applies to its categorical tip; tip odds are not 1X2 prices.
+            can_price = False
         if not blocker and not can_fetch:
             blocker = "not reliably fetched/observed today"
         elif not blocker and rows == 0:
@@ -499,6 +500,9 @@ ROLE_VERDICT_SOURCES: dict[str, tuple[str, ...]] = {
     "theoddsapi": ("can_price",),
     "oddspapi_odds": ("can_price",),
     "scoutingstats": ("can_price", "can_vote"),
+    # Prediction-only sources: publisher tip odds do not establish 1X2 prices.
+    "soccerpredictions": ("can_vote",),
+    "feedinco": ("can_vote",),
 }
 
 

@@ -21,7 +21,8 @@ POST_FOREBET_START = "2026-06-13"
 REMINE_SOURCES = (
     "zulubet", "statarea", "vitibet", "scoutingstats", "prosoccer",
     "betclan", "bzzoiro", "predictz", "windrawwin", "soccervista",
-    "bettingclosed", "freesupertips", "afootballreport",
+    "bettingclosed", "freesupertips", "afootballreport", "soccerpredictions",
+    "feedinco",
 )
 REMINE_MARKETS = tuple(dict.fromkeys(
     get_bettable_markets() + ["ou_1.5", "ou_3.5", "ou_4.5"]))
@@ -92,10 +93,19 @@ def _remine_signal(row, market):
             return (leaders[0], probs) if len(leaders) == 1 else None
         if market != "1x2":
             return None
-        # A categorical tip is eligible for the no-probability-floor test only.
+        # A categorical tip is eligible for the no-probability-floor test.
+        # Feedinco has one confidence for its selected tip, not a normalized
+        # triple; preserve that as a sparse selected-side probability only.
         raw = str(row.get("pick") or row.get("pick_1x2") or row.get("tip") or "").lower()
         side = {"1": "home", "x": "draw", "2": "away"}.get(raw, raw)
-        return (side, None) if side in ("home", "draw", "away") else None
+        if side not in ("home", "draw", "away"):
+            return None
+        pick_probability = _number(row.get("p_pick"))
+        if pick_probability is not None:
+            scale = 100.0 if pick_probability > 1.5 else 1.0
+            if 0 <= pick_probability <= scale:
+                return side, {side: pick_probability / scale}
+        return side, None
     field = {"ou_1.5": "p_o15", "ou_2.5": "p_o25", "ou_3.5": "p_o35",
              "ou_4.5": "p_o45", "btts": "p_gg", "ht_ou_1.5": "p_o15_ht",
              "ht_ou_2.5": "p_o25_ht"}[market]
@@ -311,8 +321,13 @@ def project_votes(votes, sources, strategy, follow=None):
     else:
         return None
     contributing = [votes[follow]] if follow else electorate
-    probability = (100 * sum(v["probs"][side] for v in contributing) / len(contributing)
-                   if all(v["probs"] is not None for v in contributing) else None)
+    side_probabilities = [
+        v["probs"].get(side) if isinstance(v["probs"], dict) else None
+        for v in contributing
+    ]
+    probability = (100 * sum(side_probabilities) / len(side_probabilities)
+                   if side_probabilities and all(p is not None for p in side_probabilities)
+                   else None)
     return side, probability
 
 

@@ -48,6 +48,7 @@ TABLES = [
     "soccervista",
     "soccerpredictions",
     "soccerpredictions_settled",
+    "feedinco",
     "consensus2",
     "consensus3",
     "consensus4",

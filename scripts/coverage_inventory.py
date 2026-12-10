@@ -129,6 +129,12 @@ SOURCE_SPECS: dict[str, dict] = {
             "tip_market": ("tip", "tip_odds"),
         },
     },
+    "feedinco": {
+        "patterns": ["feedinco*.csv.gz"],
+        "date_fields": ["date"],
+        "warehouse_tables": ["feedinco"],
+        "market_groups": {"categorical_1x2_tip": ("pick", "chance", "p_pick")},
+    },
     "afootballreport": {
         "patterns": ["afootballreport*.csv.gz"],
         "date_fields": ["date"],

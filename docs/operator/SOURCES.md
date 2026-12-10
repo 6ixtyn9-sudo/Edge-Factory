@@ -195,7 +195,7 @@ alternate transport. Missing robots is not permission. Opening and closing
 prices stay separate; vendor win/loss labels are not settlement truth. Historical
 source gaps are not blanket authorization to crawl or add consensus weight.
 
-### SoccerPredictions.net (research-only)
+### SoccerPredictions.net (prediction vote; external price required)
 
 The operator-approved 2026-12-10 scouting dossier reports `/predictions/` is
 allowed by robots and dated pages are available for a measured rolling window
@@ -204,15 +204,46 @@ is explicitly bounded to 2026-11-24 through 2026-12-10 (17 aggregate date
 requests). Run it once:
 `python3 scripts/local_backfill.py soccerpredictions 2026-11-24 2026-12-10 --max-seconds 240`.
 Scheduled capture requests today's aggregate page only (one request/day); no
-per-match detail crawl. The adapter uses the site's 1X2 probabilities for its
-research pick and records its tip and tip odds separately (those odds price the tip, not
-1X2). Provider scores are retained as provider observations only; settlement
+per-match detail crawl. The adapter uses the site's 1X2 probabilities as its
+prediction vote and records its tip and tip odds separately (those odds price
+the tip, not 1X2). Provider scores are retained as provider observations only; settlement
 uses an independent warehouse results donor. This source has no operational
-vote, price, pick, or activation credit. The supplied round-3 scouting dossier
-(43 hosts, 2026-12-10) reports that accuratepredict.com is the same prediction
-engine: 139/139 shared event IDs had identical probability triples and
-matching tips. Do not add it as a second source or count it as an independent
-vote. The existing integration deliberately keeps only SoccerPredictions.net.
+price or direct execution credit. It is now eligible as one 1X2 prediction
+vote in post-Forebet candidate contracts, subject to the existing sample,
+walk-forward, and price checks; there is no gate bypass. The site's `tip_odds`
+price its own tip, not 1X2 outcomes, so actual bets still require the existing
+independent price lane. The supplied round-3 scouting dossier (43 hosts,
+2026-12-10) reports that accuratepredict.com is the same prediction engine:
+139/139 shared event IDs had identical probability triples and matching tips.
+Do not add it as a second source or count it as an independent vote. The
+integration deliberately keeps only SoccerPredictions.net.
+
+### Feedinco (candidate vote; external price required)
+
+The operator-approved round-4 scouting report dated 2026-12-10 found
+server-rendered `/predictions/{YYYY-MM-DD}` day grids and reports the 2026
+archive path is robots-allowed while 2020–2025 archive paths are disallowed.
+The adapter is therefore self-limited to the reviewed current calendar year and
+fails closed after the 2026 boundary until robots is reviewed again. The
+approved catch-up is 2026-06-13 through 2026-12-10 (181 dated-page requests):
+`python3 scripts/local_backfill.py feedinco 2026-06-13 2026-12-10 --max-seconds 900`.
+Scheduled capture requests today's aggregate grid only (one page/day); it never
+crawls per-match previews. The approved catch-up was not executed in this
+sandbox because its outbound network allowlist does not include Feedinco.
+The adapter currently has synthetic parser tests based on the scouting report;
+verify it against the saved 2026 day-grid HTML before running the backfill. The
+raw `r4/feedinco_day.html` sample was not included in the attached report.
+
+Feedinco provides a categorical tip and a confidence for that tip, not a
+normalized 1X2 probability triple. Only unambiguous single-outcome 1X2 tips
+can enter post-Forebet candidate contracts; double-chance and totals picks are
+retained as observations but not mapped into 1X2. `chance` is represented only
+as `p_pick` for the selected side; the adapter does not invent the other two
+probabilities. Tip odds are stored separately and never count as 1X2 prices.
+Provider FT scores are convenience observations only; settlement continues to
+require an independent results donor. Contract sample, walk-forward,
+threshold, and independent-price gates remain unchanged. Feedinco is not added
+to the normal daily `picks_today.py` electorate.
 
 The same dossier reports WinDrawWin's dated history archive reaches back to
 2021, but both robots and dated pages returned 403 from the scout's egress.
