@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from edgefactory.sources import prosoccer
+from edgefactory.sources import cffi_http, prosoccer
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "local_backfill.py"
@@ -48,6 +48,34 @@ def test_retryable_not_served_yet_leaves_day_open(monkeypatch, tmp_path, capsys)
     assert state["done"] == []
     assert state["failures"]["2026-09-30"].startswith("requested 2026-09-30")
     assert "FAILED" in capsys.readouterr().out
+
+
+def test_explicit_denial_stops_batch_and_leaves_unrequested_days_open(
+    monkeypatch, tmp_path, capsys
+):
+    source = "unit_explicit_denial"
+    calls = []
+
+    def fetch_day(day):
+        calls.append(day)
+        if day == "2026-09-02":
+            raise cffi_http.SourceDenied(429)
+        return [{"date": day, "home": "Alpha", "away": "Beta"}]
+
+    _install_source(monkeypatch, source, fetch_day)
+    monkeypatch.setattr(local_backfill, "LOCALDATA", tmp_path)
+    monkeypatch.setattr(sys, "argv", [
+        "local_backfill.py", source, "2026-09-01", "2026-09-03"])
+
+    with pytest.raises(SystemExit) as exc:
+        local_backfill.main()
+
+    assert exc.value.code == 1
+    assert calls == ["2026-09-01", "2026-09-02"]
+    state = json.loads((tmp_path / f"state_{source}.json").read_text())
+    assert state["done"] == ["2026-09-01"]
+    assert state["failures"] == {"2026-09-02": "source denied: HTTP 429"}
+    assert "explicit denial" in capsys.readouterr().err
 
 
 def test_zero_row_error_diagnostics_keep_statarea_date_retryable(monkeypatch, tmp_path, capsys):

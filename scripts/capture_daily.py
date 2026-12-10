@@ -25,6 +25,24 @@ TODAY = date.today().isoformat()
 TOMORROW = (date.today() + timedelta(days=1)).isoformat()
 YESTERDAY = (date.today() - timedelta(days=1)).isoformat()
 D30 = (date.today() - timedelta(days=30)).isoformat()
+FEEDINCO_APPROVED_BACKFILL_START = "2026-06-13"
+FEEDINCO_APPROVED_BACKFILL_YEAR = 2026
+
+
+def feedinco_capture_window(today: str) -> tuple[str, str]:
+    """Resume the approved 2026 gap while retaining today's normal capture.
+
+    The source adapter independently blocks prior years until robots is
+    reviewed again. Outside the approved year/window, schedule only today's
+    page; it will still fail closed if the year has not been reviewed.
+    """
+    target = date.fromisoformat(today)
+    if (target.year == FEEDINCO_APPROVED_BACKFILL_YEAR
+            and target.isoformat() >= FEEDINCO_APPROVED_BACKFILL_START):
+        return FEEDINCO_APPROVED_BACKFILL_START, today
+    return today, today
+
+
 # Rolling archive sources are not reopened by the daily settlement refresh:
 # completed dates stay complete, keeping each daily run to one new request.
 NO_RECENT_STATE_RESET = frozenset({"soccerpredictions", "feedinco"})
@@ -58,9 +76,9 @@ JOBS = [
     # today's aggregate page only. The approved <=17-page archive catch-up is
     # a separate explicit local_backfill command; scheduled runs stay 1 request/day.
     ("soccerpredictions", TODAY, TODAY),
-    # Feedinco's robots-reviewed grid is current-calendar-year only; keep the
-    # scheduled request to today's single aggregate page.
-    ("feedinco", TODAY, TODAY),
+    # Resume the operator-approved 2026 gap from state on each official daily
+    # capture. Completed days stay closed; this is not run on intraday picks.
+    ("feedinco", *feedinco_capture_window(TODAY)),
 ]
 
 FOREBET_RESILIENCE_SOURCES = (

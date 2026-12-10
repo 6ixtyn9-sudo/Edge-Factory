@@ -174,6 +174,8 @@ def main():
         )
 
     sys.path.insert(0, str(ROOT / "src"))
+    from edgefactory.sources.cffi_http import SourceDenied
+
     if phase5_capture:
         from edgefactory.phase5_shadow import (
             AUTHORIZED_SOURCES,
@@ -375,6 +377,15 @@ def main():
                     failures[d.isoformat()] = concise
                     failed_this_run[d.isoformat()] = concise
                     # Do not mark done: challenge/layout/transport failures retry.
+                    # An explicit refusal is terminal for this run. Leave later
+                    # dates untouched for the next scheduled capture; the source
+                    # must not be called again after 401/403/429.
+                    if isinstance(e, SourceDenied):
+                        print(
+                            f"  {requested_day} explicit denial — stopping this source batch",
+                            file=sys.stderr,
+                        )
+                        break
         flush()
     finally:
         pass
