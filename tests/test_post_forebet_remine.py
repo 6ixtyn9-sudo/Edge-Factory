@@ -73,6 +73,58 @@ def test_forebet_is_neither_voter_nor_result_donor(con):
     assert "forebet" not in report["sources"]
 
 
+def test_single_source_cohorts_are_independently_settled_and_report_only(con):
+    sta_rows = [
+        row("2026-08-01", home="Alpha City", away="Beta City", hs=2, gs=0,
+            p1=.7, px=.2, p2=.1, odd1=1.7),
+        row("2026-10-01", home="Gamma City", away="Delta City", hs=0, gs=1,
+            p1=.7, px=.2, p2=.1, odd1=1.7),
+        row("2026-08-03", home="Epsilon City", away="Zeta City", hs=1, gs=0,
+            p1=.7, px=.2, p2=.1, odd1=1.7),
+        # Has its own score, but no independent result witness: must not grade itself.
+        row("2026-08-04", home="Self Only", away="No Witness", hs=2, gs=0,
+            p1=.7, px=.2, p2=.1, odd1=1.7),
+    ]
+    zulu_rows = [row("2026-08-03", home="Epsilon City", away="Zeta City", hs=1, gs=0,
+                     p1=.7, px=.2, p2=.1, odd1=1.7)]
+    table(con, "statarea_settled", sta_rows)
+    table(con, "zulubet_settled", zulu_rows)
+    table(con, "betexplorer_settled", [
+        {"date": r["date"], "home": r["home"], "away": r["away"],
+         "hs": r["hs"], "gs": r["gs"]}
+        for r in sta_rows[:3]
+    ])
+
+    report = mine(con)
+    audit = report["single_source_cohort_audit"]
+    assert audit["mode"] == "research_only_descriptive_no_activation"
+    assert audit["sources"]["statarea"]["no_other_valid_source_vote"]["labeled_rows"] == 2
+    assert audit["sources"]["statarea"]["no_other_valid_source_vote"]["omitted"] == {
+        "self_only_result_witness": 1}
+
+    isolated = audit["sources"]["statarea"]["certified_partner_missing"]["thresholds"]["65"]
+    assert isolated["train"]["n"] == 1 and isolated["train"]["wins"] == 1
+    assert isolated["train"]["n_priced"] == 1 and isolated["train"]["roi"] == .7
+    assert isolated["valid"]["n"] == 1 and isolated["valid"]["wins"] == 0
+    assert isolated["valid"]["n_priced"] == 1 and isolated["valid"]["roi"] == -1.0
+
+    paired = audit["sources"]["statarea"]["certified_partner_present"]["thresholds"]["65"]
+    assert paired["train"]["n"] == 1 and paired["train"]["wins"] == 1
+    # The descriptive report cannot certify or activate an otherwise failing rule.
+    assert all(e["status"] == "candidate" and e["view"] is None for e in report["edges"])
+
+
+def test_single_source_audit_omits_outcomes_without_score_provenance():
+    key = ("2026-08-01", "alpha", "bravo")
+    vote = {"side": "home", "probs": {"home": .7, "draw": .2, "away": .1},
+            "row": {"odd1": 1.7}}
+    report = miner._single_source_cohort_audit(
+        {(key, "1x2"): {"statarea": vote}}, set(), {key: {"ft": (1, 0)}}, "2026-07-01")
+    cohort = report["sources"]["statarea"]["certified_partner_missing"]
+    assert cohort["labeled_rows"] == 0
+    assert cohort["omitted"] == {"missing_score_source_provenance": 1}
+
+
 def test_independent_results_settle_capture_forward_sources(con):
     table(con, "betclan", [row(hs=None, gs=None)])
     table(con, "betexplorer_settled", [row()])

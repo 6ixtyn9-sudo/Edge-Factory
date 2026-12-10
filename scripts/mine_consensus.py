@@ -1005,6 +1005,113 @@ from edgefactory.consensus_contracts import (
     collect_observations, project_votes,
 )
 
+
+_CERTIFIED_SINGLE_SOURCE_PARTNERS = {"statarea": "zulubet", "zulubet": "statarea"}
+
+
+def _single_source_cohort_audit(observations, ambiguous, resolved, split):
+    """Describe source-only 1X2 performance without changing operational rules.
+
+    Cohorts are based on *valid, non-ambiguous* source votes at the same exact
+    production fixture key. Settled labels must have a score witness other than
+    the source whose prediction is being evaluated (or an operator-verified
+    result). Historical source odds are descriptive donor prices, not live
+    execution prices. These metrics are never passed to contract activation.
+    """
+    records = defaultdict(list)
+    omitted = defaultdict(Counter)
+    for (key, market), all_votes in observations.items():
+        if market != "1x2":
+            continue
+        votes = {source: vote for source, vote in all_votes.items()
+                 if (key, market, source) not in ambiguous}
+        if not votes:
+            continue
+        result = resolved.get(key, {})
+        outcome = _remine_outcome(result, market)
+        result_sources = set((result.get("_score_sources") or {}).get("ft", ()))
+        for source, vote in votes.items():
+            cohorts = ["no_other_valid_source_vote" if len(votes) == 1
+                       else "other_valid_source_vote"]
+            partner = _CERTIFIED_SINGLE_SOURCE_PARTNERS.get(source)
+            if partner:
+                cohorts.append("certified_partner_present" if partner in votes
+                               else "certified_partner_missing")
+            for cohort in cohorts:
+                if outcome is None:
+                    omitted[(source, cohort)]["no_resolved_outcome"] += 1
+                    continue
+                if "verified_results" not in result_sources:
+                    if not result_sources:
+                        omitted[(source, cohort)]["missing_score_source_provenance"] += 1
+                        continue
+                    if source in result_sources and not (result_sources - {source}):
+                        omitted[(source, cohort)]["self_only_result_witness"] += 1
+                        continue
+                side, probability = project_votes(votes, [source], "single")
+                records[(source, cohort)].append({
+                    "date": key[0], "pick": side, "outcome": outcome,
+                    "avg_p": probability,
+                    "odds": _remine_odds([vote["row"]], market, side),
+                })
+
+    def metrics(rows, period):
+        selected = [r for r in rows if (r["date"] < split if period == "train"
+                                       else r["date"] >= split)]
+        n = len(selected)
+        wins = sum(r["pick"] == r["outcome"] for r in selected)
+        priced = [r for r in selected if r["odds"] is not None]
+        pnl = sum((r["odds"] - 1) if r["pick"] == r["outcome"] else -1
+                  for r in priced)
+        return {
+            "n": n, "wins": wins, "hit": round(wins / n, 4) if n else 0.0,
+            "wilson_lb": round(wilson_lb(wins, n), 4),
+            "n_priced": len(priced),
+            "avg_odds": round(sum(r["odds"] for r in priced) / len(priced), 3)
+                        if priced else None,
+            "roi": round(pnl / len(priced), 4) if priced else None,
+        }
+
+    source_names = sorted({source for source, _ in records} |
+                          {source for source, _ in omitted})
+    report = {}
+    for source in source_names:
+        cohorts = sorted({cohort for src, cohort in records if src == source} |
+                         {cohort for src, cohort in omitted if src == source})
+        report[source] = {}
+        for cohort in cohorts:
+            rows = records[(source, cohort)]
+            thresholds = {}
+            for threshold in REMINE_THRESHOLDS:
+                eligible = [r for r in rows if threshold == 0 or
+                            (r["avg_p"] is not None and r["avg_p"] >= threshold)]
+                thresholds[str(threshold)] = {
+                    "train": metrics(eligible, "train"),
+                    "valid": metrics(eligible, "valid"),
+                }
+            report[source][cohort] = {
+                "labeled_rows": len(rows),
+                "omitted": dict(sorted(omitted[(source, cohort)].items())),
+                "thresholds": thresholds,
+            }
+    return {
+        "mode": "research_only_descriptive_no_activation",
+        "market": "1x2",
+        "split": split,
+        "partner_pair": ["statarea", "zulubet"],
+        "cohort_definitions": {
+            "no_other_valid_source_vote": "this source was the sole unambiguous 1X2 voter at the exact production key",
+            "other_valid_source_vote": "at least one other unambiguous source had a valid 1X2 vote",
+            "certified_partner_missing": "for Statarea/ZuluBet only, the other certified partner had no valid vote",
+            "certified_partner_present": "for Statarea/ZuluBet only, the other certified partner had a valid vote",
+        },
+        "label_policy": "exclude outcomes supported only by the predictor source; allow an independent score-source witness or verified result",
+        "price_policy": "same-source historical donor quote only; not execution-safe ROI",
+        "selection_bias_warning": "threshold grid is exploratory; metrics are not promotion authorization",
+        "sources": report,
+    }
+
+
 def remine_current_sources(con, *, start, split, as_of):
     """All observed non-Forebet subsets, including single and dissent tests.
 
@@ -1093,6 +1200,8 @@ def remine_current_sources(con, *, start, split, as_of):
             "mining_era": "post_forebet", "start": start, "split": split, "as_of_exclusive": as_of,
             "gates": vars(GATES), "excluded_voters": ["forebet"], "excluded_result_donors": ["forebet"],
             "sources": coverage, "markets": market_coverage, "edges": results,
+            "single_source_cohort_audit": _single_source_cohort_audit(
+                observations, ambiguous, resolved, split),
             "input_snapshot": {"start": start, "as_of_exclusive": as_of,
                                "sources": coverage,
                                "hash_basis": "sorted_query_rows_in_exclusive_mining_window"},
