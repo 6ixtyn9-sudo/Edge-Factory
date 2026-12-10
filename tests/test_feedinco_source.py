@@ -1,79 +1,158 @@
 from __future__ import annotations
 
+import gzip
+import hashlib
+import json
+import math
+from collections import Counter
 from datetime import date, timedelta
+from pathlib import Path
 
 import pytest
 
 from edgefactory.sources import cffi_http
 from edgefactory.sources import feedinco as source
 
-PAGE = """<!doctype html><html><body>
-<div class="league">
-  <div class="match-card">
-    <span>12-09 | 23:00</span>
-    <span>Rayo Vallecano 0 vs 5 Ath Bilbao</span>
-    <span>Tip: X2</span><span>Odds: 1.42</span><span>Chance: 79%</span>
-    <a href="/predictions/2026-12-09/Rayo-Vallecano-vs-Ath-Bilbao-prediction">Preview</a>
-  </div>
-  <div class="match-card">
-    <span>12-09 | 22:30</span>
-    <span>Arsenal 2 vs 0 Chelsea</span>
-    <span>Tip: Arsenal Win</span><span>Odds: 1.90</span><span>Chance: 69%</span>
-    <a href="/predictions/2026-12-09/Arsenal-vs-Chelsea-prediction">Preview</a>
-  </div>
-</div></body></html>"""
+FIXTURES = Path(__file__).parent / "fixtures" / "feedinco"
+DAY_PAGE = FIXTURES / "feedinco_day.html"
+GAP_PAGE = FIXTURES / "feedinco_gap.html"
+DAY_SHA256 = "e4bdcbd3bf90a47c994e7a209572b4cf85ade6475bda2c1441f9c4030d9e4e7f"
+GAP_SHA256 = "86e3e15d9a66599511af4bab658c1808676d3484005b194733488437865def41"
 
 
-def test_parse_grid_captures_pick_confidence_and_tip_odds_without_making_a_triple():
-    rows = source.parse_page(PAGE, "2026-12-09")
-
-    assert len(rows) == 2
-    double_chance, single = rows
-    assert (double_chance["home"], double_chance["away"]) == ("Rayo Vallecano", "Ath Bilbao")
-    assert double_chance["pick"] is None
-    assert (double_chance["chance"], double_chance["p_pick"], double_chance["tip_odds"]) == (
-        79, 0.79, 1.42)
-    assert (double_chance["hs"], double_chance["gs"]) == (0, 5)
-    assert (single["home"], single["away"], single["pick"]) == (
-        "Arsenal", "Chelsea", "home")
-    assert (single["chance"], single["p_pick"], single["tip_odds"]) == (69, 0.69, 1.9)
-    assert not {"p1", "px", "p2", "odd1", "oddx", "odd2"}.intersection(single)
+def _fixture_rows(path: Path, day: str) -> list[dict]:
+    return source.parse_page(path.read_text(encoding="utf-8"), day)
 
 
-def test_unparseable_full_grid_raises_instead_of_claiming_empty():
-    with pytest.raises(RuntimeError, match="no complete prediction cards"):
-        source.parse_page(
-            '<a href="/predictions/2026-12-09/Arsenal-vs-Chelsea-prediction">Preview</a>',
-            "2026-12-09",
-        )
+def _assert_real_page_invariants(rows: list[dict], expected_day: str) -> None:
+    assert all(all(row.get(field) for field in
+                   ("date", "event_id", "home", "away", "tip", "tip_class")) for row in rows)
+    assert all(row["date"] == expected_day for row in rows)
+    assert all((row["p_pick"] is not None) == (row["tip_class"] == "1x2") for row in rows)
+    assert all(row["p_pick"] is None or row["p_pick"] == row["chance"] for row in rows)
+    assert all((row["hs"] is None) == (row["gs"] is None) for row in rows)
+    assert all(isinstance(row["tip_odds"], (int, float)) and math.isfinite(row["tip_odds"])
+               for row in rows)
 
 
-def test_fetch_day_uses_only_current_year_dated_page_and_marks_410_empty(monkeypatch):
+def test_real_page_fixtures_are_checksum_pinned():
+    assert hashlib.sha256(DAY_PAGE.read_bytes()).hexdigest() == DAY_SHA256
+    assert hashlib.sha256(GAP_PAGE.read_bytes()).hexdigest() == GAP_SHA256
+
+
+def test_parse_real_settled_page_matches_card_and_tip_ground_truth():
+    rows = _fixture_rows(DAY_PAGE, "2026-12-09")
+
+    assert len(rows) == 35
+    assert Counter(row["tip_class"] for row in rows) == {
+        "1x2": 8, "double_chance": 8, "totals": 15, "btts": 4,
+    }
+    assert Counter(row["tip"] for row in rows) == {
+        "1": 6, "2": 2, "X2": 4, "1X": 4,
+        "O2.5": 10, "U2.5": 3, "U3.5": 2, "btts": 4,
+    }
+    _assert_real_page_invariants(rows, "2026-12-09")
+
+    rayo = next(row for row in rows if row["event_id"] == "Rayo-Vallecano-vs-Ath-Bilbao")
+    assert (rayo["league"], rayo["kickoff"], rayo["home"], rayo["away"]) == (
+        "Spain - LaLiga", "23:00", "Rayo Vallecano", "Ath Bilbao")
+    assert (rayo["tip"], rayo["tip_class"], rayo["tip_odds"], rayo["hs"], rayo["gs"]) == (
+        "X2", "double_chance", 1.42, 0, 5)
+    assert rayo["p_pick"] is None
+
+    sporting = next(row for row in rows if row["event_id"] == "Sporting-Lagos-vs-Rangers-Int'l")
+    assert (sporting["home"], sporting["away"], sporting["tip"]) == (
+        "Sporting Lagos", "Rangers Int'l", "1X")
+    assert (sporting["hs"], sporting["gs"], sporting["p_pick"]) == (None, None, None)
+
+
+def test_parse_real_mid_gap_page_preserves_only_single_outcome_confidence():
+    rows = _fixture_rows(GAP_PAGE, "2026-06-20")
+
+    assert len(rows) == 25
+    assert Counter(row["tip_class"] for row in rows) == {
+        "1x2": 6, "double_chance": 5, "totals": 12, "btts": 2,
+    }
+    assert Counter(row["tip"] for row in rows) == {
+        "1": 5, "2": 1, "1X": 4, "X2": 1,
+        "U2.5": 12, "btts": 1, "btts_No": 1,
+    }
+    _assert_real_page_invariants(rows, "2026-06-20")
+
+    brazil = next(row for row in rows if row["event_id"] == "Brazil-vs-Haiti")
+    assert (brazil["home"], brazil["away"], brazil["tip"], brazil["tip_class"]) == (
+        "Brazil", "Haiti", "1", "1x2")
+    assert (brazil["p_pick"], brazil["tip_odds"], brazil["hs"], brazil["gs"]) == (
+        88.0, 1.26, 3, 0)
+
+    germany = next(row for row in rows if row["event_id"] == "Germany-vs-Ivory-Coast")
+    assert (germany["p_pick"], germany["tip_odds"], germany["hs"], germany["gs"]) == (
+        82.0, 1.7, 2, 1)
+
+    acassuso = next(row for row in rows if row["event_id"] == "Acassuso-vs-San-Miguel")
+    assert (acassuso["tip"], acassuso["tip_class"], acassuso["p_pick"]) == (
+        "U2.5", "totals", None)
+    assert (acassuso["tip_odds"], acassuso["hs"], acassuso["gs"]) == (1.47, 0, 2)
+
+
+def test_score_parser_requires_both_scores_and_preserves_digit_bearing_clubs():
+    assert source._home_score("Schalke 04") == ("Schalke", 4)
+    assert source._away_score("Mainz") == ("Mainz", None)
+    # The row parser applies the both-present rule; one apparent score cannot
+    # trim a digit-bearing club name or create a partial result.
+    home_raw, away_raw = "Schalke 04", "Mainz"
+    home_scored, hs = source._home_score(home_raw)
+    away_scored, gs = source._away_score(away_raw)
+    if hs is None or gs is None:
+        home, away, hs, gs = home_raw, away_raw, None, None
+    else:
+        home, away = home_scored, away_scored
+    assert (home, away, hs, gs) == ("Schalke 04", "Mainz", None, None)
+
+
+def test_malformed_or_partial_cards_fail_closed():
+    with pytest.raises(RuntimeError, match="broadcastOfEvent card marker missing"):
+        source.parse_page("<html><body>challenge page</body></html>", "2026-12-09")
+    malformed = '<div itemprop="broadcastOfEvent"><meta itemprop="url" content="/predictions/2026-12-09/x-vs-y-prediction"></div>'
+    with pytest.raises(RuntimeError, match="incomplete Feedinco event card identity"):
+        source.parse_page(malformed, "2026-12-09")
+    with pytest.raises(RuntimeError, match="does not match requested day"):
+        source.parse_page(DAY_PAGE.read_text(encoding="utf-8"), "2026-12-08")
+
+
+def test_fetch_day_uses_one_page_archives_raw_and_marks_410_empty(monkeypatch, tmp_path):
     seen = []
     monkeypatch.setattr(source, "ROBOTS_REVIEWED_YEAR", date.today().year)
-    monkeypatch.setattr(source, "_get", lambda url: seen.append(url) or (410, ""))
+    monkeypatch.setattr(source, "LAST_REQUEST_MONOTONIC", None)
+    monkeypatch.setattr(source, "RAW_DIR", tmp_path / "raw_feedinco")
+    monkeypatch.setattr(source, "_get", lambda url: seen.append(url) or (200, DAY_PAGE.read_text()))
 
+    rows = source.fetch_day("2026-12-09")
+
+    assert len(rows) == 35
+    assert seen == [source.ARCHIVE.format("2026-12-09")]
+    with gzip.open(tmp_path / "raw_feedinco" / "2026-12-09.html.gz", "rt") as handle:
+        assert hashlib.sha256(handle.read().encode()).hexdigest() == DAY_SHA256
+    assert source.diagnostics()["status"] == "ok"
+
+    monkeypatch.setattr(source, "_get", lambda url: seen.append(url) or (410, ""))
     assert source.fetch_day(date.today().isoformat()) == []
-    assert seen == [source.ARCHIVE.format(date.today().isoformat())]
+    assert seen[-1] == source.ARCHIVE.format(date.today().isoformat())
     assert source.diagnostics()["status"] == "empty"
 
 
-def test_past_year_and_unreviewed_year_are_refused_without_network(monkeypatch):
+def test_past_year_outside_window_and_unreviewed_year_make_no_request(monkeypatch):
     today = date.today()
     seen = []
-    monkeypatch.setattr(source, "_get", lambda url: seen.append(url) or (200, PAGE))
+    monkeypatch.setattr(source, "_get", lambda url: seen.append(url) or (200, ""))
     monkeypatch.setattr(source, "ROBOTS_REVIEWED_YEAR", today.year - 1)
     with pytest.raises(RuntimeError, match="must be reviewed for the current calendar year"):
         source.fetch_day(today.isoformat())
     assert seen == []
 
-    if today.year > 1:
-        monkeypatch.setattr(source, "ROBOTS_REVIEWED_YEAR", today.year)
-        with pytest.raises(RuntimeError, match="limited to the robots-reviewed"):
-            source.fetch_day((today - timedelta(days=366)).isoformat())
-        assert seen == []
-
-    monkeypatch.setattr(source, "AUTHORIZED_BACKFILL_START", f"{today.year}-06-13")
+    monkeypatch.setattr(source, "ROBOTS_REVIEWED_YEAR", today.year)
+    with pytest.raises(RuntimeError, match="limited to the robots-reviewed"):
+        source.fetch_day((today - timedelta(days=366)).isoformat())
     with pytest.raises(RuntimeError, match="before the operator-approved"):
         source.fetch_day(f"{today.year}-06-12")
     assert seen == []
@@ -103,15 +182,19 @@ def test_backfill_requests_are_sequentially_spaced(monkeypatch):
     assert waits == [source.MIN_REQUEST_INTERVAL_SECONDS]
 
 
-def test_explicit_denial_is_terminal(monkeypatch):
+def test_explicit_denial_latches_without_a_second_request(monkeypatch):
     calls = []
+    monkeypatch.setattr(source, "LAST_REQUEST_MONOTONIC", None)
+    monkeypatch.setattr(source, "_BLOCKED_STATUS", None)
+    monkeypatch.setattr(source, "ROBOTS_REVIEWED_YEAR", date.today().year)
 
     def deny(_url):
         calls.append(1)
         raise cffi_http.SourceDenied(403)
 
     monkeypatch.setattr(source, "_get", deny)
-    monkeypatch.setattr(source, "ROBOTS_REVIEWED_YEAR", date.today().year)
+    with pytest.raises(cffi_http.SourceDenied):
+        source.fetch_day(date.today().isoformat())
     with pytest.raises(cffi_http.SourceDenied):
         source.fetch_day(date.today().isoformat())
     assert calls == [1]

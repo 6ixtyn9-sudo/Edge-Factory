@@ -34,6 +34,7 @@ def test_forebet_resilience_group_expands_to_expected_sources():
         "afootballreport",
         "bzzoiro",
         "bzzoiro_odds",
+        "feedinco",
     } == selected
 
 

@@ -366,8 +366,8 @@ def connect(db: str | None = None) -> duckdb.DuckDBPyConnection:
     if _glob.glob(f"{LOCALDATA}/feedinco_*.csv.gz"):
         _src_view(
             con, "feedinco", f"{LOCALDATA}/feedinco_*.csv.gz",
-            f"'soccer' AS sport, date, kickoff, league, home, away, {nh} AS hkey, {na} AS akey,"
-            " lower(pick) AS pick, lower(tip) AS tip,"
+            f"'soccer' AS sport, date, kickoff, league, home, away, {nh} AS hkey, {na} AS akey, event_id,"
+            " lower(tip) AS tip, lower(tip_class) AS tip_class,"
             " TRY_CAST(chance AS DOUBLE) AS chance,"
             " TRY_CAST(p_pick AS DOUBLE) AS p_pick,"
             " TRY_CAST(tip_odds AS DOUBLE) AS tip_odds,"

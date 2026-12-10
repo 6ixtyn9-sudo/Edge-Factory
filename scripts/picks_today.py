@@ -203,11 +203,15 @@ OPERATIONAL_CLUB_TOKENS = {
 }
 LOW_PRIORITY_BOOKMAKER_TOKENS = ("polymarket", "consensus")
 
-SOURCES_1X2 = ["forebet", "zulubet", "statarea", "vitibet", "betclan", "bzzoiro"]
+SOURCES_1X2 = ["forebet", "zulubet", "statarea", "vitibet", "betclan", "bzzoiro",
+               "soccerpredictions", "feedinco"]
 SOURCES_OU = ["forebet", "statarea", "scoutingstats", "bzzoiro"]
 SOURCES_BTTS = ["forebet", "scoutingstats", "bzzoiro"]
 ALL_SOURCES = ["forebet", "zulubet", "statarea", "vitibet", "betclan",
-               "bzzoiro", "scoutingstats"]
+               "bzzoiro", "scoutingstats", "soccerpredictions", "feedinco"]
+# These are captured by capture_daily.py and built into warehouse.duckdb before
+# picks_today runs. Read that snapshot here; do not issue a second source request.
+CAPTURED_SNAPSHOT_SOURCES = frozenset({"soccerpredictions", "feedinco"})
 
 OU_COL = {"forebet": "p_over", "statarea": "p_o25",
           "scoutingstats": "p_o25", "bzzoiro": "p_o25"}
@@ -662,7 +666,19 @@ def eval_post_forebet(day, registry, fixture_audit=None):
         except (KeyError, TypeError, ValueError):
             print("POST_FOREBET_SELECTION blocked malformed contract", file=sys.stderr)
     data, picks = {}, []
+    voter_sources = ("soccerpredictions", "feedinco")
+    certified_counts = {
+        source: sum(source in edge.get("sources", []) for edge in edges)
+        for source in voter_sources
+    }
     if not edges or not (LOCALDATA / "warehouse.duckdb").exists():
+        print(
+            "POST_FOREBET_VOTERS " + day + ": " + "; ".join(
+                f"{source}=candidate_eligible/{'certified' if certified_counts[source] else 'no_certified_contract'}"
+                for source in voter_sources
+            ),
+            file=sys.stderr,
+        )
         return picks, 0, 0, data
     import duckdb
     with duckdb.connect(str(LOCALDATA / "warehouse.duckdb"), read_only=True) as con:
@@ -672,6 +688,15 @@ def eval_post_forebet(day, registry, fixture_audit=None):
         for source, vote in votes.items():
             if (key, market, source) not in ambiguous:
                 data.setdefault(source, {})[(key[1], key[2])] = vote["row"]
+    print(
+        "POST_FOREBET_VOTERS " + day + ": " + "; ".join(
+            f"{source}=candidate_eligible/"
+            f"{'certified' if certified_counts[source] else 'no_certified_contract'}"
+            f"/observed_votes={len(data.get(source, {}))}"
+            for source in voter_sources
+        ),
+        file=sys.stderr,
+    )
     # Rejection-stage tally across the whole certified fleet. Pure diagnostics:
     # the predicates live in contract_rows, so the counters cannot drift from
     # what actually emitted, and nothing here alters a decision.
@@ -1309,6 +1334,32 @@ def _forebet_historical(day: str) -> bool:
     return str(day)[:10] > FOREBET_LIVE_LAST_DAY
 
 
+def _captured_source_rows(name: str, day: str) -> list[dict]:
+    """Read capture_daily's already-built snapshot without refetching a vendor."""
+    if name not in CAPTURED_SNAPSHOT_SOURCES:
+        return []
+    database = LOCALDATA / "warehouse.duckdb"
+    if not database.exists():
+        return []
+    try:
+        import duckdb
+        with duckdb.connect(str(database), read_only=True) as con:
+            relation = con.execute(
+                "SELECT 1 FROM information_schema.tables WHERE table_schema='main' AND table_name=?",
+                [name],
+            ).fetchone()
+            if not relation:
+                return []
+            cursor = con.execute(
+                f"SELECT * FROM {name} WHERE TRY_CAST(date AS DATE)=CAST(? AS DATE)", [day]
+            )
+            fields = [column[0] for column in cursor.description]
+            return [dict(zip(fields, values)) for values in cursor.fetchall()]
+    except Exception as exc:
+        print(f"skip captured {name}: {type(exc).__name__}", file=sys.stderr)
+        return []
+
+
 def fetch_all(day: str) -> dict[str, dict]:
     out: dict[str, dict] = {}
     for name in ALL_SOURCES:
@@ -1317,8 +1368,11 @@ def fetch_all(day: str) -> dict[str, dict]:
             # not enter a post-2026-06-12 production fetch, price, or vote.
             continue
         try:
-            mod = importlib.import_module(f"edgefactory.sources.{name}")
-            rows = mod.fetch_day(day)
+            if name in CAPTURED_SNAPSHOT_SOURCES:
+                rows = _captured_source_rows(name, day)
+            else:
+                mod = importlib.import_module(f"edgefactory.sources.{name}")
+                rows = mod.fetch_day(day)
         except Exception as e:
             print(f"skip {name}: {e}", file=sys.stderr)
             continue
@@ -1327,7 +1381,15 @@ def fetch_all(day: str) -> dict[str, dict]:
             home, away = r.get("home"), r.get("away")
             if not home or not away:
                 continue
-            if r.get("hs") not in (None, ""):
+            # Feedinco contributes only a tagged single-outcome 1X2 tip with a
+            # published confidence. Other tip classes are capture-only.
+            if name == "feedinco" and (
+                    str(r.get("tip_class") or "").casefold() != "1x2"
+                    or _f(r.get("p_pick")) is None):
+                continue
+            score_home = r.get("provider_hs") if name == "soccerpredictions" else r.get("hs")
+            score_away = r.get("provider_gs") if name == "soccerpredictions" else r.get("gs")
+            if score_home not in (None, "") or score_away not in (None, ""):
                 continue
             if name == "forebet" and r.get("status") == "FT":
                 continue
@@ -4170,6 +4232,21 @@ def top_pick(p1, px, p2):
     return ("home" if best == p1 else ("draw" if best == px else "away")), best
 
 
+def daily_1x2_vote(source: str, row: dict):
+    """Return (side, probability) for a daily voter without inventing a triple."""
+    probabilities = probs_1x2(row)
+    if probabilities is not None:
+        return top_pick(*probabilities)
+    if source != "feedinco" or str(row.get("tip_class") or "").casefold() != "1x2":
+        return None
+    side = {"1": "home", "x": "draw", "2": "away"}.get(
+        str(row.get("tip") or "").strip().casefold())
+    raw_confidence = _f(row.get("p_pick"))
+    if side is None or raw_confidence is None or not 0 <= raw_confidence <= 100:
+        return None
+    return side, raw_confidence / 100.0
+
+
 def _fixture_kickoff_dates(*rows: dict) -> set[str]:
     """Kickoff dates reported for one fixture across the sources that saw it.
 
@@ -4304,13 +4381,14 @@ def eval_1x2(day, data, t1x2, source_weights: dict[str, float] | None = None,
     # fixture. Log how many fixtures reach it and what each source contributes,
     # so a silent source drop (e.g. vitibet) shows up in the run log.
     _gate_per_source = {
-        s: sum(1 for k in data.get(s, {}) if probs_1x2(data[s][k] or {}) is not None)
+        s: sum(1 for k in data.get(s, {})
+               if daily_1x2_vote(s, data[s][k] or {}) is not None)
         for s in SOURCES_1X2
     }
     _gate_pass = sum(
         1 for k in keys
         if sum(1 for s in SOURCES_1X2
-               if probs_1x2((data.get(s, {}).get(k)) or {}) is not None) >= 2
+               if daily_1x2_vote(s, (data.get(s, {}).get(k)) or {}) is not None) >= 2
     )
     print(
         f"1x2 gate {day}: upcoming={len(keys)} with_2plus_sources={_gate_pass} "
@@ -4352,10 +4430,10 @@ def eval_1x2(day, data, t1x2, source_weights: dict[str, float] | None = None,
                 row = data.get(s, {}).get(k)
                 if not row:
                     continue
-                pr = probs_1x2(row)
-                if pr is None:
+                vote = daily_1x2_vote(s, row)
+                if vote is None:
                     continue
-                sel, pmax = top_pick(*pr)
+                sel, pmax = vote
                 sels.append(sel)
                 ps.append(pmax)
                 used.append(s)
