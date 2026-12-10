@@ -60,7 +60,7 @@ def test_bzzoiro_empty_diagnostics_include_cap_and_zero_counters(monkeypatch):
     assert diag["quota_hint"] == "none_observed"
 
 
-def test_soccerpredictions_health_is_research_only_even_if_adapter_claims_capability():
+def test_soccerpredictions_can_vote_but_tip_odds_never_claim_1x2_price():
     payload = source_health.build_daily_source_health("2026-12-10", {
         "soccerpredictions": {
             "fetched": True, "rows": 20, "can_fetch_today": True,
@@ -71,8 +71,8 @@ def test_soccerpredictions_health_is_research_only_even_if_adapter_claims_capabi
     row = payload["sources"]["soccerpredictions"]
     assert row["can_fetch_today"] is True
     assert row["can_price"] is False
-    assert row["can_vote"] is False
-    assert row["blocker"] == "research-only source; no operational voice or price credit"
+    assert row["can_vote"] is True
+    assert row["blocker"] is None
 
 
 def test_daily_source_health_schema_is_conservative_and_forebet_is_historical_only():

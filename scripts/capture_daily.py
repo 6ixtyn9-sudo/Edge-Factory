@@ -27,7 +27,7 @@ YESTERDAY = (date.today() - timedelta(days=1)).isoformat()
 D30 = (date.today() - timedelta(days=30)).isoformat()
 # Rolling archive sources are not reopened by the daily settlement refresh:
 # completed dates stay complete, keeping each daily run to one new request.
-NO_RECENT_STATE_RESET = frozenset({"soccerpredictions"})
+NO_RECENT_STATE_RESET = frozenset({"soccerpredictions", "feedinco"})
 
 # (source, start, end) — widened to 30 days for better context maturity
 JOBS = [
@@ -58,6 +58,9 @@ JOBS = [
     # today's aggregate page only. The approved <=17-page archive catch-up is
     # a separate explicit local_backfill command; scheduled runs stay 1 request/day.
     ("soccerpredictions", TODAY, TODAY),
+    # Feedinco's robots-reviewed grid is current-calendar-year only; keep the
+    # scheduled request to today's single aggregate page.
+    ("feedinco", TODAY, TODAY),
 ]
 
 FOREBET_RESILIENCE_SOURCES = (

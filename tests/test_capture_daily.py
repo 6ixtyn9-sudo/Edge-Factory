@@ -100,6 +100,24 @@ def test_predictz_scheduled_capture_only_requests_today_and_preserves_past_state
     assert state['failures'] == {capture_daily.D30: 'historical gap'}
 
 
+def test_feed_inco_daily_job_is_today_only_and_keeps_completed_days_closed(monkeypatch):
+    from types import SimpleNamespace
+
+    calls, resets = [], []
+    monkeypatch.setattr(capture_daily.sys, "argv", [
+        "capture_daily.py", "--sources", "feedinco", "--skip-build"])
+    monkeypatch.setattr(capture_daily, "reset_recent_state",
+                        lambda source, days: resets.append((source, days)))
+    monkeypatch.setattr(capture_daily.subprocess, "run",
+                        lambda cmd, **kwargs: calls.append(cmd) or SimpleNamespace(returncode=0))
+
+    capture_daily.main()
+
+    assert len(calls) == 1
+    assert calls[0][2:5] == ["feedinco", capture_daily.TODAY, capture_daily.TODAY]
+    assert resets == []
+
+
 def test_soccerpredictions_daily_job_keeps_completed_archive_days_closed(monkeypatch):
     from types import SimpleNamespace
 
