@@ -188,6 +188,7 @@ def collect_observations(con, *, start, as_of, include_snapshot=False,
     reviewed_keys = {_remine_key(v) for v in reviewed}
     observed_squads = defaultdict(set)
     scores = defaultdict(lambda: defaultdict(set))
+    score_sources = defaultdict(lambda: defaultdict(lambda: defaultdict(set)))
     form_names = defaultdict(set)
     # Only self-scoring donors. In particular do NOT use results_donor or
     # categorical *_settled scores which may have been inherited from Forebet.
@@ -212,11 +213,21 @@ def collect_observations(con, *, start, as_of, include_snapshot=False,
                 pair = _score_pair(row, prefix)
                 if pair is not None:
                     scores[key][period].add(pair)
+                    score_sources[key][period][pair].add(source)
                     if include_form_names and period == 'ft':
                         form_names[key].add((str(row['home']), str(row['away'])))
     resolved = {key: {period: next(iter(values)) for period, values in periods.items()
                       if len(values) == 1} for key, periods in scores.items()
                 if key not in blocked}
+    # Keep provenance alongside (not in place of) the resolved score so
+    # research-only single-source audits can require an outcome witness other
+    # than the predictor being evaluated. Consumers of _remine_outcome continue
+    # to read only the ft/ht score fields.
+    for key, periods in resolved.items():
+        periods["_score_sources"] = {
+            period: sorted(score_sources[key][period].get(pair, set()))
+            for period, pair in list(periods.items()) if period in ("ft", "ht")
+        }
     # Reviewed regulation facts fix training labels too, without manufacturing
     # votes or making a correction known before its review/as-of date.
     for verified in reviewed:
@@ -224,6 +235,7 @@ def collect_observations(con, *, start, as_of, include_snapshot=False,
         if (key is not None and observed_squads.get(key) == {
                 (squad_markers(verified["home"]), squad_markers(verified["away"]))}):
             resolved.setdefault(key, {})["ft"] = (verified["hs"], verified["gs"])
+            resolved[key].setdefault("_score_sources", {})["ft"] = ["verified_results"]
             form_names[key].add((verified["home"], verified["away"]))
     if include_form_names:
         for key, result in resolved.items():
