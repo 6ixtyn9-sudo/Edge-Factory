@@ -101,7 +101,7 @@ def test_predictz_scheduled_capture_only_requests_today_and_preserves_past_state
     assert state['failures'] == {capture_daily.D30: 'historical gap'}
 
 
-def test_feed_inco_daily_job_is_today_only_and_keeps_completed_days_closed(monkeypatch):
+def test_feed_inco_daily_job_resumes_authorized_gap_and_keeps_completed_days_closed(monkeypatch):
     from types import SimpleNamespace
 
     calls, resets = [], []
@@ -115,8 +115,18 @@ def test_feed_inco_daily_job_is_today_only_and_keeps_completed_days_closed(monke
     capture_daily.main()
 
     assert len(calls) == 1
-    assert calls[0][2:5] == ["feedinco", capture_daily.TODAY, capture_daily.TODAY]
+    expected_start, expected_end = capture_daily.feedinco_capture_window(capture_daily.TODAY)
+    assert calls[0][2:5] == ["feedinco", expected_start, expected_end]
+    assert expected_start == capture_daily.FEEDINCO_APPROVED_BACKFILL_START
+    assert expected_end == capture_daily.TODAY
     assert resets == []
+
+
+def test_feedinco_capture_window_is_capped_to_robots_reviewed_backfill_year():
+    assert capture_daily.feedinco_capture_window("2026-12-10") == (
+        "2026-06-13", "2026-12-10")
+    assert capture_daily.feedinco_capture_window("2027-01-01") == (
+        "2027-01-01", "2027-01-01")
 
 
 def test_soccerpredictions_daily_job_keeps_completed_archive_days_closed(monkeypatch):

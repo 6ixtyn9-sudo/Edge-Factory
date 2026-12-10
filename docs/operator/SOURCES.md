@@ -225,9 +225,13 @@ server-rendered `/predictions/{YYYY-MM-DD}` day grids and reports the 2026
 archive path is robots-allowed while 2020–2025 archive paths are disallowed.
 The adapter is therefore self-limited to the reviewed current calendar year and
 fails closed after the 2026 boundary until robots is reviewed again. The
-approved catch-up is 2026-06-13 through 2026-12-10 (181 dated-page requests):
-`python3 scripts/local_backfill.py feedinco 2026-06-13 2026-12-10 --max-seconds 900`.
-Scheduled capture requests today's aggregate grid only (one page/day); it never
+approved catch-up is 2026-06-13 through 2026-12-10 (181 dated-page requests).
+The official daily capture resumes the approved catch-up range from persisted
+state, while keeping completed dates closed; this does not run on intraday picks
+refreshes. It uses the adapter's normal pacing, and an explicit 401/403/429
+stops that source batch, leaving unrequested dates retryable for the next
+official daily run. A fresh robots review is required before 2027 capture. Each
+requested date uses only the aggregate grid (one page/day); capture never
 crawls per-match previews. The approved catch-up was not executed in this
 sandbox because its outbound network allowlist does not include Feedinco.
 The parser is verified offline against the checksum-pinned 2026-12-09 and
