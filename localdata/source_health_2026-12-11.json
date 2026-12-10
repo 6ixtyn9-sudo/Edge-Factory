@@ -77,7 +77,7 @@
       "bg_matched": 0,
       "bg_raw": 0,
       "bg_scored": 0,
-      "blocker": "boggio: HTTP 404",
+      "blocker": "boggio: snapshot schema not recognized; raw sample retained",
       "can_fetch_today": false,
       "can_price": false,
       "can_vote": false,
@@ -166,9 +166,7 @@
       "event_type": "prematch",
       "freshness_h": null,
       "join_matched_rows": 0,
-      "join_miss_counts": {
-        "out_of_window": 10760
-      },
+      "join_miss_counts": {},
       "pa_matched": 0,
       "pa_raw": 10760,
       "pa_scored": 10760,
@@ -257,9 +255,7 @@
       "canonicalization_dropped": 0,
       "freshness_h": null,
       "join_matched_rows": 0,
-      "join_miss_counts": {
-        "out_of_window": 15
-      },
+      "join_miss_counts": {},
       "reason": "cache_rows_pending_join",
       "sa_matched": 0,
       "sa_raw": 15,

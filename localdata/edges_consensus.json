@@ -4107,72 +4107,6 @@
   },
   "edges": [
     {
-      "activated_as_of": "2026-12-02",
-      "contract_id": "pfc_663996383d524cb4a7c24883",
-      "contract_schema": "post_forebet_v1",
-      "decay": {
-        "verdict": "WATCH",
-        "window_days": 30,
-        "checked_at": "2026-12-10",
-        "recent": {
-          "n": 0,
-          "wins": 0,
-          "n_priced": 0,
-          "hit": 0.0,
-          "wilson_lb": 0.0,
-          "roi": null
-        },
-        "baseline_lb": 0.5309,
-        "recent_lb": 0.0,
-        "recent_ub": 1.0,
-        "bench": false,
-        "bench_reason": "none",
-        "bench_min_priced_n": 30
-      },
-      "follow_source": null,
-      "holds": [],
-      "input_snapshot_id": "a2a3cbd66393464508cc75e97d368b04b49bf2f6894a18dacb42f37b8913ca32",
-      "input_verification_status": "reproduced_at_activation",
-      "market": "1x2",
-      "mining_window": {
-        "as_of_exclusive": "2026-12-02",
-        "split": "2026-11-04",
-        "start": "2026-06-13"
-      },
-      "price_basis": "retrospective_same_side_donor; live prices require existing evidence gates",
-      "research_rule": "1x2 unanimous[predictz+vitibet] avg_p>=0",
-      "rule": "pfc_663996383d524cb4a7c24883",
-      "sources": [
-        "predictz",
-        "vitibet"
-      ],
-      "sport": "soccer",
-      "statistical_gates_passed": true,
-      "status": "certified",
-      "strategy": "unanimous",
-      "threshold": 0,
-      "train": {
-        "avg_odds": 46.249,
-        "hit": 0.5655,
-        "n": 817,
-        "n_priced": 533,
-        "roi": 25.3528,
-        "wilson_lb": 0.5313,
-        "wins": 462
-      },
-      "valid": {
-        "avg_odds": 118.518,
-        "hit": 0.6059,
-        "n": 170,
-        "n_priced": 130,
-        "roi": 80.1256,
-        "wilson_lb": 0.5309,
-        "wins": 103
-      },
-      "view": "pfc_663996383d524cb4a7c24883",
-      "where": "1=1"
-    },
-    {
       "activated_as_of": "2026-12-07",
       "contract_id": "pfc_e2712117f8fcf5b4c08235ce",
       "contract_schema": "post_forebet_v1",
@@ -4236,6 +4170,77 @@
         "wins": 100
       },
       "view": "pfc_e2712117f8fcf5b4c08235ce",
+      "where": "1=1"
+    },
+    {
+      "activated_as_of": "2026-12-02",
+      "contract_id": "pfc_663996383d524cb4a7c24883",
+      "contract_schema": "post_forebet_v1",
+      "decay": {
+        "verdict": "WATCH",
+        "window_days": 30,
+        "checked_at": "2026-12-10",
+        "recent": {
+          "n": 0,
+          "wins": 0,
+          "n_priced": 0,
+          "hit": 0.0,
+          "wilson_lb": 0.0,
+          "roi": null
+        },
+        "baseline_lb": 0.5309,
+        "recent_lb": 0.0,
+        "recent_ub": 1.0,
+        "bench": false,
+        "bench_reason": "none",
+        "bench_min_priced_n": 30
+      },
+      "follow_source": null,
+      "holds": [
+        "revalidation_grace_active"
+      ],
+      "input_snapshot_id": "a2a3cbd66393464508cc75e97d368b04b49bf2f6894a18dacb42f37b8913ca32",
+      "input_verification_status": "reproduced_at_activation",
+      "last_revalidation_check": "2026-12-10",
+      "market": "1x2",
+      "mining_window": {
+        "as_of_exclusive": "2026-12-02",
+        "split": "2026-11-04",
+        "start": "2026-06-13"
+      },
+      "price_basis": "retrospective_same_side_donor; live prices require existing evidence gates",
+      "research_rule": "1x2 unanimous[predictz+vitibet] avg_p>=0",
+      "revalidation_failures": 1,
+      "revalidation_grace_days": 3,
+      "rule": "pfc_663996383d524cb4a7c24883",
+      "sources": [
+        "predictz",
+        "vitibet"
+      ],
+      "sport": "soccer",
+      "statistical_gates_passed": true,
+      "status": "certified",
+      "strategy": "unanimous",
+      "threshold": 0,
+      "train": {
+        "avg_odds": 46.249,
+        "hit": 0.5655,
+        "n": 817,
+        "n_priced": 533,
+        "roi": 25.3528,
+        "wilson_lb": 0.5313,
+        "wins": 462
+      },
+      "valid": {
+        "avg_odds": 118.518,
+        "hit": 0.6059,
+        "n": 170,
+        "n_priced": 130,
+        "roi": 80.1256,
+        "wilson_lb": 0.5309,
+        "wins": 103
+      },
+      "view": "pfc_663996383d524cb4a7c24883",
       "where": "1=1"
     },
     {

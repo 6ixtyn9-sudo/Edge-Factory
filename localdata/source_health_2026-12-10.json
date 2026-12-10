@@ -85,7 +85,6 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "out_of_window": 1,
         "selection_unsupported": 2
       },
       "reason": null,
@@ -149,8 +148,7 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "market_unsupported": 17180,
-        "out_of_window": 58654
+        "market_unsupported": 17180
       },
       "op_matched": 0,
       "op_raw": 75834,
@@ -174,9 +172,7 @@
       "event_type": "prematch",
       "freshness_h": null,
       "join_matched_rows": 0,
-      "join_miss_counts": {
-        "out_of_window": 12076
-      },
+      "join_miss_counts": {},
       "pa_matched": 0,
       "pa_raw": 12076,
       "pa_scored": 12076,
@@ -269,9 +265,7 @@
       "canonicalization_dropped": 0,
       "freshness_h": null,
       "join_matched_rows": 0,
-      "join_miss_counts": {
-        "out_of_window": 21
-      },
+      "join_miss_counts": {},
       "reason": "cache_rows_pending_join",
       "sa_matched": 0,
       "sa_raw": 21,
