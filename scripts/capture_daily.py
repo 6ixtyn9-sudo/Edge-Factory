@@ -79,6 +79,7 @@ FOREBET_RESILIENCE_SOURCES = (
     "afootballreport",
     "bzzoiro",
     "bzzoiro_odds",
+    "feedinco",
 )
 
 SOURCE_GROUPS = {

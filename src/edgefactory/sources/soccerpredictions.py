@@ -4,7 +4,8 @@ The dated archive is a short rolling window (scouting measured 2026-11-24 as
 available and 2026-11-23 as gone on 2026-12-10). This adapter intentionally
 uses only one aggregate page per requested date: no match-detail crawling.
 Scores are retained as provider observations, but settlement uses the
-warehouse's independent results donor. The source remains research-only.
+warehouse's independent results donor. The source is vote-eligible only through
+post-Forebet candidate contracts; its tip odds are never 1X2 prices.
 """
 from __future__ import annotations
 

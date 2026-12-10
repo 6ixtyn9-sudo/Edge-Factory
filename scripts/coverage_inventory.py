@@ -133,7 +133,10 @@ SOURCE_SPECS: dict[str, dict] = {
         "patterns": ["feedinco*.csv.gz"],
         "date_fields": ["date"],
         "warehouse_tables": ["feedinco"],
-        "market_groups": {"categorical_1x2_tip": ("pick", "chance", "p_pick")},
+        "market_groups": {
+            "categorical_tip": ("tip", "tip_class", "tip_odds"),
+            "categorical_1x2_confidence": ("tip_class", "p_pick"),
+        },
     },
     "afootballreport": {
         "patterns": ["afootballreport*.csv.gz"],

@@ -230,20 +230,27 @@ approved catch-up is 2026-06-13 through 2026-12-10 (181 dated-page requests):
 Scheduled capture requests today's aggregate grid only (one page/day); it never
 crawls per-match previews. The approved catch-up was not executed in this
 sandbox because its outbound network allowlist does not include Feedinco.
-The adapter currently has synthetic parser tests based on the scouting report;
-verify it against the saved 2026 day-grid HTML before running the backfill. The
-raw `r4/feedinco_day.html` sample was not included in the attached report.
+The parser is verified offline against the checksum-pinned 2026-12-09 and
+2026-06-20 day-grid fixtures under `tests/fixtures/feedinco/` (35 and 25 cards
+respectively); raw pages captured by the official pipeline are archived under
+`localdata/raw_feedinco/`. The daily picks path reads both new sources from the
+already-built warehouse snapshot, so it does not duplicate the scheduled page
+request. No live Feedinco request or backfill was run in this sandbox because
+its outbound network allowlist does not include Feedinco.
 
 Feedinco provides a categorical tip and a confidence for that tip, not a
 normalized 1X2 probability triple. Only unambiguous single-outcome 1X2 tips
 can enter post-Forebet candidate contracts; double-chance and totals picks are
-retained as observations but not mapped into 1X2. `chance` is represented only
-as `p_pick` for the selected side; the adapter does not invent the other two
-probabilities. Tip odds are stored separately and never count as 1X2 prices.
+retained as observations but not mapped into 1X2. `chance` retains the
+published percentage, while `p_pick` is populated only for a single-outcome
+1/X/2 tip; the adapter does not invent the other two probabilities. Tip odds
+are stored separately and never count as 1X2 prices.
 Provider FT scores are convenience observations only; settlement continues to
-require an independent results donor. Contract sample, walk-forward,
-threshold, and independent-price gates remain unchanged. Feedinco is not added
-to the normal daily `picks_today.py` electorate.
+require an independent results donor. The operator approved adding Feedinco's
+eligible categorical 1X2 tips to the daily voter path; `picks_today.py` reads
+captured rows from the built warehouse and makes no second Feedinco request.
+Contract sample, walk-forward, threshold, and independent-price gates remain
+unchanged. This is vote eligibility, not special bet authority.
 
 The same dossier reports WinDrawWin's dated history archive reaches back to
 2021, but both robots and dated pages returned 403 from the scout's egress.

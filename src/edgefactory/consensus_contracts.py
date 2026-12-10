@@ -96,13 +96,18 @@ def _remine_signal(row, market):
         # A categorical tip is eligible for the no-probability-floor test.
         # Feedinco has one confidence for its selected tip, not a normalized
         # triple; preserve that as a sparse selected-side probability only.
+        tip_class = str(row.get("tip_class") or "").casefold()
+        if tip_class and tip_class != "1x2":
+            return None
         raw = str(row.get("pick") or row.get("pick_1x2") or row.get("tip") or "").lower()
         side = {"1": "home", "x": "draw", "2": "away"}.get(raw, raw)
         if side not in ("home", "draw", "away"):
             return None
         pick_probability = _number(row.get("p_pick"))
         if pick_probability is not None:
-            scale = 100.0 if pick_probability > 1.5 else 1.0
+            if tip_class == "1x2":
+                # Feedinco Chance is explicitly stored on the 0–100 scale.
+                return (side, {side: pick_probability / 100.0}) if 0 <= pick_probability <= 100 else None
             if 0 <= pick_probability <= scale:
                 return side, {side: pick_probability / scale}
         return side, None

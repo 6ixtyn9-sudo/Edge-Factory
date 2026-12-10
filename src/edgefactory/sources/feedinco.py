@@ -1,27 +1,26 @@
 """Feedinco current-calendar-year prediction-grid capture.
 
-Only the server-rendered dated grid is in scope; preview/detail URLs are never
-requested. The 2026 robots review documented in docs/operator/SOURCES.md allows
-current-year /predictions/YYYY-MM-DD pages and disallows prior years. This
-adapter fails closed at a year boundary until that rule is reviewed again.
+Only the server-rendered dated grid is fetched; preview/detail URLs are never
+requested. The 2026 robots review permits current-year /predictions/ pages and
+disallows the 2020–2025 archive. The adapter fails closed at a year boundary
+until robots is reviewed again.
 
-The grid publishes a categorical tip and a confidence for that tip, not a
-normalized 1X2 probability triple. Only unambiguous single-outcome 1X2 tips are
-eligible as categorical candidate votes. Double-chance and totals tips remain
-captured but are not converted into 1X2 votes. Feedinco odds price the published
-tip and are never exposed as 1X2 prices. Embedded final scores are observations,
-not settlement truth.
+A grid row is a categorical tip plus its published Chance%, not a normalized
+1X2 triple. Only tips ``1``, ``X``, and ``2`` receive ``p_pick`` and may vote;
+double-chance, totals, and BTTS tips remain capture-only. Tip odds are not 1X2
+prices, and embedded scores are not settlement evidence.
 """
 from __future__ import annotations
 
+import gzip
 import math
 import re
 import time
 import urllib.error
 import urllib.request
 from datetime import date as _date
-from html.parser import HTMLParser
-from urllib.parse import unquote, urlparse
+from html import unescape
+from pathlib import Path
 
 from . import cffi_http
 
@@ -30,226 +29,158 @@ ARCHIVE = BASE + "/predictions/{}"
 ROBOTS_REVIEWED_YEAR = 2026
 ROBOTS_REVIEWED_AS_OF = "2026-12-10"
 AUTHORIZED_BACKFILL_START = "2026-06-13"
+MIN_REQUEST_INTERVAL_SECONDS = 0.9
+MAX_RESPONSE_BYTES = 5_000_000
 HEADERS = {
     "User-Agent": "EdgeFactory/1.0",
     "Accept": "text/html,application/xhtml+xml",
     "Accept-Language": "en",
 }
-MAX_RESPONSE_BYTES = 5_000_000
-MIN_REQUEST_INTERVAL_SECONDS = 1.0
+ROOT = Path(__file__).resolve().parents[3]
+RAW_DIR = ROOT / "localdata" / "raw_feedinco"
+
+COLUMNS = [
+    "date", "kickoff", "league", "home", "away", "event_id",
+    "tip", "tip_class", "chance", "p_pick", "tip_odds", "hs", "gs",
+]
+
+# Card structures are pinned by the two real HTML fixtures in tests/fixtures/feedinco.
+_CARD = re.compile(r'itemprop="broadcastOfEvent"', re.IGNORECASE)
+_URL = re.compile(
+    r'itemprop="url"\s+content="[^"]*/predictions/(\d{4}-\d{2}-\d{2})/([^"?]+?)-prediction"',
+    re.IGNORECASE,
+)
+_HOME = re.compile(r'itemprop="homeTeam">\s*([^<]+?)\s*</div>', re.IGNORECASE)
+_AWAY = re.compile(r'itemprop="awayTeam">\s*([^<]+?)\s*</div>', re.IGNORECASE)
+_LEAGUE = re.compile(
+    r'itemprop="location".{0,500}?itemprop="name"\s+content="([^"]+)"',
+    re.IGNORECASE | re.DOTALL,
+)
+_KICKOFF = re.compile(r'class="TCC"[^>]*>[^<]*?(\d{1,2}:\d{2})', re.IGNORECASE)
+_TIP_ODDS = re.compile(
+    r'<div class="[^"]*tips_odds[^"]*">\s*<div>\s*([^<]+?)\s*</div>\s*'
+    r'<div[^>]*>\s*([^<]*?)\s*</div>',
+    re.IGNORECASE,
+)
+_CHANCE = re.compile(
+    r'Chance</div>\s*<div class="tips_odds"[^>]*>\s*(\d{1,3})\s*%',
+    re.IGNORECASE | re.DOTALL,
+)
+_SINGLE = frozenset({"1", "x", "2"})
+_DOUBLE = frozenset({"1x", "x2", "12"})
+_TOTALS = re.compile(r"^[ou]\d(?:\.\d)?$", re.IGNORECASE)
+
 LAST_REQUEST_MONOTONIC: float | None = None
 LAST_FETCH_RECEIPT: dict[str, object] = {}
+_BLOCKED_STATUS: int | None = None
 
 
-class _Node:
-    __slots__ = ("tag", "attrs", "parent", "children", "parts")
-
-    def __init__(self, tag: str, attrs: dict[str, str], parent: _Node | None):
-        self.tag = tag
-        self.attrs = attrs
-        self.parent = parent
-        self.children: list[_Node] = []
-        self.parts: list[str | _Node] = []
-
-    def text(self) -> str:
-        values = [part if isinstance(part, str) else part.text() for part in self.parts]
-        return " ".join(" ".join(values).split())
+def _classify(tip: str) -> str:
+    normalized = tip.strip().casefold()
+    if normalized in _SINGLE:
+        return "1x2"
+    if normalized in _DOUBLE:
+        return "double_chance"
+    if _TOTALS.fullmatch(normalized):
+        return "totals"
+    if normalized.startswith("btts"):
+        return "btts"
+    return "other"
 
 
-_VOID = frozenset({"area", "base", "br", "col", "embed", "hr", "img", "input",
-                   "link", "meta", "param", "source", "track", "wbr"})
-
-
-class _Tree(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.root = _Node("document", {}, None)
-        self.stack = [self.root]
-        self.preview_nodes: list[_Node] = []
-
-    def handle_starttag(self, tag, attrs):
-        node = _Node(tag.lower(), {k.lower(): v or "" for k, v in attrs}, self.stack[-1])
-        self.stack[-1].children.append(node)
-        self.stack[-1].parts.append(node)
-        href = node.attrs.get("href", "")
-        if node.tag == "a" and _prediction_href(href):
-            self.preview_nodes.append(node)
-        if node.tag not in _VOID:
-            self.stack.append(node)
-
-    def handle_startendtag(self, tag, attrs):
-        self.handle_starttag(tag, attrs)
-        if tag.lower() not in _VOID:
-            self.handle_endtag(tag)
-
-    def handle_endtag(self, tag):
-        tag = tag.lower()
-        for index in range(len(self.stack) - 1, 0, -1):
-            if self.stack[index].tag == tag:
-                del self.stack[index:]
-                break
-
-    def handle_data(self, data):
-        if data.strip():
-            self.stack[-1].parts.append(data.strip())
-
-
-def _prediction_href(href: str) -> tuple[str, str] | None:
-    path = urlparse(href).path
-    match = re.fullmatch(r"/predictions/(\d{4}-\d{2}-\d{2})/([^/]+)", path)
+def _home_score(text: str) -> tuple[str, int | None]:
+    match = re.fullmatch(r"(.+?)[\s\u00a0]+(\d{1,2})", text.strip())
     if not match:
-        return None
-    slug = unquote(match.group(2)).lower()
-    if "-vs-" not in slug or "prediction" not in slug:
-        return None
-    return match.group(1), slug
+        return text.strip(), None
+    score = int(match.group(2))
+    return (match.group(1).strip(), score) if score <= 20 else (text.strip(), None)
 
 
-def _teams_from_slug(slug: str) -> tuple[str, str] | None:
-    slug = re.sub(r"-prediction(?:-[a-z0-9-]+)?$", "", slug)
-    home, marker, away = slug.partition("-vs-")
-    if not marker or not home or not away:
-        return None
-    # The URL slug is only a fallback name source when the page's team labels
-    # are not separately marked; identity normalization is performed downstream.
-    pretty = lambda value: " ".join(part.capitalize() for part in value.split("-") if part)
-    return pretty(home), pretty(away)
+def _away_score(text: str) -> tuple[str, int | None]:
+    match = re.fullmatch(r"(\d{1,2})[\s\u00a0]+(.+)", text.strip())
+    if not match:
+        return text.strip(), None
+    score = int(match.group(1))
+    return (match.group(2).strip(), score) if score <= 20 else (text.strip(), None)
 
 
-def _label_value(text: str, label: str, next_labels: tuple[str, ...]) -> str | None:
-    boundary = "|".join(re.escape(value) for value in next_labels)
-    match = re.search(rf"\b{re.escape(label)}\s*:?\s*(.+?)(?=\s*(?:{boundary})\s*:?|$)",
-                      text, re.IGNORECASE)
-    return " ".join(match.group(1).split()).strip(" :|·") if match else None
-
-
-def _decimal(value: str | None) -> float | None:
+def _number(value: str | None) -> float | None:
     if not value:
         return None
-    match = re.search(r"(?<!\d)(\d{1,3}(?:[.,]\d{1,3})?)(?!\d)", value)
-    if not match:
+    normalized = value.strip().replace(",", ".")
+    if not re.fullmatch(r"\d+(?:\.\d+)?", normalized):
         return None
     try:
-        number = float(match.group(1).replace(",", "."))
+        number = float(normalized)
     except ValueError:
         return None
-    return number if math.isfinite(number) else None
-
-
-def _confidence(value: str | None) -> float | None:
-    if not value or not re.search(r"%", value):
-        return None
-    number = _decimal(value)
-    return number if number is not None and 0 <= number <= 100 else None
-
-
-def _team_key(value: str) -> str:
-    return "".join(re.findall(r"[a-z0-9]+", value.casefold()))
-
-
-def _single_outcome_pick(tip: str | None, home: str, away: str) -> str | None:
-    if not tip:
-        return None
-    raw = " ".join(tip.casefold().split()).strip(" .,:;!")
-    # Do not collapse double-chance shorthand into one 1X2 outcome.
-    if raw in {"1x", "x1", "12", "21", "x2", "2x", "double chance"}:
-        return None
-    if raw in {"1", "home", "home win", "home wins", "home team to win"}:
-        return "home"
-    if raw in {"x", "draw", "tie", "draw no bet"}:
-        return "draw" if raw != "draw no bet" else None
-    if raw in {"2", "away", "away win", "away wins", "away team to win"}:
-        return "away"
-    if "draw" in raw or raw == "x":
-        return "draw"
-    cleaned = re.sub(r"\b(?:to win|win|wins|winner|will win|fc)\b", " ", raw)
-    cleaned_key = _team_key(cleaned)
-    home_key, away_key = _team_key(home), _team_key(away)
-    if cleaned_key and cleaned_key == home_key:
-        return "home"
-    if cleaned_key and cleaned_key == away_key:
-        return "away"
-    # Explicitly handle common "Home Win"/"Away Win" forms without guessing
-    # from a substring that might match both teams.
-    if re.search(r"\bhome\b", raw) and re.search(r"\bwin\b", raw):
-        return "home"
-    if re.search(r"\baway\b", raw) and re.search(r"\bwin\b", raw):
-        return "away"
-    return None
-
-
-def _score_pair(text: str, home: str, away: str) -> tuple[int | None, int | None]:
-    # The day grid can show settled scores inline. Use them only when they sit
-    # between the two fixture names; never infer settlement from tip result text.
-    h = re.escape(" ".join(home.split())).replace(r"\ ", r"\s+")
-    a = re.escape(" ".join(away.split())).replace(r"\ ", r"\s+")
-    pattern = rf"{h}\s+(\d{{1,2}})\s+(?:vs?\.?|[-–])\s*(\d{{1,2}})\s+{a}"
-    match = re.search(pattern, text, re.IGNORECASE)
-    if not match:
-        return None, None
-    return int(match.group(1)), int(match.group(2))
+    return number if math.isfinite(number) and number >= 0 else None
 
 
 def parse_page(html: str, requested_date: str) -> list[dict]:
-    """Parse only day-grid cards linked to their dated preview; no detail fetch.
+    """Parse every server-rendered match card on one dated page.
 
-    The parser requires a dated preview link, a recognizable Tip label, a
-    Chance percentage, and teams embedded in that preview slug. Layout drift
-    raises rather than turning a full HTML 200 into a false empty slate.
+    Each card must expose the verified event URL and both participant fields.
+    Incomplete cards raise so a partial parse is never mistaken for a full day.
+    Scores are accepted only when both team fields contain a score; otherwise
+    the original team names (including digits such as ``Schalke 04``) survive.
     """
-    tree = _Tree()
-    tree.feed(html)
-    cards: list[dict] = []
-    seen: set[tuple[str, str]] = set()
-    for preview in tree.preview_nodes:
-        target = _prediction_href(preview.attrs.get("href", ""))
-        if not target or target[0] != requested_date:
-            continue
-        pair = _teams_from_slug(target[1])
-        if not pair:
-            continue
-        home, away = pair
-        node = preview
-        while node is not None:
-            preview_count = sum(
-                1 for child in _walk(node)
-                if child.tag == "a" and _prediction_href(child.attrs.get("href", ""))
-            )
-            text = node.text()
-            tip = _label_value(text, "Tip", ("Odds", "Chance", "Preview"))
-            chance = _confidence(_label_value(text, "Chance", ("Preview",)))
-            odds_text = _label_value(text, "Odds", ("Chance", "Preview"))
-            if preview_count == 1 and tip and chance is not None:
-                kickoff_match = re.search(r"(?<!\d)(\d{1,2}:\d{2})(?!\d)", text)
-                score = _score_pair(text, home, away)
-                identity = (_team_key(home), _team_key(away))
-                if identity not in seen:
-                    seen.add(identity)
-                    cards.append({
-                        "date": requested_date,
-                        "kickoff": kickoff_match.group(1) if kickoff_match else None,
-                        "league": None,
-                        "home": home,
-                        "away": away,
-                        "tip": tip,
-                        "pick": _single_outcome_pick(tip, home, away),
-                        "tip_odds": _decimal(odds_text),
-                        "chance": chance,
-                        "p_pick": chance / 100.0,
-                        "hs": score[0],
-                        "gs": score[1],
-                    })
-                break
-            node = node.parent
-    if not cards and tree.preview_nodes:
-        raise RuntimeError("Feedinco dated preview links found but no complete prediction cards parsed")
-    return cards
+    markers = list(_CARD.finditer(html))
+    if not markers:
+        raise RuntimeError("Feedinco broadcastOfEvent card marker missing")
+    rows: list[dict] = []
+    for index, marker in enumerate(markers):
+        end = markers[index + 1].start() if index + 1 < len(markers) else marker.start() + 6000
+        card = html[marker.start():end]
+        event = _URL.search(card)
+        home_match, away_match = _HOME.search(card), _AWAY.search(card)
+        if not event or not home_match or not away_match:
+            raise RuntimeError("incomplete Feedinco event card identity")
+        if event.group(1) != requested_date:
+            raise RuntimeError("Feedinco card date does not match requested day")
+
+        raw_home, raw_away = unescape(home_match.group(1)).strip(), unescape(away_match.group(1)).strip()
+        home_scored, hs = _home_score(raw_home)
+        away_scored, gs = _away_score(raw_away)
+        if hs is None or gs is None:
+            home, away, hs, gs = raw_home, raw_away, None, None
+        else:
+            home, away = home_scored, away_scored
+
+        league_match = _LEAGUE.search(card)
+        kickoff_match = _KICKOFF.search(card)
+        tip_odds_match = _TIP_ODDS.search(card)
+        tip = unescape(tip_odds_match.group(1)).strip() if tip_odds_match else ""
+        odds_text = tip_odds_match.group(2).strip() if tip_odds_match else None
+        chance_match = _CHANCE.search(card)
+        chance = int(chance_match.group(1)) if chance_match else None
+        if chance is not None and not 0 <= chance <= 100:
+            chance = None
+        tip_class = _classify(tip)
+        rows.append({
+            "date": requested_date,
+            "kickoff": kickoff_match.group(1) if kickoff_match else "",
+            "league": unescape(league_match.group(1)).strip() if league_match else "",
+            "home": home,
+            "away": away,
+            # Keep the path slug (including punctuation/apostrophes) as identity.
+            "event_id": unescape(event.group(2)),
+            "tip": tip,
+            "tip_class": tip_class,
+            "chance": float(chance) if chance is not None else None,
+            "p_pick": float(chance) if tip_class == "1x2" and chance is not None else None,
+            "tip_odds": _number(odds_text),
+            "hs": hs,
+            "gs": gs,
+        })
+    return rows
 
 
-def _walk(root: _Node):
-    yield root
-    for child in root.children:
-        yield from _walk(child)
+def _archive_raw(day: str, html: str) -> None:
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    path = RAW_DIR / f"{day}.html.gz"
+    with gzip.open(path, "wt", encoding="utf-8", compresslevel=6) as output:
+        output.write(html)
 
 
 def _get(url: str) -> tuple[int, str]:
@@ -276,19 +207,22 @@ def _get(url: str) -> tuple[int, str]:
 
 
 def fetch_day(day: str) -> list[dict]:
-    """Fetch a single current-year grid; deny prior years and future dates.
+    """Fetch one authorized current-year grid; never request detail pages.
 
-    No request is made for dates outside the current calendar year. At the next
-    year boundary operators must re-check robots and update the reviewed-year
-    constant before another dated page can be requested.
+    Feedinco's 2026 robots review limits collection to 2026 dated paths. The
+    adapter also enforces the operator-approved 2026-06-13 start and holds all
+    later years until a fresh robots review updates ``ROBOTS_REVIEWED_YEAR``.
     """
-    global LAST_FETCH_RECEIPT, LAST_REQUEST_MONOTONIC
+    global LAST_FETCH_RECEIPT, LAST_REQUEST_MONOTONIC, _BLOCKED_STATUS
     target = _date.fromisoformat(day)
     today = _date.today()
     LAST_FETCH_RECEIPT = {"date": day, "status": "not_fetched", "http_statuses": []}
     if target > today:
         LAST_FETCH_RECEIPT["status"] = "empty"
         return []
+    if _BLOCKED_STATUS is not None:
+        LAST_FETCH_RECEIPT.update(status="blocked", http_statuses=[_BLOCKED_STATUS])
+        raise cffi_http.SourceDenied(_BLOCKED_STATUS)
     if today.year != ROBOTS_REVIEWED_YEAR:
         LAST_FETCH_RECEIPT.update(status="blocked", reason="robots_review_required_at_year_boundary")
         raise RuntimeError("Feedinco robots.txt must be reviewed for the current calendar year")
@@ -298,6 +232,7 @@ def fetch_day(day: str) -> list[dict]:
     if target.isoformat() < AUTHORIZED_BACKFILL_START:
         LAST_FETCH_RECEIPT.update(status="blocked", reason="outside_operator_approved_date_window")
         raise RuntimeError("Feedinco date is before the operator-approved 2026-06-13 window")
+
     try:
         now = time.monotonic()
         if LAST_REQUEST_MONOTONIC is not None:
@@ -312,16 +247,17 @@ def fetch_day(day: str) -> list[dict]:
             return []
         if status != 200:
             raise RuntimeError(f"HTTP {status}")
-        if cffi_http.is_challenge_body(html):
-            raise RuntimeError("challenge body returned with HTTP 200")
-        if not re.search(r"/predictions/\d{4}-\d{2}-\d{2}/[^\"']+-prediction", html, re.I):
-            raise RuntimeError("dated Feedinco prediction-card marker missing")
+        # Feedinco's normal rendered pages include Cloudflare's auxiliary
+        # challenge-platform script; the dated event-card structure is the
+        # content contract, and parse_page fails closed if that content is absent.
         rows = parse_page(html, day)
         if not rows:
-            raise RuntimeError("no valid Feedinco prediction cards in HTTP 200 page")
+            raise RuntimeError("no Feedinco prediction cards in HTTP 200 page")
+        _archive_raw(day, html)
         LAST_FETCH_RECEIPT.update(status="ok", rows=len(rows))
         return rows
     except cffi_http.SourceDenied as exc:
+        _BLOCKED_STATUS = exc.status
         LAST_FETCH_RECEIPT.update(status="blocked", http_statuses=[exc.status])
         raise
     except Exception:
@@ -332,7 +268,3 @@ def fetch_day(day: str) -> list[dict]:
 
 def diagnostics() -> dict:
     return dict(LAST_FETCH_RECEIPT)
-
-
-COLUMNS = ["date", "kickoff", "league", "home", "away", "tip", "pick",
-           "tip_odds", "chance", "p_pick", "hs", "gs"]
