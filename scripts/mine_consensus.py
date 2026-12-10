@@ -1106,6 +1106,26 @@ def remine_current_sources(con, *, start, split, as_of):
                             "No probability is inferred from categorical tips or streak percentages."]}
 
 
+def _revalidation_grace_days() -> int:
+    """Consecutive failed daily revalidations tolerated before demotion.
+
+    The sliding validation window (split = as-of minus 28 days) moves every
+    run, so a hairline-ROI contract can cross the zero line on one bad settle
+    day and cross back the next. Demoting on the first sub-zero day turns that
+    coin flip into a serving outage (2026-12: the certified fleet collapsed
+    from 11 to 2 while 73 demoted contracts still passed every gate on their
+    stored stats). The grace window keeps a failing incumbent served for a few
+    consecutive bad days before demotion; the decay monitor remains the
+    immediate risk control over everything served.
+    """
+    raw = (os.environ.get("EDGE_FACTORY_REVALIDATION_GRACE_DAYS") or "").strip()
+    try:
+        value = int(raw) if raw else 3
+    except ValueError:
+        value = 3
+    return max(1, value)
+
+
 def activate_post_forebet_contracts(con, report):
     """Promote only re-created, priced, statistically validated exact recipes.
 
@@ -1172,6 +1192,7 @@ def activate_post_forebet_contracts(con, report):
                   if e.get("contract_schema") == SCHEMA}
     merged = []
     revalidations = {}
+    grace_days = _revalidation_grace_days()
     for edge in accepted:
         incumbent = incumbents.get(edge["contract_id"])
         snapshot = report.get("input_snapshot")
@@ -1189,15 +1210,49 @@ def activate_post_forebet_contracts(con, report):
                     "input_snapshot_id": identity, "train": edge["train"], "valid": edge["valid"],
                     "mining_window": edge["mining_window"], "status": "reproduced_at_revalidation"}
             edge = deepcopy(incumbent)
+            # A passing day ends any revalidation grace streak cleanly. The
+            # streak is stored by absence: popping (never writing) keeps a
+            # re-accepted incumbent byte-identical to its preserved baseline,
+            # and a benched incumbent is never touched at all.
+            if edge.get("status") != "benched":
+                edge.pop("revalidation_failures", None)
+                edge.pop("revalidation_grace_days", None)
+                edge.pop("last_revalidation_check", None)
+                if edge.get("holds") == ["revalidation_grace_active"]:
+                    edge["holds"] = []
         merged.append(edge)
     included = {e["contract_id"] for e in merged}
+    today = date.today().isoformat()
+    grace_kept = grace_demoted = 0
     for incumbent in current["edges"]:
         if incumbent.get("contract_schema") == SCHEMA and incumbent.get("contract_id") not in included:
             # Never erase a bench. A formerly accepted recipe that lost its
             # priced/sample gate is disabled, not served on yesterday's proof.
             held = deepcopy(incumbent)
-            if held.get("status") != "benched":
-                held.update(status="candidate", holds=["current_revalidation_not_passed"])
+            if held.get("status") == "benched":
+                merged.append(held)
+                continue
+            if held.get("status") != "certified":
+                # Already-demoted/retired research entries are never revived
+                # here: re-certification happens only through today's gates.
+                merged.append(held)
+                continue
+            failures = int(held.get("revalidation_failures") or 0) + 1
+            held["revalidation_failures"] = failures
+            held["last_revalidation_check"] = today
+            if failures < grace_days:
+                # One sub-zero sliding-window day must not silence a contract
+                # whose stored evidence still passes; keep it served under an
+                # explicit watch hold for this run.
+                held.update(status="certified",
+                            holds=["revalidation_grace_active"],
+                            revalidation_grace_days=grace_days)
+                grace_kept += 1
+            else:
+                held.update(status="candidate",
+                            holds=["current_revalidation_not_passed"])
+                held.pop("revalidation_grace_days", None)
+                grace_demoted += 1
             merged.append(held)
         elif incumbent.get("contract_schema") != SCHEMA:
             from edgefactory.phase5_registry_guard import is_ml_rule
@@ -1229,7 +1284,9 @@ def activate_post_forebet_contracts(con, report):
             edge["operational_contract_id"] = identity
             edge["activation_status"] = live["status"]
             edge["holds"] = [] if live["status"] == "certified" else ["operational_contract_benched"]
-    print(f"POST_FOREBET_ACTIVATION operational contracts={len(accepted)}; model/benches preserved")
+    print(f"POST_FOREBET_ACTIVATION operational contracts={len(accepted)}; "
+          f"revalidation_grace: kept={grace_kept} demoted={grace_demoted} "
+          f"days={grace_days}; model/benches preserved")
     return True
 
 

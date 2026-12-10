@@ -711,6 +711,20 @@ def eval_post_forebet(day, registry, fixture_audit=None):
     picks.sort(key=lambda r: (-r["w_score"], -(r["avg_p"] if r["avg_p"] is not None else -math.inf), r["rule"]))
     print(f"POST_FOREBET_SELECTION {day}: contracts={len(edges)} candidates={len(picks)} "
           f"ambiguous_votes={len(ambiguous)}", file=sys.stderr)
+    if ambiguous:
+        # Name what the ambiguity blocked, without payloads: a fixture whose
+        # source republished a different side/probability/kickoff loses the
+        # contract's electorate entirely, so with a small certified fleet
+        # these few votes are the difference between picks and silence.
+        blocked = sorted(
+            f"{key[0]} {key[1]} vs {key[2]} [{market}/{source}]"
+            for (key, market, source) in ambiguous
+        )[:6]
+        more = len(ambiguous) - len(blocked)
+        for entry in blocked:
+            print(f"POST_FOREBET_AMBIGUOUS {day}: {entry}", file=sys.stderr)
+        if more > 0:
+            print(f"POST_FOREBET_AMBIGUOUS {day}: +{more} more", file=sys.stderr)
     return picks, 0, len({key for key, _ in observations}), data
 
 
@@ -3489,8 +3503,12 @@ def donor_join_diagnostics(
                 # A well-formed date outside the slate window. An upcoming
                 # multi-day board (Bet Better publishes one) legitimately
                 # lands here; calling it a "mismatch" implied a bug that is
-                # not there.
-                misses["out_of_window"] += 1
+                # not there. With an empty pick slate every row lands here
+                # too — report that honestly instead of a window that never
+                # opened (2026-12-10 showed out_of_window=34168 with zero
+                # candidates, which read as a pricing outage rather than the
+                # candidate famine it was).
+                misses["out_of_window" if pick_days else "no_pick_slate"] += 1
                 continue
             if _valid_decimal_odds(normalized.get("odds")) is None:
                 # Not one of the six join-key failures: preserve it explicitly

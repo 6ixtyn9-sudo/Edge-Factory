@@ -103,53 +103,70 @@ class BrowserRelayError(RuntimeError):
 
 
 def _browser_get(url: str) -> str:
-    """Call the first operator relay's explicit, opt-in browser operation."""
-    relay = next(iter(public_relay._urls()), None)
+    """Call each operator relay's explicit, opt-in browser operation in turn.
+
+    The 2026-12 PredictZ outage showed the browser fallback is only as good as
+    its first relay: ``_urls()`` may list several relays with different egress
+    (datacenter vs residential), and a relay that cannot render the page must
+    not stop the others from trying. Errors stay classified and aggregated;
+    relay URLs and tokens are never logged.
+    """
+    relays = list(public_relay._urls())
     token = os.environ.get(public_relay.TOKEN_ENV, "").strip()
-    if not relay or not token:
+    if not relays or not token:
         raise RuntimeError("browser relay not configured")
     payload = json.dumps({"token": token, "operation": "predictz_browser", "url": url}).encode()
-    request = urllib.request.Request(relay, data=payload, method="POST",
-                                     headers={"Content-Type": "application/json"})
-    # Longer than the worker's 20-second navigation timeout; allows browser
-    # acquisition and envelope transfer. No automatic retries or extra relays.
-    try:
-        with urllib.request.urlopen(request, timeout=70) as response:
-            raw = response.read(public_relay.MAX_RESPONSE_BYTES + 1)
-    except urllib.error.HTTPError as exc:
-        # Read only the small, structured Worker error envelope. Do not log
-        # arbitrary error strings, URLs, response bodies, or credentials.
-        reason = "unavailable_or_invalid"
+    reasons: list[str] = []
+    for relay in relays:
+        request = urllib.request.Request(relay, data=payload, method="POST",
+                                         headers={"Content-Type": "application/json"})
+        # Longer than the worker's 20-second navigation timeout; allows browser
+        # acquisition and envelope transfer. No automatic retries per relay.
         try:
-            with exc:
-                raw_error = exc.read(4097)
-            if len(raw_error) <= 4096:
-                error = json.loads(raw_error.decode("utf-8"))
-                if (isinstance(error, dict)
-                        and error.get("operation") == "predictz_browser"
-                        and error.get("transport") == "cloudflare_browser_rendering"
-                        and error.get("error") in _BROWSER_ERRORS):
-                    reason = error["error"]
-                    status = error.get("status")
-                    if (reason == "navigation_rejected" and error.get("source_url") == url
-                            and type(status) is int and 100 <= status <= 599):
-                        reason += f"_upstream_{status}"
-        except (ValueError, TypeError, OSError):
-            pass
-        raise BrowserRelayError(reason) from None
-    if len(raw) > public_relay.MAX_RESPONSE_BYTES:
-        raise ValueError("browser envelope too large")
-    envelope = json.loads(raw.decode("utf-8", "replace"))
-    if not isinstance(envelope, dict) or (
-        envelope.get("operation") != "predictz_browser"
-        or envelope.get("transport") != "cloudflare_browser_rendering"
-        or envelope.get("source_url") != url
-        or envelope.get("final_url") != url
-        or envelope.get("status") != 200
-        or not isinstance(envelope.get("body"), str)
-    ):
-        raise ValueError("invalid browser envelope")
-    return envelope["body"]
+            with urllib.request.urlopen(request, timeout=70) as response:
+                raw = response.read(public_relay.MAX_RESPONSE_BYTES + 1)
+        except urllib.error.HTTPError as exc:
+            # Read only the small, structured Worker error envelope. Do not log
+            # arbitrary error strings, URLs, response bodies, or credentials.
+            reason = "unavailable_or_invalid"
+            try:
+                with exc:
+                    raw_error = exc.read(4097)
+                if len(raw_error) <= 4096:
+                    error = json.loads(raw_error.decode("utf-8"))
+                    if (isinstance(error, dict)
+                            and error.get("operation") == "predictz_browser"
+                            and error.get("transport") == "cloudflare_browser_rendering"
+                            and error.get("error") in _BROWSER_ERRORS):
+                        reason = error["error"]
+                        status = error.get("status")
+                        if (reason == "navigation_rejected" and error.get("source_url") == url
+                                and type(status) is int and 100 <= status <= 599):
+                            reason += f"_upstream_{status}"
+            except (ValueError, TypeError, OSError):
+                pass
+            reasons.append(reason)
+            continue
+        if len(raw) > public_relay.MAX_RESPONSE_BYTES:
+            raise ValueError("browser envelope too large")
+        try:
+            envelope = json.loads(raw.decode("utf-8", "replace"))
+        except ValueError:
+            raise ValueError("invalid browser envelope") from None
+        if not isinstance(envelope, dict) or (
+            envelope.get("operation") != "predictz_browser"
+            or envelope.get("transport") != "cloudflare_browser_rendering"
+            or envelope.get("source_url") != url
+            or envelope.get("final_url") != url
+            or envelope.get("status") != 200
+            or not isinstance(envelope.get("body"), str)
+        ):
+            # A relay that answers but breaks the envelope contract is an
+            # operator misconfiguration, not a transport outage: fail fast on
+            # the same request rather than replaying it at every other relay.
+            raise ValueError("invalid browser envelope")
+        return envelope["body"]
+    raise BrowserRelayError(";".join(reasons) if reasons else "unavailable_or_invalid")
 
 
 def _parse(html: str, date: str) -> list[dict]:

@@ -26,6 +26,11 @@ REMINE_SOURCES = (
 REMINE_MARKETS = tuple(dict.fromkeys(
     get_bettable_markets() + ["ou_1.5", "ou_3.5", "ou_4.5"]))
 REMINE_THRESHOLDS = (0, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90)
+# Fixed-odds soccer sides this pipeline prices never legitimately exceed ~51
+# (longshots included). Donor rows occasionally carry percent-scale values
+# (133 for 1.33); admitting them turned one contract's validation ROI into
+# +46.2 and let it pass the profitability gates on fabricated prices.
+REMINE_ODDS_MAX = 51.0
 
 
 def _table_exists(con, name: str) -> bool:
@@ -135,7 +140,7 @@ def _remine_odds(rows, market, side):
     # Conservative minimum for the SAME side/market only. Never use an
     # opposing vote's odds, fair odds or an invented complement price.
     prices = [_number(row.get(field)) for row in rows for field in fields.get(side, ())]
-    prices = [v for v in prices if v is not None and v > 1]
+    prices = [v for v in prices if v is not None and 1 < v <= REMINE_ODDS_MAX]
     return min(prices) if prices else None
 
 
