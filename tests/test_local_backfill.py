@@ -50,6 +50,25 @@ def test_retryable_not_served_yet_leaves_day_open(monkeypatch, tmp_path, capsys)
     assert "FAILED" in capsys.readouterr().out
 
 
+def test_zero_row_error_diagnostics_keep_statarea_date_retryable(monkeypatch, tmp_path, capsys):
+    source = "unit_statarea_shell"
+    module = _install_source(monkeypatch, source, lambda _day: [])
+    module.diagnostics = lambda: {"status": "error", "http_statuses": [200, 200],
+                                  "rows": 0}
+    monkeypatch.setattr(local_backfill, "LOCALDATA", tmp_path)
+    monkeypatch.setattr(sys, "argv", [
+        "local_backfill.py", source, "2026-09-30", "2026-09-30", "--max-seconds", "60"])
+
+    with pytest.raises(SystemExit) as exc:
+        local_backfill.main()
+
+    assert exc.value.code == 1
+    state = json.loads((tmp_path / f"state_{source}.json").read_text())
+    assert state["done"] == []
+    assert "status=error" in state["failures"]["2026-09-30"]
+    assert "not an empty slate" in capsys.readouterr().out
+
+
 def test_successful_empty_day_still_marks_done_for_other_sources(monkeypatch, tmp_path):
     source = "unit_empty_ok"
     _install_source(monkeypatch, source, lambda day: [])

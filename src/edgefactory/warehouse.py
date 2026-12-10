@@ -343,6 +343,22 @@ def connect(db: str | None = None) -> duckdb.DuckDBPyConnection:
               AND length(hkey)>=4 AND length(akey)>=4 AND hkey<>akey
         """)
 
+    # soccerpredictions.net: whole-number percentage probabilities and
+    # publisher tip odds. The odds price that tip (often O/U or BTTS), never
+    # the derived 1X2 probability vote; provider scores remain labeled as such.
+    if _glob.glob(f"{LOCALDATA}/soccerpredictions_*.csv.gz"):
+        _src_view(
+            con, "soccerpredictions", f"{LOCALDATA}/soccerpredictions_*.csv.gz",
+            f"'soccer' AS sport, date, kickoff, league, home, away, {nh} AS hkey, {na} AS akey,"
+            " TRY_CAST(p1 AS DOUBLE)/100.0 AS p1,"
+            " TRY_CAST(px AS DOUBLE)/100.0 AS px,"
+            " TRY_CAST(p2 AS DOUBLE)/100.0 AS p2,"
+            " CASE WHEN TRY_CAST(p1 AS DOUBLE)>=TRY_CAST(px AS DOUBLE) AND TRY_CAST(p1 AS DOUBLE)>=TRY_CAST(p2 AS DOUBLE) THEN 'home'"
+            " WHEN TRY_CAST(px AS DOUBLE)>=TRY_CAST(p2 AS DOUBLE) THEN 'draw' ELSE 'away' END AS pick,"
+            " lower(tip) AS tip, TRY_CAST(tip_odds AS DOUBLE) AS tip_odds, event_id,"
+            " TRY_CAST(hs AS INT) AS provider_hs, TRY_CAST(gs AS INT) AS provider_gs"
+        )
+
     # soccervista: categorical 1X2 pick + avg odds + goals/score tips, no probs
     # and no scores — settlement joins a results donor in the miner
     # (windrawwin-style confirmation lever).
@@ -390,6 +406,19 @@ def connect(db: str | None = None) -> duckdb.DuckDBPyConnection:
                 FROM ({' UNION ALL '.join(donor_parts)})
             )
             WHERE donor_rank = 1
+        """)
+
+    if _table_exists(con, "soccerpredictions") and _table_exists(con, "results_donor"):
+        con.execute("""
+            CREATE OR REPLACE VIEW soccerpredictions_settled AS
+            WITH sp AS (SELECT DISTINCT ON (date, hkey, akey) * FROM soccerpredictions
+                        WHERE p1 IS NOT NULL AND px IS NOT NULL AND p2 IS NOT NULL),
+                 rd AS (SELECT DISTINCT ON (date, hkey, akey) * FROM results_donor)
+            SELECT sp.*, rd.hs, rd.gs, rd.result_source,
+                   CASE WHEN rd.hs > rd.gs THEN 'home'
+                        WHEN rd.hs < rd.gs THEN 'away' ELSE 'draw' END AS outcome
+            FROM sp JOIN rd USING (date, hkey, akey)
+            WHERE length(sp.hkey) >= 4 AND length(sp.akey) >= 4
         """)
 
     if _table_exists(con, "predictz_raw") and _table_exists(con, "results_donor"):

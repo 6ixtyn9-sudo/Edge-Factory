@@ -96,7 +96,7 @@ FOREBET_LIVE_LAST_DAY = "2026-06-12"
 DAILY_SOURCES = (
     "bzzoiro", "bzzoiro_odds", "zulubet", "statarea", "vitibet",
     "scoutingstats", "betclan", "bettingclosed", "prosoccer", "predictz",
-    "windrawwin", "freesupertips", "afootballreport", "soccervista",
+    "windrawwin", "freesupertips", "afootballreport", "soccervista", "soccerpredictions",
     "betexplorer", "theoddsapi", "oddspapi_odds", "forebet",
     # Verified shadow-only candidates. They are explicit health rows, but
     # neither enters consensus weights nor the pick path by default.
@@ -309,6 +309,12 @@ def build_daily_source_health(
                 "convergent echo-candidate: zero voice credit permanently, "
                 "never corroborates (docs/operator/SOURCES.md#predictiq)"
             )
+        if name == "soccerpredictions":
+            # Approved for bounded research capture only. Do not grant voting
+            # or pricing capability through adapter observations.
+            can_price = False
+            can_vote = False
+            blocker = "research-only source; no operational voice or price credit"
         if not blocker and not can_fetch:
             blocker = "not reliably fetched/observed today"
         elif not blocker and rows == 0:

@@ -105,6 +105,29 @@ def test_relay_envelope_upstream_error_does_not_stop_next_relay(monkeypatch):
     assert diagnostics == ['relay_1=upstream_403']
 
 
+def test_stop_on_denial_does_not_rotate_after_upstream_403(monkeypatch):
+    import io
+    import urllib.error
+
+    source = "https://provider.example/archive/day"
+    monkeypatch.setenv(public_relay.URLS_ENV, "https://one,https://two")
+    monkeypatch.setenv(public_relay.TOKEN_ENV, "token")
+    calls = []
+
+    def open_(request, timeout):
+        calls.append(request.full_url)
+        payload = {"source_url": source, "status": 403, "body": "denied"}
+        raise urllib.error.HTTPError(request.full_url, 502, "bad gateway", {},
+                                     io.BytesIO(json.dumps(payload).encode()))
+
+    monkeypatch.setattr(public_relay.urllib.request, "urlopen", open_)
+    diagnostics = []
+    assert list(public_relay.fetches(source, diagnostics=diagnostics,
+                                     stop_on_denial=True)) == []
+    assert calls == ["https://one"]
+    assert diagnostics == ["relay_1=http_502_upstream_403"]
+
+
 def test_relay_accepts_numeric_string_success_status(monkeypatch):
     source = 'https://www.predictz.com/predictions/20261204/'
     monkeypatch.setenv(public_relay.URLS_ENV, 'https://relay')

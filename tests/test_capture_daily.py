@@ -21,6 +21,7 @@ def test_forebet_resilience_group_expands_to_expected_sources():
     assert {
         "prosoccer",
         "soccervista",
+        "soccerpredictions",
         "predictz",
         "windrawwin",
         "scoutingstats",
@@ -97,6 +98,24 @@ def test_predictz_scheduled_capture_only_requests_today_and_preserves_past_state
     state = json.loads(state_path.read_text())
     assert state['done'] == [capture_daily.YESTERDAY]
     assert state['failures'] == {capture_daily.D30: 'historical gap'}
+
+
+def test_soccerpredictions_daily_job_keeps_completed_archive_days_closed(monkeypatch):
+    from types import SimpleNamespace
+
+    calls, resets = [], []
+    monkeypatch.setattr(capture_daily.sys, "argv", [
+        "capture_daily.py", "--sources", "soccerpredictions", "--skip-build"])
+    monkeypatch.setattr(capture_daily, "reset_recent_state",
+                        lambda source, days: resets.append((source, days)))
+    monkeypatch.setattr(capture_daily.subprocess, "run",
+                        lambda cmd, **kwargs: calls.append(cmd) or SimpleNamespace(returncode=0))
+
+    capture_daily.main()
+
+    assert len(calls) == 1
+    assert calls[0][2:5] == ["soccerpredictions", capture_daily.TODAY, capture_daily.TODAY]
+    assert resets == []
 
 
 def test_predictz_forward_flag_still_captures_today_only(monkeypatch):
