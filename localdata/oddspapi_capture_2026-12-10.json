@@ -1,38 +1,7 @@
 {
-  "added": 34168,
-  "attempted": 6,
-  "attempted_fixtures": [
-    {
-      "away": "Independiente Medellin",
-      "fixture_id": "id1002707077435264",
-      "home": "Independiente Santa Fe"
-    },
-    {
-      "away": "CD Once Caldas",
-      "fixture_id": "id1002707077435266",
-      "home": "Atletico Nacional"
-    },
-    {
-      "away": "Deportivo Toluca FC U21",
-      "fixture_id": "id1004805677630014",
-      "home": "Club Leon U21"
-    },
-    {
-      "away": "CD Olimpia Tegucigalpa",
-      "fixture_id": "id1002741477608510",
-      "home": "Real CD Espana San Pedro Sula"
-    },
-    {
-      "away": "Deportivo Saprissa San Jose",
-      "fixture_id": "id1002709277367784",
-      "home": "Liga Deportiva Alajuelense"
-    },
-    {
-      "away": "CF Monterrey",
-      "fixture_id": "id1002895376914536",
-      "home": "CD Guadalajara"
-    }
-  ],
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
   "budget": {
     "day": "2026-12-10",
     "keys": 3,
@@ -41,164 +10,24 @@
     "remaining_today": 16,
     "spent_today": 8
   },
-  "captured_at": "2026-12-09T22:13:46+00:00",
+  "captured_at": "2026-12-10T01:13:15+00:00",
   "date": "2026-12-10",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
   "excluded_srl_fixtures": 18,
   "excluded_wrong_sport_fixtures": 0,
   "fixtures": 144,
-  "future_slate_fixtures": 0,
   "keys": 3,
-  "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 597,
-  "markets": {
-    "1x2": 3662,
-    "btts": 2034,
-    "dc": 3365,
-    "dnb": 1707,
-    "ou_0.5": 1049,
-    "ou_0.75": 112,
-    "ou_1": 234,
-    "ou_1.25": 250,
-    "ou_1.5": 1739,
-    "ou_1.75": 376,
-    "ou_2": 651,
-    "ou_2.25": 756,
-    "ou_2.5": 1989,
-    "ou_2.75": 866,
-    "ou_3": 838,
-    "ou_3.25": 524,
-    "ou_3.5": 1779,
-    "ou_3.75": 270,
-    "ou_4": 354,
-    "ou_4.25": 184,
-    "ou_4.5": 1232,
-    "ou_4.75": 124,
-    "ou_5": 156,
-    "ou_5.25": 64,
-    "ou_5.5": 594,
-    "ou_5.75": 59,
-    "ou_6": 55,
-    "ou_6.25": 55,
-    "ou_6.5": 299,
-    "ou_6.75": 35,
-    "ou_7": 35,
-    "ou_7.25": 35,
-    "ou_7.5": 99,
-    "ou_7.75": 30,
-    "ou_8": 30,
-    "ou_8.25": 30,
-    "ou_8.5": 36,
-    "tt_away_0.5": 1050,
-    "tt_away_0.75": 80,
-    "tt_away_1": 126,
-    "tt_away_1.25": 108,
-    "tt_away_1.5": 1272,
-    "tt_away_1.75": 76,
-    "tt_away_2": 108,
-    "tt_away_2.25": 6,
-    "tt_away_2.5": 730,
-    "tt_away_2.75": 20,
-    "tt_away_3.5": 334,
-    "tt_away_4.5": 38,
-    "tt_away_5.5": 15,
-    "tt_home_0.5": 1001,
-    "tt_home_0.75": 74,
-    "tt_home_1": 106,
-    "tt_home_1.25": 114,
-    "tt_home_1.5": 1289,
-    "tt_home_1.75": 58,
-    "tt_home_2": 90,
-    "tt_home_2.25": 4,
-    "tt_home_2.5": 1028,
-    "tt_home_2.75": 20,
-    "tt_home_3": 20,
-    "tt_home_3.25": 4,
-    "tt_home_3.5": 429,
-    "tt_home_3.75": 4,
-    "tt_home_4.5": 230,
-    "tt_home_5.5": 27
-  },
-  "markets_source": "fetch",
-  "matched": 6,
-  "odds_vocabulary": "unchanged",
-  "parse_skips": {
-    "alt_line_skipped": 6,
-    "market_inactive": 259,
-    "market_unsupported_cards": 714,
-    "market_unsupported_clean_sheet": 490,
-    "market_unsupported_corners": 5295,
-    "market_unsupported_correct_score": 1782,
-    "market_unsupported_early_payout": 81,
-    "market_unsupported_handicap": 8674,
-    "market_unsupported_market_type": 6438,
-    "market_unsupported_non_goal": 733,
-    "market_unsupported_odd_even": 1860,
-    "market_unsupported_period": 29550,
-    "market_unsupported_win_to_nil": 1008,
-    "outcome_inactive": 1564
-  },
-  "parse_skips_classified": {
-    "expected": {
-      "alt_line_skipped": 6,
-      "market_inactive": 259,
-      "outcome_inactive": 1564
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_cards": 714,
-      "market_unsupported_clean_sheet": 490,
-      "market_unsupported_corners": 5295,
-      "market_unsupported_correct_score": 1782,
-      "market_unsupported_early_payout": 81,
-      "market_unsupported_handicap": 8674,
-      "market_unsupported_market_type": 6438,
-      "market_unsupported_non_goal": 733,
-      "market_unsupported_odd_even": 1860,
-      "market_unsupported_period": 29550,
-      "market_unsupported_win_to_nil": 1008
-    }
-  },
-  "pending_fixtures": 6,
-  "quoted_fixtures": [
-    {
-      "away": "Independiente Medellin",
-      "fixture_id": "id1002707077435264",
-      "home": "Independiente Santa Fe"
-    },
-    {
-      "away": "CD Once Caldas",
-      "fixture_id": "id1002707077435266",
-      "home": "Atletico Nacional"
-    },
-    {
-      "away": "Deportivo Toluca FC U21",
-      "fixture_id": "id1004805677630014",
-      "home": "Club Leon U21"
-    },
-    {
-      "away": "CD Olimpia Tegucigalpa",
-      "fixture_id": "id1002741477608510",
-      "home": "Real CD Espana San Pedro Sula"
-    },
-    {
-      "away": "Deportivo Saprissa San Jose",
-      "fixture_id": "id1002709277367784",
-      "home": "Liga Deportiva Alajuelense"
-    },
-    {
-      "away": "CF Monterrey",
-      "fixture_id": "id1002895376914536",
-      "home": "CD Guadalajara"
-    }
-  ],
-  "reserved_requests": 0,
-  "rows": 34168,
+  "markets": {},
+  "matched": 0,
+  "pending_fixtures": 0,
+  "quoted_fixtures": [],
+  "rows": 0,
   "schema": 1,
   "slate_candidate_fixtures": 0,
   "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 0,
   "slate_provider_overlap_fixtures": 0,
   "slate_unmatched_fixtures": [],
-  "source": "oddspapi_odds"
+  "source": "oddspapi_odds",
+  "status": "nothing_pending"
 }
