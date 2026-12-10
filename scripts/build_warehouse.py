@@ -46,6 +46,8 @@ TABLES = [
     "windrawwin",
     "prosoccer",
     "soccervista",
+    "soccerpredictions",
+    "soccerpredictions_settled",
     "consensus2",
     "consensus3",
     "consensus4",

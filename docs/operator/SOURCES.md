@@ -194,3 +194,37 @@ stop-on-denial/backoff/challenge behavior. No solver, paid proxy or silent
 alternate transport. Missing robots is not permission. Opening and closing
 prices stay separate; vendor win/loss labels are not settlement truth. Historical
 source gaps are not blanket authorization to crawl or add consensus weight.
+
+### SoccerPredictions.net (research-only)
+
+The operator-approved 2026-12-10 scouting dossier reports `/predictions/` is
+allowed by robots and dated pages are available for a measured rolling window
+through 2026-11-24 (2026-11-23 returned 410). The one-time initial catch-up
+is explicitly bounded to 2026-11-24 through 2026-12-10 (17 aggregate date
+requests). Run it once:
+`python3 scripts/local_backfill.py soccerpredictions 2026-11-24 2026-12-10 --max-seconds 240`.
+Scheduled capture requests today's aggregate page only (one request/day); no
+per-match detail crawl. The adapter uses the site's 1X2 probabilities for its
+research pick and records its tip and tip odds separately (those odds price the tip, not
+1X2). Provider scores are retained as provider observations only; settlement
+uses an independent warehouse results donor. This source has no operational
+vote, price, pick, or activation credit. The supplied round-3 scouting dossier
+(43 hosts, 2026-12-10) reports that accuratepredict.com is the same prediction
+engine: 139/139 shared event IDs had identical probability triples and
+matching tips. Do not add it as a second source or count it as an independent
+vote. The existing integration deliberately keeps only SoccerPredictions.net.
+
+The same dossier reports WinDrawWin's dated history archive reaches back to
+2021, but both robots and dated pages returned 403 from the scout's egress.
+It is not integrated or authorized for browser-render/relay recovery; that
+would require a separate operator decision and must not bypass the denial.
+
+### Statarea shell-page recovery
+
+A 200 response with no validated prediction rows is a retryable transport or
+content failure, not a successful empty day. The bounded urllib → curl_cffi →
+configured operator-relay ladder validates the listing before accepting it.
+Explicit 401/403/429 and challenge pages stop immediately; relay upstream
+401/403/429 also stop before another relay. Only 404/410 is treated as an
+observed absent page. No Codespace state is changed by this adapter repair;
+operators must reopen the specific affected completed dates before retrying.

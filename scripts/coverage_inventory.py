@@ -120,6 +120,15 @@ SOURCE_SPECS: dict[str, dict] = {
             "1x2_odds": ("odd1", "oddx", "odd2"),
         },
     },
+    "soccerpredictions": {
+        "patterns": ["soccerpredictions*.csv.gz"],
+        "date_fields": ["date"],
+        "warehouse_tables": ["soccerpredictions", "soccerpredictions_settled"],
+        "market_groups": {
+            "1x2_probability": ("p1", "px", "p2"),
+            "tip_market": ("tip", "tip_odds"),
+        },
+    },
     "afootballreport": {
         "patterns": ["afootballreport*.csv.gz"],
         "date_fields": ["date"],

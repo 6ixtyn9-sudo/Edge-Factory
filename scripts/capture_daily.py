@@ -25,6 +25,9 @@ TODAY = date.today().isoformat()
 TOMORROW = (date.today() + timedelta(days=1)).isoformat()
 YESTERDAY = (date.today() - timedelta(days=1)).isoformat()
 D30 = (date.today() - timedelta(days=30)).isoformat()
+# Rolling archive sources are not reopened by the daily settlement refresh:
+# completed dates stay complete, keeping each daily run to one new request.
+NO_RECENT_STATE_RESET = frozenset({"soccerpredictions"})
 
 # (source, start, end) — widened to 30 days for better context maturity
 JOBS = [
@@ -52,11 +55,15 @@ JOBS = [
     ("prosoccer", YESTERDAY, TOMORROW),
     # today-only (JS day picker; no plain-GET archive)
     ("soccervista", TODAY, TODAY),
+    # today's aggregate page only. The approved <=17-page archive catch-up is
+    # a separate explicit local_backfill command; scheduled runs stay 1 request/day.
+    ("soccerpredictions", TODAY, TODAY),
 ]
 
 FOREBET_RESILIENCE_SOURCES = (
     "prosoccer",
     "soccervista",
+    "soccerpredictions",
     "predictz",
     "windrawwin",
     "scoutingstats",
@@ -217,7 +224,8 @@ def main() -> None:
         # Do not reopen old PredictZ dates outside its forward-only window.
         # Keep historical state available for an explicit backfill instead.
         reset_days = [day for day in window if start <= day <= end] if source == "predictz" else window
-        reset_recent_state(source, reset_days)
+        if source not in NO_RECENT_STATE_RESET:
+            reset_recent_state(source, reset_days)
         cmd = [
             sys.executable,
             str(ROOT / "scripts" / "local_backfill.py"),

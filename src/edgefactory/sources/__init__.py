@@ -13,6 +13,7 @@ from . import bzzoiro
 from . import bzzoiro_odds
 from . import prosoccer
 from . import soccervista
+from . import soccerpredictions
 from . import theoddsapi
 
 
@@ -34,5 +35,6 @@ __all__ = [
     "bzzoiro_odds",
     "prosoccer",
     "soccervista",
+    "soccerpredictions",
     "theoddsapi",
 ]

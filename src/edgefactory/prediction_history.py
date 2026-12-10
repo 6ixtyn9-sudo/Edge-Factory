@@ -19,7 +19,7 @@ from pathlib import Path
 
 SOURCES = ('zulubet', 'statarea', 'vitibet', 'scoutingstats', 'prosoccer', 'betclan',
            'bzzoiro', 'predictz', 'windrawwin', 'soccervista', 'bettingclosed',
-           'freesupertips', 'afootballreport')
+           'freesupertips', 'afootballreport', 'soccerpredictions')
 PATTERN = re.compile(r'(' + '|'.join(SOURCES) + r')(?:_(\d{4}-\d{2}))?\.csv\.gz$')
 REFERENCE_KEY = 'localdata-v2-39371954018'
 KEYS = 'prediction_history_keys.json.gz'
