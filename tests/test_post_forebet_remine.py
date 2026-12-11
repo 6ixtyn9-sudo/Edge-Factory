@@ -473,6 +473,31 @@ def test_scale_corrupted_donor_prices_never_reach_the_gates(con):
     assert _remine_odds([{"odd1": 1.0}], "1x2", "home") is None  # not a price
 
 
+def test_tip_odds_prices_only_the_full_time_1x2_side_it_names():
+    """tip_odds is a full-time quote for the row's own tip (operator amendment
+    2026-12-11). It must price the matching full-time 1x2 side only — never a
+    half-time market (ht_1x2/ht_ou_*), never another market, never the
+    opposing side. A full-time "Home win" quote must not contaminate HT pools.
+    """
+    from edgefactory.consensus_contracts import _remine_odds
+    ft_row = {"tip": "Home win", "tip_odds": 1.85, "odd1": 2.00}
+    assert _remine_odds([ft_row], "1x2", "home") == 1.85  # same-side FT quote counts
+    assert _remine_odds([{"tip": "X", "tip_odds": 3.4}], "1x2", "draw") == 3.4
+    assert _remine_odds([{"tip": "2", "tip_odds": 2.2}], "1x2", "away") == 2.2
+    assert _remine_odds([ft_row], "1x2", "away") is None  # never the opposing side
+    assert _remine_odds([ft_row], "1x2", "draw") is None
+    assert _remine_odds([{"tip": "2", "tip_odds": 2.2}], "1x2", "home") is None
+    # half-time markets are priced by HT quotes only, never by the FT tip quote
+    ht_row = {"tip": "Home win", "tip_odds": 1.85, "odd1_ht": 2.10}
+    assert _remine_odds([ht_row], "ht_1x2", "home") == 2.10
+    assert _remine_odds([{"tip": "Home win", "tip_odds": 1.85}], "ht_1x2", "home") is None
+    assert _remine_odds([{"tip": "1", "tip_odds": 1.85}], "ht_1x2", "home") is None
+    assert _remine_odds([{"tip": "X", "tip_odds": 3.4}], "ht_1x2", "draw") is None
+    # and never for any other market
+    assert _remine_odds([{"tip": "Home win", "tip_odds": 1.85}], "ou_2.5", "over") is None
+    assert _remine_odds([{"tip": "Home win", "tip_odds": 1.85}], "btts", "yes") is None
+
+
 def test_mined_report_never_carries_scale_corrupted_pick_odds(con):
     table(con, "scoutingstats", [row(hs=2, gs=1, odd1=180.0)])
     report = mine(con)
