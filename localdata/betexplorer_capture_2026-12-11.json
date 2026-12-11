@@ -1,5 +1,5 @@
 {
-  "attempted": 4,
+  "attempted": 6,
   "attempted_fixtures": [
     {
       "avg_p": 78.88484524128089,
@@ -32,44 +32,64 @@
       "w_score": 0.662
     },
     {
-      "avg_p": 74.24010259228726,
-      "away": "Al-Fateh",
+      "avg_p": 74.47171082173327,
+      "away": "Partick Thistle",
       "date": "2026-12-11",
-      "home": "Al-Qadsiah",
-      "league": "Saudi Pro League",
+      "home": "Arbroath",
+      "league": "Scotland - Championship",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.662
+    },
+    {
+      "avg_p": 72.61150343802268,
+      "away": "Albacete",
+      "date": "2026-12-11",
+      "home": "Almeria",
+      "league": "Spain - LaLiga2",
       "market": "1x2",
       "pick": "home",
-      "w_score": 0.7162
+      "w_score": 0.662
+    },
+    {
+      "avg_p": 62.1739291331298,
+      "away": "Stade Nyonnais",
+      "date": "2026-12-11",
+      "home": "Etoile-Carouge",
+      "league": "Switzerland - Challenge League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.662
     }
   ],
   "be_429": 2,
-  "be_cached": 2,
+  "be_cached": 3,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 2,
-  "candidate_fixtures": 8,
-  "captured_at": "2026-12-11T10:40:52.310696+00:00",
+  "cache_only": 3,
+  "candidate_fixtures": 7,
+  "captured_at": "2026-12-11T13:19:32.472170+00:00",
   "date": "2026-12-11",
-  "deferred_fixtures": 4,
+  "deferred_fixtures": 1,
   "errors": [],
-  "fixtures_with_rows": 4,
+  "fixtures_with_rows": 6,
   "market_budget_stop": false,
-  "market_requests": 9,
+  "market_requests": 13,
   "match_detail": {
-    "bookmakers": 31,
+    "bookmakers": 72,
     "challenge_pages": 0,
-    "fixtures": 4,
-    "market_rows": 91,
-    "markets": 16,
-    "named_rows": 91,
+    "fixtures": 7,
+    "market_rows": 202,
+    "markets": 31,
+    "named_rows": 202,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 2,
+  "network_attempted": 3,
   "quoted_fixtures": [
     {
       "avg_p": 78.88484524128089,
@@ -102,18 +122,38 @@
       "w_score": 0.662
     },
     {
-      "avg_p": 74.24010259228726,
-      "away": "Al-Fateh",
+      "avg_p": 74.47171082173327,
+      "away": "Partick Thistle",
       "date": "2026-12-11",
-      "home": "Al-Qadsiah",
-      "league": "Saudi Pro League",
+      "home": "Arbroath",
+      "league": "Scotland - Championship",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.662
+    },
+    {
+      "avg_p": 72.61150343802268,
+      "away": "Albacete",
+      "date": "2026-12-11",
+      "home": "Almeria",
+      "league": "Spain - LaLiga2",
       "market": "1x2",
       "pick": "home",
-      "w_score": 0.7162
+      "w_score": 0.662
+    },
+    {
+      "avg_p": 62.1739291331298,
+      "away": "Stade Nyonnais",
+      "date": "2026-12-11",
+      "home": "Etoile-Carouge",
+      "league": "Switzerland - Challenge League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.662
     }
   ],
-  "requests": 16,
-  "rows": 12,
+  "requests": 22,
+  "rows": 18,
   "schema": 1,
   "status": "ok"
 }
