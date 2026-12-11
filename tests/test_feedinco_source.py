@@ -182,6 +182,68 @@ def test_backfill_requests_are_sequentially_spaced(monkeypatch):
     assert waits == [source.MIN_REQUEST_INTERVAL_SECONDS]
 
 
+def test_429_retries_same_page_and_honors_retry_after(monkeypatch, tmp_path):
+    calls = []
+    waits = []
+    clock = [10.0]
+    monkeypatch.setattr(source, "LAST_REQUEST_MONOTONIC", None)
+    monkeypatch.setattr(source, "_BLOCKED_STATUS", None)
+    monkeypatch.setattr(source, "ROBOTS_REVIEWED_YEAR", date.today().year)
+    monkeypatch.setattr(source, "RAW_DIR", tmp_path / "raw_feedinco")
+    monkeypatch.setattr(source.time, "monotonic", lambda: clock[0])
+
+    def sleep(seconds):
+        waits.append(seconds)
+        clock[0] += seconds
+
+    monkeypatch.setattr(source.time, "sleep", sleep)
+
+    def rate_limit_then_empty(_url):
+        calls.append(1)
+        if len(calls) == 1:
+            raise source._RateLimited(5.0)
+        return 410, ""
+
+    monkeypatch.setattr(source, "_get", rate_limit_then_empty)
+    assert source.fetch_day(date.today().isoformat()) == []
+    assert len(calls) == 2
+    assert waits == [5.0]
+    assert source.diagnostics()["http_statuses"] == [429, 410]
+    assert source.diagnostics()["rate_limit_retries"] == 1
+    assert source._BLOCKED_STATUS is None
+
+
+def test_429_exhaustion_stops_and_leaves_date_retryable(monkeypatch):
+    calls = []
+    waits = []
+    clock = [10.0]
+    monkeypatch.setattr(source, "LAST_REQUEST_MONOTONIC", None)
+    monkeypatch.setattr(source, "_BLOCKED_STATUS", None)
+    monkeypatch.setattr(source, "ROBOTS_REVIEWED_YEAR", date.today().year)
+    monkeypatch.setattr(source.time, "monotonic", lambda: clock[0])
+
+    def sleep(seconds):
+        waits.append(seconds)
+        clock[0] += seconds
+
+    monkeypatch.setattr(source.time, "sleep", sleep)
+
+    def always_rate_limited(_url):
+        calls.append(1)
+        raise source._RateLimited(None)
+
+    monkeypatch.setattr(source, "_get", always_rate_limited)
+    with pytest.raises(cffi_http.SourceDenied) as exc:
+        source.fetch_day(date.today().isoformat())
+
+    assert exc.value.status == 429
+    assert len(calls) == source.RATE_LIMIT_MAX_RETRIES + 1
+    assert waits == [source.RATE_LIMIT_FALLBACK_SECONDS] * source.RATE_LIMIT_MAX_RETRIES
+    assert source.diagnostics()["status"] == "rate_limited_retryable"
+    assert source.diagnostics()["http_statuses"] == [429, 429, 429]
+    assert source._BLOCKED_STATUS == 429
+
+
 def test_explicit_denial_latches_without_a_second_request(monkeypatch):
     calls = []
     monkeypatch.setattr(source, "LAST_REQUEST_MONOTONIC", None)

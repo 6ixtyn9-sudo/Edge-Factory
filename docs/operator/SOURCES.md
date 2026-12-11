@@ -228,9 +228,13 @@ fails closed after the 2026 boundary until robots is reviewed again. The
 approved catch-up is 2026-06-13 through 2026-12-10 (181 dated-page requests).
 The official daily capture resumes the approved catch-up range from persisted
 state, while keeping completed dates closed; this does not run on intraday picks
-refreshes. It uses the adapter's normal pacing, and an explicit 401/403/429
-stops that source batch, leaving unrequested dates retryable for the next
-official daily run. A fresh robots review is required before 2027 capture. Each
+refreshes. Requests are spaced at least 3 seconds apart. An HTTP 429 honors
+`Retry-After` (or waits 3 seconds if absent) for at most two same-transport
+retries per date. If the delay exceeds the short inline budget or retries are
+exhausted, the date remains retryable and the source batch stops for the next
+official daily run; the adapter never rotates identity or transport. HTTP
+401/403 still stop immediately. A fresh robots review is required before 2027
+capture. Each
 requested date uses only the aggregate grid (one page/day); capture never
 crawls per-match previews. The approved catch-up was not executed in this
 sandbox because its outbound network allowlist does not include Feedinco.
