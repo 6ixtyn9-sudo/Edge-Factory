@@ -1,27 +1,87 @@
 {
-  "added": 7153,
-  "attempted": 2,
+  "added": 43850,
+  "attempted": 14,
   "attempted_fixtures": [
     {
-      "away": "Sydney FC",
-      "fixture_id": "id1000189473928194",
+      "away": "Newcastle Jets",
+      "fixture_id": "id1000189473928196",
+      "home": "Western Sydney Wanderers"
+    },
+    {
+      "away": "Persiraja Banda",
+      "fixture_id": "id1002056073929166",
+      "home": "PSGC Ciamis"
+    },
+    {
+      "away": "Chattogram City Football Club",
+      "fixture_id": "id1002782175395148",
+      "home": "Dhaka Wanderers Club"
+    },
+    {
+      "away": "Brothers Union",
+      "fixture_id": "id1002782175395150",
+      "home": "Bangladesh Police FC"
+    },
+    {
+      "away": "City Club",
+      "fixture_id": "id1002782175395152",
+      "home": "Mohammedan SC Dhaka"
+    },
+    {
+      "away": "South Melbourne FC",
+      "fixture_id": "id1004850777511436",
+      "home": "Preston Lions FC"
+    },
+    {
+      "away": "Macarthur FC",
+      "fixture_id": "id1000013672897450",
       "home": "Adelaide United FC"
     },
     {
-      "away": "Batu Ketema FC",
-      "fixture_id": "id1005117277647608",
-      "home": "Yirga Chefe Bunna"
+      "away": "Johor Darul Takzim FC II",
+      "fixture_id": "id1004312573714880",
+      "home": "Bunga Raya FC"
+    },
+    {
+      "away": "Kuala Lumpur City FC",
+      "fixture_id": "id1000100073062462",
+      "home": "Sabah FC"
+    },
+    {
+      "away": "Beitar Tel Aviv Bat Yam FC",
+      "fixture_id": "id1000197477569542",
+      "home": "Beitar Petah Tikva"
+    },
+    {
+      "away": "Sumqayit FK",
+      "fixture_id": "id1000070973409370",
+      "home": "Shamakhi FK"
+    },
+    {
+      "away": "Dukla Prague",
+      "fixture_id": "id1000085377437764",
+      "home": "FC Vlasim"
+    },
+    {
+      "away": "Ironi Ashkelon FC",
+      "fixture_id": "id1000197277569550",
+      "home": "SC Shikun Hamizrah"
+    },
+    {
+      "away": "Bench Maji Bunna",
+      "fixture_id": "id1005117277621104",
+      "home": "Sululta Ketema"
     }
   ],
   "budget": {
     "day": "2026-12-11",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 250,
-    "remaining_today": 14,
-    "spent_today": 10
+    "month_spent": 264,
+    "remaining_today": 0,
+    "spent_today": 24
   },
-  "captured_at": "2026-12-11T01:13:57+00:00",
+  "captured_at": "2026-12-11T04:13:43+00:00",
   "date": "2026-12-11",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
@@ -31,122 +91,189 @@
   "future_slate_fixtures": 0,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 427,
+  "market_census_distinct": 732,
   "markets": {
-    "1x2": 901,
-    "btts": 378,
-    "dc": 839,
-    "dnb": 386,
-    "ou_0.5": 183,
-    "ou_0.75": 22,
-    "ou_1": 98,
-    "ou_1.25": 78,
-    "ou_1.5": 409,
-    "ou_1.75": 84,
-    "ou_2": 148,
-    "ou_2.25": 92,
-    "ou_2.5": 477,
-    "ou_2.75": 156,
-    "ou_3": 164,
-    "ou_3.25": 102,
-    "ou_3.5": 379,
-    "ou_3.75": 50,
-    "ou_4": 110,
-    "ou_4.25": 44,
-    "ou_4.5": 226,
-    "ou_4.75": 44,
-    "ou_5": 48,
-    "ou_5.25": 22,
-    "ou_5.5": 141,
-    "ou_5.75": 22,
-    "ou_6": 20,
-    "ou_6.25": 20,
-    "ou_6.5": 48,
-    "ou_6.75": 20,
-    "ou_7": 20,
-    "ou_7.25": 20,
-    "ou_7.5": 43,
-    "ou_7.75": 15,
-    "ou_8": 15,
-    "ou_8.25": 15,
-    "ou_8.5": 15,
-    "tt_away_0.5": 177,
-    "tt_away_0.75": 18,
-    "tt_away_1": 48,
-    "tt_away_1.25": 24,
-    "tt_away_1.5": 166,
-    "tt_away_1.75": 2,
-    "tt_away_2": 36,
-    "tt_away_2.25": 2,
-    "tt_away_2.5": 98,
-    "tt_away_3.5": 20,
-    "tt_away_4.5": 12,
-    "tt_away_5.5": 3,
-    "tt_home_0.5": 121,
-    "tt_home_0.75": 2,
-    "tt_home_1": 42,
-    "tt_home_1.25": 18,
-    "tt_home_1.5": 234,
-    "tt_home_1.75": 24,
-    "tt_home_2": 36,
-    "tt_home_2.25": 2,
-    "tt_home_2.5": 124,
-    "tt_home_2.75": 2,
-    "tt_home_3": 16,
-    "tt_home_3.5": 43,
-    "tt_home_4.5": 19,
-    "tt_home_5.5": 10
+    "1x2": 5388,
+    "btts": 2408,
+    "dc": 4867,
+    "dnb": 2156,
+    "ou_0.5": 1065,
+    "ou_0.75": 111,
+    "ou_1": 284,
+    "ou_1.25": 209,
+    "ou_1.5": 1870,
+    "ou_1.75": 361,
+    "ou_2": 627,
+    "ou_2.25": 681,
+    "ou_2.5": 2627,
+    "ou_2.75": 870,
+    "ou_3": 1059,
+    "ou_3.25": 846,
+    "ou_3.5": 2584,
+    "ou_3.75": 578,
+    "ou_4": 653,
+    "ou_4.25": 309,
+    "ou_4.5": 1774,
+    "ou_4.75": 179,
+    "ou_5": 313,
+    "ou_5.25": 115,
+    "ou_5.5": 1092,
+    "ou_5.75": 93,
+    "ou_6": 79,
+    "ou_6.25": 77,
+    "ou_6.5": 380,
+    "ou_6.75": 55,
+    "ou_7": 55,
+    "ou_7.25": 50,
+    "ou_7.5": 188,
+    "ou_7.75": 40,
+    "ou_8": 40,
+    "ou_8.25": 40,
+    "ou_8.5": 50,
+    "tt_away_0.5": 1025,
+    "tt_away_0.75": 102,
+    "tt_away_1": 196,
+    "tt_away_1.25": 148,
+    "tt_away_1.5": 1445,
+    "tt_away_1.75": 80,
+    "tt_away_2": 156,
+    "tt_away_2.25": 40,
+    "tt_away_2.5": 872,
+    "tt_away_2.75": 6,
+    "tt_away_3": 22,
+    "tt_away_3.25": 2,
+    "tt_away_3.5": 421,
+    "tt_away_3.75": 2,
+    "tt_away_4": 1,
+    "tt_away_4.5": 153,
+    "tt_away_5.5": 17,
+    "tt_home_0.5": 975,
+    "tt_home_0.75": 60,
+    "tt_home_1": 172,
+    "tt_home_1.25": 142,
+    "tt_home_1.5": 1436,
+    "tt_home_1.75": 118,
+    "tt_home_2": 184,
+    "tt_home_2.25": 54,
+    "tt_home_2.5": 954,
+    "tt_home_2.75": 28,
+    "tt_home_3": 70,
+    "tt_home_3.25": 4,
+    "tt_home_3.5": 498,
+    "tt_home_3.75": 2,
+    "tt_home_4": 1,
+    "tt_home_4.5": 238,
+    "tt_home_5.5": 53
   },
   "markets_source": "cache",
-  "matched": 2,
+  "matched": 13,
   "odds_vocabulary": "unchanged",
   "parse_skips": {
-    "market_inactive": 19,
-    "market_unsupported_clean_sheet": 84,
-    "market_unsupported_corners": 761,
-    "market_unsupported_correct_score": 368,
-    "market_unsupported_early_payout": 26,
-    "market_unsupported_handicap": 1680,
-    "market_unsupported_market_type": 1113,
-    "market_unsupported_non_goal": 42,
-    "market_unsupported_odd_even": 308,
-    "market_unsupported_period": 4985,
-    "market_unsupported_win_to_nil": 124,
-    "outcome_inactive": 163
+    "alt_line_skipped": 12,
+    "market_inactive": 121,
+    "market_unsupported_cards": 1229,
+    "market_unsupported_clean_sheet": 538,
+    "market_unsupported_corners": 4383,
+    "market_unsupported_correct_score": 2424,
+    "market_unsupported_early_payout": 142,
+    "market_unsupported_handicap": 9822,
+    "market_unsupported_market_type": 7376,
+    "market_unsupported_non_goal": 1199,
+    "market_unsupported_odd_even": 2218,
+    "market_unsupported_period": 35392,
+    "market_unsupported_win_to_nil": 1034,
+    "outcome_inactive": 2742
   },
   "parse_skips_classified": {
     "expected": {
-      "market_inactive": 19,
-      "outcome_inactive": 163
+      "alt_line_skipped": 12,
+      "market_inactive": 121,
+      "outcome_inactive": 2742
     },
     "loss_or_diagnosis": {
-      "market_unsupported_clean_sheet": 84,
-      "market_unsupported_corners": 761,
-      "market_unsupported_correct_score": 368,
-      "market_unsupported_early_payout": 26,
-      "market_unsupported_handicap": 1680,
-      "market_unsupported_market_type": 1113,
-      "market_unsupported_non_goal": 42,
-      "market_unsupported_odd_even": 308,
-      "market_unsupported_period": 4985,
-      "market_unsupported_win_to_nil": 124
+      "market_unsupported_cards": 1229,
+      "market_unsupported_clean_sheet": 538,
+      "market_unsupported_corners": 4383,
+      "market_unsupported_correct_score": 2424,
+      "market_unsupported_early_payout": 142,
+      "market_unsupported_handicap": 9822,
+      "market_unsupported_market_type": 7376,
+      "market_unsupported_non_goal": 1199,
+      "market_unsupported_odd_even": 2218,
+      "market_unsupported_period": 35392,
+      "market_unsupported_win_to_nil": 1034
     }
   },
-  "pending_fixtures": 2,
+  "pending_fixtures": 14,
   "quoted_fixtures": [
     {
-      "away": "Sydney FC",
-      "fixture_id": "id1000189473928194",
+      "away": "Newcastle Jets",
+      "fixture_id": "id1000189473928196",
+      "home": "Western Sydney Wanderers"
+    },
+    {
+      "away": "Persiraja Banda",
+      "fixture_id": "id1002056073929166",
+      "home": "PSGC Ciamis"
+    },
+    {
+      "away": "Chattogram City Football Club",
+      "fixture_id": "id1002782175395148",
+      "home": "Dhaka Wanderers Club"
+    },
+    {
+      "away": "Brothers Union",
+      "fixture_id": "id1002782175395150",
+      "home": "Bangladesh Police FC"
+    },
+    {
+      "away": "City Club",
+      "fixture_id": "id1002782175395152",
+      "home": "Mohammedan SC Dhaka"
+    },
+    {
+      "away": "South Melbourne FC",
+      "fixture_id": "id1004850777511436",
+      "home": "Preston Lions FC"
+    },
+    {
+      "away": "Macarthur FC",
+      "fixture_id": "id1000013672897450",
       "home": "Adelaide United FC"
     },
     {
-      "away": "Batu Ketema FC",
-      "fixture_id": "id1005117277647608",
-      "home": "Yirga Chefe Bunna"
+      "away": "Kuala Lumpur City FC",
+      "fixture_id": "id1000100073062462",
+      "home": "Sabah FC"
+    },
+    {
+      "away": "Beitar Tel Aviv Bat Yam FC",
+      "fixture_id": "id1000197477569542",
+      "home": "Beitar Petah Tikva"
+    },
+    {
+      "away": "Sumqayit FK",
+      "fixture_id": "id1000070973409370",
+      "home": "Shamakhi FK"
+    },
+    {
+      "away": "Dukla Prague",
+      "fixture_id": "id1000085377437764",
+      "home": "FC Vlasim"
+    },
+    {
+      "away": "Ironi Ashkelon FC",
+      "fixture_id": "id1000197277569550",
+      "home": "SC Shikun Hamizrah"
+    },
+    {
+      "away": "Bench Maji Bunna",
+      "fixture_id": "id1005117277621104",
+      "home": "Sululta Ketema"
     }
   ],
   "reserved_requests": 0,
-  "rows": 7153,
+  "rows": 43850,
   "schema": 1,
   "slate_candidate_fixtures": 2,
   "slate_match_mode": "exact_normalized_pair",

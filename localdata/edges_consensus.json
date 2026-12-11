@@ -4177,27 +4177,27 @@
       "contract_id": "pfc_e2712117f8fcf5b4c08235ce",
       "contract_schema": "post_forebet_v1",
       "decay": {
-        "verdict": "WATCH",
-        "window_days": 30,
+        "baseline_lb": 0.7214,
+        "bench": false,
+        "bench_min_priced_n": 30,
+        "bench_reason": "recent_roi_n_below_floor",
         "checked_at": "2026-12-11",
         "recent": {
-          "n": 8,
-          "wins": 5,
-          "n_priced": 8,
           "hit": 0.625,
+          "n": 8,
+          "n_priced": 8,
+          "roi": -0.1988,
           "wilson_lb": 0.3057,
-          "roi": -0.1988
+          "wins": 5
         },
-        "baseline_lb": 0.7214,
         "recent_lb": 0.3057,
         "recent_ub": 0.8632,
-        "bench": false,
-        "bench_reason": "recent_roi_n_below_floor",
-        "bench_min_priced_n": 30
+        "verdict": "WATCH",
+        "window_days": 30
       },
       "follow_source": null,
       "holds": [
-        "revalidation_grace_active"
+        "current_revalidation_not_passed"
       ],
       "input_snapshot_id": "c095103ce267922444e177dc06a8722d09e2bca0174c1623b51a375981e072dd",
       "input_verification_status": "reproduced_at_activation",
@@ -4210,8 +4210,7 @@
       },
       "price_basis": "retrospective_same_side_donor; live prices require existing evidence gates",
       "research_rule": "1x2 unanimous[statarea+zulubet] avg_p>=65",
-      "revalidation_failures": 2,
-      "revalidation_grace_days": 3,
+      "revalidation_failures": 3,
       "rule": "pfc_e2712117f8fcf5b4c08235ce",
       "sources": [
         "statarea",
@@ -4219,7 +4218,7 @@
       ],
       "sport": "soccer",
       "statistical_gates_passed": true,
-      "status": "certified",
+      "status": "candidate",
       "strategy": "unanimous",
       "threshold": 65,
       "train": {
