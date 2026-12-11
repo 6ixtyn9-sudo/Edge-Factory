@@ -142,6 +142,23 @@ def _remine_outcome(scores, market):
     return "over" if hs + gs > line else "under"
 
 
+_TIP_SIDE_ALIASES = {"1": "home", "x": "draw", "2": "away",
+                     "home win": "home", "draw": "draw", "away win": "away"}
+
+
+def _tip_side(row):
+    """Normalized 1X2 side that a row's own tip quote refers to, else None.
+
+    soccerpredictions.net writes "Home win"/"Away win"; feedinco writes
+    "1"/"X"/"2" on tip_class=1x2 rows. tip_odds quotes THAT side only, so it
+    is a same-side donor quote by construction and may only ever price the
+    side it names. Anything else (BTTS, totals, double chance, unknown) is
+    never priced through this path.
+    """
+    raw = str(row.get("tip") or row.get("pick") or "").strip().lower()
+    return _TIP_SIDE_ALIASES.get(raw)
+
+
 def _remine_odds(rows, market, side):
     fields = {"1x2": {"home": ("odd1",), "draw": ("oddx",), "away": ("odd2",)},
               "ou_2.5": {"over": ("odd_over", "odd_o25"), "under": ("odd_under", "odd_u25")},
@@ -153,8 +170,18 @@ def _remine_odds(rows, market, side):
         explicit = {"over": (f"odd_o{line}{suffix}",), "under": (f"odd_u{line}{suffix}",)}
         fields = {s: tuple(dict.fromkeys((*fields.get(s, ()), *cols))) for s, cols in explicit.items()}
     # Conservative minimum for the SAME side/market only. Never use an
-    # opposing vote's odds, fair odds or an invented complement price.
-    prices = [_number(row.get(field)) for row in rows for field in fields.get(side, ())]
+    # opposing vote's odds, fair odds or an invented complement price. A
+    # row's tip_odds joins the same-side pool only for the full-time 1x2
+    # market and only when that row's tip names exactly this side (wiring
+    # fix 2026-12-11, review-hardened: tip_odds is a full-time quote, so it
+    # must never price ht_1x2/ht_ou_* or any other market. soccerpredictions
+    # and feedinco capture tip_odds but no odd1/oddx/odd2; the quote existed
+    # and was simply never read. No gate, threshold or verdict rule changes).
+    prices = []
+    for row in rows:
+        prices.extend(_number(row.get(field)) for field in fields.get(side, ()))
+        if market == "1x2" and _tip_side(row) == side:
+            prices.append(_number(row.get("tip_odds")))
     prices = [v for v in prices if v is not None and 1 < v <= REMINE_ODDS_MAX]
     return min(prices) if prices else None
 

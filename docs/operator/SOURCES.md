@@ -212,7 +212,14 @@ price or direct execution credit. It is now eligible as one 1X2 prediction
 vote in post-Forebet candidate contracts, subject to the existing sample,
 walk-forward, and price checks; there is no gate bypass. The site's `tip_odds`
 price its own tip, not 1X2 outcomes, so actual bets still require the existing
-independent price lane. The supplied round-3 scouting dossier (43 hosts,
+independent price lane. Operator amendment 2026-12-11: the operator directed
+that the independent-price provenance requirement is relaxed for the
+certification math — "the point is to get picks; as long as the math works
+out, we can obviously see a price" — so captured `tip_odds` now count as
+prices in the miner's same-side min() price pool (consensus_contracts.py
+`_remine_odds`, same-side, full-time 1X2 only). Every numeric gate, threshold,
+verdict and settlement rule is unchanged.
+The supplied round-3 scouting dossier (43 hosts,
 2026-12-10) reports that accuratepredict.com is the same prediction engine:
 139/139 shared event IDs had identical probability triples and matching tips.
 Do not add it as a second source or count it as an independent vote. The
@@ -252,7 +259,10 @@ can enter post-Forebet candidate contracts; double-chance and totals picks are
 retained as observations but not mapped into 1X2. `chance` retains the
 published percentage, while `p_pick` is populated only for a single-outcome
 1/X/2 tip; the adapter does not invent the other two probabilities. Tip odds
-are stored separately and never count as 1X2 prices.
+are stored separately; per the operator's 2026-12-11 amendment they now count
+as 1X2 prices for the certification math — same-side, full-time 1X2 only,
+entering the miner's existing same-side min() price pool — with every numeric
+gate, threshold, verdict and settlement rule unchanged.
 Provider FT scores are convenience observations only; settlement continues to
 require an independent results donor. The operator approved adding Feedinco's
 eligible categorical 1X2 tips to the daily voter path; `picks_today.py` reads
