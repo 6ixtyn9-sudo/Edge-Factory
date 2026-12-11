@@ -10,7 +10,7 @@ from edgefactory import warehouse
 from edgefactory.source_health import build_daily_source_health
 
 
-def test_feedinco_is_candidate_gated_categorical_1x2_vote_not_a_price_source():
+def test_feedinco_tip_odds_price_certification_math_not_operational_price_source():
     row = {
         "tip": "1", "tip_class": "1x2", "p_pick": 69.0,
         "tip_odds": 1.90,
@@ -20,7 +20,8 @@ def test_feedinco_is_candidate_gated_categorical_1x2_vote_not_a_price_source():
     side, probabilities = cc._remine_signal(row, "1x2")
     assert side == "home"
     assert probabilities == {"home": 0.69}
-    assert cc._remine_odds([row], "1x2", side) is None
+    # Operator-approved certification math may use the row's same-side FT tip quote.
+    assert cc._remine_odds([row], "1x2", side) == 1.90
 
     contract = cc.contract_spec({
         "market": "1x2", "sources": ["feedinco"],
@@ -39,8 +40,9 @@ def test_feedinco_is_candidate_gated_categorical_1x2_vote_not_a_price_source():
     recipe = {**contract, "mining_window": {"start": "2026-06-13"}}
     emitted = list(cc.contract_rows(observation, set(), resolved, recipe))
     assert len(emitted) == 1
+    # This is a miner/certification observation, not an execution-price quote.
     assert (emitted[0]["pick"], emitted[0]["avg_p"], emitted[0]["pick_odds"]) == (
-        "home", 69.0, None)
+        "home", 69.0, 1.90)
 
     recipe["threshold"] = 70
     stats = {}
