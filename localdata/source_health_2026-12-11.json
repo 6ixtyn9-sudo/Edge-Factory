@@ -36,22 +36,24 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 0,
-      "be_raw": 3,
-      "be_usable": 0,
-      "blocker": "no pre-build BetExplorer rows",
+      "be_matched": 1,
+      "be_raw": 6,
+      "be_usable": 3,
+      "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
-      "can_price": false,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 0,
-      "join_miss_counts": {},
+      "join_matched_rows": 1,
+      "join_miss_counts": {
+        "no_pick_for_fixture": 2
+      },
       "reason": null,
-      "status": "empty"
+      "status": "cache_only"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-11\\/2026-12-11' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -82,14 +84,14 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
         "fixture_key_miss": 1,
         "selection_unsupported": 2
       },
       "reason": null,
-      "status": "ok"
+      "status": "cache_only"
     },
     "bzzoiro": {
       "blocker": null,
@@ -110,6 +112,16 @@
       "freshness_h": null,
       "reason": "http_403_unavailable",
       "status": "unavailable"
+    },
+    "feedinco": {
+      "blocker": "not reliably fetched/observed today",
+      "can_fetch_today": false,
+      "can_price": false,
+      "can_vote": false,
+      "canonicalization_dropped": 0,
+      "freshness_h": null,
+      "reason": null,
+      "status": null
     },
     "forebet": {
       "blocker": "historical-only post-2026-06-12; no production pricing or weighting",
@@ -149,12 +161,12 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 18878,
-        "market_unsupported": 6639
+        "fixture_key_miss": 24732,
+        "market_unsupported": 7938
       },
       "op_matched": 0,
-      "op_raw": 25517,
-      "op_usable": 25517,
+      "op_raw": 32670,
+      "op_usable": 32670,
       "reason": null,
       "status": "cache_only"
     },
@@ -276,12 +288,12 @@
       "status": "cache_only"
     },
     "soccerpredictions": {
-      "blocker": "research-only source; no operational voice or price credit",
-      "can_fetch_today": false,
+      "blocker": null,
+      "can_fetch_today": true,
       "can_price": false,
-      "can_vote": false,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     },

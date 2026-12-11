@@ -1,5 +1,5 @@
 {
-  "attempted": 1,
+  "attempted": 2,
   "attempted_fixtures": [
     {
       "avg_p": 76.71887778282598,
@@ -10,29 +10,39 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.7162
+    },
+    {
+      "avg_p": 76.52636725823976,
+      "away": "Al-Fateh",
+      "date": "2026-12-11",
+      "home": "Al-Qadsiah",
+      "league": "Saudi Pro League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
     }
   ],
   "be_429": 2,
-  "be_cached": 0,
+  "be_cached": 1,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 0,
+  "cache_only": 1,
   "candidate_fixtures": 2,
-  "captured_at": "2026-12-10T22:14:10.697437+00:00",
+  "captured_at": "2026-12-11T01:13:57.776824+00:00",
   "date": "2026-12-11",
-  "deferred_fixtures": 1,
+  "deferred_fixtures": 0,
   "errors": [],
-  "fixtures_with_rows": 1,
+  "fixtures_with_rows": 2,
   "market_budget_stop": false,
   "market_requests": 3,
   "match_detail": {
-    "bookmakers": 3,
+    "bookmakers": 6,
     "challenge_pages": 0,
-    "fixtures": 1,
-    "market_rows": 16,
-    "markets": 3,
-    "named_rows": 16,
+    "fixtures": 2,
+    "market_rows": 31,
+    "markets": 6,
+    "named_rows": 31,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
@@ -50,10 +60,20 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.7162
+    },
+    {
+      "avg_p": 76.52636725823976,
+      "away": "Al-Fateh",
+      "date": "2026-12-11",
+      "home": "Al-Qadsiah",
+      "league": "Saudi Pro League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
     }
   ],
   "requests": 8,
-  "rows": 3,
+  "rows": 6,
   "schema": 1,
   "status": "ok"
 }

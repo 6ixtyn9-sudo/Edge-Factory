@@ -51,7 +51,7 @@
       "status": "absent"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-12\\/2026-12-12' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -105,6 +105,16 @@
       "freshness_h": null,
       "reason": "http_403_unavailable",
       "status": "unavailable"
+    },
+    "feedinco": {
+      "blocker": "not reliably fetched/observed today",
+      "can_fetch_today": false,
+      "can_price": false,
+      "can_vote": false,
+      "canonicalization_dropped": 0,
+      "freshness_h": null,
+      "reason": null,
+      "status": null
     },
     "forebet": {
       "blocker": "historical-only post-2026-06-12; no production pricing or weighting",
@@ -173,8 +183,8 @@
       "join_matched_rows": 0,
       "join_miss_counts": {},
       "pa_matched": 0,
-      "pa_raw": 752,
-      "pa_scored": 13860,
+      "pa_raw": 773,
+      "pa_scored": 14209,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
@@ -263,9 +273,6 @@
           "unsupported_market:correct_score": 23
         },
         "card_fixture_count": 0,
-        "card_fixtures_on_board": 0,
-        "card_fixtures_reversed": 0,
-        "card_priced_rows": 0,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
           "live_price": 124
@@ -276,17 +283,17 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {},
-      "reason": null,
+      "reason": "cache_rows_pending_join",
       "sa_matched": 0,
-      "sa_raw": 1,
+      "sa_raw": 6,
       "sa_scored": 6,
-      "status": "ok"
+      "status": "cache_only"
     },
     "soccerpredictions": {
-      "blocker": "research-only source; no operational voice or price credit",
+      "blocker": "not reliably fetched/observed today",
       "can_fetch_today": false,
       "can_price": false,
       "can_vote": false,
