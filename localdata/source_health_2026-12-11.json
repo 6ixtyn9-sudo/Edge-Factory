@@ -36,20 +36,17 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 25,
+      "be_matched": 0,
       "be_raw": 24,
-      "be_usable": 21,
+      "be_usable": 24,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 5,
-      "join_miss_counts": {
-        "fixture_key_miss": 6,
-        "no_pick_for_fixture": 10
-      },
+      "join_matched_rows": 0,
+      "join_miss_counts": {},
       "reason": null,
       "status": "cache_only"
     },
@@ -88,7 +85,6 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 1,
         "selection_unsupported": 2
       },
       "reason": null,
@@ -162,7 +158,6 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 58905,
         "market_unsupported": 17615
       },
       "op_matched": 0,
@@ -186,12 +181,9 @@
       "coherence_withheld_fixtures": 3,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 7,
-      "join_miss_counts": {
-        "fixture_key_miss": 10631,
-        "no_pick_for_fixture": 122
-      },
-      "pa_matched": 30,
+      "join_matched_rows": 0,
+      "join_miss_counts": {},
+      "pa_matched": 0,
       "pa_raw": 10760,
       "pa_scored": 10760,
       "reason": null,
@@ -269,7 +261,7 @@
           "unsupported_market:team_total": 13,
           "unsupported_market:team_total_exact": 10
         },
-        "card_fixture_count": 9,
+        "card_fixture_count": 8,
         "league_filter_requested": false,
         "requested_limit": 1000
       },
@@ -279,9 +271,7 @@
       "canonicalization_dropped": 0,
       "freshness_h": null,
       "join_matched_rows": 0,
-      "join_miss_counts": {
-        "fixture_key_miss": 15
-      },
+      "join_miss_counts": {},
       "reason": "cache_rows_pending_join",
       "sa_matched": 0,
       "sa_raw": 15,
