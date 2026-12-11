@@ -206,6 +206,8 @@ localdata/scored_candidate_shadow_*.jsonl
 
 # Local read-only audit/test scratch (reports belong in docs/operator).
 .cache/
+# Interactive Codespace scratch output; not a repository artifact.
+/out/
 
 # Explicit operator-approved, unplaced enhancement resets survive stale caches.
 !localdata/autobets_enh_tickets_20*_reset.json
