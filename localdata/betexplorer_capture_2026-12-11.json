@@ -1,8 +1,18 @@
 {
-  "attempted": 2,
+  "attempted": 4,
   "attempted_fixtures": [
     {
-      "avg_p": 76.52636888929652,
+      "avg_p": 78.88484524128089,
+      "away": "Clermont",
+      "date": "2026-12-11",
+      "home": "Nancy",
+      "league": "France - Ligue 2",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.662
+    },
+    {
+      "avg_p": 77.58962800073299,
       "away": "Al-Hilal",
       "date": "2026-12-11",
       "home": "Al-Kholood",
@@ -12,7 +22,17 @@
       "w_score": 0.7162
     },
     {
-      "avg_p": 76.12636725823977,
+      "avg_p": 74.51800554016621,
+      "away": "Linfield",
+      "date": "2026-12-11",
+      "home": "Bangor FC",
+      "league": "Northern Ireland - NIFL Premiership",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.662
+    },
+    {
+      "avg_p": 74.24010259228726,
       "away": "Al-Fateh",
       "date": "2026-12-11",
       "home": "Al-Qadsiah",
@@ -22,37 +42,47 @@
       "w_score": 0.7162
     }
   ],
-  "be_429": 0,
+  "be_429": 2,
   "be_cached": 2,
-  "be_cooling_down": false,
+  "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
   "cache_only": 2,
-  "candidate_fixtures": 2,
-  "captured_at": "2026-12-11T07:16:50.286999+00:00",
+  "candidate_fixtures": 8,
+  "captured_at": "2026-12-11T10:40:52.310696+00:00",
   "date": "2026-12-11",
-  "deferred_fixtures": 0,
+  "deferred_fixtures": 4,
   "errors": [],
-  "fixtures_with_rows": 2,
+  "fixtures_with_rows": 4,
   "market_budget_stop": false,
-  "market_requests": 0,
+  "market_requests": 9,
   "match_detail": {
-    "bookmakers": 6,
+    "bookmakers": 31,
     "challenge_pages": 0,
-    "fixtures": 2,
-    "market_rows": 31,
-    "markets": 6,
-    "named_rows": 31,
+    "fixtures": 4,
+    "market_rows": 91,
+    "markets": 16,
+    "named_rows": 91,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 0,
+  "network_attempted": 2,
   "quoted_fixtures": [
     {
-      "avg_p": 76.52636888929652,
+      "avg_p": 78.88484524128089,
+      "away": "Clermont",
+      "date": "2026-12-11",
+      "home": "Nancy",
+      "league": "France - Ligue 2",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.662
+    },
+    {
+      "avg_p": 77.58962800073299,
       "away": "Al-Hilal",
       "date": "2026-12-11",
       "home": "Al-Kholood",
@@ -62,7 +92,17 @@
       "w_score": 0.7162
     },
     {
-      "avg_p": 76.12636725823977,
+      "avg_p": 74.51800554016621,
+      "away": "Linfield",
+      "date": "2026-12-11",
+      "home": "Bangor FC",
+      "league": "Northern Ireland - NIFL Premiership",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.662
+    },
+    {
+      "avg_p": 74.24010259228726,
       "away": "Al-Fateh",
       "date": "2026-12-11",
       "home": "Al-Qadsiah",
@@ -72,8 +112,8 @@
       "w_score": 0.7162
     }
   ],
-  "requests": 0,
-  "rows": 6,
+  "requests": 16,
+  "rows": 12,
   "schema": 1,
   "status": "ok"
 }
