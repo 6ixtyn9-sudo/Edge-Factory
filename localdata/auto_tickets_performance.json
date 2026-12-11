@@ -1,23 +1,18 @@
 {
-  "generated_at": "2026-12-11T21:22:39",
+  "generated_at": "2026-12-12T00:38:50",
   "lane": "main",
   "unit": "percent_of_capital",
   "base_pct": 100.0,
-  "bank_pct": 337.770046,
-  "multiple": 3.37770046,
+  "bank_pct": 253.32754599999998,
+  "multiple": 2.53327546,
   "cycle_base_pct": 456.154568,
   "next_take_profit_pct": 912.31,
-  "bet_days": 89,
+  "bet_days": 90,
   "accas": {
     "wins": 103,
-    "losses": 95
+    "losses": 97
   },
-  "open_slips": [
-    {
-      "date": "2026-12-11",
-      "staked_pct": 84.4425
-    }
-  ],
+  "open_slips": [],
   "events": [
     {
       "date": "2026-10-11",
@@ -4467,6 +4462,87 @@
       ],
       "bank_pct": 337.77,
       "close_pct": 337.77
+    },
+    {
+      "date": "2026-12-11",
+      "staked_pct": 84.4425,
+      "returned_pct": 0.0,
+      "accas": [
+        {
+          "odds": 2.63,
+          "won": false,
+          "stake_pct": 42.2213,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Nancy vs Clermont",
+              "pick": "HOME",
+              "odds": 1.51,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-11",
+                "Nancy",
+                "Clermont"
+              ]
+            },
+            {
+              "match": "Almeria vs Albacete",
+              "pick": "HOME",
+              "odds": 1.7407,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-11",
+                "Almeria",
+                "Albacete"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 2.07,
+          "won": false,
+          "stake_pct": 42.2212,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Bangor FC vs Linfield",
+              "pick": "AWAY",
+              "odds": 1.3521,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-11",
+                "Bangor FC",
+                "Linfield"
+              ]
+            },
+            {
+              "match": "Arbroath vs Partick Thistle",
+              "pick": "AWAY",
+              "odds": 1.5291,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-11",
+                "Arbroath",
+                "Partick Thistle"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 253.3275,
+      "close_pct": 253.3275
     }
   ]
 }
