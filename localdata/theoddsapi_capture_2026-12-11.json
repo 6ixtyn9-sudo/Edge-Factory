@@ -1,31 +1,12 @@
 {
   "added": 0,
-  "attempted": 2,
-  "attempted_fixtures": [
-    {
-      "away": "Al-Hilal",
-      "date": "2026-12-11",
-      "home": "Al-Kholood",
-      "kickoff": "2026-12-11T14:50:00Z",
-      "league": "Saudi Pro League"
-    },
-    {
-      "away": "Al-Fateh",
-      "date": "2026-12-11",
-      "home": "Al-Qadsiah",
-      "kickoff": "2026-12-11T11:40:00Z",
-      "league": "Saudi Pro League"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 2,
-  "captured_at": "2026-12-11T04:15:53+00:00",
+  "captured_at": "2026-12-11T05:36:15+00:00",
   "date": "2026-12-11",
-  "due_reasons": {
-    "first_at": 2
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -40,9 +21,14 @@
   ],
   "rows": 0,
   "schema": 1,
-  "skip_reasons": {},
-  "skipped": [],
+  "skip_reasons": {
+    "retry_cooldown": 2
+  },
+  "skipped": [
+    "Al-Kholood|Al-Hilal (retry cooldown (6h after failed attempt))",
+    "Al-Qadsiah|Al-Fateh (retry cooldown (6h after failed attempt))"
+  ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }
