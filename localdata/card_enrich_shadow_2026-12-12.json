@@ -1,7 +1,7 @@
 {
   "notes": [
     "need_h2h=0",
-    "unresolved=5"
+    "unresolved=2"
   ],
   "outcome": {
     "calls_charged": 0,
@@ -11,10 +11,10 @@
       "captured": 0,
       "lane_blocked_local": 0,
       "staleness_skip": 0,
-      "unresolved_id": 5
+      "unresolved_id": 2
     },
     "free_listing_recorded_today": true,
-    "ledger_entries": 83,
+    "ledger_entries": 84,
     "listing": {
       "charged": false,
       "outcome": "not_planned",
@@ -25,28 +25,7 @@
     "shadow_file_present": true,
     "unresolved": [
       {
-        "fixture": "westhamunited|bristolcity",
-        "listing_pairs_sharing_a_key": null,
-        "nearest_listing": [],
-        "nearest_retained": [],
-        "retained_pairs_sharing_a_key": 0
-      },
-      {
         "fixture": "alnassr|alshabab",
-        "listing_pairs_sharing_a_key": null,
-        "nearest_listing": [],
-        "nearest_retained": [],
-        "retained_pairs_sharing_a_key": 0
-      },
-      {
-        "fixture": "parissaintgermain|paris",
-        "listing_pairs_sharing_a_key": null,
-        "nearest_listing": [],
-        "nearest_retained": [],
-        "retained_pairs_sharing_a_key": 0
-      },
-      {
-        "fixture": "eyupspor|galatasaray",
         "listing_pairs_sharing_a_key": null,
         "nearest_listing": [],
         "nearest_retained": [],
@@ -64,12 +43,12 @@
   },
   "preflight": {
     "allowance_by_key": {
-      "5b6ed40a": 8
+      "5b6ed40a": 2
     },
     "allowed_calls": 0,
     "budget_env": "EDGE_FACTORY_CARD_ENRICH_MONTHLY_CALLS",
     "budget_monthly": 90,
-    "math": "calls=0 (h2h=0 + listing=0) x 1 family-unit vs spendable=8 [pools=2 cap=90 reserve=20 spent=0 month=2026-12] -> approved",
+    "math": "calls=0 (h2h=0 + listing=0) x 1 family-unit vs spendable=2 [pools=2 cap=90 reserve=20 spent=0 month=2026-12] -> approved",
     "month": "2026-12",
     "month_spend_by_key": {},
     "need_h2h": 0,
@@ -81,7 +60,7 @@
     },
     "reserve_per_key": 20,
     "ring_keys": 2,
-    "spendable": 8,
+    "spendable": 2,
     "verdict": "approved"
   },
   "provenance": {
