@@ -70,5 +70,5 @@
 - `SKIPPED_VETO`: n=512, two_prices=491, avg_raw=-0.000521, avg_ip=0.000202, beat_rate=0.014257
 - `WATCHLIST_NO_ODDS`: n=148, two_prices=12, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `WATCHLIST_SUSPECT_PRICE`: n=44, two_prices=32, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
-- `WATCHLIST_UNCORROBORATED_PRICE`: n=33, two_prices=33, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
-- `WATCHLIST_UNKNOWN_CTX`: n=25, two_prices=24, avg_raw=0.000267, avg_ip=-0.000239, beat_rate=0.041667
+- `WATCHLIST_UNCORROBORATED_PRICE`: n=32, two_prices=32, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
+- `WATCHLIST_UNKNOWN_CTX`: n=26, two_prices=25, avg_raw=0.000256, avg_ip=-0.00023, beat_rate=0.04
