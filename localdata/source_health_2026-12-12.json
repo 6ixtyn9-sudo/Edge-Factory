@@ -161,11 +161,12 @@
       "join_matched_rows": 0,
       "join_miss_counts": {
         "fixture_key_miss": 27320,
-        "market_unsupported": 7820
+        "market_unsupported": 7964,
+        "no_pick_for_fixture": 1231
       },
       "op_matched": 0,
-      "op_raw": 35140,
-      "op_usable": 35140,
+      "op_raw": 36515,
+      "op_usable": 36515,
       "reason": null,
       "status": "cache_only"
     },
@@ -279,7 +280,7 @@
           "unknown_market:last_team_to_score": 3,
           "unsupported_market:correct_score": 23
         },
-        "card_fixture_count": 15,
+        "card_fixture_count": 14,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
           "live_price": 124

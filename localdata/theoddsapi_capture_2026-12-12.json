@@ -1,24 +1,12 @@
 {
   "added": 0,
-  "attempted": 1,
-  "attempted_fixtures": [
-    {
-      "away": "Paris FC",
-      "date": "2026-12-12",
-      "home": "Paris Saint-Germain",
-      "kickoff": "2026-12-12T16:15:00Z",
-      "league": "Ligue 1"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 14,
-  "captured_at": "2026-12-12T04:18:15+00:00",
+  "captured_at": "2026-12-12T07:17:57+00:00",
   "date": "2026-12-12",
-  "due_reasons": {
-    "first_at": 1
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -34,7 +22,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 13
+    "retry_cooldown": 14
   },
   "skipped": [
     "M\u00e1laga CF|FC Barcelona (retry cooldown (6h after failed attempt))",
@@ -47,11 +35,12 @@
     "Hertha BSC|Darmstadt 98 (retry cooldown (6h after failed attempt))",
     "Kilmarnock|Dundee FC (retry cooldown (6h after failed attempt))",
     "Oxford Utd|Blackpool (retry cooldown (6h after failed attempt))",
+    "Paris Saint-Germain|Paris FC (retry cooldown (6h after failed attempt))",
     "Al-Nassr|Al-Shabab (retry cooldown (6h after failed attempt))",
     "West Ham United|Bristol City (retry cooldown (6h after failed attempt))",
     "Manchester City|Chelsea (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }
