@@ -1,53 +1,7 @@
 {
-  "added": 28699,
-  "attempted": 9,
-  "attempted_fixtures": [
-    {
-      "away": "Eagles FC",
-      "fixture_id": "id1001925277718728",
-      "home": "La Horquetta Rangers FC"
-    },
-    {
-      "away": "Cdt Real Oruro",
-      "fixture_id": "id1003398077468476",
-      "home": "Oriente Petrolero"
-    },
-    {
-      "away": "SV Caiquetio",
-      "fixture_id": "id1005104677465062",
-      "home": "La Fama"
-    },
-    {
-      "away": "Club America",
-      "fixture_id": "id1002895376914534",
-      "home": "Pumas Unam"
-    },
-    {
-      "away": "CD Fuerte San Francisco Morazan",
-      "fixture_id": "id1005256477653198",
-      "home": "Internacional Santa Tecla"
-    },
-    {
-      "away": "Oregon State Beavers",
-      "fixture_id": "id1003422877529192",
-      "home": "SMU Mustangs"
-    },
-    {
-      "away": "Dimas Escazu",
-      "fixture_id": "id1004242176652346",
-      "home": "LD Alajuelense"
-    },
-    {
-      "away": "Sydney FC",
-      "fixture_id": "id1000013672897454",
-      "home": "Auckland FC"
-    },
-    {
-      "away": "Reinmeer Aomori",
-      "fixture_id": "id1000182472665150",
-      "home": "Honda FC"
-    }
-  ],
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
   "budget": {
     "day": "2026-12-12",
     "keys": 3,
@@ -56,8 +10,8 @@
     "remaining_today": 7,
     "spent_today": 17
   },
-  "budget_deferred": 4,
-  "captured_at": "2026-12-11T22:26:40+00:00",
+  "budget_deferred": 27,
+  "captured_at": "2026-12-12T01:17:20+00:00",
   "date": "2026-12-12",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
@@ -67,172 +21,19 @@
   "future_slate_fixtures": 7,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 773,
-  "markets": {
-    "1x2": 3599,
-    "btts": 1691,
-    "dc": 3292,
-    "dnb": 1600,
-    "ou_0.5": 640,
-    "ou_0.75": 55,
-    "ou_1": 103,
-    "ou_1.25": 82,
-    "ou_1.5": 940,
-    "ou_1.75": 176,
-    "ou_2": 404,
-    "ou_2.25": 360,
-    "ou_2.5": 1599,
-    "ou_2.75": 462,
-    "ou_3": 516,
-    "ou_3.25": 450,
-    "ou_3.5": 1838,
-    "ou_3.75": 354,
-    "ou_4": 436,
-    "ou_4.25": 302,
-    "ou_4.5": 1412,
-    "ou_4.75": 184,
-    "ou_5": 236,
-    "ou_5.25": 112,
-    "ou_5.5": 805,
-    "ou_5.75": 72,
-    "ou_6": 96,
-    "ou_6.25": 60,
-    "ou_6.5": 285,
-    "ou_6.75": 36,
-    "ou_7": 40,
-    "ou_7.25": 36,
-    "ou_7.5": 88,
-    "ou_7.75": 31,
-    "ou_8": 36,
-    "ou_8.25": 31,
-    "ou_8.5": 53,
-    "ou_9.5": 6,
-    "tt_away_0.5": 672,
-    "tt_away_0.75": 38,
-    "tt_away_1": 140,
-    "tt_away_1.25": 50,
-    "tt_away_1.5": 850,
-    "tt_away_1.75": 22,
-    "tt_away_2": 120,
-    "tt_away_2.25": 36,
-    "tt_away_2.5": 613,
-    "tt_away_2.75": 36,
-    "tt_away_3": 22,
-    "tt_away_3.25": 4,
-    "tt_away_3.5": 303,
-    "tt_away_4": 1,
-    "tt_away_4.5": 66,
-    "tt_away_5.5": 26,
-    "tt_away_6.5": 6,
-    "tt_away_7.5": 6,
-    "tt_home_0.5": 603,
-    "tt_home_0.75": 38,
-    "tt_home_1": 78,
-    "tt_home_1.25": 50,
-    "tt_home_1.5": 852,
-    "tt_home_1.75": 20,
-    "tt_home_2": 120,
-    "tt_home_2.25": 28,
-    "tt_home_2.5": 724,
-    "tt_home_2.75": 20,
-    "tt_home_3": 62,
-    "tt_home_3.25": 20,
-    "tt_home_3.5": 360,
-    "tt_home_3.75": 4,
-    "tt_home_4": 17,
-    "tt_home_4.5": 107,
-    "tt_home_5": 16,
-    "tt_home_5.5": 51
-  },
-  "markets_source": "fetch",
-  "matched": 9,
+  "market_census_distinct": 0,
+  "markets": {},
+  "markets_source": "cache",
+  "matched": 0,
   "odds_vocabulary": "unchanged",
-  "parse_skips": {
-    "alt_line_skipped": 15,
-    "market_inactive": 150,
-    "market_unsupported_cards": 1332,
-    "market_unsupported_clean_sheet": 390,
-    "market_unsupported_corners": 4113,
-    "market_unsupported_correct_score": 1575,
-    "market_unsupported_early_payout": 124,
-    "market_unsupported_handicap": 6983,
-    "market_unsupported_market_type": 4801,
-    "market_unsupported_non_goal": 1131,
-    "market_unsupported_odd_even": 1509,
-    "market_unsupported_period": 25286,
-    "market_unsupported_win_to_nil": 600,
-    "outcome_inactive": 2939
-  },
   "parse_skips_classified": {
-    "expected": {
-      "alt_line_skipped": 15,
-      "market_inactive": 150,
-      "outcome_inactive": 2939
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_cards": 1332,
-      "market_unsupported_clean_sheet": 390,
-      "market_unsupported_corners": 4113,
-      "market_unsupported_correct_score": 1575,
-      "market_unsupported_early_payout": 124,
-      "market_unsupported_handicap": 6983,
-      "market_unsupported_market_type": 4801,
-      "market_unsupported_non_goal": 1131,
-      "market_unsupported_odd_even": 1509,
-      "market_unsupported_period": 25286,
-      "market_unsupported_win_to_nil": 600
-    }
+    "expected": {},
+    "loss_or_diagnosis": {}
   },
-  "pending_fixtures": 13,
-  "quoted_fixtures": [
-    {
-      "away": "Eagles FC",
-      "fixture_id": "id1001925277718728",
-      "home": "La Horquetta Rangers FC"
-    },
-    {
-      "away": "Cdt Real Oruro",
-      "fixture_id": "id1003398077468476",
-      "home": "Oriente Petrolero"
-    },
-    {
-      "away": "SV Caiquetio",
-      "fixture_id": "id1005104677465062",
-      "home": "La Fama"
-    },
-    {
-      "away": "Club America",
-      "fixture_id": "id1002895376914534",
-      "home": "Pumas Unam"
-    },
-    {
-      "away": "CD Fuerte San Francisco Morazan",
-      "fixture_id": "id1005256477653198",
-      "home": "Internacional Santa Tecla"
-    },
-    {
-      "away": "Oregon State Beavers",
-      "fixture_id": "id1003422877529192",
-      "home": "SMU Mustangs"
-    },
-    {
-      "away": "Dimas Escazu",
-      "fixture_id": "id1004242176652346",
-      "home": "LD Alajuelense"
-    },
-    {
-      "away": "Sydney FC",
-      "fixture_id": "id1000013672897454",
-      "home": "Auckland FC"
-    },
-    {
-      "away": "Reinmeer Aomori",
-      "fixture_id": "id1000182472665150",
-      "home": "Honda FC"
-    }
-  ],
+  "pending_fixtures": 27,
+  "quoted_fixtures": [],
   "reserved_requests": 7,
-  "rows": 28699,
+  "rows": 0,
   "schema": 1,
   "slate_candidate_fixtures": 14,
   "slate_match_mode": "exact_normalized_pair",

@@ -51,7 +51,7 @@
       "status": "absent"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-13\\/2026-12-13' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -269,9 +269,6 @@
           "unknown_market:1st_half_total_goals_odd_even": 1
         },
         "card_fixture_count": 0,
-        "card_fixtures_on_board": 0,
-        "card_fixtures_reversed": 0,
-        "card_priced_rows": 0,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
           "live_price": 137
@@ -282,14 +279,14 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {},
-      "reason": null,
+      "reason": "cache_rows_pending_join",
       "sa_matched": 0,
       "sa_raw": 1,
       "sa_scored": 1,
-      "status": "ok"
+      "status": "cache_only"
     },
     "soccerpredictions": {
       "blocker": "not reliably fetched/observed today",
@@ -312,7 +309,7 @@
       "status": null
     },
     "sportytrader_odds": {
-      "blocker": "sportytrader: Cloudflare/challenge markers detected",
+      "blocker": "sportytrader: Cloudflare/challenge response",
       "can_fetch_today": false,
       "can_price": false,
       "can_vote": false,
