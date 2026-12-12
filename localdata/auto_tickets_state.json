@@ -1,97 +1,8 @@
 {
   "base_pct": 100.0,
-  "bank": 253.32754599999998,
+  "bank": 262.19399799999997,
   "cycle_base": 456.154568,
-  "open_slips": [
-    {
-      "date": "2026-12-12",
-      "accas": [
-        {
-          "legs": [
-            {
-              "match": "Betis vs Racing Santander",
-              "pick": "HOME",
-              "prob": 0.7442290334712298,
-              "odds": 1.4237,
-              "result": null,
-              "market": "1x2",
-              "price_book": "Pinnacle",
-              "price_source": "pinnapi_odds",
-              "fixture_key": [
-                "2026-12-12",
-                "Betis",
-                "Racing Santander"
-              ]
-            },
-            {
-              "match": "Hertha BSC vs Darmstadt 98",
-              "pick": "HOME",
-              "prob": 0.7052830117999624,
-              "odds": 1.3115,
-              "result": null,
-              "market": "1x2",
-              "price_book": "Pinnacle",
-              "price_source": "pinnapi_odds",
-              "fixture_key": [
-                "2026-12-12",
-                "Hertha BSC",
-                "Darmstadt 98"
-              ]
-            }
-          ],
-          "odds": 1.87,
-          "stake_pct": 31.6659,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        },
-        {
-          "legs": [
-            {
-              "match": "Como vs Bologna",
-              "pick": "HOME",
-              "prob": 0.780349188372971,
-              "odds": 1.6211,
-              "result": null,
-              "market": "1x2",
-              "price_book": "Pinnacle",
-              "price_source": "pinnapi_odds",
-              "fixture_key": [
-                "2026-12-12",
-                "Como",
-                "Bologna"
-              ]
-            },
-            {
-              "match": "Stuttgart vs Union Berlin",
-              "pick": "HOME",
-              "prob": 0.7276400454201364,
-              "odds": 1.4065,
-              "result": null,
-              "market": "1x2",
-              "price_book": "Pinnacle",
-              "price_source": "pinnapi_odds",
-              "fixture_key": [
-                "2026-12-12",
-                "Stuttgart",
-                "Union Berlin"
-              ]
-            }
-          ],
-          "odds": 2.28,
-          "stake_pct": 31.6659,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        }
-      ],
-      "staked_pct": 63.3318
-    }
-  ],
+  "open_slips": [],
   "history": [
     {
       "date": "2026-08-28",
@@ -4606,6 +4517,87 @@
       ],
       "bank_pct": 253.3275,
       "close_pct": 253.3275
+    },
+    {
+      "date": "2026-12-12",
+      "staked_pct": 63.3318,
+      "returned_pct": 72.1983,
+      "accas": [
+        {
+          "odds": 1.87,
+          "won": false,
+          "stake_pct": 31.6659,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Betis vs Racing Santander",
+              "pick": "HOME",
+              "odds": 1.4237,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-12",
+                "Betis",
+                "Racing Santander"
+              ]
+            },
+            {
+              "match": "Hertha BSC vs Darmstadt 98",
+              "pick": "HOME",
+              "odds": 1.3115,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-12",
+                "Hertha BSC",
+                "Darmstadt 98"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 2.28,
+          "won": true,
+          "stake_pct": 31.6659,
+          "returned_pct": 72.1983,
+          "legs": [
+            {
+              "match": "Como vs Bologna",
+              "pick": "HOME",
+              "odds": 1.6211,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-12",
+                "Como",
+                "Bologna"
+              ]
+            },
+            {
+              "match": "Stuttgart vs Union Berlin",
+              "pick": "HOME",
+              "odds": 1.4065,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-12",
+                "Stuttgart",
+                "Union Berlin"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 262.194,
+      "close_pct": 262.194
     }
   ],
   "events": [

@@ -2,9 +2,15 @@
   "ceilings": [],
   "edge_silent_days": 14,
   "edges": [],
-  "generated_at": "2026-12-12T21:21:40",
+  "generated_at": "2026-12-13T00:37:51",
   "ignored_non_operational_rules": [
-    "pfc_78d1c74ac26cc5ca48b2e952"
+    "pfc_034652db0e8848dd1dd25481",
+    "pfc_1ecdc02cb71a86dc3f950b18",
+    "pfc_2e52da9a355f229d487484b7",
+    "pfc_78d1c74ac26cc5ca48b2e952",
+    "pfc_9220d6950011a519f66bec7b",
+    "pfc_c063a50c821dd740cb0ab5ac",
+    "pfc_e716b764254ed37524f82de3"
   ],
   "retired_captures": 1,
   "source_stale_days": 7,
@@ -19,7 +25,7 @@
     },
     {
       "name": "statarea",
-      "newest_date": "2026-12-12",
+      "newest_date": "2026-12-13",
       "newest_file": "statarea_2026-12.csv.gz",
       "retired": null,
       "role": "core_voter",
@@ -27,7 +33,7 @@
     },
     {
       "name": "scoutingstats",
-      "newest_date": "2026-12-12",
+      "newest_date": "2026-12-13",
       "newest_file": "scoutingstats_2026-12.csv.gz",
       "retired": null,
       "role": "voter_and_price",
@@ -35,7 +41,7 @@
     },
     {
       "name": "vitibet",
-      "newest_date": "2026-12-13",
+      "newest_date": "2026-12-14",
       "newest_file": "vitibet_2026-12.csv.gz",
       "retired": null,
       "role": "thin_voter",
@@ -43,7 +49,7 @@
     },
     {
       "name": "zulubet",
-      "newest_date": "2026-12-12",
+      "newest_date": "2026-12-13",
       "newest_file": "zulubet_2026-12.csv.gz",
       "retired": null,
       "role": "core_voter",
@@ -67,7 +73,7 @@
     },
     {
       "name": "afootballreport",
-      "newest_date": "2026-12-12",
+      "newest_date": "2026-12-13",
       "newest_file": "afootballreport_2026-12.csv.gz",
       "retired": null,
       "role": "research",
@@ -75,7 +81,7 @@
     },
     {
       "name": "betclan",
-      "newest_date": "2026-12-12",
+      "newest_date": "2026-12-13",
       "newest_file": "betclan_2026-12.csv.gz",
       "retired": null,
       "role": "partial_voter",
@@ -91,7 +97,7 @@
     },
     {
       "name": "bettingclosed",
-      "newest_date": "2026-12-12",
+      "newest_date": "2026-12-13",
       "newest_file": "bettingclosed_2026-12.csv.gz",
       "retired": null,
       "role": "confirmation_results",
@@ -99,7 +105,7 @@
     },
     {
       "name": "bzzoiro",
-      "newest_date": "2026-12-17",
+      "newest_date": "2026-12-18",
       "newest_file": "bzzoiro_2026-12.csv.gz",
       "retired": null,
       "role": "model_voter",
