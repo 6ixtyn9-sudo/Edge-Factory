@@ -2,7 +2,86 @@
   "base_pct": 100.0,
   "bank": 253.32754599999998,
   "cycle_base": 456.154568,
-  "open_slips": [],
+  "open_slips": [
+    {
+      "date": "2026-12-12",
+      "accas": [
+        {
+          "legs": [
+            {
+              "match": "Betis vs Racing Santander",
+              "pick": "HOME",
+              "prob": 0.7442290334712298,
+              "odds": 1.4237,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-12",
+                "Betis",
+                "Racing Santander"
+              ]
+            },
+            {
+              "match": "Hertha BSC vs Darmstadt 98",
+              "pick": "HOME",
+              "prob": 0.7052830117999624,
+              "odds": 1.3115,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-12",
+                "Hertha BSC",
+                "Darmstadt 98"
+              ]
+            }
+          ],
+          "odds": 1.87,
+          "stake_pct": 31.6659
+        },
+        {
+          "legs": [
+            {
+              "match": "Como vs Bologna",
+              "pick": "HOME",
+              "prob": 0.780349188372971,
+              "odds": 1.6211,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-12",
+                "Como",
+                "Bologna"
+              ]
+            },
+            {
+              "match": "Stuttgart vs Union Berlin",
+              "pick": "HOME",
+              "prob": 0.7276400454201364,
+              "odds": 1.4065,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-12",
+                "Stuttgart",
+                "Union Berlin"
+              ]
+            }
+          ],
+          "odds": 2.28,
+          "stake_pct": 31.6659
+        }
+      ],
+      "staked_pct": 63.3318
+    }
+  ],
   "history": [
     {
       "date": "2026-08-28",

@@ -1,6 +1,6 @@
 Edge Factory Picks — 2026-12-12
 ============================================================
-Generated at: 2026-12-12 03:21:18
+Generated at: 2026-12-12 06:17:31
 
 
 CERTIFIED CLEAN PICKS
@@ -15,6 +15,8 @@ CAUTION PICKS
      bucket=CAUTION  league=germany bundesliga:UNKNOWN  odds_band=1.35-1.50:CAUTION
   [1x2 unanimous[bzzoiro+scoutingstats] avg_p>=65] Hertha BSC vs Darmstadt 98                 KO 2026-12-12 14:00 SAST -> HOME   avg 71%  w=0.72 @1.31
      bucket=CAUTION  league=de2:UNKNOWN  odds_band=1.20-1.35:CAUTION
+  [1x2 unanimous[bzzoiro+scoutingstats] avg_p>=65] Paris Saint-Germain vs Paris FC            KO 2026-12-12 18:15 SAST -> HOME   avg 66%  w=0.72 @1.44
+     bucket=CAUTION  league=ligue 1:UNKNOWN  odds_band=1.35-1.50:BOOST
   [1x2 unanimous[bzzoiro+scoutingstats] avg_p>=65] Al-Nassr vs Al-Shabab                      KO 2026-12-12 19:30 SAST -> HOME   avg 66%  w=0.72 @1.41
      bucket=CAUTION  league=saudi pro league:ALLOW  odds_band=1.35-1.50:BOOST
   [1x2 unanimous[bzzoiro+scoutingstats] avg_p>=65] West Ham United vs Bristol City            KO 2026-12-12 17:00 SAST -> HOME   avg 65%  w=0.72 @1.44
@@ -24,13 +26,10 @@ WATCHLIST — NO MATCHED ODDS
 ============================================================
   [1x2 unanimous[feedinco+scoutingstats] avg_p>=50] Oxford Utd vs Blackpool                    KO 2026-12-12 17:00 SAST -> HOME   avg 66%  w=0.66 @n/a
      bucket=WATCHLIST_NO_ODDS  league=england league one:UNKNOWN  odds_band=NO_ODDS:UNKNOWN
-  [1x2 unanimous[feedinco+scoutingstats] avg_p>=50] PSG vs Paris FC                            KO 2026-12-12 18:15 SAST -> HOME   avg 65%  w=0.66 @n/a
-     bucket=WATCHLIST_NO_ODDS  league=france ligue 1:UNKNOWN  odds_band=NO_ODDS:UNKNOWN
 
 WATCHLIST — UNCORROBORATED SCOUTINGSTATS PRICE
 ============================================================
-  [1x2 unanimous[bzzoiro+scoutingstats] avg_p>=65] Club Africain vs JS Omrane                 KO 2026-12-12 15:00 SAST -> HOME   avg 71%  w=0.72 @1.25
-     bucket=WATCHLIST_UNCORROBORATED_PRICE  league=tunisian ligue professionnelle 1:UNKNOWN  odds_band=1.20-1.35:CAUTION
+  (none)
 
 WATCHLIST — SUSPECT FUZZY PRICE MATCH
 ============================================================
@@ -38,7 +37,8 @@ WATCHLIST — SUSPECT FUZZY PRICE MATCH
 
 WATCHLIST — UNKNOWN CONTEXT
 ============================================================
-  (none)
+  [1x2 unanimous[bzzoiro+scoutingstats] avg_p>=65] Club Africain vs JS Omrane                 KO 2026-12-12 15:00 SAST -> HOME   avg 71%  w=0.72 @1.23
+     bucket=WATCHLIST_UNKNOWN_CTX  league=tunisian ligue professionnelle 1:UNKNOWN  odds_band=1.20-1.35:CAUTION
 
 SKIPPED — VETO CONTEXT
 ============================================================

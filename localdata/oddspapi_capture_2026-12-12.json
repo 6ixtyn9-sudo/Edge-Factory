@@ -1,63 +1,147 @@
 {
-  "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "added": 6441,
+  "attempted": 1,
+  "attempted_fixtures": [
+    {
+      "away": "Blaublitz Akita",
+      "fixture_id": "id1000040272151456",
+      "home": "Ventforet Kofu"
+    }
+  ],
   "budget": {
     "day": "2026-12-12",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 281,
-    "remaining_today": 7,
-    "spent_today": 17
+    "month_spent": 283,
+    "remaining_today": 5,
+    "spent_today": 19
   },
-  "budget_deferred": 27,
-  "captured_at": "2026-12-12T01:17:20+00:00",
+  "budget_deferred": 60,
+  "captured_at": "2026-12-12T04:15:14+00:00",
   "date": "2026-12-12",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
   "excluded_srl_fixtures": 26,
   "excluded_wrong_sport_fixtures": 0,
   "fixtures": 737,
-  "future_slate_fixtures": 7,
+  "future_slate_fixtures": 5,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 0,
-  "markets": {},
-  "markets_source": "cache",
-  "matched": 0,
-  "odds_vocabulary": "unchanged",
-  "parse_skips_classified": {
-    "expected": {},
-    "loss_or_diagnosis": {}
+  "market_census_distinct": 444,
+  "markets": {
+    "1x2": 678,
+    "btts": 418,
+    "dc": 618,
+    "dnb": 360,
+    "ou_0.5": 232,
+    "ou_0.75": 38,
+    "ou_1": 52,
+    "ou_1.25": 82,
+    "ou_1.5": 347,
+    "ou_1.75": 130,
+    "ou_2": 150,
+    "ou_2.25": 156,
+    "ou_2.5": 367,
+    "ou_2.75": 130,
+    "ou_3": 90,
+    "ou_3.25": 50,
+    "ou_3.5": 341,
+    "ou_3.75": 46,
+    "ou_4": 44,
+    "ou_4.25": 40,
+    "ou_4.5": 194,
+    "ou_4.75": 22,
+    "ou_5": 14,
+    "ou_5.25": 8,
+    "ou_5.5": 100,
+    "ou_5.75": 4,
+    "ou_6": 4,
+    "ou_6.25": 4,
+    "ou_6.5": 45,
+    "ou_6.75": 4,
+    "ou_7": 4,
+    "ou_7.25": 4,
+    "ou_7.5": 7,
+    "ou_7.75": 4,
+    "ou_8": 4,
+    "ou_8.25": 4,
+    "ou_8.5": 7,
+    "tt_away_0.5": 176,
+    "tt_away_0.75": 18,
+    "tt_away_1": 32,
+    "tt_away_1.25": 24,
+    "tt_away_1.5": 266,
+    "tt_away_1.75": 18,
+    "tt_away_2": 10,
+    "tt_away_2.25": 18,
+    "tt_away_2.5": 160,
+    "tt_away_3.5": 98,
+    "tt_away_4.5": 46,
+    "tt_away_5.5": 1,
+    "tt_home_0.5": 266,
+    "tt_home_0.75": 24,
+    "tt_home_1": 32,
+    "tt_home_1.25": 18,
+    "tt_home_1.5": 180,
+    "tt_home_1.75": 18,
+    "tt_home_2": 18,
+    "tt_home_2.25": 16,
+    "tt_home_2.5": 119,
+    "tt_home_3.5": 78,
+    "tt_home_4.5": 2,
+    "tt_home_5.5": 1
   },
-  "pending_fixtures": 27,
-  "quoted_fixtures": [],
-  "reserved_requests": 7,
-  "rows": 0,
+  "markets_source": "cache",
+  "matched": 1,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "market_inactive": 93,
+    "market_unsupported_clean_sheet": 162,
+    "market_unsupported_corners": 833,
+    "market_unsupported_correct_score": 403,
+    "market_unsupported_early_payout": 17,
+    "market_unsupported_handicap": 1636,
+    "market_unsupported_market_type": 1410,
+    "market_unsupported_non_goal": 75,
+    "market_unsupported_odd_even": 344,
+    "market_unsupported_period": 6047,
+    "market_unsupported_win_to_nil": 202,
+    "outcome_inactive": 249
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "market_inactive": 93,
+      "outcome_inactive": 249
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_clean_sheet": 162,
+      "market_unsupported_corners": 833,
+      "market_unsupported_correct_score": 403,
+      "market_unsupported_early_payout": 17,
+      "market_unsupported_handicap": 1636,
+      "market_unsupported_market_type": 1410,
+      "market_unsupported_non_goal": 75,
+      "market_unsupported_odd_even": 344,
+      "market_unsupported_period": 6047,
+      "market_unsupported_win_to_nil": 202
+    }
+  },
+  "pending_fixtures": 61,
+  "quoted_fixtures": [
+    {
+      "away": "Blaublitz Akita",
+      "fixture_id": "id1000040272151456",
+      "home": "Ventforet Kofu"
+    }
+  ],
+  "reserved_requests": 5,
+  "rows": 6441,
   "schema": 1,
-  "slate_candidate_fixtures": 14,
+  "slate_candidate_fixtures": 7,
   "slate_match_mode": "exact_normalized_pair",
   "slate_priority_fixtures": 0,
-  "slate_provider_overlap_fixtures": 7,
+  "slate_provider_overlap_fixtures": 5,
   "slate_unmatched_fixtures": [
-    {
-      "away": "Bologna",
-      "home": "Como",
-      "league": "Italy - Serie A",
-      "normalized_pair": "bologna|como"
-    },
-    {
-      "away": "Racing Santander",
-      "home": "Betis",
-      "league": "Spain - LaLiga",
-      "normalized_pair": "betis|racing santander"
-    },
-    {
-      "away": "Union Berlin",
-      "home": "Stuttgart",
-      "league": "Germany - Bundesliga",
-      "normalized_pair": "stuttgart|union berlin"
-    },
     {
       "away": "Darmstadt 98",
       "home": "Hertha BSC",
@@ -65,22 +149,10 @@
       "normalized_pair": "darmstadt 98|hertha bsc"
     },
     {
-      "away": "Blackpool",
-      "home": "Oxford Utd",
-      "league": "England - League One",
-      "normalized_pair": "blackpool|oxford utd"
-    },
-    {
       "away": "Al-Shabab",
       "home": "Al-Nassr",
       "league": "Saudi Pro League",
       "normalized_pair": "al-nassr|al-shabab"
-    },
-    {
-      "away": "Paris FC",
-      "home": "PSG",
-      "league": "France - Ligue 1",
-      "normalized_pair": "paris|psg"
     }
   ],
   "source": "oddspapi_odds",
