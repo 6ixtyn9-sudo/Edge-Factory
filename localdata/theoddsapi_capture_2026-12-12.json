@@ -1,12 +1,115 @@
 {
   "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "attempted": 14,
+  "attempted_fixtures": [
+    {
+      "away": "FC Barcelona",
+      "date": "2026-12-12",
+      "home": "M\u00e1laga CF",
+      "kickoff": "2026-12-12T17:30:00Z",
+      "league": "La Liga"
+    },
+    {
+      "away": "Galatasaray",
+      "date": "2026-12-12",
+      "home": "Ey\u00fcpspor",
+      "kickoff": "2026-12-12T16:00:00Z",
+      "league": "Trendyol Super Lig"
+    },
+    {
+      "away": "Bologna",
+      "date": "2026-12-12",
+      "home": "Como",
+      "kickoff": "19:45",
+      "league": "Italy - Serie A"
+    },
+    {
+      "away": "Racing Santander",
+      "date": "2026-12-12",
+      "home": "Betis",
+      "kickoff": "20:00",
+      "league": "Spain - LaLiga"
+    },
+    {
+      "away": "Union Berlin",
+      "date": "2026-12-12",
+      "home": "Stuttgart",
+      "kickoff": "14:30",
+      "league": "Germany - Bundesliga"
+    },
+    {
+      "away": "Rayo Vallecano",
+      "date": "2026-12-12",
+      "home": "Villarreal",
+      "kickoff": "15:15",
+      "league": "Spain - LaLiga"
+    },
+    {
+      "away": "JS Omrane",
+      "date": "2026-12-12",
+      "home": "Club Africain",
+      "kickoff": "2026-12-12T13:00:00Z",
+      "league": "Tunisian Ligue Professionnelle 1"
+    },
+    {
+      "away": "Darmstadt 98",
+      "date": "2026-12-12",
+      "home": "Hertha BSC",
+      "kickoff": "2026-12-12T12:00:00Z",
+      "league": "2. Bundesliga"
+    },
+    {
+      "away": "Dundee FC",
+      "date": "2026-12-12",
+      "home": "Kilmarnock",
+      "kickoff": "15:00",
+      "league": "Scotland - Premiership"
+    },
+    {
+      "away": "Blackpool",
+      "date": "2026-12-12",
+      "home": "Oxford Utd",
+      "kickoff": "15:00",
+      "league": "England - League One"
+    },
+    {
+      "away": "Paris FC",
+      "date": "2026-12-12",
+      "home": "Paris Saint-Germain",
+      "kickoff": "2026-12-12T16:15:00Z",
+      "league": "Ligue 1"
+    },
+    {
+      "away": "Al-Shabab",
+      "date": "2026-12-12",
+      "home": "Al-Nassr",
+      "kickoff": "2026-12-12T17:30:00Z",
+      "league": "Saudi Pro League"
+    },
+    {
+      "away": "Bristol City",
+      "date": "2026-12-12",
+      "home": "West Ham United",
+      "kickoff": "2026-12-12T15:00:00Z",
+      "league": "Championship"
+    },
+    {
+      "away": "Chelsea",
+      "date": "2026-12-12",
+      "home": "Manchester City",
+      "kickoff": "17:30",
+      "league": "England - Premier League"
+    }
+  ],
   "candidate_fixtures": 14,
-  "captured_at": "2026-12-12T16:19:13+00:00",
+  "captured_at": "2026-12-12T19:17:10+00:00",
   "date": "2026-12-12",
-  "due_reasons": {},
-  "errors": [],
+  "due_reasons": {
+    "first_at": 14
+  },
+  "errors": [
+    "KeysExhausted"
+  ],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -21,26 +124,9 @@
   ],
   "rows": 0,
   "schema": 1,
-  "skip_reasons": {
-    "retry_cooldown": 14
-  },
-  "skipped": [
-    "M\u00e1laga CF|FC Barcelona (retry cooldown (6h after failed attempt))",
-    "Ey\u00fcpspor|Galatasaray (retry cooldown (6h after failed attempt))",
-    "Como|Bologna (retry cooldown (6h after failed attempt))",
-    "Betis|Racing Santander (retry cooldown (6h after failed attempt))",
-    "Stuttgart|Union Berlin (retry cooldown (6h after failed attempt))",
-    "Villarreal|Rayo Vallecano (retry cooldown (6h after failed attempt))",
-    "Club Africain|JS Omrane (retry cooldown (6h after failed attempt))",
-    "Hertha BSC|Darmstadt 98 (retry cooldown (6h after failed attempt))",
-    "Kilmarnock|Dundee FC (retry cooldown (6h after failed attempt))",
-    "Oxford Utd|Blackpool (retry cooldown (6h after failed attempt))",
-    "Paris Saint-Germain|Paris FC (retry cooldown (6h after failed attempt))",
-    "Al-Nassr|Al-Shabab (retry cooldown (6h after failed attempt))",
-    "West Ham United|Bristol City (retry cooldown (6h after failed attempt))",
-    "Manchester City|Chelsea (retry cooldown (6h after failed attempt))"
-  ],
+  "skip_reasons": {},
+  "skipped": [],
   "source": "theoddsapi",
-  "status": "not_due",
+  "status": "error",
   "unmatched_reasons": {}
 }

@@ -1,5 +1,5 @@
 {
-  "attempted": 2,
+  "attempted": 8,
   "attempted_fixtures": [
     {
       "avg_p": 84.7579772079772,
@@ -12,6 +12,56 @@
       "w_score": 0.7162
     },
     {
+      "avg_p": 82.8828330381281,
+      "away": "Galatasaray",
+      "date": "2026-12-12",
+      "home": "Ey\u00fcpspor",
+      "league": "Trendyol Super Lig",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 78.0349188372971,
+      "away": "Bologna",
+      "date": "2026-12-12",
+      "home": "Como",
+      "league": "Italy - Serie A",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.662
+    },
+    {
+      "avg_p": 70.65341980073602,
+      "away": "JS Omrane",
+      "date": "2026-12-12",
+      "home": "Club Africain",
+      "league": "Tunisian Ligue Professionnelle 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 70.52830117999625,
+      "away": "Darmstadt 98",
+      "date": "2026-12-12",
+      "home": "Hertha BSC",
+      "league": "2. Bundesliga",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 65.91400454201363,
+      "away": "Paris FC",
+      "date": "2026-12-12",
+      "home": "Paris Saint-Germain",
+      "league": "Ligue 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
       "avg_p": 65.58370586625308,
       "away": "Al-Shabab",
       "date": "2026-12-12",
@@ -20,20 +70,32 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.7162
+    },
+    {
+      "avg_p": 65.22514537610205,
+      "away": "Bristol City",
+      "date": "2026-12-12",
+      "home": "West Ham United",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
     }
   ],
-  "be_429": 0,
-  "be_cached": 2,
-  "be_cooling_down": false,
+  "be_429": 2,
+  "be_cached": 7,
+  "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 2,
-  "candidate_fixtures": 2,
-  "captured_at": "2026-12-12T16:14:55.957127+00:00",
+  "cache_only": 7,
+  "candidate_fixtures": 14,
+  "captured_at": "2026-12-12T19:15:12.676520+00:00",
   "date": "2026-12-12",
-  "deferred_fixtures": 0,
-  "errors": [],
-  "fixtures_with_rows": 2,
+  "deferred_fixtures": 6,
+  "errors": [
+    "BetExplorerCoolingDown"
+  ],
+  "fixtures_with_rows": 4,
   "market_budget_stop": false,
   "market_requests": 0,
   "match_detail": {
@@ -49,7 +111,7 @@
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 0,
+  "network_attempted": 1,
   "quoted_fixtures": [
     {
       "avg_p": 84.7579772079772,
@@ -62,6 +124,16 @@
       "w_score": 0.7162
     },
     {
+      "avg_p": 70.65341980073602,
+      "away": "JS Omrane",
+      "date": "2026-12-12",
+      "home": "Club Africain",
+      "league": "Tunisian Ligue Professionnelle 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
       "avg_p": 65.58370586625308,
       "away": "Al-Shabab",
       "date": "2026-12-12",
@@ -70,10 +142,20 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.7162
+    },
+    {
+      "avg_p": 65.22514537610205,
+      "away": "Bristol City",
+      "date": "2026-12-12",
+      "home": "West Ham United",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
     }
   ],
-  "requests": 0,
-  "rows": 6,
+  "requests": 3,
+  "rows": 12,
   "schema": 1,
   "status": "ok"
 }
