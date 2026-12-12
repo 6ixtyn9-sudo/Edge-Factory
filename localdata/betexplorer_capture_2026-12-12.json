@@ -1,5 +1,5 @@
 {
-  "attempted": 4,
+  "attempted": 7,
   "attempted_fixtures": [
     {
       "avg_p": 84.7579772079772,
@@ -40,38 +40,66 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.7162
+    },
+    {
+      "avg_p": 65.91400454201363,
+      "away": "Paris FC",
+      "date": "2026-12-12",
+      "home": "Paris Saint-Germain",
+      "league": "Ligue 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 65.58370586625308,
+      "away": "Al-Shabab",
+      "date": "2026-12-12",
+      "home": "Al-Nassr",
+      "league": "Saudi Pro League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 65.22514537610205,
+      "away": "Bristol City",
+      "date": "2026-12-12",
+      "home": "West Ham United",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
     }
   ],
-  "be_429": 2,
+  "be_429": 1,
   "be_cached": 3,
-  "be_cooling_down": true,
+  "be_cooling_down": false,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
   "cache_only": 3,
   "candidate_fixtures": 7,
-  "captured_at": "2026-12-12T07:15:26.033798+00:00",
+  "captured_at": "2026-12-12T10:13:15.581009+00:00",
   "date": "2026-12-12",
-  "deferred_fixtures": 3,
-  "errors": [
-    "BetExplorerCoolingDown"
-  ],
-  "fixtures_with_rows": 2,
+  "deferred_fixtures": 0,
+  "errors": [],
+  "fixtures_with_rows": 4,
   "market_budget_stop": false,
-  "market_requests": 0,
+  "market_requests": 10,
   "match_detail": {
-    "bookmakers": 20,
+    "bookmakers": 44,
     "challenge_pages": 0,
-    "fixtures": 2,
-    "market_rows": 53,
-    "markets": 9,
-    "named_rows": 53,
+    "fixtures": 4,
+    "market_rows": 127,
+    "markets": 21,
+    "named_rows": 127,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 1,
+  "network_attempted": 4,
   "quoted_fixtures": [
     {
       "avg_p": 84.7579772079772,
@@ -92,10 +120,30 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.7162
+    },
+    {
+      "avg_p": 65.58370586625308,
+      "away": "Al-Shabab",
+      "date": "2026-12-12",
+      "home": "Al-Nassr",
+      "league": "Saudi Pro League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 65.22514537610205,
+      "away": "Bristol City",
+      "date": "2026-12-12",
+      "home": "West Ham United",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
     }
   ],
-  "requests": 2,
-  "rows": 6,
+  "requests": 18,
+  "rows": 12,
   "schema": 1,
   "status": "ok"
 }
