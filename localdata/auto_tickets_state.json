@@ -2,7 +2,86 @@
   "base_pct": 100.0,
   "bank": 262.19399799999997,
   "cycle_base": 456.154568,
-  "open_slips": [],
+  "open_slips": [
+    {
+      "date": "2026-12-13",
+      "accas": [
+        {
+          "legs": [
+            {
+              "match": "Ajax vs Cambuur",
+              "pick": "HOME",
+              "prob": 0.841903073286052,
+              "odds": 1.38,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-13",
+                "Ajax",
+                "Cambuur"
+              ]
+            },
+            {
+              "match": "Independiente del Valle vs Barcelona SC Guayaquil",
+              "pick": "HOME",
+              "prob": 0.6807326502095947,
+              "odds": 1.3584,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-13",
+                "Independiente del Valle",
+                "Barcelona SC Guayaquil"
+              ]
+            }
+          ],
+          "odds": 1.87,
+          "stake_pct": 32.7742
+        },
+        {
+          "legs": [
+            {
+              "match": "Parma vs Fiorentina",
+              "pick": "AWAY",
+              "prob": 0.7268590534003604,
+              "odds": 1.6024,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-13",
+                "Parma",
+                "Fiorentina"
+              ]
+            },
+            {
+              "match": "Ravenna vs Grosseto",
+              "pick": "HOME",
+              "prob": 0.688957855428114,
+              "odds": 1.3195,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-13",
+                "Ravenna",
+                "Grosseto"
+              ]
+            }
+          ],
+          "odds": 2.11,
+          "stake_pct": 32.7742
+        }
+      ],
+      "staked_pct": 65.5484
+    }
+  ],
   "history": [
     {
       "date": "2026-08-28",

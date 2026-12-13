@@ -167,13 +167,8 @@
       "status": "empty"
     },
     "pinnapi_odds": {
-      "auth_attempts": [
-        {
-          "auth": "header",
-          "status": 200
-        }
-      ],
-      "auth_mechanism": "header",
+      "auth_attempts": [],
+      "auth_mechanism": null,
       "blocker": null,
       "can_fetch_today": true,
       "can_price": true,
@@ -185,16 +180,16 @@
       },
       "coherence_withheld_fixtures": 2,
       "event_type": "prematch",
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {},
       "pa_matched": 0,
-      "pa_raw": 711,
+      "pa_raw": 12843,
       "pa_scored": 12843,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
-      "status": "ok",
+      "status": "cache_only",
       "zero_row_kind": null
     },
     "predictiq": {
@@ -240,27 +235,24 @@
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 5,
-        "board_league_count": 3,
+        "board_fixtures": 4,
+        "board_league_count": 2,
         "board_leagues": {
-          "el_salvador_-_primera_division": 77,
-          "mexico_-_liga_mx_women": 54,
-          "usa_-_major_league_soccer": 69
+          "japan_-_j1_league": 67,
+          "japan_-_j2_league": 133
         },
         "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
-        "board_team_count": 9,
+        "board_team_count": 7,
         "board_team_names": {
-          "CD Luis Angel Firpo": 77,
-          "Charlotte FC": 69,
-          "Chivas Guadalajara [W]": 32,
-          "Guadalajara (W)": 22,
-          "Internacional Santa Tecla": 77,
-          "Monterrey (W)": 22,
-          "Monterrey [W]": 32,
-          "NE Revolution": 27,
-          "New England Revolution": 42
+          "Montedio Yamagata": 83,
+          "Nagasaki": 59,
+          "V-Varen Nagasaki": 8,
+          "Vanraure Hachinohe": 133,
+          "Yamagata": 50,
+          "Yokohama F Marinos": 8,
+          "Yokohama FM": 59
         },
         "board_truncated": false,
         "card_fixture_count": 0,
@@ -305,7 +297,7 @@
       "status": null
     },
     "sportytrader_odds": {
-      "blocker": "sportytrader: Cloudflare/challenge response",
+      "blocker": "sportytrader: Cloudflare/challenge markers detected",
       "can_fetch_today": false,
       "can_price": false,
       "can_vote": false,
