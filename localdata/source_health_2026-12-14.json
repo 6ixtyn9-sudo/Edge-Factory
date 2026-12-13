@@ -26,35 +26,38 @@
       "join_miss_counts": {
         "market_unmapped": 5,
         "market_unsupported": 28,
+        "out_of_window": 11,
         "selection_unmapped": 90
       },
       "reason": null,
       "status": "cache_only"
     },
     "betclan": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
+      "blocker": null,
+      "can_fetch_today": true,
       "can_price": false,
-      "can_vote": false,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     },
     "betexplorer": {
-      "be_matched": 0,
-      "be_raw": 0,
-      "be_usable": 0,
-      "blocker": "no pre-build BetExplorer rows",
+      "be_matched": 10,
+      "be_raw": 6,
+      "be_usable": 6,
+      "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
-      "can_price": false,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 0,
-      "join_miss_counts": {},
+      "join_matched_rows": 2,
+      "join_miss_counts": {
+        "no_pick_for_fixture": 4
+      },
       "reason": null,
-      "status": "absent"
+      "status": "cache_only"
     },
     "betminer": {
       "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
@@ -81,16 +84,20 @@
     },
     "boggio": {
       "bg_matched": 0,
-      "bg_raw": 0,
-      "bg_scored": 0,
-      "blocker": "boggio: snapshot schema not recognized; raw sample retained",
-      "can_fetch_today": false,
-      "can_price": false,
+      "bg_raw": 2,
+      "bg_scored": 2,
+      "blocker": null,
+      "can_fetch_today": true,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
+      "join_matched_rows": 0,
+      "join_miss_counts": {
+        "selection_unsupported": 2
+      },
       "reason": null,
-      "status": "unavailable"
+      "status": "ok"
     },
     "bzzoiro": {
       "blocker": null,
@@ -113,12 +120,12 @@
       "status": "unavailable"
     },
     "feedinco": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
+      "blocker": null,
+      "can_fetch_today": true,
       "can_price": false,
-      "can_vote": false,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     },
@@ -152,19 +159,22 @@
       "status": null
     },
     "oddspapi_odds": {
-      "blocker": "no pre-build OddsPAPI rows",
+      "blocker": "cache-only pre-build snapshot; selection does not fetch provider",
       "can_fetch_today": false,
-      "can_price": false,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
       "join_matched_rows": 0,
-      "join_miss_counts": {},
+      "join_miss_counts": {
+        "fixture_key_miss": 13961,
+        "market_unsupported": 4473
+      },
       "op_matched": 0,
-      "op_raw": 0,
-      "op_usable": 0,
-      "reason": "http_200_zero_rows_after_parse",
-      "status": "empty"
+      "op_raw": 18434,
+      "op_usable": 18434,
+      "reason": null,
+      "status": "cache_only"
     },
     "pinnapi_odds": {
       "auth_attempts": [],
@@ -181,9 +191,12 @@
       "coherence_withheld_fixtures": 2,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 0,
-      "join_miss_counts": {},
-      "pa_matched": 0,
+      "join_matched_rows": 3,
+      "join_miss_counts": {
+        "fixture_key_miss": 12786,
+        "no_pick_for_fixture": 54
+      },
+      "pa_matched": 15,
       "pa_raw": 12843,
       "pa_scored": 12843,
       "reason": null,
@@ -223,52 +236,54 @@
       "status": null
     },
     "scoutingstats": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
-      "can_price": false,
-      "can_vote": false,
+      "blocker": null,
+      "can_fetch_today": true,
+      "can_price": true,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     },
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 6,
+        "board_fixtures": 5,
         "board_league_count": 4,
         "board_leagues": {
-          "belgium_-_jupiler_pro_league": 60,
-          "greece_-_super_league": 36,
-          "spain_-_la_liga": 16,
-          "spain_-_la_liga_2": 88
+          "argentina_-_primera_nacional": 10,
+          "ecuador_-_serie_a": 161,
+          "peru_-_primera_division": 24,
+          "portugal_-_primeira_liga": 5
         },
-        "board_non_prematch_rows": 200,
+        "board_non_prematch_rows": 190,
         "board_priced_rows": 0,
         "board_rows": 200,
-        "board_team_count": 12,
+        "board_team_count": 9,
         "board_team_names": {
-          "Burgos": 67,
-          "CD Castellon": 21,
-          "Cordoba": 21,
-          "Getafe": 16,
-          "KV Mechelen": 14,
-          "Mallorca": 67,
-          "PAOK": 36,
-          "Panathinaikos": 36,
-          "Real Sociedad": 16,
-          "Saint Gilloise": 14,
-          "Union St Gilloise": 46,
-          "Yellow-Red Mechelen": 46
+          "Alianza Lima": 24,
+          "CF Estrela da Amadora": 5,
+          "Colon": 10,
+          "Deportivo Madryn": 10,
+          "LDU": 161,
+          "Porto": 5,
+          "Univ Catolica (Ecu)": 161,
+          "Universitario de Deportes": 1,
+          "Unv Deportes Lima": 23
         },
         "board_truncated": false,
-        "card_fixture_count": 0,
+        "canonicalization_drop_reasons": {
+          "unknown_market:1st_half_asian_total_goals": 2,
+          "unknown_market:1st_half_moneyline": 3,
+          "unknown_market:1st_half_team_total": 5
+        },
+        "card_fixture_count": 3,
         "card_fixtures_on_board": 0,
         "card_fixtures_reversed": 0,
         "card_priced_rows": 0,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
-          "live_price": 200
+          "live_price": 190
         },
         "requested_limit": 1000
       },
@@ -277,19 +292,19 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "reason": "all_rows_live_or_stale",
+      "reason": "card_fixtures_unmatched_on_board",
       "sa_matched": 0,
       "sa_raw": 0,
       "sa_scored": 0,
       "status": "empty"
     },
     "soccerpredictions": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
+      "blocker": null,
+      "can_fetch_today": true,
       "can_price": false,
-      "can_vote": false,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     },
@@ -316,12 +331,12 @@
       "status": null
     },
     "statarea": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
+      "blocker": null,
+      "can_fetch_today": true,
       "can_price": false,
-      "can_vote": false,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     },
@@ -361,12 +376,12 @@
       "status": null
     },
     "zulubet": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
-      "can_price": false,
-      "can_vote": false,
+      "blocker": null,
+      "can_fetch_today": true,
+      "can_price": true,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     }

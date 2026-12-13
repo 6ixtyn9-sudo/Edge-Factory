@@ -1,23 +1,18 @@
 {
-  "generated_at": "2026-12-13T21:21:00",
+  "generated_at": "2026-12-14T00:24:20",
   "lane": "main",
   "unit": "percent_of_capital",
   "base_pct": 100.0,
-  "bank_pct": 262.19399799999997,
-  "multiple": 2.6219399799999996,
+  "bank_pct": 196.64559799999995,
+  "multiple": 1.9664559799999994,
   "cycle_base_pct": 456.154568,
   "next_take_profit_pct": 912.31,
-  "bet_days": 91,
+  "bet_days": 92,
   "accas": {
     "wins": 104,
-    "losses": 98
+    "losses": 100
   },
-  "open_slips": [
-    {
-      "date": "2026-12-13",
-      "staked_pct": 65.5484
-    }
-  ],
+  "open_slips": [],
   "events": [
     {
       "date": "2026-10-11",
@@ -4629,6 +4624,87 @@
       ],
       "bank_pct": 262.194,
       "close_pct": 262.194
+    },
+    {
+      "date": "2026-12-13",
+      "staked_pct": 65.5484,
+      "returned_pct": 0.0,
+      "accas": [
+        {
+          "odds": 1.87,
+          "won": false,
+          "stake_pct": 32.7742,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Ajax vs Cambuur",
+              "pick": "HOME",
+              "odds": 1.38,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-13",
+                "Ajax",
+                "Cambuur"
+              ]
+            },
+            {
+              "match": "Independiente del Valle vs Barcelona SC Guayaquil",
+              "pick": "HOME",
+              "odds": 1.3584,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-13",
+                "Independiente del Valle",
+                "Barcelona SC Guayaquil"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 2.14,
+          "won": false,
+          "stake_pct": 32.7742,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Parma vs Fiorentina",
+              "pick": "AWAY",
+              "odds": 1.62,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-13",
+                "Parma",
+                "Fiorentina"
+              ]
+            },
+            {
+              "match": "Ravenna vs Grosseto",
+              "pick": "HOME",
+              "odds": 1.3195,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-13",
+                "Ravenna",
+                "Grosseto"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 196.6456,
+      "close_pct": 196.6456
     }
   ]
 }
