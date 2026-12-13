@@ -1,12 +1,92 @@
 {
-  "attempted": 2,
+  "attempted": 10,
   "attempted_fixtures": [
+    {
+      "avg_p": 85.26484689577676,
+      "away": "Sarpsborg 08",
+      "date": "2026-12-13",
+      "home": "Bod\u00f8/Glimt",
+      "league": "Eliteserien",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 85.05197112187707,
+      "away": "Osasuna",
+      "date": "2026-12-13",
+      "home": "Real Madrid",
+      "league": "La Liga",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
     {
       "avg_p": 84.1903073286052,
       "away": "Cambuur",
       "date": "2026-12-13",
       "home": "Ajax",
       "league": "Netherlands - Eredivisie",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 82.27471994025393,
+      "away": "CF Estrela Amadora",
+      "date": "2026-12-13",
+      "home": "FC Porto",
+      "league": "Liga Portugal Betclic",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 80.40733283386403,
+      "away": "HamKam",
+      "date": "2026-12-13",
+      "home": "Viking FK",
+      "league": "Eliteserien",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 77.56729202198218,
+      "away": "Wolfsberger AC",
+      "date": "2026-12-13",
+      "home": "Red Bull Salzburg",
+      "league": "Austrian Bundesliga",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 77.18888888888888,
+      "away": "Torino",
+      "date": "2026-12-13",
+      "home": "Inter",
+      "league": "Serie A",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 72.68590534003604,
+      "away": "Fiorentina",
+      "date": "2026-12-13",
+      "home": "Parma",
+      "league": "Italy - Serie A",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 71.627288947319,
+      "away": "Motherwell",
+      "date": "2026-12-13",
+      "home": "Hearts",
+      "league": "Scotland - Premiership",
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6656
@@ -23,40 +103,110 @@
     }
   ],
   "be_429": 2,
-  "be_cached": 1,
+  "be_cached": 6,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 1,
-  "candidate_fixtures": 2,
-  "captured_at": "2026-12-13T16:21:34.919382+00:00",
+  "cache_only": 6,
+  "candidate_fixtures": 15,
+  "captured_at": "2026-12-13T19:12:54.152338+00:00",
   "date": "2026-12-13",
-  "deferred_fixtures": 0,
+  "deferred_fixtures": 5,
   "errors": [],
-  "fixtures_with_rows": 2,
+  "fixtures_with_rows": 9,
   "market_budget_stop": false,
-  "market_requests": 1,
+  "market_requests": 17,
   "match_detail": {
-    "bookmakers": 57,
+    "bookmakers": 118,
     "challenge_pages": 0,
-    "fixtures": 5,
-    "market_rows": 160,
-    "markets": 18,
-    "named_rows": 160,
+    "fixtures": 9,
+    "market_rows": 333,
+    "markets": 38,
+    "named_rows": 333,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 1,
+  "network_attempted": 4,
   "quoted_fixtures": [
+    {
+      "avg_p": 85.26484689577676,
+      "away": "Sarpsborg 08",
+      "date": "2026-12-13",
+      "home": "Bod\u00f8/Glimt",
+      "league": "Eliteserien",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 85.05197112187707,
+      "away": "Osasuna",
+      "date": "2026-12-13",
+      "home": "Real Madrid",
+      "league": "La Liga",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
     {
       "avg_p": 84.1903073286052,
       "away": "Cambuur",
       "date": "2026-12-13",
       "home": "Ajax",
       "league": "Netherlands - Eredivisie",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 80.40733283386403,
+      "away": "HamKam",
+      "date": "2026-12-13",
+      "home": "Viking FK",
+      "league": "Eliteserien",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 77.56729202198218,
+      "away": "Wolfsberger AC",
+      "date": "2026-12-13",
+      "home": "Red Bull Salzburg",
+      "league": "Austrian Bundesliga",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 77.18888888888888,
+      "away": "Torino",
+      "date": "2026-12-13",
+      "home": "Inter",
+      "league": "Serie A",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 72.68590534003604,
+      "away": "Fiorentina",
+      "date": "2026-12-13",
+      "home": "Parma",
+      "league": "Italy - Serie A",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 71.627288947319,
+      "away": "Motherwell",
+      "date": "2026-12-13",
+      "home": "Hearts",
+      "league": "Scotland - Premiership",
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6656
@@ -72,8 +222,8 @@
       "w_score": 0.6656
     }
   ],
-  "requests": 6,
-  "rows": 6,
+  "requests": 29,
+  "rows": 27,
   "schema": 1,
   "status": "ok"
 }

@@ -1,12 +1,122 @@
 {
   "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "attempted": 15,
+  "attempted_fixtures": [
+    {
+      "away": "Sarpsborg 08",
+      "date": "2026-12-13",
+      "home": "Bod\u00f8/Glimt",
+      "kickoff": "2026-12-13T16:00:00Z",
+      "league": "Eliteserien"
+    },
+    {
+      "away": "Osasuna",
+      "date": "2026-12-13",
+      "home": "Real Madrid",
+      "kickoff": "2026-12-13T20:00:00Z",
+      "league": "La Liga"
+    },
+    {
+      "away": "Cambuur",
+      "date": "2026-12-13",
+      "home": "Ajax",
+      "kickoff": "19:00",
+      "league": "Netherlands - Eredivisie"
+    },
+    {
+      "away": "CF Estrela Amadora",
+      "date": "2026-12-13",
+      "home": "FC Porto",
+      "kickoff": "2026-12-13T20:30:00Z",
+      "league": "Liga Portugal Betclic"
+    },
+    {
+      "away": "HamKam",
+      "date": "2026-12-13",
+      "home": "Viking FK",
+      "kickoff": "2026-12-13T16:00:00Z",
+      "league": "Eliteserien"
+    },
+    {
+      "away": "Wolfsberger AC",
+      "date": "2026-12-13",
+      "home": "Red Bull Salzburg",
+      "kickoff": "2026-12-13T13:30:00Z",
+      "league": "Austrian Bundesliga"
+    },
+    {
+      "away": "Torino",
+      "date": "2026-12-13",
+      "home": "Inter",
+      "kickoff": "2026-12-13T14:00:00Z",
+      "league": "Serie A"
+    },
+    {
+      "away": "Fiorentina",
+      "date": "2026-12-13",
+      "home": "Parma",
+      "kickoff": "17:00",
+      "league": "Italy - Serie A"
+    },
+    {
+      "away": "Motherwell",
+      "date": "2026-12-13",
+      "home": "Hearts",
+      "kickoff": "15:00",
+      "league": "Scotland - Premiership"
+    },
+    {
+      "away": "St. Louis City",
+      "date": "2026-12-13",
+      "home": "Vancouver Whitecaps",
+      "kickoff": "02:00",
+      "league": "USA - MLS"
+    },
+    {
+      "away": "Grosseto",
+      "date": "2026-12-13",
+      "home": "Ravenna",
+      "kickoff": "2026-12-13T16:30:00Z",
+      "league": "Serie C, Girone B"
+    },
+    {
+      "away": "Barcelona SC Guayaquil",
+      "date": "2026-12-13",
+      "home": "Independiente del Valle",
+      "kickoff": "2026-12-13T19:00:00Z",
+      "league": "LigaPro Serie A"
+    },
+    {
+      "away": "FK Austria Wien",
+      "date": "2026-12-13",
+      "home": "LASK",
+      "kickoff": "2026-12-13T16:00:00Z",
+      "league": "Austrian Bundesliga"
+    },
+    {
+      "away": "Feyenoord",
+      "date": "2026-12-13",
+      "home": "Groningen",
+      "kickoff": "13:30",
+      "league": "Netherlands - Eredivisie"
+    },
+    {
+      "away": "AC Milan",
+      "date": "2026-12-13",
+      "home": "Napoli",
+      "kickoff": "19:45",
+      "league": "Italy - Serie A"
+    }
+  ],
   "candidate_fixtures": 15,
-  "captured_at": "2026-12-13T16:24:41+00:00",
+  "captured_at": "2026-12-13T19:17:32+00:00",
   "date": "2026-12-13",
-  "due_reasons": {},
-  "errors": [],
+  "due_reasons": {
+    "first_at": 15
+  },
+  "errors": [
+    "KeysExhausted"
+  ],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -21,27 +131,9 @@
   ],
   "rows": 0,
   "schema": 1,
-  "skip_reasons": {
-    "retry_cooldown": 15
-  },
-  "skipped": [
-    "Bod\u00f8/Glimt|Sarpsborg 08 (retry cooldown (6h after failed attempt))",
-    "Real Madrid|Osasuna (retry cooldown (6h after failed attempt))",
-    "Ajax|Cambuur (retry cooldown (6h after failed attempt))",
-    "FC Porto|CF Estrela Amadora (retry cooldown (6h after failed attempt))",
-    "Viking FK|HamKam (retry cooldown (6h after failed attempt))",
-    "Red Bull Salzburg|Wolfsberger AC (retry cooldown (6h after failed attempt))",
-    "Inter|Torino (retry cooldown (6h after failed attempt))",
-    "Parma|Fiorentina (retry cooldown (6h after failed attempt))",
-    "Hearts|Motherwell (retry cooldown (6h after failed attempt))",
-    "Vancouver Whitecaps|St. Louis City (retry cooldown (6h after failed attempt))",
-    "Ravenna|Grosseto (retry cooldown (6h after failed attempt))",
-    "Independiente del Valle|Barcelona SC Guayaquil (retry cooldown (6h after failed attempt))",
-    "LASK|FK Austria Wien (retry cooldown (6h after failed attempt))",
-    "Groningen|Feyenoord (retry cooldown (6h after failed attempt))",
-    "Napoli|AC Milan (retry cooldown (6h after failed attempt))"
-  ],
+  "skip_reasons": {},
+  "skipped": [],
   "source": "theoddsapi",
-  "status": "not_due",
+  "status": "error",
   "unmatched_reasons": {}
 }
