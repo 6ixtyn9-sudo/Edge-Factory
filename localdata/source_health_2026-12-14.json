@@ -21,7 +21,7 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
         "market_unmapped": 5,
@@ -29,7 +29,7 @@
         "selection_unmapped": 90
       },
       "reason": null,
-      "status": "ok"
+      "status": "cache_only"
     },
     "betclan": {
       "blocker": "not reliably fetched/observed today",
@@ -57,7 +57,7 @@
       "status": "absent"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-14\\/2026-12-14' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -189,8 +189,8 @@
       "join_matched_rows": 0,
       "join_miss_counts": {},
       "pa_matched": 0,
-      "pa_raw": 666,
-      "pa_scored": 12113,
+      "pa_raw": 711,
+      "pa_scored": 12843,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
@@ -240,20 +240,27 @@
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 2,
-        "board_league_count": 1,
+        "board_fixtures": 5,
+        "board_league_count": 3,
         "board_leagues": {
-          "ecuador_-_serie_a": 200
+          "el_salvador_-_primera_division": 77,
+          "mexico_-_liga_mx_women": 54,
+          "usa_-_major_league_soccer": 69
         },
         "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
-        "board_team_count": 4,
+        "board_team_count": 9,
         "board_team_names": {
-          "Delfin": 198,
-          "Delfin Manta": 2,
-          "Tecnico Univ Ambato": 2,
-          "Tecnico Universitario": 198
+          "CD Luis Angel Firpo": 77,
+          "Charlotte FC": 69,
+          "Chivas Guadalajara [W]": 32,
+          "Guadalajara (W)": 22,
+          "Internacional Santa Tecla": 77,
+          "Monterrey (W)": 22,
+          "Monterrey [W]": 32,
+          "NE Revolution": 27,
+          "New England Revolution": 42
         },
         "board_truncated": false,
         "card_fixture_count": 0,
@@ -298,7 +305,7 @@
       "status": null
     },
     "sportytrader_odds": {
-      "blocker": "sportytrader: Cloudflare/challenge markers detected",
+      "blocker": "sportytrader: Cloudflare/challenge response",
       "can_fetch_today": false,
       "can_price": false,
       "can_vote": false,

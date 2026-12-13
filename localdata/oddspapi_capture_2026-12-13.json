@@ -1,53 +1,7 @@
 {
-  "added": 28011,
-  "attempted": 9,
-  "attempted_fixtures": [
-    {
-      "away": "Inter Santa Tecla",
-      "fixture_id": "id1002708877621786",
-      "home": "CD Luis Angel Firpo Usulutan"
-    },
-    {
-      "away": "Deportivo Mixco",
-      "fixture_id": "id1002739677600364",
-      "home": "CSD Municipal"
-    },
-    {
-      "away": "SV Leo Victor",
-      "fixture_id": "id1005118277708376",
-      "home": "SV Robinhood"
-    },
-    {
-      "away": "SV Estrella",
-      "fixture_id": "id1005104677465066",
-      "home": "SV Deportivo Nacional"
-    },
-    {
-      "away": "V-Varen Nagasaki U21",
-      "fixture_id": "id1005328474459168",
-      "home": "Urawa Reds U21"
-    },
-    {
-      "away": "Wellington Olympic",
-      "fixture_id": "id1000059477596392",
-      "home": "Auckland City FC"
-    },
-    {
-      "away": "Managua FC",
-      "fixture_id": "id1001924277649210",
-      "home": "Real Esteli FC"
-    },
-    {
-      "away": "Real CD Espana San Pedro Sula",
-      "fixture_id": "id1002741477608514",
-      "home": "CD Olimpia Tegucigalpa"
-    },
-    {
-      "away": "CD Guadalajara",
-      "fixture_id": "id1002895376914540",
-      "home": "CF Monterrey"
-    }
-  ],
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
   "budget": {
     "day": "2026-12-13",
     "keys": 3,
@@ -56,8 +10,8 @@
     "remaining_today": 2,
     "spent_today": 22
   },
-  "budget_deferred": 10,
-  "captured_at": "2026-12-12T22:25:39+00:00",
+  "budget_deferred": 34,
+  "captured_at": "2026-12-13T01:16:52+00:00",
   "date": "2026-12-13",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
@@ -67,162 +21,21 @@
   "future_slate_fixtures": 2,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 424,
-  "markets": {
-    "1x2": 3942,
-    "btts": 1951,
-    "dc": 3672,
-    "dnb": 1559,
-    "ou_0.5": 606,
-    "ou_0.75": 56,
-    "ou_1": 156,
-    "ou_1.25": 104,
-    "ou_1.5": 1375,
-    "ou_1.75": 208,
-    "ou_2": 331,
-    "ou_2.25": 326,
-    "ou_2.5": 1779,
-    "ou_2.75": 414,
-    "ou_3": 502,
-    "ou_3.25": 318,
-    "ou_3.5": 1810,
-    "ou_3.75": 242,
-    "ou_4": 286,
-    "ou_4.25": 180,
-    "ou_4.5": 1158,
-    "ou_4.75": 152,
-    "ou_5": 152,
-    "ou_5.25": 118,
-    "ou_5.5": 580,
-    "ou_5.75": 56,
-    "ou_6": 56,
-    "ou_6.25": 40,
-    "ou_6.5": 155,
-    "ou_6.75": 24,
-    "ou_7": 24,
-    "ou_7.25": 24,
-    "ou_7.5": 41,
-    "ou_7.75": 24,
-    "ou_8": 24,
-    "ou_8.25": 24,
-    "ou_8.5": 31,
-    "tt_away_0.5": 845,
-    "tt_away_0.75": 72,
-    "tt_away_1": 156,
-    "tt_away_1.25": 68,
-    "tt_away_1.5": 776,
-    "tt_away_1.75": 20,
-    "tt_away_2": 98,
-    "tt_away_2.5": 289,
-    "tt_away_2.75": 16,
-    "tt_away_3.5": 95,
-    "tt_away_4.5": 12,
-    "tt_away_5.5": 10,
-    "tt_home_0.5": 535,
-    "tt_home_0.75": 2,
-    "tt_home_1": 80,
-    "tt_home_1.25": 44,
-    "tt_home_1.5": 940,
-    "tt_home_1.75": 74,
-    "tt_home_2": 152,
-    "tt_home_2.25": 40,
-    "tt_home_2.5": 638,
-    "tt_home_2.75": 22,
-    "tt_home_3": 100,
-    "tt_home_3.5": 304,
-    "tt_home_4.5": 91,
-    "tt_home_5.5": 26,
-    "tt_home_6.5": 6
-  },
-  "markets_source": "fetch",
-  "matched": 9,
+  "market_census_distinct": 0,
+  "markets": {},
+  "markets_source": "cache",
+  "matched": 0,
   "odds_vocabulary": "unchanged",
-  "parse_skips": {
-    "alt_line_skipped": 9,
-    "market_inactive": 164,
-    "market_unsupported_clean_sheet": 228,
-    "market_unsupported_corners": 957,
-    "market_unsupported_correct_score": 1535,
-    "market_unsupported_early_payout": 77,
-    "market_unsupported_handicap": 5229,
-    "market_unsupported_market_type": 4133,
-    "market_unsupported_non_goal": 173,
-    "market_unsupported_odd_even": 1272,
-    "market_unsupported_period": 18231,
-    "market_unsupported_win_to_nil": 498,
-    "outcome_inactive": 1800
-  },
   "parse_skips_classified": {
-    "expected": {
-      "alt_line_skipped": 9,
-      "market_inactive": 164,
-      "outcome_inactive": 1800
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_clean_sheet": 228,
-      "market_unsupported_corners": 957,
-      "market_unsupported_correct_score": 1535,
-      "market_unsupported_early_payout": 77,
-      "market_unsupported_handicap": 5229,
-      "market_unsupported_market_type": 4133,
-      "market_unsupported_non_goal": 173,
-      "market_unsupported_odd_even": 1272,
-      "market_unsupported_period": 18231,
-      "market_unsupported_win_to_nil": 498
-    }
+    "expected": {},
+    "loss_or_diagnosis": {}
   },
-  "pending_fixtures": 19,
-  "quoted_fixtures": [
-    {
-      "away": "Inter Santa Tecla",
-      "fixture_id": "id1002708877621786",
-      "home": "CD Luis Angel Firpo Usulutan"
-    },
-    {
-      "away": "Deportivo Mixco",
-      "fixture_id": "id1002739677600364",
-      "home": "CSD Municipal"
-    },
-    {
-      "away": "SV Leo Victor",
-      "fixture_id": "id1005118277708376",
-      "home": "SV Robinhood"
-    },
-    {
-      "away": "SV Estrella",
-      "fixture_id": "id1005104677465066",
-      "home": "SV Deportivo Nacional"
-    },
-    {
-      "away": "V-Varen Nagasaki U21",
-      "fixture_id": "id1005328474459168",
-      "home": "Urawa Reds U21"
-    },
-    {
-      "away": "Wellington Olympic",
-      "fixture_id": "id1000059477596392",
-      "home": "Auckland City FC"
-    },
-    {
-      "away": "Managua FC",
-      "fixture_id": "id1001924277649210",
-      "home": "Real Esteli FC"
-    },
-    {
-      "away": "Real CD Espana San Pedro Sula",
-      "fixture_id": "id1002741477608514",
-      "home": "CD Olimpia Tegucigalpa"
-    },
-    {
-      "away": "CD Guadalajara",
-      "fixture_id": "id1002895376914540",
-      "home": "CF Monterrey"
-    }
-  ],
+  "pending_fixtures": 34,
+  "quoted_fixtures": [],
   "reserved_requests": 2,
-  "rows": 28011,
+  "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 15,
+  "slate_candidate_fixtures": 14,
   "slate_match_mode": "exact_normalized_pair",
   "slate_priority_fixtures": 0,
   "slate_provider_overlap_fixtures": 2,
@@ -268,12 +81,6 @@
       "home": "Hearts",
       "league": "Scotland - Premiership",
       "normalized_pair": "hearts|motherwell"
-    },
-    {
-      "away": "St. Louis City",
-      "home": "Vancouver Whitecaps",
-      "league": "USA - MLS",
-      "normalized_pair": "st. louis city|vancouver whitecaps"
     },
     {
       "away": "Grosseto",
