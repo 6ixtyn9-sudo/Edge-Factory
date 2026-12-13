@@ -235,24 +235,19 @@
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 4,
-        "board_league_count": 2,
+        "board_fixtures": 2,
+        "board_league_count": 1,
         "board_leagues": {
-          "japan_-_j1_league": 67,
-          "japan_-_j2_league": 133
+          "japan_-_j1_league": 200
         },
         "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
-        "board_team_count": 7,
+        "board_team_count": 3,
         "board_team_names": {
-          "Montedio Yamagata": 83,
-          "Nagasaki": 59,
-          "V-Varen Nagasaki": 8,
-          "Vanraure Hachinohe": 133,
-          "Yamagata": 50,
-          "Yokohama F Marinos": 8,
-          "Yokohama FM": 59
+          "Avispa Fukuoka": 4,
+          "FC Tokyo": 200,
+          "Fukuoka": 196
         },
         "board_truncated": false,
         "card_fixture_count": 0,
@@ -297,7 +292,7 @@
       "status": null
     },
     "sportytrader_odds": {
-      "blocker": "sportytrader: Cloudflare/challenge markers detected",
+      "blocker": "sportytrader: Cloudflare/challenge response",
       "can_fetch_today": false,
       "can_price": false,
       "can_vote": false,

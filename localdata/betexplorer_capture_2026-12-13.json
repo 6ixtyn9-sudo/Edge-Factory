@@ -1,5 +1,5 @@
 {
-  "attempted": 2,
+  "attempted": 3,
   "attempted_fixtures": [
     {
       "avg_p": 84.1903073286052,
@@ -20,22 +20,34 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 71.627288947319,
+      "away": "Motherwell",
+      "date": "2026-12-13",
+      "home": "Hearts",
+      "league": "Scotland - Premiership",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
     }
   ],
   "be_429": 2,
-  "be_cached": 1,
+  "be_cached": 2,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 1,
+  "cache_only": 2,
   "candidate_fixtures": 5,
-  "captured_at": "2026-12-13T04:21:46.260364+00:00",
+  "captured_at": "2026-12-13T07:16:21.630290+00:00",
   "date": "2026-12-13",
-  "deferred_fixtures": 3,
-  "errors": [],
+  "deferred_fixtures": 2,
+  "errors": [
+    "BetExplorerCoolingDown"
+  ],
   "fixtures_with_rows": 2,
   "market_budget_stop": false,
-  "market_requests": 2,
+  "market_requests": 0,
   "match_detail": {
     "bookmakers": 53,
     "challenge_pages": 0,
@@ -72,7 +84,7 @@
       "w_score": 0.6656
     }
   ],
-  "requests": 7,
+  "requests": 2,
   "rows": 6,
   "schema": 1,
   "status": "ok"
