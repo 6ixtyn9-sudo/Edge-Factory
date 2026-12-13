@@ -1,5 +1,5 @@
 {
-  "attempted": 3,
+  "attempted": 2,
   "attempted_fixtures": [
     {
       "avg_p": 84.1903073286052,
@@ -9,16 +9,6 @@
       "league": "Netherlands - Eredivisie",
       "market": "1x2",
       "pick": "home",
-      "w_score": 0.6656
-    },
-    {
-      "avg_p": 72.68590534003604,
-      "away": "Fiorentina",
-      "date": "2026-12-13",
-      "home": "Parma",
-      "league": "Italy - Serie A",
-      "market": "1x2",
-      "pick": "away",
       "w_score": 0.6656
     },
     {
@@ -33,28 +23,26 @@
     }
   ],
   "be_429": 2,
-  "be_cached": 2,
+  "be_cached": 1,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 2,
-  "candidate_fixtures": 3,
-  "captured_at": "2026-12-13T13:15:59.413383+00:00",
+  "cache_only": 1,
+  "candidate_fixtures": 2,
+  "captured_at": "2026-12-13T16:21:34.919382+00:00",
   "date": "2026-12-13",
   "deferred_fixtures": 0,
-  "errors": [
-    "BetExplorerCoolingDown"
-  ],
+  "errors": [],
   "fixtures_with_rows": 2,
   "market_budget_stop": false,
-  "market_requests": 0,
+  "market_requests": 1,
   "match_detail": {
-    "bookmakers": 53,
+    "bookmakers": 57,
     "challenge_pages": 0,
-    "fixtures": 4,
-    "market_rows": 156,
-    "markets": 17,
-    "named_rows": 156,
+    "fixtures": 5,
+    "market_rows": 160,
+    "markets": 18,
+    "named_rows": 160,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
@@ -74,17 +62,17 @@
       "w_score": 0.6656
     },
     {
-      "avg_p": 72.68590534003604,
-      "away": "Fiorentina",
+      "avg_p": 53.175225867807896,
+      "away": "AC Milan",
       "date": "2026-12-13",
-      "home": "Parma",
+      "home": "Napoli",
       "league": "Italy - Serie A",
       "market": "1x2",
-      "pick": "away",
+      "pick": "home",
       "w_score": 0.6656
     }
   ],
-  "requests": 2,
+  "requests": 6,
   "rows": 6,
   "schema": 1,
   "status": "ok"
