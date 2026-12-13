@@ -83,7 +83,7 @@
       "bg_matched": 0,
       "bg_raw": 0,
       "bg_scored": 0,
-      "blocker": "boggio: HTTP 404",
+      "blocker": "boggio: snapshot schema not recognized; raw sample retained",
       "can_fetch_today": false,
       "can_price": false,
       "can_vote": false,
@@ -235,24 +235,28 @@
     "sharpapi_odds": {
       "blocker": "fetch returned zero rows",
       "board_summary": {
-        "board_fixtures": 3,
-        "board_league_count": 3,
+        "board_fixtures": 5,
+        "board_league_count": 4,
         "board_leagues": {
-          "austria_-_2_liga": 131,
-          "hong_kong_-_premier_league": 40,
-          "romania_-_liga_ii": 29
+          "azerbaijan_-_premier_league": 14,
+          "italy_-_serie_a": 47,
+          "italy_-_serie_a_femminile": 92,
+          "italy_-_serie_c": 47
         },
         "board_non_prematch_rows": 200,
         "board_priced_rows": 0,
         "board_rows": 200,
-        "board_team_count": 6,
+        "board_team_count": 9,
         "board_team_names": {
-          "ASU Politehnica Timisoara": 29,
-          "CSM Slatina": 29,
-          "Hong Kong FC": 40,
-          "Kowloon City FC": 40,
-          "St Polten": 131,
-          "WSC Hertha Wels": 131
+          "AS Roma": 4,
+          "Caratese": 47,
+          "FK Qarabag": 14,
+          "Juventus B": 47,
+          "Lazio": 47,
+          "Lazio (W)": 92,
+          "Roma": 43,
+          "Sassuolo (W)": 92,
+          "Zira IK": 14
         },
         "board_truncated": false,
         "card_fixture_count": 0,
