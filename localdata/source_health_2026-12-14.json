@@ -60,7 +60,7 @@
       "status": "cache_only"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-14\\/2026-12-14' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -167,12 +167,12 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 15298,
-        "market_unsupported": 4651
+        "fixture_key_miss": 18747,
+        "market_unsupported": 5849
       },
       "op_matched": 0,
-      "op_raw": 19949,
-      "op_usable": 19949,
+      "op_raw": 24596,
+      "op_usable": 24596,
       "reason": null,
       "status": "cache_only"
     },
@@ -285,9 +285,6 @@
           "unknown_market:1st_half_team_total_exact": 8
         },
         "card_fixture_count": 3,
-        "card_fixtures_on_board": 0,
-        "card_fixtures_reversed": 0,
-        "card_priced_rows": 0,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
           "live_price": 141
@@ -298,16 +295,16 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
         "fixture_key_miss": 2
       },
-      "reason": null,
+      "reason": "cache_rows_pending_join",
       "sa_matched": 0,
-      "sa_raw": 1,
+      "sa_raw": 2,
       "sa_scored": 2,
-      "status": "ok"
+      "status": "cache_only"
     },
     "soccerpredictions": {
       "blocker": null,
