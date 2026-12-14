@@ -60,7 +60,7 @@
       "status": "cache_only"
     },
     "betminer": {
-      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
+      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-14\\/2026-12-14' does not exist\"}",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -91,13 +91,13 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
         "selection_unsupported": 2
       },
       "reason": null,
-      "status": "ok"
+      "status": "cache_only"
     },
     "bzzoiro": {
       "blocker": null,
@@ -167,12 +167,12 @@
       "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 13961,
-        "market_unsupported": 4473
+        "fixture_key_miss": 15298,
+        "market_unsupported": 4651
       },
       "op_matched": 0,
-      "op_raw": 18434,
-      "op_usable": 18434,
+      "op_raw": 19949,
+      "op_usable": 19949,
       "reason": null,
       "status": "cache_only"
     },
@@ -246,36 +246,43 @@
       "status": null
     },
     "sharpapi_odds": {
-      "blocker": "fetch returned zero rows",
+      "blocker": null,
       "board_summary": {
         "board_fixtures": 5,
         "board_league_count": 4,
         "board_leagues": {
-          "argentina_-_primera_nacional": 10,
-          "ecuador_-_serie_a": 161,
-          "peru_-_primera_division": 24,
-          "portugal_-_primeira_liga": 5
+          "aruba_-_divison_di_honor": 18,
+          "colombia_-_primera_a": 80,
+          "guatemala_-_liga_nacional": 43,
+          "mexico_-_liga_mx": 59
         },
-        "board_non_prematch_rows": 190,
-        "board_priced_rows": 0,
+        "board_non_prematch_rows": 141,
+        "board_priced_rows": 2,
         "board_rows": 200,
         "board_team_count": 9,
         "board_team_names": {
-          "Alianza Lima": 24,
-          "CF Estrela da Amadora": 5,
-          "Colon": 10,
-          "Deportivo Madryn": 10,
-          "LDU": 161,
-          "Porto": 5,
-          "Univ Catolica (Ecu)": 161,
-          "Universitario de Deportes": 1,
-          "Unv Deportes Lima": 23
+          "Antigua GFC": 43,
+          "Atletico Bucaramanga": 80,
+          "Cruz Azul": 59,
+          "Guadalajara Chivas": 59,
+          "Indepen Santa Fe": 3,
+          "SV Britannia": 18,
+          "SV Dakota": 18,
+          "Santa Fe": 77,
+          "Xelaju": 43
         },
         "board_truncated": false,
         "canonicalization_drop_reasons": {
-          "unknown_market:1st_half_asian_total_goals": 2,
+          "unknown_market:1st_half_asian_handicap": 6,
+          "unknown_market:1st_half_asian_handicap_corners": 2,
+          "unknown_market:1st_half_asian_total_goals": 6,
+          "unknown_market:1st_half_correct_score": 14,
+          "unknown_market:1st_half_double_chance": 3,
           "unknown_market:1st_half_moneyline": 3,
-          "unknown_market:1st_half_team_total": 5
+          "unknown_market:1st_half_most_corners_3_way": 3,
+          "unknown_market:1st_half_team_to_score": 4,
+          "unknown_market:1st_half_team_total": 8,
+          "unknown_market:1st_half_team_total_exact": 8
         },
         "card_fixture_count": 3,
         "card_fixtures_on_board": 0,
@@ -283,20 +290,24 @@
         "card_priced_rows": 0,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
-          "live_price": 190
+          "live_price": 141
         },
         "requested_limit": 1000
       },
       "can_fetch_today": true,
-      "can_price": false,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
-      "reason": "card_fixtures_unmatched_on_board",
+      "freshness_h": 0.0,
+      "join_matched_rows": 0,
+      "join_miss_counts": {
+        "fixture_key_miss": 2
+      },
+      "reason": null,
       "sa_matched": 0,
-      "sa_raw": 0,
-      "sa_scored": 0,
-      "status": "empty"
+      "sa_raw": 1,
+      "sa_scored": 2,
+      "status": "ok"
     },
     "soccerpredictions": {
       "blocker": null,

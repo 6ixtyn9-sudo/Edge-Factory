@@ -51,7 +51,7 @@
       "status": "absent"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-15\\/2026-12-15' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -183,8 +183,8 @@
       "join_matched_rows": 0,
       "join_miss_counts": {},
       "pa_matched": 0,
-      "pa_raw": 488,
-      "pa_scored": 9160,
+      "pa_raw": 494,
+      "pa_scored": 9257,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
@@ -232,52 +232,66 @@
       "status": null
     },
     "sharpapi_odds": {
-      "blocker": "fetch returned zero rows",
+      "blocker": null,
       "board_summary": {
         "board_fixtures": 5,
         "board_league_count": 4,
         "board_leagues": {
-          "chile_-_cup": 25,
-          "ecuador_-_serie_a": 101,
-          "portugal_-_primeira_liga": 27,
-          "world_-_international_friendlies": 47
+          "chile_-_primera_b": 1,
+          "colombia_-_primera_a": 74,
+          "guatemala_-_liga_nacional": 49,
+          "mexico_-_liga_mx": 76
         },
-        "board_non_prematch_rows": 200,
-        "board_priced_rows": 0,
+        "board_non_prematch_rows": 124,
+        "board_priced_rows": 2,
         "board_rows": 200,
         "board_team_count": 9,
         "board_team_names": {
-          "Aucas": 101,
-          "CF Estrela da Amadora": 3,
-          "Club Football Estrela": 24,
-          "Colo Colo": 25,
-          "Jamaica": 47,
-          "Macara": 101,
-          "Porto": 27,
-          "USA": 47,
-          "Uni De Chile": 25
+          "Antigua GFC": 49,
+          "Antofagasta": 1,
+          "Atletico Bucaramanga": 74,
+          "Cruz Azul": 76,
+          "Guadalajara Chivas": 76,
+          "Indepen Santa Fe": 9,
+          "San Luis de Quillota": 1,
+          "Santa Fe": 65,
+          "Xelaju": 49
         },
         "board_truncated": false,
+        "canonicalization_drop_reasons": {
+          "unknown_market:1st_half_asian_handicap": 6,
+          "unknown_market:1st_half_asian_total_goals": 6,
+          "unknown_market:1st_half_correct_score": 14,
+          "unknown_market:1st_half_double_chance": 3,
+          "unknown_market:1st_half_moneyline": 3,
+          "unknown_market:1st_half_team_to_score": 4,
+          "unknown_market:1st_half_team_total": 8,
+          "unknown_market:1st_half_team_total_exact": 10,
+          "unknown_market:1st_half_team_total_odd_even": 4,
+          "unknown_market:1st_half_total_corners": 10
+        },
         "card_fixture_count": 0,
         "card_fixtures_on_board": 0,
         "card_fixtures_reversed": 0,
         "card_priced_rows": 0,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
-          "live_price": 200
+          "live_price": 124
         },
         "requested_limit": 1000
       },
       "can_fetch_today": true,
-      "can_price": false,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
-      "reason": "all_rows_live_or_stale",
+      "freshness_h": 0.0,
+      "join_matched_rows": 0,
+      "join_miss_counts": {},
+      "reason": null,
       "sa_matched": 0,
-      "sa_raw": 0,
-      "sa_scored": 0,
-      "status": "empty"
+      "sa_raw": 1,
+      "sa_scored": 2,
+      "status": "ok"
     },
     "soccerpredictions": {
       "blocker": "not reliably fetched/observed today",
