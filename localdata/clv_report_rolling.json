@@ -1,12 +1,12 @@
 {
   "by_bucket": {
     "CAUTION": {
-      "avg_implied_prob_delta": 0.000562,
-      "avg_raw_odds_delta": -0.000978,
-      "beat_later_price_n": 157,
-      "beat_later_price_rate": 0.019108,
-      "total_picks": 157,
-      "with_two_prices": 157
+      "avg_implied_prob_delta": 0.000569,
+      "avg_raw_odds_delta": -0.00099,
+      "beat_later_price_n": 155,
+      "beat_later_price_rate": 0.019355,
+      "total_picks": 155,
+      "with_two_prices": 155
     },
     "CERTIFIED_CLEAN": {
       "avg_implied_prob_delta": 0.0,
@@ -17,19 +17,19 @@
       "with_two_prices": 16
     },
     "SKIPPED_VETO": {
-      "avg_implied_prob_delta": 0.000223,
-      "avg_raw_odds_delta": -0.000576,
-      "beat_later_price_n": 444,
-      "beat_later_price_rate": 0.015766,
-      "total_picks": 464,
-      "with_two_prices": 444
+      "avg_implied_prob_delta": 0.000237,
+      "avg_raw_odds_delta": -0.000613,
+      "beat_later_price_n": 417,
+      "beat_later_price_rate": 0.016787,
+      "total_picks": 436,
+      "with_two_prices": 417
     },
     "WATCHLIST_NO_ODDS": {
       "avg_implied_prob_delta": 0.0,
       "avg_raw_odds_delta": 0.0,
       "beat_later_price_n": 12,
       "beat_later_price_rate": 0.0,
-      "total_picks": 147,
+      "total_picks": 134,
       "with_two_prices": 12
     },
     "WATCHLIST_SUSPECT_PRICE": {
@@ -43,18 +43,18 @@
     "WATCHLIST_UNCORROBORATED_PRICE": {
       "avg_implied_prob_delta": 0.0,
       "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 31,
+      "beat_later_price_n": 29,
       "beat_later_price_rate": 0.0,
-      "total_picks": 31,
-      "with_two_prices": 31
+      "total_picks": 29,
+      "with_two_prices": 29
     },
     "WATCHLIST_UNKNOWN_CTX": {
-      "avg_implied_prob_delta": -0.000249,
-      "avg_raw_odds_delta": 0.000278,
-      "beat_later_price_n": 23,
-      "beat_later_price_rate": 0.043478,
-      "total_picks": 24,
-      "with_two_prices": 23
+      "avg_implied_prob_delta": -0.000261,
+      "avg_raw_odds_delta": 0.000291,
+      "beat_later_price_n": 22,
+      "beat_later_price_rate": 0.045455,
+      "total_picks": 23,
+      "with_two_prices": 22
     }
   },
   "by_rule": {
@@ -111,7 +111,7 @@
       "avg_raw_odds_delta": -0.00369,
       "beat_later_price_n": 10,
       "beat_later_price_rate": 0.1,
-      "total_picks": 20,
+      "total_picks": 19,
       "with_two_prices": 10
     },
     "pfc_1c8a3f09b0a9d1af3f2fc6e9": {
@@ -330,13 +330,21 @@
       "total_picks": 1,
       "with_two_prices": 1
     },
+    "pfc_8d2384fbe7633c2bfbeab6ec": {
+      "avg_implied_prob_delta": 0.0,
+      "avg_raw_odds_delta": 0.0,
+      "beat_later_price_n": 1,
+      "beat_later_price_rate": 0.0,
+      "total_picks": 1,
+      "with_two_prices": 1
+    },
     "pfc_9220d6950011a519f66bec7b": {
       "avg_implied_prob_delta": 0.0,
       "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 21,
+      "beat_later_price_n": 23,
       "beat_later_price_rate": 0.0,
-      "total_picks": 23,
-      "with_two_prices": 21
+      "total_picks": 25,
+      "with_two_prices": 23
     },
     "pfc_923a18ea5d5bae05913c3df3": {
       "avg_implied_prob_delta": 0.0,
@@ -395,12 +403,12 @@
       "with_two_prices": 1
     },
     "pfc_c33854a6f17eda6cca30d634": {
-      "avg_implied_prob_delta": 0.000685,
-      "avg_raw_odds_delta": -0.00325,
-      "beat_later_price_n": 30,
-      "beat_later_price_rate": 0.033333,
-      "total_picks": 47,
-      "with_two_prices": 30
+      "avg_implied_prob_delta": 0.000893,
+      "avg_raw_odds_delta": -0.004239,
+      "beat_later_price_n": 23,
+      "beat_later_price_rate": 0.043478,
+      "total_picks": 27,
+      "with_two_prices": 23
     },
     "pfc_d9f4bf06d53fa964eab206c1": {
       "avg_implied_prob_delta": 0.0,
@@ -437,24 +445,24 @@
     "pfc_f56fe4a2759e9b17b9bdb116": {
       "avg_implied_prob_delta": 0.0,
       "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 60,
+      "beat_later_price_n": 32,
       "beat_later_price_rate": 0.0,
-      "total_picks": 61,
-      "with_two_prices": 60
+      "total_picks": 33,
+      "with_two_prices": 32
     }
   },
-  "end": "2026-12-15",
+  "end": "2026-12-16",
   "meta": {
     "insufficient_snapshots": 9,
-    "unmatched_picks": 160
+    "unmatched_picks": 146
   },
   "overall": {
-    "avg_implied_prob_delta": 0.000254,
-    "avg_raw_odds_delta": -0.000563,
-    "beat_later_price_n": 715,
-    "beat_later_price_rate": 0.015385,
-    "total_picks": 885,
-    "with_two_prices": 715
+    "avg_implied_prob_delta": 0.000266,
+    "avg_raw_odds_delta": -0.00059,
+    "beat_later_price_n": 683,
+    "beat_later_price_rate": 0.016105,
+    "total_picks": 839,
+    "with_two_prices": 683
   },
-  "start": "2026-11-15"
+  "start": "2026-11-16"
 }
