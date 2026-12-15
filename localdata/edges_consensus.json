@@ -4762,27 +4762,27 @@
       "contract_id": "pfc_c063a50c821dd740cb0ab5ac",
       "contract_schema": "post_forebet_v1",
       "decay": {
-        "verdict": "WATCH",
-        "window_days": 30,
+        "baseline_lb": 0.5787,
+        "bench": false,
+        "bench_min_priced_n": 30,
+        "bench_reason": "recent_roi_n_below_floor",
         "checked_at": "2026-12-15",
         "recent": {
-          "n": 16,
-          "wins": 10,
-          "n_priced": 16,
           "hit": 0.625,
+          "n": 16,
+          "n_priced": 16,
+          "roi": -0.0881,
           "wilson_lb": 0.3864,
-          "roi": -0.0881
+          "wins": 10
         },
-        "baseline_lb": 0.5787,
         "recent_lb": 0.3864,
         "recent_ub": 0.8152,
-        "bench": false,
-        "bench_reason": "recent_roi_n_below_floor",
-        "bench_min_priced_n": 30
+        "verdict": "WATCH",
+        "window_days": 30
       },
       "follow_source": null,
       "holds": [
-        "revalidation_grace_active"
+        "current_revalidation_not_passed"
       ],
       "input_snapshot_id": "07c316f1dda47f6e2e59c266ecf651bff150866e6f573eaa39bd020511939574",
       "input_verification_status": "reproduced_at_activation",
@@ -4795,8 +4795,7 @@
       },
       "price_basis": "retrospective_same_side_donor; live prices require existing evidence gates",
       "research_rule": "1x2 unanimous[bzzoiro+statarea+zulubet] avg_p>=45",
-      "revalidation_failures": 2,
-      "revalidation_grace_days": 3,
+      "revalidation_failures": 3,
       "rule": "pfc_c063a50c821dd740cb0ab5ac",
       "sources": [
         "bzzoiro",
@@ -4805,7 +4804,7 @@
       ],
       "sport": "soccer",
       "statistical_gates_passed": true,
-      "status": "certified",
+      "status": "candidate",
       "strategy": "unanimous",
       "threshold": 45,
       "train": {
