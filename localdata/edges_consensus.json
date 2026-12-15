@@ -675,6 +675,33 @@
         "wins": 89
       }
     },
+    "pfc_1fcfc18366bc4ef0fecb48e8": {
+      "input_snapshot_id": "5a9e77f95801224a011b38959c6368557de00454974887813beb90efae7788a3",
+      "mining_window": {
+        "as_of_exclusive": "2026-12-15",
+        "split": "2026-11-17",
+        "start": "2026-06-13"
+      },
+      "status": "reproduced_at_revalidation",
+      "train": {
+        "avg_odds": 1.491,
+        "hit": 0.6963,
+        "n": 619,
+        "n_priced": 618,
+        "roi": -0.0061,
+        "wilson_lb": 0.6589,
+        "wins": 431
+      },
+      "valid": {
+        "avg_odds": 1.5,
+        "hit": 0.6791,
+        "n": 134,
+        "n_priced": 134,
+        "roi": 0.0027,
+        "wilson_lb": 0.596,
+        "wins": 91
+      }
+    },
     "pfc_226efd387e217a9d58a11f79": {
       "input_snapshot_id": "8b4ec037c087d183205344ea49c1a7792a58872a65342e7473b03fece98efd2a",
       "mining_window": {
@@ -4768,7 +4795,7 @@
       },
       "price_basis": "retrospective_same_side_donor; live prices require existing evidence gates",
       "research_rule": "1x2 unanimous[bzzoiro+statarea+zulubet] avg_p>=45",
-      "revalidation_failures": 1,
+      "revalidation_failures": 2,
       "revalidation_grace_days": 3,
       "rule": "pfc_c063a50c821dd740cb0ab5ac",
       "sources": [
