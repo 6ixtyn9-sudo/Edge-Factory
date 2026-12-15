@@ -168,10 +168,12 @@ dist/
 !localdata/team_aliases.json
 
 # Phase 5 evidence and activation state use the existing localdata persistence path.
-# Keep append-only ledgers/registry plus compact config, verdict, and receipt artefacts durable.
-# The daily workflow unions append-only evidence across cache/rebase races and uploads a recovery artifact.
+# The full raw rows ledger stays in cache/artifacts; Git stores bounded, compressed,
+# date-partitioned rows_archive shards. Restore rebuilds rows.jsonl before capture.
 !localdata/phase5_shadow/
-!localdata/phase5_shadow/rows.jsonl
+localdata/phase5_shadow/rows.jsonl
+!localdata/phase5_shadow/rows_archive/
+!localdata/phase5_shadow/rows_archive/rows_*.jsonl.gz
 !localdata/phase5_shadow/attempts.jsonl
 !localdata/phase5_shadow/status.json
 !localdata/phase5_shadow/evaluation.json

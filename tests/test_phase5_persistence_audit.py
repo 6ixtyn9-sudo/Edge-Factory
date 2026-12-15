@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 import importlib.util
 import json
 import shutil
@@ -70,7 +71,9 @@ def _seed_repo(root: Path) -> None:
     localdata = root / "localdata"
     localdata.mkdir(exist_ok=True)
     (localdata / "edges_consensus.json").write_text('{"edges":[]}\n', encoding="utf-8")
-    _git(root, "add", ".gitignore", LEDGER, "localdata/edges_consensus.json")
+    _git(root, "add", ".gitignore", "localdata/edges_consensus.json")
+    # Legacy tracked path; current .gitignore intentionally keeps it out of new commits.
+    _git(root, "add", "-f", LEDGER)
     _git(root, "commit", "-qm", "seed committed Phase 5 row")
 
 
@@ -94,13 +97,42 @@ def test_first_capture_successful_commit_and_cache_loss_restore_are_isolated(tmp
     committed = _git(repo, "show", f"HEAD:{LEDGER}").stdout.splitlines()
     assert len(committed) == 1
     assert _git(repo, "ls-files", LEDGER).stdout.strip() == LEDGER
-    assert _git(repo, "check-ignore", "--no-index", "-q", LEDGER, check=False).returncode == 1
+    assert _git(repo, "check-ignore", "--no-index", "-q", LEDGER, check=False).returncode == 0
 
     # Simulate an empty/lost runner cache: Git restores the committed evidence.
     (repo / LEDGER).unlink()
     result = _persistence_module().restore_committed_localdata(repo)
     assert result["phase5_ledgers"][LEDGER] == 1
     assert len((repo / LEDGER).read_text(encoding="utf-8").splitlines()) == 1
+
+
+def test_phase5_row_shards_restore_full_working_ledger_after_cache_loss(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _seed_repo(repo)
+    _append_fixture(repo, "CachedBeforeMigration")
+
+    module = _persistence_module()
+    shards = module.archive_phase5_rows(repo)
+    assert len(shards) == 1
+    shard_path = repo / shards[0]
+    shard_bytes = shard_path.read_bytes()
+    assert len(shard_bytes) < module.PHASE5_ROW_MAX_COMPRESSED_BYTES
+    assert gzip.decompress(shard_bytes).count(b"phase5_shadow_prediction") == 2
+
+    _git(repo, "add", "-A", "--", module.PHASE5_ROWS_ARCHIVE_DIR)
+    _git(repo, "rm", "--cached", "--ignore-unmatch", "--force", "--", LEDGER)
+    _git(repo, "commit", "-qm", "migrate Phase 5 rows to bounded shards")
+    assert _git(repo, "ls-files", LEDGER).stdout.strip() == ""
+
+    # Simulate a cold runner with no localdata cache: restore recreates the
+    # plain JSONL reader file from committed compressed shards.
+    (repo / LEDGER).unlink()
+    result = module.restore_committed_localdata(repo)
+    rows = (repo / LEDGER).read_text(encoding="utf-8")
+    assert rows.count("phase5_shadow_prediction") == 2
+    assert "Seed Home FC" in rows and "CachedBeforeMigration Home FC" in rows
+    assert result["phase5_ledgers"][LEDGER] == 2
 
 
 def test_cache_restore_unions_committed_rows_and_preserves_untracked_phase5_evidence(tmp_path):
@@ -191,16 +223,58 @@ def test_concurrent_append_conflict_is_unioned_rebased_and_pushed(tmp_path):
     assert "earlier subprocess revisions not inferred" in message
     assert _git(repo, "rev-parse", "HEAD").stdout.strip() != executed
 
-    remote_rows = _git(repo, "show", f"origin/main:{LEDGER}").stdout
+    module = _persistence_module()
+    remote_rows = b"".join(
+        gzip.decompress(payload)
+        for payload in module._head_phase5_row_archive_blobs(repo).values()
+    ).decode("utf-8")
     assert remote_rows.count("Seed Home FC") == 1
     assert remote_rows.count("Runner Home FC") == 1
     assert remote_rows.count("Concurrent Home FC") == 1
+    assert _git(repo, "ls-files", LEDGER).stdout.strip() == ""
+    assert (repo / LEDGER).is_file()  # raw cache copy survives the Git migration
     remote_attempts = [
         json.loads(line)
         for line in _git(repo, "show", f"origin/main:{ATTEMPTS}").stdout.splitlines()
     ]
     assert {record["source_status"] for record in remote_attempts} == {"Runner", "Concurrent"}
     assert _git(repo, "status", "--short").stdout.strip() == ""
+
+
+def test_concurrent_compressed_row_shard_updates_rebase_as_lossless_union(tmp_path):
+    repo = tmp_path / "runner"
+    repo.mkdir()
+    _seed_repo(repo)
+    module = _persistence_module()
+    module.archive_phase5_rows(repo)
+    _git(repo, "add", "-A", "--", module.PHASE5_ROWS_ARCHIVE_DIR)
+    _git(repo, "rm", "--cached", "--ignore-unmatch", "--force", "--", LEDGER)
+    _git(repo, "commit", "-qm", "migrate Phase 5 rows to compressed shards")
+
+    bare = tmp_path / "origin.git"
+    _git(tmp_path, "init", "-q", "--bare", "--initial-branch=main", str(bare))
+    _git(repo, "remote", "add", "origin", str(bare))
+    _git(repo, "push", "-q", "-u", "origin", "main")
+    concurrent = tmp_path / "concurrent"
+    _git(tmp_path, "clone", "-q", str(bare), str(concurrent))
+    _configure(concurrent)
+    module.restore_committed_localdata(repo)
+    module.restore_committed_localdata(concurrent)
+
+    _append_fixture(repo, "CompressedRunner")
+    _append_fixture(concurrent, "CompressedConcurrent")
+    module.archive_phase5_rows(concurrent)
+    _git(concurrent, "add", "-A", "--", module.PHASE5_ROWS_ARCHIVE_DIR)
+    _git(concurrent, "commit", "-qm", "concurrent compressed Phase 5 capture")
+    _git(concurrent, "push", "-q", "origin", "main")
+
+    result = module.persist_localdata(repo, run_id="compressed-row-race")
+    assert result["status"] == "pushed"
+    remote_blobs = module._head_phase5_row_archive_blobs(repo)
+    remote_rows = b"".join(gzip.decompress(blob) for blob in remote_blobs.values()).decode("utf-8")
+    assert remote_rows.count("Seed Home FC") == 1
+    assert remote_rows.count("CompressedRunner Home FC") == 1
+    assert remote_rows.count("CompressedConcurrent Home FC") == 1
 
 
 def test_upload_artifact_patterns_cover_nested_phase5_evidence():
@@ -274,10 +348,14 @@ def test_raw_candidate_updates_stay_in_cache_not_git(tmp_path):
     raw.write_text('old tracked snapshot\n')
     _git(repo, 'add', '-f', relative)
     _git(repo, 'commit', '-qm', 'legacy raw snapshot')
+    bare = tmp_path / 'origin.git'
+    _git(tmp_path, 'init', '-q', '--bare', '--initial-branch=main', str(bare))
+    _git(repo, 'remote', 'add', 'origin', str(bare))
+    _git(repo, 'push', '-q', '-u', 'origin', 'main')
     raw.write_text('new raw evidence that may exceed GitHub blob limits\n')
     new_raw = repo / 'localdata/scored_candidate_shadow_2026-10-25.jsonl'
     new_raw.write_text('new day evidence\n')
-    assert _persistence_module().persist_localdata(repo)['status'] == 'no_changes'
+    assert _persistence_module().persist_localdata(repo)['status'] == 'pushed'
     assert _git(repo, 'show', f'HEAD:{relative}').stdout == 'old tracked snapshot\n'
     assert raw.read_text().startswith('new raw evidence')
     assert new_raw.read_text() == 'new day evidence\n'
