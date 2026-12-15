@@ -19,9 +19,28 @@
       "pick": "away",
       "reason": "ambiguous_alias_result",
       "rule": "pfc_525dc2c472f6720942b435dc"
+    },
+    {
+      "away": "FC Porto B",
+      "away_key_candidates": [
+        "porto",
+        "portobb"
+      ],
+      "bucket": "SKIPPED_VETO",
+      "date": "2026-12-14",
+      "home": "Chaves",
+      "home_key_candidates": [
+        "chaves"
+      ],
+      "league": "Portugal - Liga Portugal 2",
+      "match": "Chaves vs FC Porto B",
+      "odds": 1.7937,
+      "pick": "home",
+      "reason": "ambiguous_alias_result",
+      "rule": "pfc_9220d6950011a519f66bec7b"
     }
   ],
-  "ambiguous_result_picks": 1,
+  "ambiguous_result_picks": 2,
   "archived_pick_dates": [
     "2026-11-16",
     "2026-11-17",
@@ -68,10 +87,10 @@
       "wins": 6
     },
     "SKIPPED_VETO": {
-      "hit_rate": 0.574007,
-      "priced_picks": 260,
-      "roi": -0.109387,
-      "settled_picks": 277,
+      "hit_rate": 0.576087,
+      "priced_picks": 259,
+      "roi": -0.105949,
+      "settled_picks": 276,
       "wins": 159
     },
     "WATCHLIST_NO_ODDS": {
@@ -115,10 +134,10 @@
       "wins": 23
     },
     "exact": {
-      "hit_rate": 0.569264,
-      "priced_picks": 461,
-      "roi": -0.094843,
-      "settled_picks": 462,
+      "hit_rate": 0.570499,
+      "priced_picks": 460,
+      "roi": -0.092875,
+      "settled_picks": 461,
       "wins": 263
     },
     "none": {
@@ -159,10 +178,10 @@
       "wins": 1
     },
     "pinnapi_odds": {
-      "hit_rate": 0.558065,
-      "priced_picks": 310,
-      "roi": -0.097921,
-      "settled_picks": 310,
+      "hit_rate": 0.559871,
+      "priced_picks": 309,
+      "roi": -0.095001,
+      "settled_picks": 309,
       "wins": 173
     },
     "scoutingstats_odds": {
@@ -189,10 +208,10 @@
       "wins": 0
     },
     "NAMED_BOOKMAKER_PRICE": {
-      "hit_rate": 0.568675,
-      "priced_picks": 415,
-      "roi": -0.081982,
-      "settled_picks": 415,
+      "hit_rate": 0.570048,
+      "priced_picks": 414,
+      "roi": -0.079764,
+      "settled_picks": 414,
       "wins": 236
     },
     "SCOUTINGSTATS_SOLE": {
@@ -227,10 +246,10 @@
   "by_price_quarantine_reason": {
     "NONE": {
       "avg_suspect_price": null,
-      "hit_rate": 0.562977,
-      "priced_picks": 416,
-      "roi": -0.084188,
-      "settled_picks": 524,
+      "hit_rate": 0.564054,
+      "priced_picks": 415,
+      "roi": -0.081982,
+      "settled_picks": 523,
       "suspect_price_captures": 0,
       "wins": 295
     },
@@ -490,10 +509,10 @@
       "wins": 1
     },
     "pfc_9220d6950011a519f66bec7b": {
-      "hit_rate": 0.545455,
-      "priced_picks": 20,
-      "roi": -0.237605,
-      "settled_picks": 22,
+      "hit_rate": 0.571429,
+      "priced_picks": 19,
+      "roi": -0.197479,
+      "settled_picks": 21,
       "wins": 12
     },
     "pfc_923a18ea5d5bae05913c3df3": {
@@ -578,10 +597,10 @@
   "late_additions_on_rewritten_ledgers": 31,
   "morning_baseline_rows": 742,
   "overall": {
-    "hit_rate": 0.5664,
-    "priced_picks": 461,
-    "roi": -0.094843,
-    "settled_picks": 625,
+    "hit_rate": 0.567308,
+    "priced_picks": 460,
+    "roi": -0.092875,
+    "settled_picks": 624,
     "wins": 354
   },
   "pending_result_picks": 15,
@@ -15832,10 +15851,10 @@
           },
           "by_price_evidence": {
             "NAMED_BOOKMAKER_PRICE": {
-              "hit_rate": 0.473684,
-              "priced_picks": 19,
-              "roi": -0.269058,
-              "settled_picks": 19,
+              "hit_rate": 0.5,
+              "priced_picks": 18,
+              "roi": -0.22845,
+              "settled_picks": 18,
               "wins": 9
             },
             "SCOUTINGSTATS_SOLE": {
@@ -15855,10 +15874,10 @@
           },
           "by_price_quarantine_reason": {
             "NONE": {
-              "hit_rate": 0.52381,
-              "priced_picks": 19,
-              "roi": -0.269058,
-              "settled_picks": 21,
+              "hit_rate": 0.55,
+              "priced_picks": 18,
+              "roi": -0.22845,
+              "settled_picks": 20,
               "wins": 11
             },
             "scoutingstats_sole_source": {
@@ -15871,13 +15890,13 @@
           },
           "end": "2026-12-15",
           "first_observed_pick": "2026-12-11",
-          "hit_rate": 0.545455,
+          "hit_rate": 0.571429,
           "last_observed_pick": "2026-12-14",
           "missing_archive_dates": [],
-          "priced_picks": 20,
-          "pricing_coverage": 0.9090909090909091,
-          "roi": -0.237605,
-          "settled_picks": 22,
+          "priced_picks": 19,
+          "pricing_coverage": 0.9047619047619048,
+          "roi": -0.197479,
+          "settled_picks": 21,
           "start": "2026-11-16",
           "wins": 12
         },
@@ -15895,10 +15914,10 @@
           },
           "by_price_evidence": {
             "NAMED_BOOKMAKER_PRICE": {
-              "hit_rate": 0.375,
-              "priced_picks": 8,
-              "roi": -0.466087,
-              "settled_picks": 8,
+              "hit_rate": 0.428571,
+              "priced_picks": 7,
+              "roi": -0.389814,
+              "settled_picks": 7,
               "wins": 3
             },
             "SCOUTINGSTATS_SOLE": {
@@ -15911,10 +15930,10 @@
           },
           "by_price_quarantine_reason": {
             "NONE": {
-              "hit_rate": 0.375,
-              "priced_picks": 8,
-              "roi": -0.466087,
-              "settled_picks": 8,
+              "hit_rate": 0.428571,
+              "priced_picks": 7,
+              "roi": -0.389814,
+              "settled_picks": 7,
               "wins": 3
             },
             "scoutingstats_sole_source": {
@@ -15927,13 +15946,13 @@
           },
           "end": "2026-12-15",
           "first_observed_pick": "2026-12-13",
-          "hit_rate": 0.444444,
+          "hit_rate": 0.5,
           "last_observed_pick": "2026-12-14",
           "missing_archive_dates": [],
-          "priced_picks": 9,
+          "priced_picks": 8,
           "pricing_coverage": 1.0,
-          "roi": -0.3743,
-          "settled_picks": 9,
+          "roi": -0.296087,
+          "settled_picks": 8,
           "start": "2026-12-13",
           "wins": 4
         },
@@ -24843,11 +24862,11 @@
   "same_day_cutoff": "2026-12-15",
   "same_day_excluded": 7,
   "secondary_stats": {
-    "btts_total": 620,
+    "btts_total": 619,
     "btts_wins": 326,
-    "over25_total": 620,
+    "over25_total": 619,
     "over25_wins": 369,
-    "team_o15_total": 620,
+    "team_o15_total": 619,
     "team_o15_wins": 355
   },
   "settled_ledger": [
@@ -44114,35 +44133,6 @@
       "won": false
     },
     {
-      "avg_p": 57.41479820627803,
-      "date": "2026-12-14",
-      "gs": 0,
-      "hs": 0,
-      "market": "1x2",
-      "match": "Chaves vs FC Porto B",
-      "notes_audit": [],
-      "odds": 1.7937,
-      "odds_match_method": "exact",
-      "odds_source": "pinnapi_odds",
-      "outcome": "draw",
-      "parsed_stats": {
-        "away_o15_expected": null,
-        "away_o15_hit": null,
-        "btts_expected": null,
-        "btts_hit": null,
-        "home_o15_expected": null,
-        "home_o15_hit": null,
-        "over25_expected": null,
-        "over25_hit": null,
-        "top_scores": []
-      },
-      "price_evidence": "NAMED_BOOKMAKER_PRICE",
-      "price_quarantine_reason": "NONE",
-      "selection": "home",
-      "suspect_price": null,
-      "won": false
-    },
-    {
       "avg_p": 85.8164202406098,
       "date": "2026-12-14",
       "gs": 1,
@@ -44661,13 +44651,13 @@
         "z_vs_implied": 0.554
       },
       "SKIPPED_VETO|1.50-2.00|NAMED_BOOKMAKER_PRICE": {
-        "hit_rate": 0.556701,
-        "implied_hit_rate": 0.586478,
-        "priced_picks": 97,
-        "roi": -0.059137,
-        "settled_picks": 97,
+        "hit_rate": 0.5625,
+        "implied_hit_rate": 0.58678,
+        "priced_picks": 96,
+        "roi": -0.049336,
+        "settled_picks": 96,
         "wins": 54,
-        "z_vs_implied": -0.598
+        "z_vs_implied": -0.485
       },
       "SKIPPED_VETO|1.50-2.00|SCOUTINGSTATS_SOLE": {
         "hit_rate": 0.0,
@@ -44834,13 +44824,13 @@
     },
     "band_x_evidence": {
       "1.50-2.00|NAMED_BOOKMAKER_PRICE": {
-        "hit_rate": 0.556701,
-        "implied_hit_rate": 0.586478,
-        "priced_picks": 97,
-        "roi": -0.059137,
-        "settled_picks": 97,
+        "hit_rate": 0.5625,
+        "implied_hit_rate": 0.58678,
+        "priced_picks": 96,
+        "roi": -0.049336,
+        "settled_picks": 96,
         "wins": 54,
-        "z_vs_implied": -0.598
+        "z_vs_implied": -0.485
       },
       "1.50-2.00|SCOUTINGSTATS_SOLE": {
         "hit_rate": 0.0,
@@ -44935,10 +44925,10 @@
     },
     "by_odds_band": {
       "1.50-2.00": {
-        "hit_rate": 0.54,
-        "priced_picks": 100,
-        "roi": -0.087363,
-        "settled_picks": 100,
+        "hit_rate": 0.545455,
+        "priced_picks": 99,
+        "roi": -0.078144,
+        "settled_picks": 99,
         "wins": 54
       },
       "2.00-3.00": {
@@ -44979,10 +44969,10 @@
         "wins": 0
       },
       "NAMED_BOOKMAKER_PRICE": {
-        "hit_rate": 0.581301,
-        "priced_picks": 246,
-        "roi": -0.08984,
-        "settled_picks": 246,
+        "hit_rate": 0.583673,
+        "priced_picks": 245,
+        "roi": -0.086125,
+        "settled_picks": 245,
         "wins": 143
       },
       "SCOUTINGSTATS_SOLE": {
@@ -45079,10 +45069,10 @@
         "wins": 1
       },
       "context VETO in ['odds_band']": {
-        "hit_rate": 0.533333,
-        "priced_picks": 165,
-        "roi": -0.13661,
-        "settled_picks": 165,
+        "hit_rate": 0.536585,
+        "priced_picks": 164,
+        "roi": -0.131345,
+        "settled_picks": 164,
         "wins": 88
       },
       "context VETO in ['team_h']": {
@@ -45199,10 +45189,10 @@
     },
     "focus_bucket": "SKIPPED_VETO",
     "overall": {
-      "hit_rate": 0.574007,
-      "priced_picks": 260,
-      "roi": -0.109387,
-      "settled_picks": 277,
+      "hit_rate": 0.576087,
+      "priced_picks": 259,
+      "roi": -0.105949,
+      "settled_picks": 276,
       "wins": 159
     },
     "soft_evidence_labels": [
@@ -45219,10 +45209,10 @@
       "wins": 16
     },
     "trusted_evidence_only": {
-      "hit_rate": 0.578947,
-      "priced_picks": 247,
-      "roi": -0.093525,
-      "settled_picks": 247,
+      "hit_rate": 0.581301,
+      "priced_picks": 246,
+      "roi": -0.08984,
+      "settled_picks": 246,
       "wins": 143
     }
   },

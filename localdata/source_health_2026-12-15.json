@@ -36,7 +36,7 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 15,
+      "be_matched": 0,
       "be_raw": 18,
       "be_usable": 18,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
@@ -45,11 +45,8 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 5,
-      "join_miss_counts": {
-        "fixture_key_miss": 3,
-        "no_pick_for_fixture": 10
-      },
+      "join_matched_rows": 0,
+      "join_miss_counts": {},
       "reason": null,
       "status": "cache_only"
     },
@@ -182,12 +179,9 @@
       "coherence_withheld_fixtures": 1,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 2,
-      "join_miss_counts": {
-        "fixture_key_miss": 9221,
-        "no_pick_for_fixture": 34
-      },
-      "pa_matched": 12,
+      "join_matched_rows": 0,
+      "join_miss_counts": {},
+      "pa_matched": 0,
       "pa_raw": 9257,
       "pa_scored": 9257,
       "reason": null,
@@ -288,9 +282,7 @@
       "canonicalization_dropped": 0,
       "freshness_h": null,
       "join_matched_rows": 0,
-      "join_miss_counts": {
-        "fixture_key_miss": 2
-      },
+      "join_miss_counts": {},
       "reason": "cache_rows_pending_join",
       "sa_matched": 0,
       "sa_raw": 2,
