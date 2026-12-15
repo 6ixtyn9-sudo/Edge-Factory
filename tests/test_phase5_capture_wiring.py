@@ -17,16 +17,16 @@ from edgefactory.sources import betminer
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_phase5_artifacts_are_allowlisted_for_existing_git_persistence():
+def test_phase5_artifacts_use_bounded_git_persistence_for_raw_rows():
     paths = [
         f"localdata/{phase5_shadow.SHADOW_DIR}/{name}"
         for name in (
-            phase5_shadow.ROWS_NAME,
             phase5_shadow.ATTEMPTS_NAME,
             "status.json",
             "evaluation.json",
         )
     ] + [
+        "localdata/phase5_shadow/rows_archive/rows_2026-10-08_0001.jsonl.gz",
         "localdata/phase5_activation/active_era.json",
         "localdata/phase5_activation/registry.jsonl",
         "localdata/phase5_activation/mutation_receipts.jsonl",
@@ -39,6 +39,14 @@ def test_phase5_artifacts_are_allowlisted_for_existing_git_persistence():
             check=False,
         )
         assert result.returncode == 1, f"{path} is still ignored by Git"
+
+    # The live plain JSONL rows file stays in cache/artifacts. Bounded gzip
+    # shards are the durable Git representation and are allowlisted above.
+    result = subprocess.run(
+        ["git", "check-ignore", "--no-index", "-q",
+         "localdata/phase5_shadow/rows.jsonl"], cwd=ROOT, check=False,
+    )
+    assert result.returncode == 0
 
     # Candidate payloads are raw audit evidence, unlike the compact receipts:
     # keep them in cache/artifacts rather than hitting GitHub's blob limit.

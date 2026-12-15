@@ -12,13 +12,18 @@ workflow artifact fallback.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import math
 import os
+import re
+import stat
 import subprocess
 import sys
 import time
+import zlib
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +39,17 @@ APPEND_ONLY_JSONL_IDS = {
     "localdata/phase5_shadow/attempts.jsonl": "attempt_id",
     "localdata/phase5_activation/mutation_receipts.jsonl": "receipt_sha256",
 }
+PHASE5_ROWS_PATH = "localdata/phase5_shadow/rows.jsonl"
+PHASE5_ROWS_ARCHIVE_DIR = "localdata/phase5_shadow/rows_archive"
+# Raw records remain available in the runner cache and recovery artifact. Git
+# stores deterministic, date-partitioned gzip chunks instead of one ever-growing
+# blob. The uncompressed cap keeps even incompressible chunks below GitHub's
+# per-file limit with a generous margin.
+PHASE5_ROW_CHUNK_BYTES = 16 * 1024 * 1024
+PHASE5_ROW_MAX_COMPRESSED_BYTES = 45 * 1024 * 1024
+PHASE5_ROW_ARCHIVE_RE = re.compile(
+    r"^localdata/phase5_shadow/rows_archive/rows_(\d{4}-\d{2}-\d{2}|undated)_\d{4}\.jsonl\.gz$"
+)
 PHASE5_CLEAN_EXCLUDES = (
     "/localdata/archive/",
     "/localdata/phase5_shadow/",
@@ -70,6 +86,41 @@ def _run(
 
 def _decode_output(value: bytes) -> str:
     return value.decode("utf-8", errors="replace").strip()
+
+
+def _append_only_identity_field(path: str) -> str | None:
+    identity = APPEND_ONLY_JSONL_IDS.get(path)
+    if identity is not None:
+        return identity
+    if PHASE5_ROW_ARCHIVE_RE.fullmatch(path):
+        return "row_id"
+    return None
+
+
+def _decode_archived_rows(payload: bytes, *, path: str) -> bytes:
+    try:
+        return gzip.decompress(payload)
+    except (OSError, EOFError, zlib.error) as exc:
+        raise EvidenceMergeError(f"{path} is not a valid gzip row shard") from exc
+
+
+def _encode_archived_rows(payload: bytes, *, path: str) -> bytes:
+    encoded = gzip.compress(payload, compresslevel=6, mtime=0)
+    if len(encoded) > PHASE5_ROW_MAX_COMPRESSED_BYTES:
+        raise EvidenceMergeError(
+            f"{path} compressed to {len(encoded)} bytes, above the safe shard limit"
+        )
+    return encoded
+
+
+def _merge_persisted_jsonl_payloads(first: bytes, second: bytes, *, path: str) -> tuple[bytes, int]:
+    """Merge raw or gzip-encoded approved evidence, preserving its wire format."""
+    archived = bool(PHASE5_ROW_ARCHIVE_RE.fullmatch(path))
+    if archived:
+        first = _decode_archived_rows(first, path=path) if first else b""
+        second = _decode_archived_rows(second, path=path) if second else b""
+    merged, added = merge_jsonl_payloads(first, second, path=path)
+    return (_encode_archived_rows(merged, path=path) if archived else merged), added
 
 
 def _committed_localdata_files(repo: Path) -> frozenset:
@@ -121,7 +172,7 @@ def merge_jsonl_payloads(
     record IDs deduplicate byte-different encodings of the same event. If a
     record ID maps to different JSON objects, neither version is discarded.
     """
-    identity_field = APPEND_ONLY_JSONL_IDS.get(path)
+    identity_field = _append_only_identity_field(path)
     if identity_field is None:
         raise EvidenceMergeError(f"{path} is not an approved append-only Phase 5 ledger")
 
@@ -160,6 +211,47 @@ def _head_blob(repo: Path, path: str) -> bytes:
     return result.stdout if result.returncode == 0 else b""
 
 
+def _checked_phase5_row_files(repo: Path) -> tuple[Path, Path, list[Path]]:
+    repo = repo.resolve()
+    localdata = repo / "localdata"
+    shadow = localdata / "phase5_shadow"
+    if shadow.is_symlink() or (shadow.exists() and not shadow.is_dir()):
+        raise EvidenceMergeError("Phase 5 shadow path must be a real directory")
+    if not shadow.resolve(strict=False).is_relative_to(localdata.resolve()):
+        raise EvidenceMergeError("Phase 5 shadow directory escapes localdata")
+    raw = shadow / "rows.jsonl"
+    archive_dir = shadow / "rows_archive"
+    if archive_dir.is_symlink() or (archive_dir.exists() and not archive_dir.is_dir()):
+        raise EvidenceMergeError("Phase 5 row archive path must be a real directory")
+    if not archive_dir.resolve(strict=False).is_relative_to(shadow.resolve(strict=False)):
+        raise EvidenceMergeError("Phase 5 row archive directory escapes the shadow directory")
+    if raw.is_symlink():
+        raise EvidenceMergeError("Phase 5 raw rows ledger must not be a symlink")
+    if raw.exists():
+        metadata = raw.stat()
+        if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
+            raise EvidenceMergeError("Phase 5 raw rows ledger must be a single-link regular file")
+    shards = []
+    if archive_dir.exists():
+        for shard in sorted(archive_dir.glob("rows_*.jsonl.gz")):
+            relative = shard.relative_to(repo).as_posix()
+            if not PHASE5_ROW_ARCHIVE_RE.fullmatch(relative):
+                continue
+            if shard.is_symlink():
+                raise EvidenceMergeError(f"Phase 5 row shard must not be a symlink: {relative}")
+            metadata = shard.stat()
+            if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
+                raise EvidenceMergeError(
+                    f"Phase 5 row shard must be a single-link regular file: {relative}"
+                )
+            if not shard.resolve().is_relative_to(archive_dir.resolve()):
+                raise EvidenceMergeError(
+                    f"Phase 5 row shard escapes its archive directory: {relative}"
+                )
+            shards.append(shard)
+    return raw, archive_dir, shards
+
+
 def _atomic_write(path: Path, payload: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(f".{path.name}.phase5-merge.tmp")
@@ -170,11 +262,56 @@ def _atomic_write(path: Path, payload: bytes) -> None:
     os.replace(temporary, path)
 
 
+def _head_phase5_row_archive_blobs(repo: Path) -> dict[str, bytes]:
+    listing = _run(
+        repo, "ls-tree", "-r", "--name-only", "-z", "HEAD", "--", PHASE5_ROWS_ARCHIVE_DIR
+    )
+    if listing.returncode != 0:
+        return {}
+    blobs = {}
+    for raw in listing.stdout.split(b"\0"):
+        if not raw:
+            continue
+        relative = os.fsdecode(raw)
+        if not PHASE5_ROW_ARCHIVE_RE.fullmatch(relative):
+            continue
+        result = _run(repo, "show", f"HEAD:{relative}")
+        if result.returncode != 0:
+            raise EvidenceMergeError(f"could not read committed Phase 5 shard {relative}")
+        blobs[relative] = result.stdout
+    return blobs
+
+
 def merge_cached_phase5_evidence(repo: Path | str) -> dict[str, int]:
-    """Union cache-restored ledgers with HEAD before the workflow restores files."""
-    repo = Path(repo)
+    """Rebuild the working JSONL ledger from legacy Git, shards and cache evidence."""
+    repo = Path(repo).resolve()
     merged_counts: dict[str, int] = {}
+    row_file, _archive_dir, cached_shards = _checked_phase5_row_files(repo)
+    row_payloads = []
+    legacy = _head_blob(repo, PHASE5_ROWS_PATH)
+    if legacy:
+        row_payloads.append(legacy)
+    head_shards = _head_phase5_row_archive_blobs(repo)
+    for relative, payload in sorted(head_shards.items()):
+        row_payloads.append(_decode_archived_rows(payload, path=relative))
+    for shard in cached_shards:
+        relative = shard.relative_to(repo).as_posix()
+        row_payloads.append(_decode_archived_rows(shard.read_bytes(), path=relative))
+    cached_rows = row_file.read_bytes() if row_file.is_file() else b""
+    if cached_rows:
+        row_payloads.append(cached_rows)
+
+    if row_payloads:
+        merged = b""
+        for payload in row_payloads:
+            merged, _ = merge_jsonl_payloads(merged, payload, path=PHASE5_ROWS_PATH)
+        if merged != cached_rows:
+            _atomic_write(row_file, merged)
+        merged_counts[PHASE5_ROWS_PATH] = len(_parse_jsonl(merged, path=PHASE5_ROWS_PATH))
+
     for relative, _identity_field in APPEND_ONLY_JSONL_IDS.items():
+        if relative == PHASE5_ROWS_PATH:
+            continue
         path = repo / relative
         cached = path.read_bytes() if path.exists() else b""
         committed = _head_blob(repo, relative)
@@ -1235,7 +1372,7 @@ def resolve_phase5_jsonl_conflicts(repo: Path | str) -> tuple[bool, list[str], s
     if not paths:
         return True, [], None
     path_set = set(paths)
-    jsonl_paths = path_set & set(APPEND_ONLY_JSONL_IDS)
+    jsonl_paths = {path for path in path_set if _append_only_identity_field(path) is not None}
     unsupported = sorted(path_set - jsonl_paths)
     if unsupported:
         # Keep the exact paths in the warning/artifact-visible failure: an
@@ -1247,7 +1384,7 @@ def resolve_phase5_jsonl_conflicts(repo: Path | str) -> tuple[bool, list[str], s
         for path in sorted(jsonl_paths):
             upstream = _stage_blob(repo, 2, path) or b""
             replayed = _stage_blob(repo, 3, path) or b""
-            merged, _count = merge_jsonl_payloads(upstream, replayed, path=path)
+            merged, _count = _merge_persisted_jsonl_payloads(upstream, replayed, path=path)
             merged_payloads[path] = merged
     except EvidenceMergeError as exc:
         return False, [], str(exc)
@@ -1259,6 +1396,25 @@ def resolve_phase5_jsonl_conflicts(repo: Path | str) -> tuple[bool, list[str], s
         if staged.returncode != 0:
             detail = _decode_output(staged.stderr)
             return False, [], f"could not stage merged evidence {relative}: {detail}"
+    if PHASE5_ROWS_PATH in merged_payloads:
+        try:
+            archive_phase5_rows(repo)
+        except (OSError, ValueError, EvidenceMergeError) as exc:
+            return False, [], f"could not shard merged Phase 5 rows during rebase: {exc}"
+        staged = _run(repo, "add", "-A", "--", PHASE5_ROWS_ARCHIVE_DIR)
+        if staged.returncode != 0:
+            return False, [], (
+                "could not stage Phase 5 row shards after rebase merge: "
+                + _decode_output(staged.stderr)
+            )
+        removed = _run(
+            repo, "rm", "--cached", "--ignore-unmatch", "--force", "--", PHASE5_ROWS_PATH
+        )
+        if removed.returncode != 0:
+            return False, [], (
+                "could not untrack legacy Phase 5 rows after rebase merge: "
+                + _decode_output(removed.stderr)
+            )
     return True, sorted(paths), None
 
 
@@ -1348,7 +1504,6 @@ def _validate_staged_blob_sizes(
         "localdata/statarea.csv.gz",
         "localdata/forebet.csv.gz",
         "localdata/zulubet.csv.gz",
-        "localdata/phase5_shadow/rows.jsonl",
         "localdata/purity_registry.json",
     }
     paths = [p for p in staged.stdout.split(b"\0") if p]
@@ -1424,6 +1579,66 @@ def _report_localdata_root_entries(repo: Path) -> dict[str, int | None]:
     return {"filesystem": filesystem, "indexed": count}
 
 
+def archive_phase5_rows(repo: Path | str) -> list[str]:
+    """Publish bounded date-partitioned row shards while retaining the raw cache ledger."""
+    repo = Path(repo).resolve()
+    raw_path, _archive_dir, shards = _checked_phase5_row_files(repo)
+    payloads: list[bytes] = []
+    if raw_path.is_file():
+        payloads.append(raw_path.read_bytes())
+    for shard in shards:
+        relative = shard.relative_to(repo).as_posix()
+        payloads.append(_decode_archived_rows(shard.read_bytes(), path=relative))
+
+    merged = b""
+    for payload in payloads:
+        merged, _ = merge_jsonl_payloads(merged, payload, path=PHASE5_ROWS_PATH)
+    if not merged:
+        return []
+
+    grouped: dict[str, list[bytes]] = {}
+    for _line, record, raw_line in _parse_jsonl(merged, path=PHASE5_ROWS_PATH):
+        day = str(
+            record.get("capture_day") or (record.get("identity") or {}).get("date") or ""
+        )[:10]
+        try:
+            day = date.fromisoformat(day).isoformat()
+        except ValueError:
+            day = "undated"
+        grouped.setdefault(day, []).append(raw_line)
+
+    written: list[str] = []
+    for day, records in sorted(grouped.items()):
+        chunk: list[bytes] = []
+        chunk_bytes = 0
+        chunk_number = 1
+        for record in records:
+            record_size = len(record) + 1
+            if record_size > PHASE5_ROW_CHUNK_BYTES:
+                raise EvidenceMergeError(f"one Phase 5 row exceeds the safe shard limit ({day})")
+            if chunk and chunk_bytes + record_size > PHASE5_ROW_CHUNK_BYTES:
+                relative = _write_phase5_row_chunk(repo, day, chunk_number, chunk)
+                written.append(relative)
+                chunk_number += 1
+                chunk, chunk_bytes = [], 0
+            chunk.append(record)
+            chunk_bytes += record_size
+        if chunk:
+            relative = _write_phase5_row_chunk(repo, day, chunk_number, chunk)
+            written.append(relative)
+    return written
+
+
+def _write_phase5_row_chunk(repo: Path, day: str, chunk_number: int, records: list[bytes]) -> str:
+    relative = f"{PHASE5_ROWS_ARCHIVE_DIR}/rows_{day}_{chunk_number:04d}.jsonl.gz"
+    payload = b"\n".join(records) + b"\n"
+    encoded = _encode_archived_rows(payload, path=relative)
+    destination = repo / relative
+    if not destination.is_file() or destination.read_bytes() != encoded:
+        _atomic_write(destination, encoded)
+    return relative
+
+
 def persist_localdata(
     repo: Path | str,
     *,
@@ -1464,7 +1679,9 @@ def persist_localdata(
         archived = archive_dated_artifacts(repo / "localdata")
         print(f"DATED_ARCHIVE rolled_over={len(archived)}", flush=True)
         _validate_dated_claims(repo)
-    except (OSError, ValueError) as exc:
+        row_shards = archive_phase5_rows(repo)
+        print(f"PHASE5_ROWS archived_shards={len(row_shards)}", flush=True)
+    except (OSError, ValueError, EvidenceMergeError) as exc:
         reason = f"storage validation failed: {exc}"
         _warn_not_persisted(reason)
         return {"status": "not_persisted", "reason": reason}
@@ -1476,6 +1693,14 @@ def persist_localdata(
     if staged.returncode != 0:
         reason = _decode_output(staged.stderr)
         _warn_not_persisted(f"git add failed: {reason}")
+        return {"status": "not_persisted", "reason": reason}
+    # Keep the full plain-text working ledger for cache/artifact readers, but
+    # remove it from Git's index. The bounded gzip shards are the durable Git
+    # representation and are reconstructed on restore.
+    untracked = _run(repo, "rm", "--cached", "--ignore-unmatch", "--force", "--", PHASE5_ROWS_PATH)
+    if untracked.returncode != 0:
+        reason = _decode_output(untracked.stderr)
+        _warn_not_persisted(f"could not untrack raw Phase 5 rows ledger: {reason}")
         return {"status": "not_persisted", "reason": reason}
     _validate_staged_blob_sizes(repo)
     _report_localdata_root_entries(repo)
