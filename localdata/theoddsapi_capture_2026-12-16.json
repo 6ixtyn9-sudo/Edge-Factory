@@ -1,12 +1,38 @@
 {
   "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "attempted": 3,
+  "attempted_fixtures": [
+    {
+      "away": "AEK Athens",
+      "date": "2026-12-16",
+      "home": "Atromitos",
+      "kickoff": "17:00",
+      "league": "Greece - Super League"
+    },
+    {
+      "away": "Atl\u00e9tico Madrid",
+      "date": "2026-12-16",
+      "home": "Arosa SC",
+      "kickoff": "2026-12-16T20:00:00Z",
+      "league": "Copa del Rey"
+    },
+    {
+      "away": "Al Nassr",
+      "date": "2026-12-16",
+      "home": "Al Fayha",
+      "kickoff": "17:30",
+      "league": "Europe - UEFA Champions League Women"
+    }
+  ],
   "candidate_fixtures": 3,
-  "captured_at": "2026-12-16T07:30:58+00:00",
+  "captured_at": "2026-12-16T10:31:31+00:00",
   "date": "2026-12-16",
-  "due_reasons": {},
-  "errors": [],
+  "due_reasons": {
+    "first_at": 3
+  },
+  "errors": [
+    "KeysExhausted"
+  ],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -21,15 +47,9 @@
   ],
   "rows": 0,
   "schema": 1,
-  "skip_reasons": {
-    "retry_cooldown": 3
-  },
-  "skipped": [
-    "Atromitos|AEK Athens (retry cooldown (6h after failed attempt))",
-    "Arosa SC|Atl\u00e9tico Madrid (retry cooldown (6h after failed attempt))",
-    "Al Fayha|Al Nassr (retry cooldown (6h after failed attempt))"
-  ],
+  "skip_reasons": {},
+  "skipped": [],
   "source": "theoddsapi",
-  "status": "not_due",
+  "status": "error",
   "unmatched_reasons": {}
 }
