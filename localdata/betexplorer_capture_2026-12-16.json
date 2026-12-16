@@ -22,29 +22,27 @@
       "w_score": 0.6656
     }
   ],
-  "be_429": 2,
+  "be_429": 0,
   "be_cached": 1,
-  "be_cooling_down": true,
+  "be_cooling_down": false,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
   "cache_only": 1,
   "candidate_fixtures": 2,
-  "captured_at": "2026-12-16T04:26:41.194118+00:00",
+  "captured_at": "2026-12-16T07:26:51.621459+00:00",
   "date": "2026-12-16",
   "deferred_fixtures": 0,
-  "errors": [
-    "BetExplorerCoolingDown"
-  ],
-  "fixtures_with_rows": 1,
+  "errors": [],
+  "fixtures_with_rows": 2,
   "market_budget_stop": false,
-  "market_requests": 0,
+  "market_requests": 5,
   "match_detail": {
-    "bookmakers": 3,
+    "bookmakers": 9,
     "challenge_pages": 0,
-    "fixtures": 1,
-    "market_rows": 3,
-    "markets": 1,
-    "named_rows": 3,
+    "fixtures": 2,
+    "market_rows": 23,
+    "markets": 7,
+    "named_rows": 23,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
@@ -62,10 +60,20 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 70.46747670381875,
+      "away": "Al Nassr",
+      "date": "2026-12-16",
+      "home": "Al Fayha",
+      "league": "Europe - UEFA Champions League Women",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6656
     }
   ],
-  "requests": 2,
-  "rows": 3,
+  "requests": 9,
+  "rows": 6,
   "schema": 1,
   "status": "ok"
 }

@@ -1,48 +1,7 @@
 {
-  "added": 29221,
-  "attempted": 8,
-  "attempted_fixtures": [
-    {
-      "away": "Madura United",
-      "fixture_id": "id1000101573576776",
-      "home": "Persija Jakarta"
-    },
-    {
-      "away": "Shashemene Ketema",
-      "fixture_id": "id1005117277795902",
-      "home": "Mekelle 70 Enderta FC"
-    },
-    {
-      "away": "Thitsar Arman FC",
-      "fixture_id": "id1005369677798956",
-      "home": "Ispe FC"
-    },
-    {
-      "away": "FC Machida Zelvia",
-      "fixture_id": "id1000019672149908",
-      "home": "Kashima Antlers"
-    },
-    {
-      "away": "Kashiwa Reysol",
-      "fixture_id": "id1000019672149912",
-      "home": "Gamba Osaka"
-    },
-    {
-      "away": "Simal",
-      "fixture_id": "id1000073673927278",
-      "home": "Shahdag Qusar FK"
-    },
-    {
-      "away": "Mombasa United FC",
-      "fixture_id": "id1000164474057022",
-      "home": "Mathare United FC"
-    },
-    {
-      "away": "Tiamo Hirakata",
-      "fixture_id": "id1000182477759002",
-      "home": "Azul Claro Numazu"
-    }
-  ],
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
   "budget": {
     "day": "2026-12-16",
     "keys": 3,
@@ -51,191 +10,16 @@
     "remaining_today": 0,
     "spent_today": 24
   },
-  "budget_deferred": 2,
-  "captured_at": "2026-12-16T04:26:41+00:00",
+  "captured_at": "2026-12-16T07:26:51+00:00",
   "date": "2026-12-16",
   "errors": [],
-  "excluded_nonprematch_fixtures": 0,
-  "excluded_srl_fixtures": 8,
-  "excluded_wrong_sport_fixtures": 0,
-  "fixtures": 184,
-  "future_slate_fixtures": 0,
+  "fixtures": 0,
   "keys": 3,
-  "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 584,
-  "markets": {
-    "1x2": 3406,
-    "btts": 1626,
-    "dc": 3139,
-    "dnb": 1634,
-    "ou_0.5": 790,
-    "ou_0.75": 90,
-    "ou_1": 222,
-    "ou_1.25": 172,
-    "ou_1.5": 1374,
-    "ou_1.75": 318,
-    "ou_2": 454,
-    "ou_2.25": 470,
-    "ou_2.5": 1686,
-    "ou_2.75": 650,
-    "ou_3": 612,
-    "ou_3.25": 454,
-    "ou_3.5": 1590,
-    "ou_3.75": 233,
-    "ou_4": 316,
-    "ou_4.25": 166,
-    "ou_4.5": 1279,
-    "ou_4.75": 106,
-    "ou_5": 144,
-    "ou_5.25": 70,
-    "ou_5.5": 622,
-    "ou_5.75": 32,
-    "ou_6": 32,
-    "ou_6.25": 32,
-    "ou_6.5": 221,
-    "ou_6.75": 24,
-    "ou_7": 24,
-    "ou_7.25": 24,
-    "ou_7.5": 64,
-    "ou_7.75": 20,
-    "ou_8": 20,
-    "ou_8.25": 20,
-    "ou_8.5": 29,
-    "tt_away_0.5": 1033,
-    "tt_away_0.75": 54,
-    "tt_away_1": 114,
-    "tt_away_1.25": 54,
-    "tt_away_1.5": 912,
-    "tt_away_1.75": 54,
-    "tt_away_2": 38,
-    "tt_away_2.25": 16,
-    "tt_away_2.5": 622,
-    "tt_away_2.75": 16,
-    "tt_away_3": 20,
-    "tt_away_3.5": 378,
-    "tt_away_4": 3,
-    "tt_away_4.5": 129,
-    "tt_away_5.5": 11,
-    "tt_home_0.5": 774,
-    "tt_home_0.75": 32,
-    "tt_home_1": 80,
-    "tt_home_1.25": 50,
-    "tt_home_1.5": 987,
-    "tt_home_1.75": 48,
-    "tt_home_2": 86,
-    "tt_home_2.25": 22,
-    "tt_home_2.5": 855,
-    "tt_home_2.75": 48,
-    "tt_home_3": 6,
-    "tt_home_3.25": 16,
-    "tt_home_3.5": 453,
-    "tt_home_4": 2,
-    "tt_home_4.5": 124,
-    "tt_home_5.5": 19
-  },
-  "markets_source": "cache",
-  "matched": 8,
-  "odds_vocabulary": "unchanged",
-  "parse_skips": {
-    "alt_line_skipped": 12,
-    "market_inactive": 110,
-    "market_unsupported_cards": 268,
-    "market_unsupported_clean_sheet": 492,
-    "market_unsupported_corners": 4574,
-    "market_unsupported_correct_score": 1707,
-    "market_unsupported_early_payout": 119,
-    "market_unsupported_handicap": 6800,
-    "market_unsupported_market_type": 5494,
-    "market_unsupported_non_goal": 595,
-    "market_unsupported_odd_even": 1673,
-    "market_unsupported_period": 25958,
-    "market_unsupported_win_to_nil": 848,
-    "outcome_inactive": 1897
-  },
-  "parse_skips_classified": {
-    "expected": {
-      "alt_line_skipped": 12,
-      "market_inactive": 110,
-      "outcome_inactive": 1897
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_cards": 268,
-      "market_unsupported_clean_sheet": 492,
-      "market_unsupported_corners": 4574,
-      "market_unsupported_correct_score": 1707,
-      "market_unsupported_early_payout": 119,
-      "market_unsupported_handicap": 6800,
-      "market_unsupported_market_type": 5494,
-      "market_unsupported_non_goal": 595,
-      "market_unsupported_odd_even": 1673,
-      "market_unsupported_period": 25958,
-      "market_unsupported_win_to_nil": 848
-    }
-  },
-  "pending_fixtures": 10,
-  "quoted_fixtures": [
-    {
-      "away": "Madura United",
-      "fixture_id": "id1000101573576776",
-      "home": "Persija Jakarta"
-    },
-    {
-      "away": "Shashemene Ketema",
-      "fixture_id": "id1005117277795902",
-      "home": "Mekelle 70 Enderta FC"
-    },
-    {
-      "away": "Thitsar Arman FC",
-      "fixture_id": "id1005369677798956",
-      "home": "Ispe FC"
-    },
-    {
-      "away": "FC Machida Zelvia",
-      "fixture_id": "id1000019672149908",
-      "home": "Kashima Antlers"
-    },
-    {
-      "away": "Kashiwa Reysol",
-      "fixture_id": "id1000019672149912",
-      "home": "Gamba Osaka"
-    },
-    {
-      "away": "Simal",
-      "fixture_id": "id1000073673927278",
-      "home": "Shahdag Qusar FK"
-    },
-    {
-      "away": "Mombasa United FC",
-      "fixture_id": "id1000164474057022",
-      "home": "Mathare United FC"
-    },
-    {
-      "away": "Tiamo Hirakata",
-      "fixture_id": "id1000182477759002",
-      "home": "Azul Claro Numazu"
-    }
-  ],
-  "reserved_requests": 0,
-  "rows": 29221,
+  "markets": {},
+  "matched": 0,
+  "quoted_fixtures": [],
+  "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 2,
-  "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 0,
-  "slate_provider_overlap_fixtures": 0,
-  "slate_unmatched_fixtures": [
-    {
-      "away": "AEK Athens",
-      "home": "Atromitos",
-      "league": "Greece - Super League",
-      "normalized_pair": "aek athens|atromitos"
-    },
-    {
-      "away": "Al Nassr",
-      "home": "Al Fayha",
-      "league": "Europe - UEFA Champions League Women",
-      "normalized_pair": "al fayha|al nassr"
-    }
-  ],
   "source": "oddspapi_odds",
   "status": "budget"
 }
