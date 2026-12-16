@@ -65,9 +65,9 @@
 
 ## By bucket
 
-- `CAUTION`: n=155, two_prices=155, avg_raw=-0.00099, avg_ip=0.000569, beat_rate=0.019355
+- `CAUTION`: n=154, two_prices=154, avg_raw=-0.000997, avg_ip=0.000573, beat_rate=0.019481
 - `CERTIFIED_CLEAN`: n=16, two_prices=16, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
-- `SKIPPED_VETO`: n=436, two_prices=417, avg_raw=-0.000613, avg_ip=0.000237, beat_rate=0.016787
+- `SKIPPED_VETO`: n=437, two_prices=418, avg_raw=-0.000612, avg_ip=0.000237, beat_rate=0.016746
 - `WATCHLIST_NO_ODDS`: n=134, two_prices=12, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `WATCHLIST_SUSPECT_PRICE`: n=46, two_prices=32, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `WATCHLIST_UNCORROBORATED_PRICE`: n=29, two_prices=29, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
