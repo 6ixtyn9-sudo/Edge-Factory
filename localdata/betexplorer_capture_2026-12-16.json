@@ -1,5 +1,5 @@
 {
-  "attempted": 1,
+  "attempted": 2,
   "attempted_fixtures": [
     {
       "avg_p": 77.1783872480075,
@@ -10,22 +10,34 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 73.03333333333333,
+      "away": "Atl\u00e9tico Madrid",
+      "date": "2026-12-16",
+      "home": "Arosa SC",
+      "league": "Copa del Rey",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6106
     }
   ],
   "be_429": 2,
-  "be_cached": 0,
+  "be_cached": 1,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 0,
+  "cache_only": 1,
   "candidate_fixtures": 3,
-  "captured_at": "2026-12-15T22:25:39.976927+00:00",
+  "captured_at": "2026-12-16T01:26:29.130217+00:00",
   "date": "2026-12-16",
-  "deferred_fixtures": 2,
-  "errors": [],
+  "deferred_fixtures": 1,
+  "errors": [
+    "BetExplorerCoolingDown"
+  ],
   "fixtures_with_rows": 1,
   "market_budget_stop": false,
-  "market_requests": 1,
+  "market_requests": 0,
   "match_detail": {
     "bookmakers": 3,
     "challenge_pages": 0,
@@ -52,7 +64,7 @@
       "w_score": 0.6656
     }
   ],
-  "requests": 6,
+  "requests": 2,
   "rows": 3,
   "schema": 1,
   "status": "ok"
