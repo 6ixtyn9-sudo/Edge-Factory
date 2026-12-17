@@ -1,0 +1,164 @@
+{
+  "added": 4023,
+  "attempted": 2,
+  "attempted_fixtures": [
+    {
+      "away": "LD Alajuelense",
+      "fixture_id": "id1004242177838870",
+      "home": "Sporting FC"
+    },
+    {
+      "away": "Alianza Women FC",
+      "fixture_id": "id1005256477843804",
+      "home": "Internacional Santa Tecla"
+    }
+  ],
+  "budget": {
+    "day": "2026-12-18",
+    "keys": 3,
+    "month_budget": 750,
+    "month_spent": 417,
+    "remaining_today": 16,
+    "spent_today": 8
+  },
+  "captured_at": "2026-12-17T22:26:30+00:00",
+  "date": "2026-12-18",
+  "errors": [],
+  "excluded_nonprematch_fixtures": 0,
+  "excluded_srl_fixtures": 14,
+  "excluded_wrong_sport_fixtures": 0,
+  "fixtures": 217,
+  "future_slate_fixtures": 3,
+  "keys": 3,
+  "market_census": "oddspapi_market_census_2026-12.json",
+  "market_census_distinct": 265,
+  "markets": {
+    "1x2": 618,
+    "btts": 156,
+    "dc": 540,
+    "dnb": 260,
+    "ou_0.5": 83,
+    "ou_0.75": 16,
+    "ou_1": 24,
+    "ou_1.25": 24,
+    "ou_1.5": 122,
+    "ou_1.75": 26,
+    "ou_2": 56,
+    "ou_2.25": 56,
+    "ou_2.5": 380,
+    "ou_2.75": 62,
+    "ou_3": 120,
+    "ou_3.25": 60,
+    "ou_3.5": 252,
+    "ou_3.75": 44,
+    "ou_4": 44,
+    "ou_4.25": 42,
+    "ou_4.5": 212,
+    "ou_4.75": 24,
+    "ou_5": 40,
+    "ou_5.25": 24,
+    "ou_5.5": 94,
+    "ou_5.75": 24,
+    "ou_6": 16,
+    "ou_6.25": 16,
+    "ou_6.5": 19,
+    "ou_6.75": 8,
+    "ou_7": 16,
+    "ou_7.25": 12,
+    "ou_7.5": 17,
+    "ou_7.75": 12,
+    "ou_8": 12,
+    "ou_8.25": 12,
+    "ou_8.5": 12,
+    "tt_away_0.5": 14,
+    "tt_away_1": 16,
+    "tt_away_1.5": 158,
+    "tt_away_2": 16,
+    "tt_away_2.5": 14,
+    "tt_away_3.5": 12,
+    "tt_away_4.5": 4,
+    "tt_home_0.5": 14,
+    "tt_home_1": 16,
+    "tt_home_1.5": 158,
+    "tt_home_2": 16,
+    "tt_home_2.5": 14,
+    "tt_home_3.5": 12,
+    "tt_home_4.5": 4
+  },
+  "markets_source": "fetch",
+  "matched": 2,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "market_inactive": 16,
+    "market_unsupported_clean_sheet": 10,
+    "market_unsupported_corners": 198,
+    "market_unsupported_correct_score": 176,
+    "market_unsupported_early_payout": 22,
+    "market_unsupported_handicap": 999,
+    "market_unsupported_market_type": 428,
+    "market_unsupported_non_goal": 17,
+    "market_unsupported_odd_even": 124,
+    "market_unsupported_period": 2313,
+    "market_unsupported_win_to_nil": 12,
+    "outcome_inactive": 951
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "market_inactive": 16,
+      "outcome_inactive": 951
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_clean_sheet": 10,
+      "market_unsupported_corners": 198,
+      "market_unsupported_correct_score": 176,
+      "market_unsupported_early_payout": 22,
+      "market_unsupported_handicap": 999,
+      "market_unsupported_market_type": 428,
+      "market_unsupported_non_goal": 17,
+      "market_unsupported_odd_even": 124,
+      "market_unsupported_period": 2313,
+      "market_unsupported_win_to_nil": 12
+    }
+  },
+  "pending_fixtures": 2,
+  "quoted_fixtures": [
+    {
+      "away": "LD Alajuelense",
+      "fixture_id": "id1004242177838870",
+      "home": "Sporting FC"
+    },
+    {
+      "away": "Alianza Women FC",
+      "fixture_id": "id1005256477843804",
+      "home": "Internacional Santa Tecla"
+    }
+  ],
+  "reserved_requests": 3,
+  "rows": 4023,
+  "schema": 1,
+  "slate_candidate_fixtures": 6,
+  "slate_match_mode": "exact_normalized_pair",
+  "slate_priority_fixtures": 0,
+  "slate_provider_overlap_fixtures": 3,
+  "slate_unmatched_fixtures": [
+    {
+      "away": "St Etienne",
+      "home": "Pontarlier",
+      "league": "France - Coupe de France",
+      "normalized_pair": "pontarlier|st etienne"
+    },
+    {
+      "away": "Southend",
+      "home": "AFC Fylde",
+      "league": "England - National League",
+      "normalized_pair": "fylde|southend"
+    },
+    {
+      "away": "Inter",
+      "home": "Lecce",
+      "league": "Italy - Serie A",
+      "normalized_pair": "inter|lecce"
+    }
+  ],
+  "source": "oddspapi_odds"
+}
