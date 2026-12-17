@@ -1,5 +1,5 @@
 {
-  "attempted": 6,
+  "attempted": 7,
   "attempted_fixtures": [
     {
       "avg_p": 93.2418106296611,
@@ -60,6 +60,16 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 65.45040741781399,
+      "away": "Iberia 1999",
+      "date": "2026-12-17",
+      "home": "Jablonec",
+      "league": "Europe - Conference League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
     }
   ],
   "be_429": 2,
@@ -69,29 +79,27 @@
   "be_rows_rejected_reasons": {},
   "cache_only": 5,
   "candidate_fixtures": 8,
-  "captured_at": "2026-12-17T07:30:44.266569+00:00",
+  "captured_at": "2026-12-17T10:30:26.424181+00:00",
   "date": "2026-12-17",
-  "deferred_fixtures": 2,
-  "errors": [
-    "BetExplorerCoolingDown"
-  ],
-  "fixtures_with_rows": 4,
+  "deferred_fixtures": 1,
+  "errors": [],
+  "fixtures_with_rows": 6,
   "market_budget_stop": false,
-  "market_requests": 0,
+  "market_requests": 7,
   "match_detail": {
-    "bookmakers": 58,
+    "bookmakers": 74,
     "challenge_pages": 0,
-    "fixtures": 4,
-    "market_rows": 156,
-    "markets": 20,
-    "named_rows": 156,
+    "fixtures": 6,
+    "market_rows": 207,
+    "markets": 28,
+    "named_rows": 207,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 1,
+  "network_attempted": 2,
   "quoted_fixtures": [
     {
       "avg_p": 93.2418106296611,
@@ -132,10 +140,30 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 76.41804201050262,
+      "away": "Brann",
+      "date": "2026-12-17",
+      "home": "Gent",
+      "league": "Europe - Conference League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 65.45040741781399,
+      "away": "Iberia 1999",
+      "date": "2026-12-17",
+      "home": "Jablonec",
+      "league": "Europe - Conference League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
     }
   ],
-  "requests": 2,
-  "rows": 12,
+  "requests": 14,
+  "rows": 18,
   "schema": 1,
   "status": "ok"
 }
