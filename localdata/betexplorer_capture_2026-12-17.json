@@ -1,5 +1,5 @@
 {
-  "attempted": 3,
+  "attempted": 5,
   "attempted_fixtures": [
     {
       "avg_p": 93.2418106296611,
@@ -30,36 +30,56 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 85.6952648851383,
+      "away": "Mjallby",
+      "date": "2026-12-17",
+      "home": "Atalanta",
+      "league": "Europe - Conference League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 84.9901222953904,
+      "away": "Freiburg",
+      "date": "2026-12-17",
+      "home": "Kauno Zalgiris",
+      "league": "Europe - Conference League",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6656
     }
   ],
   "be_429": 2,
-  "be_cached": 0,
+  "be_cached": 3,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 0,
+  "cache_only": 3,
   "candidate_fixtures": 8,
-  "captured_at": "2026-12-17T01:28:32.338054+00:00",
+  "captured_at": "2026-12-17T04:22:08.930661+00:00",
   "date": "2026-12-17",
-  "deferred_fixtures": 5,
+  "deferred_fixtures": 3,
   "errors": [],
-  "fixtures_with_rows": 2,
+  "fixtures_with_rows": 4,
   "market_budget_stop": false,
-  "market_requests": 10,
+  "market_requests": 7,
   "match_detail": {
-    "bookmakers": 34,
+    "bookmakers": 58,
     "challenge_pages": 0,
-    "fixtures": 2,
-    "market_rows": 85,
-    "markets": 12,
-    "named_rows": 85,
+    "fixtures": 4,
+    "market_rows": 156,
+    "markets": 20,
+    "named_rows": 156,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 3,
+  "network_attempted": 2,
   "quoted_fixtures": [
     {
       "avg_p": 93.2418106296611,
@@ -80,10 +100,30 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 85.6952648851383,
+      "away": "Mjallby",
+      "date": "2026-12-17",
+      "home": "Atalanta",
+      "league": "Europe - Conference League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 84.9901222953904,
+      "away": "Freiburg",
+      "date": "2026-12-17",
+      "home": "Kauno Zalgiris",
+      "league": "Europe - Conference League",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6656
     }
   ],
-  "requests": 19,
-  "rows": 6,
+  "requests": 14,
+  "rows": 12,
   "schema": 1,
   "status": "ok"
 }
