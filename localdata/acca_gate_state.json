@@ -1,5 +1,5 @@
 {
-  "as_of_last": "2026-12-17",
+  "as_of_last": "2026-12-18",
   "blocked": {
     "BETEXPLORER_RESCUE": {
       "since": "2026-10-15",
@@ -7,11 +7,11 @@
     },
     "NAMED_BOOKMAKER_PRICE": {
       "since": "2026-12-14",
-      "z": -2.101
+      "z": -2.324
     },
     "SCOUTINGSTATS_SOLE": {
       "since": "2026-11-22",
-      "z": -1.628
+      "z": -1.525
     }
   },
   "params": {
@@ -21,26 +21,19 @@
     "z_unblock": 0.0
   },
   "stats": {
-    "BZZOIRO_PRIMARY": {
-      "hit_rate": 0.0,
-      "implied_rate": 0.7576,
-      "n": 1,
-      "roi": -1.0,
-      "z": -1.768
-    },
     "NAMED_BOOKMAKER_PRICE": {
-      "hit_rate": 0.568,
-      "implied_rate": 0.6181,
-      "n": 375,
-      "roi": -0.0815,
-      "z": -2.101
+      "hit_rate": 0.5642,
+      "implied_rate": 0.6195,
+      "n": 374,
+      "roi": -0.0915,
+      "z": -2.324
     },
     "SCOUTINGSTATS_SOLE": {
-      "hit_rate": 0.575,
-      "implied_rate": 0.6868,
+      "hit_rate": 0.6,
+      "implied_rate": 0.7026,
       "n": 40,
-      "roi": -0.2035,
-      "z": -1.628
+      "roi": -0.1817,
+      "z": -1.525
     }
   }
 }

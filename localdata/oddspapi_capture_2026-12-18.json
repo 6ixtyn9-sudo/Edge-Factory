@@ -1,31 +1,201 @@
 {
-  "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "added": 23116,
+  "attempted": 6,
+  "attempted_fixtures": [
+    {
+      "away": "Thai Nguyen FC",
+      "fixture_id": "id1000077174672970",
+      "home": "Lam Dong FC"
+    },
+    {
+      "away": "Java United FC",
+      "fixture_id": "id1000101573576782",
+      "home": "Persik Kediri"
+    },
+    {
+      "away": "Persijap Jepara",
+      "fixture_id": "id1000101573576784",
+      "home": "PSS Sleman"
+    },
+    {
+      "away": "Persis Solo",
+      "fixture_id": "id1002056073929392",
+      "home": "Rans Nusantara"
+    },
+    {
+      "away": "Pwd SC",
+      "fixture_id": "id1002782175395160",
+      "home": "Fortis FC"
+    },
+    {
+      "away": "Bashundhara Kings",
+      "fixture_id": "id1002782175395162",
+      "home": "Brothers Union"
+    }
+  ],
   "budget": {
     "day": "2026-12-18",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 417,
-    "remaining_today": 16,
-    "spent_today": 8
+    "month_spent": 431,
+    "remaining_today": 2,
+    "spent_today": 22
   },
-  "captured_at": "2026-12-18T01:27:53+00:00",
+  "budget_deferred": 10,
+  "captured_at": "2026-12-18T04:29:21+00:00",
   "date": "2026-12-18",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
   "excluded_srl_fixtures": 14,
   "excluded_wrong_sport_fixtures": 0,
-  "fixtures": 217,
+  "fixtures": 216,
+  "future_slate_fixtures": 3,
   "keys": 3,
-  "markets": {},
-  "matched": 0,
-  "pending_fixtures": 0,
-  "quoted_fixtures": [],
-  "rows": 0,
+  "market_census": "oddspapi_market_census_2026-12.json",
+  "market_census_distinct": 438,
+  "markets": {
+    "1x2": 2904,
+    "btts": 1209,
+    "dc": 2679,
+    "dnb": 1165,
+    "ou_0.5": 445,
+    "ou_0.75": 49,
+    "ou_1": 174,
+    "ou_1.25": 107,
+    "ou_1.5": 836,
+    "ou_1.75": 163,
+    "ou_2": 263,
+    "ou_2.25": 317,
+    "ou_2.5": 1526,
+    "ou_2.75": 444,
+    "ou_3": 440,
+    "ou_3.25": 432,
+    "ou_3.5": 1616,
+    "ou_3.75": 295,
+    "ou_4": 275,
+    "ou_4.25": 185,
+    "ou_4.5": 1097,
+    "ou_4.75": 170,
+    "ou_5": 202,
+    "ou_5.25": 101,
+    "ou_5.5": 642,
+    "ou_5.75": 64,
+    "ou_6": 64,
+    "ou_6.25": 36,
+    "ou_6.5": 83,
+    "ou_6.75": 24,
+    "ou_7": 24,
+    "ou_7.25": 24,
+    "ou_7.5": 37,
+    "ou_7.75": 16,
+    "ou_8": 16,
+    "ou_8.25": 16,
+    "ou_8.5": 20,
+    "tt_away_0.5": 571,
+    "tt_away_0.75": 60,
+    "tt_away_1": 70,
+    "tt_away_1.25": 60,
+    "tt_away_1.5": 674,
+    "tt_away_1.75": 32,
+    "tt_away_2": 64,
+    "tt_away_2.25": 32,
+    "tt_away_2.5": 469,
+    "tt_away_2.75": 6,
+    "tt_away_3": 16,
+    "tt_away_3.5": 205,
+    "tt_away_4": 16,
+    "tt_away_4.5": 97,
+    "tt_away_5.5": 42,
+    "tt_home_0.5": 545,
+    "tt_home_0.75": 38,
+    "tt_home_1": 96,
+    "tt_home_1.25": 38,
+    "tt_home_1.5": 700,
+    "tt_home_1.75": 66,
+    "tt_home_2": 64,
+    "tt_home_2.25": 54,
+    "tt_home_2.5": 484,
+    "tt_home_2.75": 6,
+    "tt_home_3": 64,
+    "tt_home_3.5": 230,
+    "tt_home_4": 16,
+    "tt_home_4.5": 111,
+    "tt_home_5.5": 30
+  },
+  "markets_source": "cache",
+  "matched": 6,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "market_inactive": 12,
+    "market_unsupported_clean_sheet": 168,
+    "market_unsupported_corners": 1269,
+    "market_unsupported_correct_score": 1237,
+    "market_unsupported_early_payout": 59,
+    "market_unsupported_handicap": 4443,
+    "market_unsupported_market_type": 3099,
+    "market_unsupported_non_goal": 147,
+    "market_unsupported_odd_even": 1020,
+    "market_unsupported_period": 15650,
+    "market_unsupported_win_to_nil": 342,
+    "outcome_inactive": 1374
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "market_inactive": 12,
+      "outcome_inactive": 1374
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_clean_sheet": 168,
+      "market_unsupported_corners": 1269,
+      "market_unsupported_correct_score": 1237,
+      "market_unsupported_early_payout": 59,
+      "market_unsupported_handicap": 4443,
+      "market_unsupported_market_type": 3099,
+      "market_unsupported_non_goal": 147,
+      "market_unsupported_odd_even": 1020,
+      "market_unsupported_period": 15650,
+      "market_unsupported_win_to_nil": 342
+    }
+  },
+  "pending_fixtures": 16,
+  "quoted_fixtures": [
+    {
+      "away": "Thai Nguyen FC",
+      "fixture_id": "id1000077174672970",
+      "home": "Lam Dong FC"
+    },
+    {
+      "away": "Java United FC",
+      "fixture_id": "id1000101573576782",
+      "home": "Persik Kediri"
+    },
+    {
+      "away": "Persijap Jepara",
+      "fixture_id": "id1000101573576784",
+      "home": "PSS Sleman"
+    },
+    {
+      "away": "Persis Solo",
+      "fixture_id": "id1002056073929392",
+      "home": "Rans Nusantara"
+    },
+    {
+      "away": "Pwd SC",
+      "fixture_id": "id1002782175395160",
+      "home": "Fortis FC"
+    },
+    {
+      "away": "Bashundhara Kings",
+      "fixture_id": "id1002782175395162",
+      "home": "Brothers Union"
+    }
+  ],
+  "reserved_requests": 3,
+  "rows": 23116,
   "schema": 1,
   "slate_candidate_fixtures": 6,
   "slate_match_mode": "exact_normalized_pair",
+  "slate_priority_fixtures": 0,
   "slate_provider_overlap_fixtures": 3,
   "slate_unmatched_fixtures": [
     {
@@ -48,5 +218,5 @@
     }
   ],
   "source": "oddspapi_odds",
-  "status": "nothing_pending"
+  "status": "reserved"
 }
