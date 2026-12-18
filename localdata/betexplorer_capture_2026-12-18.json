@@ -1,5 +1,5 @@
 {
-  "attempted": 2,
+  "attempted": 5,
   "attempted_fixtures": [
     {
       "avg_p": 97.0,
@@ -20,36 +20,66 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 84.0,
+      "away": "Southend",
+      "date": "2026-12-18",
+      "home": "AFC Fylde",
+      "league": "England - National League",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6052
+    },
+    {
+      "avg_p": 72.21700628451724,
+      "away": "Werder Bremen",
+      "date": "2026-12-18",
+      "home": "Bayern Munich",
+      "league": "Germany - Bundesliga",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 69.3465909090909,
+      "away": "Inter",
+      "date": "2026-12-18",
+      "home": "Lecce",
+      "league": "Italy - Serie A",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6656
     }
   ],
   "be_429": 2,
-  "be_cached": 0,
+  "be_cached": 2,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 0,
+  "cache_only": 2,
   "candidate_fixtures": 6,
-  "captured_at": "2026-12-17T22:26:30.756975+00:00",
+  "captured_at": "2026-12-18T01:27:53.459165+00:00",
   "date": "2026-12-18",
-  "deferred_fixtures": 4,
+  "deferred_fixtures": 1,
   "errors": [],
-  "fixtures_with_rows": 2,
+  "fixtures_with_rows": 4,
   "market_budget_stop": false,
-  "market_requests": 8,
+  "market_requests": 6,
   "match_detail": {
-    "bookmakers": 17,
+    "bookmakers": 33,
     "challenge_pages": 0,
-    "fixtures": 2,
-    "market_rows": 58,
-    "markets": 9,
-    "named_rows": 58,
+    "fixtures": 4,
+    "market_rows": 96,
+    "markets": 16,
+    "named_rows": 96,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 2,
+  "network_attempted": 3,
   "quoted_fixtures": [
     {
       "avg_p": 97.0,
@@ -70,10 +100,30 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 72.21700628451724,
+      "away": "Werder Bremen",
+      "date": "2026-12-18",
+      "home": "Bayern Munich",
+      "league": "Germany - Bundesliga",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 69.3465909090909,
+      "away": "Inter",
+      "date": "2026-12-18",
+      "home": "Lecce",
+      "league": "Italy - Serie A",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6656
     }
   ],
   "requests": 15,
-  "rows": 6,
+  "rows": 12,
   "schema": 1,
   "status": "ok"
 }
