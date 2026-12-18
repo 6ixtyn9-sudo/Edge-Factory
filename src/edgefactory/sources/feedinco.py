@@ -6,9 +6,13 @@ disallows the 2020–2025 archive. The adapter fails closed at a year boundary
 until robots is reviewed again.
 
 A grid row is a categorical tip plus its published Chance%, not a normalized
-1X2 triple. Only tips ``1``, ``X``, and ``2`` receive ``p_pick`` and may vote;
-double-chance, totals, and BTTS tips remain capture-only. Tip odds are not 1X2
-prices, and embedded scores are not settlement evidence.
+1X2 triple. Every tip whose class has a bettable market receives ``p_pick`` =
+its published Chance% and may vote for its own side: 1X2 tips vote 1X2,
+totals tips vote their own line, BTTS tips vote their own side. The
+probability is the one the provider published for that tip - never a
+complement, never inferred. Double-chance tips remain capture-only (no
+bettable dc market). Tip odds are not 1X2 prices, and embedded scores are
+not settlement evidence.
 """
 from __future__ import annotations
 
@@ -172,7 +176,9 @@ def parse_page(html: str, requested_date: str) -> list[dict]:
             "tip": tip,
             "tip_class": tip_class,
             "chance": float(chance) if chance is not None else None,
-            "p_pick": float(chance) if tip_class == "1x2" and chance is not None else None,
+            "p_pick": (float(chance)
+                       if tip_class in ("1x2", "totals", "btts") and chance is not None
+                       else None),
             "tip_odds": _number(odds_text),
             "hs": hs,
             "gs": gs,

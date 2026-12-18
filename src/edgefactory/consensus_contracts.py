@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 from collections import Counter, defaultdict
 from datetime import date
 
@@ -123,6 +124,21 @@ def _remine_signal(row, market):
         if not 0 <= value <= 1 or value == 0.5:
             return None
         return (yes if value > 0.5 else no, {yes: value, no: 1 - value})
+    # Categorical provider tips (feedinco): one tip plus its published
+    # Chance% for that tip's own side. Vote for the tip's side at the tip's
+    # own line only, carrying the chance as a sparse selected-side
+    # probability - the same treatment as its 1X2 tip. Never a complement,
+    # never an inferred number; a tip for another line never votes here.
+    tip_class = str(row.get("tip_class") or "").casefold()
+    if tip_class in ("totals", "btts"):
+        named = _tip_market_side(row)
+        if named is None or named[0] != market:
+            return None
+        side = named[1]
+        chance = _number(row.get("p_pick"))
+        if chance is not None and 0 <= chance <= 100:
+            return side, {side: chance / 100.0}
+        return side, None
     raw = str(row.get("pick_btts") if market == "btts" else
               row.get("pick_ou") if market == "ou_2.5" else "").lower()
     raw = {"gol": "yes", "nogol": "no", "over 2.5": "over", "under 2.5": "under"}.get(raw, raw)
@@ -159,6 +175,28 @@ def _tip_side(row):
     return _TIP_SIDE_ALIASES.get(raw)
 
 
+def _tip_market_side(row):
+    """(market, side) that a row's own full-time totals/BTTS tip names.
+
+    Strict vocabulary only: totals tips are the feedinco spellings
+    ``o2.5``/``u3.5`` (letter + line) and BTTS tips are ``btts``/``btts_No``.
+    Chance and tip_odds quote THAT side only, so - like ``_tip_side`` - this
+    is a same-side donor path by construction: another line, double chance
+    or an unknown token names nothing and never votes or prices here. The
+    vocabulary is full-time only and can never name an ht_* market.
+    """
+    tip = str(row.get("tip") or "").strip().casefold()
+    match = re.fullmatch(r"([ou])(\d+(?:\.5)?)", tip)
+    if match:
+        return (f"ou_{match.group(2)}",
+                "over" if match.group(1) == "o" else "under")
+    if tip in ("btts", "btts_yes", "gg"):
+        return ("btts", "yes")
+    if tip in ("btts_no", "bttsno", "nogol", "ng"):
+        return ("btts", "no")
+    return None
+
+
 def _remine_odds(rows, market, side):
     fields = {"1x2": {"home": ("odd1",), "draw": ("oddx",), "away": ("odd2",)},
               "ou_2.5": {"over": ("odd_over", "odd_o25"), "under": ("odd_under", "odd_u25")},
@@ -171,16 +209,22 @@ def _remine_odds(rows, market, side):
         fields = {s: tuple(dict.fromkeys((*fields.get(s, ()), *cols))) for s, cols in explicit.items()}
     # Conservative minimum for the SAME side/market only. Never use an
     # opposing vote's odds, fair odds or an invented complement price. A
-    # row's tip_odds joins the same-side pool only for the full-time 1x2
-    # market and only when that row's tip names exactly this side (wiring
-    # fix 2026-12-11, review-hardened: tip_odds is a full-time quote, so it
-    # must never price ht_1x2/ht_ou_* or any other market. soccerpredictions
-    # and feedinco capture tip_odds but no odd1/oddx/odd2; the quote existed
-    # and was simply never read. No gate, threshold or verdict rule changes).
+    # row's tip_odds joins the same-side pool only when that row's tip names
+    # exactly this market and side: the full-time 1x2 side (wiring fix
+    # 2026-12-11) or - for feedinco's categorical grid - the exact totals
+    # line / BTTS side its own tip names (a U2.5 tip never prices the over,
+    # an O2.5 tip never prices another line). tip_odds is a full-time
+    # quote, so it must never price ht_1x2/ht_ou_* or any other market.
+    # soccerpredictions and feedinco capture tip_odds but no odd1/oddx/odd2;
+    # the quote existed and was simply never read. No gate, threshold or
+    # verdict rule changes.
     prices = []
     for row in rows:
         prices.extend(_number(row.get(field)) for field in fields.get(side, ()))
         if market == "1x2" and _tip_side(row) == side:
+            prices.append(_number(row.get("tip_odds")))
+        named = _tip_market_side(row)
+        if named is not None and named == (market, side):
             prices.append(_number(row.get("tip_odds")))
     prices = [v for v in prices if v is not None and 1 < v <= REMINE_ODDS_MAX]
     return min(prices) if prices else None

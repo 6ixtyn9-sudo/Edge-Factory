@@ -199,7 +199,7 @@ def test_spend_is_charged_to_the_sast_day(monkeypatch):
     assert cap._spend_day(START) == "2026-10-13"
 
 
-def test_odds_calls_stop_when_the_day_share_is_spent(env, monkeypatch):
+def test_odds_calls_stop_at_the_pre_slate_hold(env, monkeypatch):
     _bump_board_and_markets(env, monkeypatch)
     def odds(fid):
         odds_mod.REQUEST_COUNT += 1
@@ -209,11 +209,14 @@ def test_odds_calls_stop_when_the_day_share_is_spent(env, monkeypatch):
     monkeypatch.setattr(cap, "fetch_odds", odds)
     env["board"] = [_fx(f"f{i}") for i in range(30)]
     receipt = _run(START - timedelta(hours=1), max_fixtures=200)
-    # Share is 13 a day. Board and /markets take 2, leaving 11 odds calls.
-    assert len(env["odds"]) == 11
-    assert receipt["status"] == "budget"
-    assert receipt["budget_deferred"] == 30 - 11
-    assert receipt["budget"]["spent_today"] == 13
+    # Share is 13 a day. The harness reports an empty slate, so the pre-slate
+    # hold caps this run's total spend at max(4, 13 // 3) = 4: board and
+    # /markets take 2, leaving 2 odds calls; the other 9 requests stay held
+    # for the day's picks, which do not exist yet.
+    assert len(env["odds"]) == 2
+    assert receipt["status"] == "reserved"
+    assert receipt["budget_deferred"] == 30 - 2
+    assert receipt["budget"]["spent_today"] == 4
 
 
 def test_no_provider_call_once_today_is_spent(env, monkeypatch):

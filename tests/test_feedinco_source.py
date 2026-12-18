@@ -28,7 +28,10 @@ def _assert_real_page_invariants(rows: list[dict], expected_day: str) -> None:
     assert all(all(row.get(field) for field in
                    ("date", "event_id", "home", "away", "tip", "tip_class")) for row in rows)
     assert all(row["date"] == expected_day for row in rows)
-    assert all((row["p_pick"] is not None) == (row["tip_class"] == "1x2") for row in rows)
+    # Every class with a bettable market carries the published Chance%; the
+    # probability is always the provider's own number, never a complement.
+    assert all((row["p_pick"] is not None)
+               == (row["tip_class"] in ("1x2", "totals", "btts")) for row in rows)
     assert all(row["p_pick"] is None or row["p_pick"] == row["chance"] for row in rows)
     assert all((row["hs"] is None) == (row["gs"] is None) for row in rows)
     assert all(isinstance(row["tip_odds"], (int, float)) and math.isfinite(row["tip_odds"])
@@ -66,7 +69,7 @@ def test_parse_real_settled_page_matches_card_and_tip_ground_truth():
     assert (sporting["hs"], sporting["gs"], sporting["p_pick"]) == (None, None, None)
 
 
-def test_parse_real_mid_gap_page_preserves_only_single_outcome_confidence():
+def test_parse_real_mid_gap_page_preserves_published_confidence_per_tip():
     rows = _fixture_rows(GAP_PAGE, "2026-06-20")
 
     assert len(rows) == 25
@@ -90,8 +93,9 @@ def test_parse_real_mid_gap_page_preserves_only_single_outcome_confidence():
         82.0, 1.7, 2, 1)
 
     acassuso = next(row for row in rows if row["event_id"] == "Acassuso-vs-San-Miguel")
+    # Totals tips now carry their published Chance% for their own side.
     assert (acassuso["tip"], acassuso["tip_class"], acassuso["p_pick"]) == (
-        "U2.5", "totals", None)
+        "U2.5", "totals", 76.0)
     assert (acassuso["tip_odds"], acassuso["hs"], acassuso["gs"]) == (1.47, 0, 2)
 
 
