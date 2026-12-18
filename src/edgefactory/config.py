@@ -31,6 +31,12 @@ class Gates:
     shadow_min_days: int = 14     # minimum forward span before promotion
     shadow_min_priced: int = 30   # minimum priced forward legs (mirror min_recent_n)
     shadow_max_days: int = 60     # probation expires without enough evidence
+    # A decay bench is eventually inevitable for every serving recipe, and
+    # the entry family cap counts benched members - so without an age-out
+    # each recipe family would lock after one lifetime of service. A bench
+    # this old migrates to retired (bench fields kept, never re-served on
+    # the old proof) and its family may re-enter only through the gates.
+    bench_retire_days: int = 45
     walkforward_split: str = "2025-06-01" 
     # consensus-specific
     min_overlap_n: int = 200      # min joined matches before a consensus rule is even scored

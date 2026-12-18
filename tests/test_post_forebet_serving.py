@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 import gzip
 import json
 import sys
@@ -666,6 +666,102 @@ def test_shadow_stalls_until_priced_forward_sample(prepared, monkeypatch):
         assert e["status"] == "shadow"
         assert e["holds"] == ["shadow_forward_pending"]
         assert "shadow_forward" not in e
+
+
+def test_shadow_fail_waits_for_the_probation_span(prepared, monkeypatch):
+    """A negative early window must not kill a recipe before the span gate.
+
+    At the 30-leg floor (day 3-7 at real volumes) the ROI standard error is
+    10-18%: fail and promote must be decided at the SAME evidence point, or
+    genuinely positive recipes die in the noise (review finding 2026-12-18).
+    """
+    enter_shadow(prepared)
+    db = prepared[0]
+    with duckdb.connect(str(db)) as con:
+        frame = pd.DataFrame([observation(END, f"Unlucky Probation Town {i:03d}", hs=0, gs=0)
+                              for i in range(40)])
+        con.register("fwd", frame)
+        con.execute("INSERT INTO scoutingstats SELECT * FROM fwd")
+    # Production span gate: forward window is 1 day old, so no verdict yet.
+    monkeypatch.setattr(miner, "GATES", replace(miner.GATES, shadow_min_days=14))
+    after = promote_run(prepared)
+    contracts = [e for e in after["edges"] if e.get("contract_schema") == cc.SCHEMA]
+    assert contracts
+    for e in contracts:
+        # n_priced >= 30 and roi < 0 already hold - probation still holds.
+        assert e["status"] == "shadow"
+        assert e["holds"] == ["shadow_forward_pending"]
+        assert "shadow_forward" not in e
+    # Once the span gate opens, the same window fails as before.
+    monkeypatch.setattr(miner, "GATES", replace(miner.GATES, shadow_min_days=1))
+    after = promote_run(prepared)
+    for e in after["edges"]:
+        if e.get("contract_schema") == cc.SCHEMA:
+            assert e["status"] == "candidate"
+            assert e["holds"] == ["shadow_forward_failed"]
+
+
+def test_bench_ages_out_and_frees_the_family(prepared):
+    """A bench older than bench_retire_days migrates to retired.
+
+    The family cap counts benched members, so without an age-out every
+    recipe family would lock forever after its one lifetime of service.
+    The bench record itself survives; re-entry happens only through the
+    gates (probation, never instant certification).
+    """
+    registry = activate(prepared)
+    _, path, _, _ = prepared
+    contracts = [e for e in registry["edges"] if e.get("contract_schema") == cc.SCHEMA]
+    target = contracts[0]
+    target.update(status="benched",
+                  benched_at=(date.fromisoformat(DAY) - timedelta(days=60)).isoformat(),
+                  benched_reason="decay_dead", decay={"verdict": "DEAD"})
+    path.write_text(json.dumps(registry))
+
+    after = promote_run(prepared)
+    aged = next(e for e in after["edges"] if e.get("contract_id") == target["contract_id"])
+    # The bench record is never erased - only the status migrates.
+    assert aged["status"] == "retired"
+    assert aged["retirement_reason"] == "bench_aged_out"
+    assert aged["benched_at"] == target["benched_at"]
+    assert aged["benched_reason"] == "decay_dead"
+    assert aged["decay"] == {"verdict": "DEAD"}
+
+    # The family is open again: the same recipe re-enters probation through
+    # the significance gate - never straight back to serving.
+    # The family is open again: a fresh variant enters probation through
+    # the significance gate at the family's strongest threshold - nobody
+    # serves, and the old record never revives as serving.
+    revived = promote_run(prepared)
+    fam = miner._family_key(target)
+    members = [e for e in revived["edges"]
+               if e.get("contract_schema") == cc.SCHEMA and miner._family_key(e) == fam]
+    entry = next((e for e in members if e["status"] == "shadow"), None)
+    assert entry is not None, "an aged-out family must reopen through probation"
+    assert entry["holds"] == ["shadow_forward_pending"]
+    assert entry["shadow_started_as_of"] == DAY
+    old = next(e for e in members if e["contract_id"] == target["contract_id"])
+    assert old["status"] in ("retired", "shadow")
+    assert old["status"] != "certified"
+
+
+def test_recent_bench_stays_benched_and_keeps_its_family(prepared):
+    """Inside bench_retire_days nothing migrates: cooldown still counts."""
+    registry = activate(prepared)
+    _, path, _, _ = prepared
+    contracts = [e for e in registry["edges"] if e.get("contract_schema") == cc.SCHEMA]
+    target = contracts[0]
+    target.update(status="benched", benched_at=DAY, decay={"verdict": "DEAD"})
+    path.write_text(json.dumps(registry))
+    after = promote_run(prepared)
+    kept = next(e for e in after["edges"] if e.get("contract_id") == target["contract_id"])
+    assert kept["status"] == "benched"
+    assert "retirement_reason" not in kept
+    # Inside the cooldown the family stays locked: no variant may enter.
+    fam = miner._family_key(target)
+    members = [e for e in after["edges"]
+               if e.get("contract_schema") == cc.SCHEMA and miner._family_key(e) == fam]
+    assert all(e["status"] != "shadow" for e in members)
 
 
 def test_significance_at_entry_blocks_hairline_validation_roi(tmp_path, monkeypatch):
