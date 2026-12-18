@@ -1269,6 +1269,25 @@ def _entry_significant(edge):
         return False
 
 
+def _bench_age_due(entry, today):
+    """True when a benched operating contract has aged past its cooldown.
+
+    Wall-clock only: the bench stamp and today's date, nothing else - so
+    this may run on systemic no-pass days under the same principle that
+    lets shadow probation advance. Unstamped/legacy benches are never
+    guessed: they do not age out.
+    """
+    from edgefactory.consensus_contracts import SCHEMA
+    if entry.get("contract_schema") != SCHEMA or entry.get("status") != "benched":
+        return False
+    stamp = str(entry.get("benched_at") or "")[:10]
+    try:
+        age = (date.fromisoformat(today) - date.fromisoformat(stamp)).days
+    except ValueError:
+        return False
+    return age >= GATES.bench_retire_days
+
+
 def _forward_stats(con, view, where, since, until_exclusive):
     """Forward-leg accounting for shadow probation.
 
@@ -1444,7 +1463,12 @@ def activate_post_forebet_contracts(con, report):
     incumbents = {e.get("contract_id"): e for e in current["edges"]
                   if e.get("contract_schema") == SCHEMA}
     shadow_incumbents = [e for e in incumbents.values() if e.get("status") == "shadow"]
-    if not accepted and not shadow_incumbents:
+    today = date.today().isoformat()
+    # An aged bench is a reason to write even with nothing else to do:
+    # age-out must not stall through a no-pass drought (it is wall-clock
+    # evidence, not a retro-window verdict).
+    if (not accepted and not shadow_incumbents
+            and not any(_bench_age_due(e, today) for e in current["edges"])):
         print("POST_FOREBET_ACTIVATION held: zero priced statistical passes; incumbent preserved")
         return False
     if accepted:
@@ -1460,13 +1484,12 @@ def activate_post_forebet_contracts(con, report):
     merged = []
     revalidations = {}
     grace_days = _revalidation_grace_days()
-    today = date.today().isoformat()
     grace_kept = grace_demoted = 0
     if not accepted:
         # Systemic no-pass day: preserve the registry exactly as-is (no
-        # grace accounting, no retire migration). Shadow probation below is
-        # the only thing that may still change, because it is decided by
-        # forward legs, not by today's retro window.
+        # grace accounting, no contract migration). Shadow probation and
+        # the wall-clock bench age-out below are the only things that may
+        # still change, because neither depends on today's retro window.
         merged = [deepcopy(e) for e in current["edges"]]
     else:
         # Significance-at-entry plus one probation slot per recipe family:
@@ -1577,29 +1600,26 @@ def activate_post_forebet_contracts(con, report):
                     if retired.get("status") != "benched":
                         retired.update(status="retired", retirement_reason="post_forebet_contract_migration")
                     merged.append(retired)
-        # Age out benches so a recipe family is not locked for life: the
-        # entry cap counts benched members, and a decay bench is eventually
-        # inevitable for every serving recipe - without this, each family
-        # gets one lifetime of service and then closes forever. The bench
-        # record itself is never erased (benched_at/benched_reason/decay
-        # stay on the entry); only the status migrates, and re-entry then
-        # happens only through today's gates or forward probation, never
-        # on the old proof. Unstamped legacy benches are left untouched.
-        for entry in merged:
-            if entry.get("contract_schema") == SCHEMA and entry.get("status") == "benched":
-                stamp = str(entry.get("benched_at") or "")[:10]
-                try:
-                    age = (date.fromisoformat(today) - date.fromisoformat(stamp)).days
-                except ValueError:
-                    continue  # no usable stamp: never guess a bench age
-                if age >= GATES.bench_retire_days:
-                    entry.update(status="retired", retirement_reason="bench_aged_out")
+    # Age out benches so a recipe family is not locked for life: the entry
+    # cap counts benched members, and a decay bench is eventually
+    # inevitable for every serving recipe - without this, each family gets
+    # one lifetime of service and then closes forever. The bench record
+    # itself is never erased (benched_at/benched_reason/decay stay on the
+    # entry); only the status migrates, and re-entry then happens only
+    # through today's gates or forward probation, never on the old proof.
+    # Runs on EVERY path, no-pass days included: age is wall-clock evidence,
+    # never a retro-window verdict (same rule as shadow probation).
+    bench_aged = False
+    for entry in merged:
+        if _bench_age_due(entry, today):
+            entry.update(status="retired", retirement_reason="bench_aged_out")
+            bench_aged = True
     # Forward probation decides shadow contracts, on forward legs only. This
     # runs even on a systemic no-pass day: untouched evidence must not stall
     # because the retro window had a bad day.
     shadow_counts, shadow_changed = _advance_shadow_contracts(
         con, merged, as_of=report["as_of_exclusive"], today=today)
-    if not accepted and not shadow_changed:
+    if not accepted and not shadow_changed and not bench_aged:
         print("POST_FOREBET_ACTIVATION held: zero priced statistical passes; "
               "shadow probation unchanged; incumbent preserved")
         return False

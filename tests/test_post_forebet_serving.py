@@ -764,6 +764,44 @@ def test_recent_bench_stays_benched_and_keeps_its_family(prepared):
     assert all(e["status"] != "shadow" for e in members)
 
 
+def test_bench_age_out_survives_a_no_pass_day(prepared):
+    """Age-out must not stall through a systemic no-pass drought.
+
+    With zero statistical passers AND no shadow verdict, both early
+    returns used to fire before the registry could be written - so a bench
+    older than bench_retire_days would wait for the mine to recover before
+    its family could ever reopen. Age is wall-clock evidence and must
+    write on its own (review nit, 2026-12-18).
+    """
+    registry = activate(prepared)
+    db, path, _, _ = prepared
+    contracts = [e for e in registry["edges"] if e.get("contract_schema") == cc.SCHEMA]
+    # activate() promoted every probationer, so the deepest guard (no
+    # passers AND no shadows) is the path under test.
+    assert contracts and not any(e["status"] == "shadow" for e in contracts)
+    target = contracts[0]
+    target.update(status="benched",
+                  benched_at=(date.fromisoformat(DAY) - timedelta(days=60)).isoformat(),
+                  benched_reason="decay_dead", decay={"verdict": "DEAD"})
+    path.write_text(json.dumps(registry))
+
+    with duckdb.connect(str(db)) as con:
+        fresh = miner.remine_current_sources(con, start=START, split=SPLIT, as_of=DAY)
+        fresh["edges"] = []          # systemic no-pass day
+        class NoPassDate(date):
+            @classmethod
+            def today(cls):
+                return cls.fromisoformat(DAY)
+        miner.date = NoPassDate      # restored by the fixture's monkeypatch teardown
+        assert miner.activate_post_forebet_contracts(con, fresh)
+    after = json.loads(path.read_text())
+    aged = next(e for e in after["edges"] if e.get("contract_id") == target["contract_id"])
+    assert aged["status"] == "retired"
+    assert aged["retirement_reason"] == "bench_aged_out"
+    assert aged["benched_at"] == target["benched_at"]
+    assert aged["decay"] == {"verdict": "DEAD"}
+
+
 def test_significance_at_entry_blocks_hairline_validation_roi(tmp_path, monkeypatch):
     """A +2% validation ROI at n=120 sits inside one standard error (~7.6%).
 
