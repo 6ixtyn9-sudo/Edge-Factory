@@ -3,9 +3,12 @@
 
 The existing daily entry point now scans explicit current electorates, singles,
 unanimity, strict-majority and disagreement-follow strategies. It writes the
-existing research report; it cannot activate new predicates without serving
-validation. Legacy helpers remain for frozen model protection and historical
-receipts, not as the current default mining electorate.
+existing research report; a statistical pass alone never serves. New recipes
+enter shadow probation (status=shadow) and are promoted to certified only
+from untouched forward legs; the retro sliding window is selection
+statistics, not forward proof. Legacy helpers remain for frozen model
+protection and historical receipts, not as the current default mining
+electorate.
 
     python3 scripts/mine_consensus.py --as-of 2026-10-19 --split 2026-09-21
 """
@@ -31,7 +34,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import duckdb  # noqa: E402
 
-from edgefactory.assay import wilson_lb, weighted_consensus_score  # noqa: E402
+from edgefactory.assay import roi_stderr, weighted_consensus_score, wilson_lb  # noqa: E402
 from edgefactory.identity import source_team_key
 from edgefactory.market_registry import get_bettable_markets
 from edgefactory.entities import classify_competition  # noqa: E402
@@ -1235,12 +1238,151 @@ def _revalidation_grace_days() -> int:
     return max(1, value)
 
 
-def activate_post_forebet_contracts(con, report):
-    """Promote only re-created, priced, statistically validated exact recipes.
+def _family_key(edge):
+    """Recipe identity without threshold.
 
-    Existing registry/model is required. Every accepted incumbent keeps its
-    original baseline, activation boundary, decay and bench; daily threshold
-    searches cannot unbench it or reset its forward clock. No ticket is touched.
+    Threshold variants of one recipe vote the same signal on the same
+    fixtures; certifying them side by side triple-counts one edge and makes
+    the fleet's benches move in lockstep. One family, one contract.
+    """
+    return (edge.get("market"), tuple(edge.get("sources") or ()),
+            edge.get("strategy"), edge.get("follow_source"))
+
+
+def _entry_significant(edge):
+    """Significance-at-entry: validation ROI must clear +min_z_valid standard errors.
+
+    At the n>=120 floor the standard error of ROI is several points, so a
+    point-estimate ROI>=0 admits the lucky tail of a 182k-recipe search.
+    This filters ENTRIES into shadow probation only; certified incumbents
+    keep the original revalidation gates (the grace window is untouched).
+    """
+    va = edge.get("valid") or {}
+    se = roi_stderr(va.get("roi"), va.get("hit"), va.get("avg_odds"), va.get("n_priced"))
+    try:
+        return se is not None and float(va["roi"]) >= GATES.min_z_valid * se
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def _forward_stats(con, view, where, since, until_exclusive):
+    """Forward-leg accounting for shadow probation.
+
+    Same accounting as stats() and decay recent_stats: n over settled legs,
+    ROI over priced legs, Wilson over settled hits. The window is fixture
+    dates in [since, until_exclusive) — untouched rows after probation
+    started, priced on the contemporaneous donor basis the decay audit uses.
+    """
+    start = date.fromisoformat(str(since)[:10]).isoformat()
+    end = date.fromisoformat(str(until_exclusive)[:10]).isoformat()
+    q = f"""
+        SELECT count(*) n,
+               sum(CASE WHEN pick = outcome THEN 1 ELSE 0 END) wins,
+               avg(pick_odds) avg_odds,
+               sum(CASE WHEN pick_odds IS NOT NULL THEN
+                     CASE WHEN pick = outcome THEN pick_odds - 1 ELSE -1 END
+                   ELSE 0 END) pnl,
+               sum(CASE WHEN pick_odds IS NOT NULL THEN 1 ELSE 0 END) n_priced
+        FROM {view} WHERE ({where}) AND date >= '{start}' AND date < '{end}'
+    """
+    n, wins, avg_odds, pnl, n_priced = con.sql(q).fetchone()
+    n, wins = int(n or 0), int(wins or 0)
+    hit = wins / n if n else 0.0
+    roi = (pnl / n_priced) if n_priced else None
+    if roi is not None and not math.isfinite(float(roi)):
+        roi = None
+    return {
+        "n": n, "wins": wins, "hit": round(hit, 4),
+        "wilson_lb": round(wilson_lb(wins, n), 4),
+        "avg_odds": round(avg_odds, 3) if avg_odds else None,
+        "roi": round(float(roi), 4) if roi is not None else None,
+        "n_priced": int(n_priced or 0),
+    }
+
+
+def _advance_shadow_contracts(con, edges, *, as_of, today):
+    """Forward-evidence decisions for every shadow contract in ``edges``.
+
+    Probation is decided ONLY by untouched forward legs (fixture dates in
+    [shadow_started_as_of, as_of)), never by re-reading the retro window
+    that got the recipe in:
+
+      promote: n_priced >= shadow_min_priced, roi >= 0, wilson_lb >= 0.5
+               and span >= shadow_min_days  -> status certified
+      fail:    n_priced >= shadow_min_priced and roi < 0 -> back to candidate
+      expire:  span >= shadow_max_days without enough evidence -> candidate
+
+    A view that cannot be rebuilt leaves the contract in shadow untouched
+    (never crash, never guess). Returns (counts, changed).
+    """
+    from edgefactory.consensus_contracts import SCHEMA, recreate_contract_views, validate_contract
+    counts = {"promoted": 0, "failed": 0, "expired": 0}
+    shadows = [e for e in edges
+               if e.get("status") == "shadow" and e.get("contract_schema") == SCHEMA]
+    if not shadows:
+        return counts, False
+    available = recreate_contract_views(con, shadows, as_of=as_of)
+    changed = False
+    for edge in shadows:
+        if edge.get("view") not in available:
+            continue
+        # Probation's clock is part of the shadow contract: entry always
+        # stamps it, so a missing/malformed one is registry corruption and
+        # must not be papered over (this raises before any write).
+        start = date.fromisoformat(str(edge["shadow_started_as_of"])[:10]).isoformat()
+        end = date.fromisoformat(str(as_of)[:10]).isoformat()
+        if start >= end:
+            continue
+        try:
+            st = _forward_stats(con, edge["view"], edge.get("where") or "1=1", start, end)
+        except (TypeError, ValueError, duckdb.Error):
+            # Unreadable forward window: hold like a cold-cache gap.
+            continue
+        span = (date.fromisoformat(end) - date.fromisoformat(start)).days
+        if (st["n_priced"] >= GATES.shadow_min_priced
+                and st["roi"] is not None and st["roi"] >= GATES.min_roi_valid
+                and st["wilson_lb"] >= .5 and span >= GATES.shadow_min_days):
+            edge.update(
+                status="certified", holds=[], activated_as_of=today,
+                decay={"verdict": "WATCH", "reason": "awaiting untouched forward observations"},
+                price_basis="retrospective_same_side_donor; live prices require existing evidence gates",
+                shadow_forward={"started_as_of": start, "promoted_as_of": today,
+                                "span_days": span, "forward": st},
+            )
+            # Promotion starts a fresh revalidation streak: the probation
+            # record, not a failure count, is the audit trail from here.
+            edge.pop("revalidation_failures", None)
+            edge.pop("revalidation_grace_days", None)
+            edge.pop("last_revalidation_check", None)
+            validate_contract(edge)
+            counts["promoted"] += 1
+            changed = True
+        elif (st["n_priced"] >= GATES.shadow_min_priced
+              and st["roi"] is not None and st["roi"] < 0):
+            edge.update(status="candidate", holds=["shadow_forward_failed"],
+                        shadow_forward={"started_as_of": start, "ended_as_of": today,
+                                        "span_days": span, "forward": st})
+            counts["failed"] += 1
+            changed = True
+        elif span >= GATES.shadow_max_days:
+            edge.update(status="candidate", holds=["shadow_forward_insufficient"],
+                        shadow_forward={"started_as_of": start, "ended_as_of": today,
+                                        "span_days": span, "forward": st})
+            counts["expired"] += 1
+            changed = True
+    return counts, changed
+
+
+def activate_post_forebet_contracts(con, report):
+    """Run shadow-first promotion: probation entries, then forward promotion.
+
+    Existing registry/model is required. A fresh statistical passer NEVER
+    serves off its retro sliding window: it enters ``status="shadow"``
+    (probation) and earns certification only from untouched forward legs
+    (see _advance_shadow_contracts). Every accepted incumbent keeps its
+    original baseline, activation boundary, decay and bench; daily
+    threshold searches cannot unbench it or reset its forward clock. No
+    ticket is touched.
     """
     from copy import deepcopy
     from edgefactory.consensus_contracts import (
@@ -1277,99 +1419,160 @@ def activate_post_forebet_contracts(con, report):
             continue
         edge = deepcopy(edge)
         identity = contract_identity(edge)
+        # Status is decided in the merge below: preserved incumbents keep
+        # theirs, new entries become shadow (probation) — never instant
+        # certifications off a retro sliding window.
         edge.update(contract_schema=SCHEMA, contract_id=identity, rule=identity, view=identity,
-                    where="1=1", research_rule=edge["rule"], status="certified", holds=[],
+                    where="1=1", research_rule=edge["rule"],
                     mining_window={k: report[k] for k in ("start", "split", "as_of_exclusive")},
-                    activated_as_of=date.today().isoformat(),
-                    decay={"verdict": "WATCH", "reason": "awaiting untouched forward observations"},
-                    price_basis="retrospective_same_side_donor; live prices require existing evidence gates")
+                    activated_as_of=date.today().isoformat())
         validate_contract(edge)
         accepted.append(edge)
-    if not accepted:
-        print("POST_FOREBET_ACTIVATION held: zero priced statistical passes; incumbent preserved")
-        return False
-    # Refuse the whole write on a predicate/statistics mismatch, not partial
-    # publication that could disguise a migration bug as missing coverage.
-    available = recreate_contract_views(con, accepted, as_of=report["as_of_exclusive"])
-    for edge in accepted:
-        if edge["view"] not in available:
-            raise RuntimeError("post-Forebet contract recreation unavailable")
-        check = evaluate(con, edge["rule"], edge["view"], edge["where"], report["split"], edge["market"])
-        if any(check[p] != edge[p] for p in ("train", "valid")) or check["status"] != "certified":
-            raise RuntimeError("post-Forebet contract recreation statistics mismatch")
     incumbents = {e.get("contract_id"): e for e in current["edges"]
                   if e.get("contract_schema") == SCHEMA}
+    shadow_incumbents = [e for e in incumbents.values() if e.get("status") == "shadow"]
+    if not accepted and not shadow_incumbents:
+        print("POST_FOREBET_ACTIVATION held: zero priced statistical passes; incumbent preserved")
+        return False
+    if accepted:
+        # Refuse the whole write on a predicate/statistics mismatch, not partial
+        # publication that could disguise a migration bug as missing coverage.
+        available = recreate_contract_views(con, accepted, as_of=report["as_of_exclusive"])
+        for edge in accepted:
+            if edge["view"] not in available:
+                raise RuntimeError("post-Forebet contract recreation unavailable")
+            check = evaluate(con, edge["rule"], edge["view"], edge["where"], report["split"], edge["market"])
+            if any(check[p] != edge[p] for p in ("train", "valid")) or check["status"] != "certified":
+                raise RuntimeError("post-Forebet contract recreation statistics mismatch")
     merged = []
     revalidations = {}
     grace_days = _revalidation_grace_days()
-    for edge in accepted:
-        incumbent = incumbents.get(edge["contract_id"])
-        snapshot = report.get("input_snapshot")
-        if snapshot:
-            import hashlib
-            identity = hashlib.sha256(json.dumps(snapshot, sort_keys=True).encode()).hexdigest()
-            edge["input_snapshot_id"] = identity
-            edge["input_verification_status"] = "reproduced_at_activation"
-        if incumbent and incumbent.get("status") in ("certified", "benched"):
-            validate_contract(incumbent)
-            if snapshot:
-                # Today's rows reproduce today's check, not an incumbent's
-                # preserved historical training baseline or activation clock.
-                revalidations[edge["contract_id"]] = {
-                    "input_snapshot_id": identity, "train": edge["train"], "valid": edge["valid"],
-                    "mining_window": edge["mining_window"], "status": "reproduced_at_revalidation"}
-            edge = deepcopy(incumbent)
-            # A passing day ends any revalidation grace streak cleanly. The
-            # streak is stored by absence: popping (never writing) keeps a
-            # re-accepted incumbent byte-identical to its preserved baseline,
-            # and a benched incumbent is never touched at all.
-            if edge.get("status") != "benched":
-                edge.pop("revalidation_failures", None)
-                edge.pop("revalidation_grace_days", None)
-                edge.pop("last_revalidation_check", None)
-                if edge.get("holds") == ["revalidation_grace_active"]:
-                    edge["holds"] = []
-        merged.append(edge)
-    included = {e["contract_id"] for e in merged}
     today = date.today().isoformat()
     grace_kept = grace_demoted = 0
-    for incumbent in current["edges"]:
-        if incumbent.get("contract_schema") == SCHEMA and incumbent.get("contract_id") not in included:
-            # Never erase a bench. A formerly accepted recipe that lost its
-            # priced/sample gate is disabled, not served on yesterday's proof.
-            held = deepcopy(incumbent)
-            if held.get("status") == "benched":
-                merged.append(held)
+    if not accepted:
+        # Systemic no-pass day: preserve the registry exactly as-is (no
+        # grace accounting, no retire migration). Shadow probation below is
+        # the only thing that may still change, because it is decided by
+        # forward legs, not by today's retro window.
+        merged = [deepcopy(e) for e in current["edges"]]
+    else:
+        # Significance-at-entry plus one probation slot per recipe family:
+        # among fresh passers with no serving/probation incumbent in the
+        # family, only the highest-threshold variant may enter shadow.
+        entry_champions = {}
+        for edge in accepted:
+            incumbent = incumbents.get(edge["contract_id"])
+            if incumbent and incumbent.get("status") in ("certified", "benched", "shadow"):
+                continue  # preservation path, not a new entry
+            if not _entry_significant(edge):
                 continue
-            if held.get("status") != "certified":
-                # Already-demoted/retired research entries are never revived
-                # here: re-certification happens only through today's gates.
-                merged.append(held)
-                continue
-            failures = int(held.get("revalidation_failures") or 0) + 1
-            held["revalidation_failures"] = failures
-            held["last_revalidation_check"] = today
-            if failures < grace_days:
-                # One sub-zero sliding-window day must not silence a contract
-                # whose stored evidence still passes; keep it served under an
-                # explicit watch hold for this run.
-                held.update(status="certified",
-                            holds=["revalidation_grace_active"],
-                            revalidation_grace_days=grace_days)
-                grace_kept += 1
+            family = _family_key(edge)
+            if any(_family_key(other) == family
+                   and other.get("contract_schema") == SCHEMA
+                   and other.get("status") in ("certified", "shadow", "benched")
+                   for other in incumbents.values()):
+                continue  # family already represented in the serving/probation fleet
+            champion = entry_champions.get(family)
+            if champion is None or edge["threshold"] > champion["threshold"]:
+                entry_champions[family] = edge
+        for edge in accepted:
+            incumbent = incumbents.get(edge["contract_id"])
+            snapshot = report.get("input_snapshot")
+            if snapshot:
+                import hashlib
+                identity = hashlib.sha256(json.dumps(snapshot, sort_keys=True).encode()).hexdigest()
+                edge["input_snapshot_id"] = identity
+                edge["input_verification_status"] = "reproduced_at_activation"
+            if incumbent and incumbent.get("status") in ("certified", "benched", "shadow"):
+                validate_contract(incumbent)
+                if snapshot:
+                    # Today's rows reproduce today's check, not an incumbent's
+                    # preserved historical training baseline or activation clock.
+                    revalidations[edge["contract_id"]] = {
+                        "input_snapshot_id": identity, "train": edge["train"], "valid": edge["valid"],
+                        "mining_window": edge["mining_window"], "status": "reproduced_at_revalidation"}
+                edge = deepcopy(incumbent)
+                # A passing day ends any revalidation grace streak cleanly. The
+                # streak is stored by absence: popping (never writing) keeps a
+                # re-accepted incumbent byte-identical to its preserved baseline,
+                # and a benched incumbent is never touched at all. A shadow
+                # incumbent keeps its probation clock and stored entry stats:
+                # its decision comes from forward legs, not today's window.
+                if edge.get("status") not in ("benched", "shadow"):
+                    edge.pop("revalidation_failures", None)
+                    edge.pop("revalidation_grace_days", None)
+                    edge.pop("last_revalidation_check", None)
+                    if edge.get("holds") == ["revalidation_grace_active"]:
+                        edge["holds"] = []
+            elif entry_champions.get(_family_key(edge)) is edge:
+                # New entry: probation, never instant certification. The
+                # recipe already cleared every retro gate plus
+                # significance-at-entry; forward legs decide serving.
+                edge.update(status="shadow", holds=["shadow_forward_pending"],
+                            shadow_started_as_of=today,
+                            decay={"verdict": "WATCH",
+                                   "reason": "shadow probation; forward legs decide promotion"},
+                            price_basis="retrospective_same_side_donor; "
+                                        "live prices require existing evidence gates")
             else:
-                held.update(status="candidate",
-                            holds=["current_revalidation_not_passed"])
-                held.pop("revalidation_grace_days", None)
-                grace_demoted += 1
-            merged.append(held)
-        elif incumbent.get("contract_schema") != SCHEMA:
-            from edgefactory.phase5_registry_guard import is_ml_rule
-            if not is_ml_rule(incumbent.get("rule")):
-                retired = deepcopy(incumbent)
-                if retired.get("status") != "benched":
-                    retired.update(status="retired", retirement_reason="post_forebet_contract_migration")
-                merged.append(retired)
+                # Entry withheld (insignificant validation ROI, a duplicate
+                # threshold of the same recipe, or the family already
+                # serving). Preserve any research entry exactly; a fresh
+                # passer with no entry is simply not persisted.
+                if incumbent:
+                    edge = deepcopy(incumbent)
+                else:
+                    continue
+            merged.append(edge)
+        included = {e["contract_id"] for e in merged}
+        for incumbent in current["edges"]:
+            if incumbent.get("contract_schema") == SCHEMA and incumbent.get("contract_id") not in included:
+                # Never erase a bench. A formerly accepted recipe that lost its
+                # priced/sample gate is disabled, not served on yesterday's proof.
+                held = deepcopy(incumbent)
+                if held.get("status") == "benched":
+                    merged.append(held)
+                    continue
+                if held.get("status") != "certified":
+                    # Already-demoted/retired research entries (and shadow
+                    # entries whose fresh passer failed today) are never
+                    # revived here: re-certification happens only through
+                    # today's gates or forward probation.
+                    merged.append(held)
+                    continue
+                failures = int(held.get("revalidation_failures") or 0) + 1
+                held["revalidation_failures"] = failures
+                held["last_revalidation_check"] = today
+                if failures < grace_days:
+                    # One sub-zero sliding-window day must not silence a contract
+                    # whose stored evidence still passes; keep it served under an
+                    # explicit watch hold for this run.
+                    held.update(status="certified",
+                                holds=["revalidation_grace_active"],
+                                revalidation_grace_days=grace_days)
+                    grace_kept += 1
+                else:
+                    held.update(status="candidate",
+                                holds=["current_revalidation_not_passed"])
+                    held.pop("revalidation_grace_days", None)
+                    grace_demoted += 1
+                merged.append(held)
+            elif incumbent.get("contract_schema") != SCHEMA:
+                from edgefactory.phase5_registry_guard import is_ml_rule
+                if not is_ml_rule(incumbent.get("rule")):
+                    retired = deepcopy(incumbent)
+                    if retired.get("status") != "benched":
+                        retired.update(status="retired", retirement_reason="post_forebet_contract_migration")
+                    merged.append(retired)
+    # Forward probation decides shadow contracts, on forward legs only. This
+    # runs even on a systemic no-pass day: untouched evidence must not stall
+    # because the retro window had a bad day.
+    shadow_counts, shadow_changed = _advance_shadow_contracts(
+        con, merged, as_of=report["as_of_exclusive"], today=today)
+    if not accepted and not shadow_changed:
+        print("POST_FOREBET_ACTIVATION held: zero priced statistical passes; "
+              "shadow probation unchanged; incumbent preserved")
+        return False
     payload = deepcopy(current)
     payload.update(operating_contract=SCHEMA, edges=merged,
                    post_forebet_validation={k: report[k] for k in
@@ -1392,8 +1595,12 @@ def activate_post_forebet_contracts(con, report):
             live = operational[identity]
             edge["operational_contract_id"] = identity
             edge["activation_status"] = live["status"]
-            edge["holds"] = [] if live["status"] == "certified" else ["operational_contract_benched"]
+            edge["holds"] = ([] if live["status"] == "certified"
+                             else ["operational_shadow_pending"] if live["status"] == "shadow"
+                             else ["operational_contract_benched"])
     print(f"POST_FOREBET_ACTIVATION operational contracts={len(accepted)}; "
+          f"shadow: promoted={shadow_counts['promoted']} failed={shadow_counts['failed']} "
+          f"expired={shadow_counts['expired']}; "
           f"revalidation_grace: kept={grace_kept} demoted={grace_demoted} "
           f"days={grace_days}; model/benches preserved")
     return True

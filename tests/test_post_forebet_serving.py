@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from dataclasses import replace
 from datetime import date
 import gzip
 import json
+import sys
 
 import duckdb
 import pandas as pd
@@ -40,6 +42,12 @@ def prepared(tmp_path, monkeypatch):
         rows = [observation("2026-09-01" if i < 340 else "2026-10-01",
                             f"Alpha Town {i:04d}", hs=4, gs=1) for i in range(460)]
         rows.append(observation(odd1=999.))
+        # Forward probation evidence: settled, priced fixtures dated END.
+        # Excluded from the stage-1 stats (as_of=END is exclusive) but visible
+        # to a stage-2 activation at as_of=DAY — exactly like a real day's
+        # untouched forward legs deciding a shadow contract.
+        rows += [observation(END, f"Forward Probation Town {i:03d}", hs=4, gs=1)
+                 for i in range(30)]
         frame = pd.DataFrame(rows)
         con.register("seed", frame)
         con.execute("CREATE TABLE scoutingstats AS SELECT * FROM seed")
@@ -61,6 +69,10 @@ def prepared(tmp_path, monkeypatch):
     # Simulate approval on END; activation may never be backdated by --as-of.
     monkeypatch.setattr(miner, "date", ActivationDate)
     monkeypatch.setattr(miner, "OUT", registry)
+    # The standard fixture's forward span is END -> DAY (1 day); relax only
+    # the span gate so the promotion MECHANISM is exercised here. Production
+    # keeps shadow_min_days=14; dedicated tests tighten it back per case.
+    monkeypatch.setattr(miner, "GATES", replace(miner.GATES, shadow_min_days=1))
     monkeypatch.setattr(picker, "EDGES_PATH", registry)
     monkeypatch.setattr(picker, "LOCALDATA", tmp_path)
     monkeypatch.setattr(assay, "REG", registry)
@@ -71,11 +83,37 @@ def prepared(tmp_path, monkeypatch):
     return db, registry, report, original
 
 
-def activate(prepared):
+def enter_shadow(prepared):
+    """Stage 1: fresh statistical passers enter probation; nothing serves."""
     db, path, report, _ = prepared
     with duckdb.connect(str(db)) as con:
         assert miner.activate_post_forebet_contracts(con, report)
     return json.loads(path.read_text())
+
+
+def promote_run(prepared):
+    """Stage 2: the next day's re-mine + activation advances probation on
+    forward legs. The re-mine keeps the equality check honest once the
+    forward rows sit inside the validation window."""
+    db, path, _, _ = prepared
+    with duckdb.connect(str(db)) as con:
+        fresh = miner.remine_current_sources(con, start=START, split=SPLIT, as_of=DAY)
+
+    class NextDate(date):
+        @classmethod
+        def today(cls):
+            return cls.fromisoformat(DAY)
+
+    miner.date = NextDate  # restored by the fixture's monkeypatch teardown
+    with duckdb.connect(str(db)) as con:
+        assert miner.activate_post_forebet_contracts(con, fresh)
+    return json.loads(path.read_text())
+
+
+def activate(prepared):
+    """Full serving path: probation entry, then forward promotion."""
+    enter_shadow(prepared)
+    return promote_run(prepared)
 
 
 def test_real_gates_shared_recreation_and_live_prices(prepared, monkeypatch):
@@ -144,7 +182,11 @@ def test_bench_and_baseline_survive_daily_revalidation(prepared):
     contract.update(status="benched", benched_at=END, decay={"verdict": "DEAD"})
     saved = deepcopy(contract)
     path.write_text(json.dumps(registry))
-    report["as_of_exclusive"] = DAY
+    # Re-mine against the live warehouse: the helper's forward rows now sit
+    # inside the validation window, so an END-stats report would no longer
+    # reproduce.
+    with duckdb.connect(str(db)) as con:
+        report = miner.remine_current_sources(con, start=START, split=SPLIT, as_of=DAY)
     class NextDate(date):
         @classmethod
         def today(cls):
@@ -198,7 +240,9 @@ def test_assay_is_exact_priced_and_decay_is_untouched_forward(prepared, monkeypa
     for edge in contracts:
         scoped = purity["contract_contexts"][edge["rule"]]
         assert scoped["league"] and scoped["odds_band"]
-        assert next(iter(scoped["league"].values()))["n"] == 460
+        # 460 validation rows + 30 priced forward-probation rows (priced
+        # settled rows are assay evidence; unpriced tips never are).
+        assert next(iter(scoped["league"].values()))["n"] == 490
     picks = picker.run_day(DAY, {}, None, None)[0]
     for pick in picks:
         assert picker.lookup_context(purity, pick)["league"] != "UNKNOWN"
@@ -209,9 +253,11 @@ def test_assay_is_exact_priced_and_decay_is_untouched_forward(prepared, monkeypa
         if edge.get("contract_schema") == cc.SCHEMA:
             assert edge["decay"]["recent"]["n"] == 0  # no validation reuse
             assert edge["decay"]["verdict"] == "WATCH"
-    # Add genuine post-activation losses, not validation rows.
+    # Add genuine post-activation losses, not validation/probation rows.
+    # Promotion set activated_as_of=DAY, so only DAY-dated fixtures are
+    # inside the decay window.
     with duckdb.connect(str(prepared[0])) as con:
-        frame = pd.DataFrame([observation(END, f"Forward Town {i:03d}", hs=0, gs=0) for i in range(40)])
+        frame = pd.DataFrame([observation(DAY, f"Forward Town {i:03d}", hs=0, gs=0) for i in range(40)])
         con.register("forward", frame)
         con.execute("INSERT INTO scoutingstats SELECT * FROM forward")
     decay.main()
@@ -340,7 +386,9 @@ def test_half_time_and_full_time_books_cannot_form_a_mixed_trio():
 def test_unpriced_forward_wins_cannot_earn_clean_health(prepared, monkeypatch):
     activate(prepared)
     with duckdb.connect(str(prepared[0])) as con:
-        frame = pd.DataFrame([observation(END, f"Unpriced Town {i:03d}", hs=4, gs=1,
+        # DAY-dated: promotion set activated_as_of=DAY, so the decay window
+        # starts there; these tips are forward evidence, not validation rows.
+        frame = pd.DataFrame([observation(DAY, f"Unpriced Town {i:03d}", hs=4, gs=1,
                                         odd1=None, odd_o15=None, odd_o25=None, odd_o35=None,
                                         odd_gg=None) for i in range(40)])
         con.register("forward", frame)
@@ -357,8 +405,9 @@ def test_unpriced_forward_wins_cannot_earn_clean_health(prepared, monkeypatch):
     assay.main()
     contexts = json.loads(assay.OUT.read_text())["contract_contexts"]
     for scoped in contexts.values():
-        # The 40 unpriced tips are neither priced wins nor synthetic losses.
-        assert next(iter(scoped["league"].values()))["n"] == 460
+        # The 40 unpriced tips are neither priced wins nor synthetic losses;
+        # assay evidence is the 460 validation + 30 priced probation rows.
+        assert next(iter(scoped["league"].values()))["n"] == 490
 
 
 @pytest.mark.parametrize("reverse", [False, True])
@@ -437,8 +486,9 @@ def test_revalidation_grace_demotes_only_after_sustained_failure(prepared):
     assert {e["market"] for e in contracts} == {"1x2", "ou_1.5", "ou_2.5", "ou_3.5", "btts"}
     # Today's revalidation report keeps only the 1x2 recipe: every other
     # market's incumbent misses revalidation and enters the grace path.
+    with duckdb.connect(str(db)) as con:
+        report = miner.remine_current_sources(con, start=START, split=SPLIT, as_of=DAY)
     report["edges"] = [e for e in report["edges"] if e["market"] == "1x2"]
-    report["as_of_exclusive"] = DAY
 
     class NextDate(date):
         @classmethod
@@ -492,8 +542,9 @@ def test_revalidation_grace_env_override_and_bench_priority(prepared, monkeypatc
     contract.update(status="benched", benched_at=END, decay={"verdict": "DEAD"})
     saved = deepcopy(contract)
     path.write_text(json.dumps(registry))
+    with duckdb.connect(str(db)) as con:
+        report = miner.remine_current_sources(con, start=START, split=SPLIT, as_of=DAY)
     report["edges"] = [e for e in report["edges"] if e["market"] != contract["market"]]
-    report["as_of_exclusive"] = DAY
 
     class NextDate(date):
         @classmethod
@@ -533,3 +584,184 @@ def test_selection_prints_the_rejection_stage_counts(prepared, capsys):
     assert all(value.isdigit() for value in fields.values())
     assert int(fields["fixtures_in_market_window"]) >= int(fields["emitted"]) >= 1
     assert len(picks) >= 1
+
+
+# ---------------------------------------------------------------- probation --
+# Shadow-first promotion: a fresh statistical passer enters probation and
+# earns serving only from untouched forward legs (2026-12 re-ranking: the
+# retro sliding window is a selection statistic, forward legs are evidence).
+
+def test_fresh_passer_enters_shadow_and_never_serves(prepared):
+    registry = enter_shadow(prepared)
+    assert registry["operating_contract"] == cc.SCHEMA
+    contracts = [e for e in registry["edges"] if e.get("contract_schema") == cc.SCHEMA]
+    assert contracts, "validated recipes must enter the registry"
+    for e in contracts:
+        assert e["status"] == "shadow"
+        assert e["holds"] == ["shadow_forward_pending"]
+        assert e["shadow_started_as_of"] == END
+        assert e["activated_as_of"] == END
+        # The entry itself cleared every retro gate plus significance.
+        assert e["statistical_gates_passed"] is True
+    report = prepared[2]
+    assert all(miner._entry_significant(e) for e in report["edges"])
+    # Probation never serves: selection is certified-only.
+    assert not picker.run_day(DAY, {}, None, None)[0]
+
+
+def test_shadow_promotes_only_after_forward_evidence(prepared, monkeypatch):
+    enter_shadow(prepared)
+
+    # Span gate: forward legs exist but probation cannot promote early.
+    monkeypatch.setattr(miner, "GATES", replace(miner.GATES, shadow_min_days=99))
+    after = promote_run(prepared)
+    contracts = [e for e in after["edges"] if e.get("contract_schema") == cc.SCHEMA]
+    assert contracts and all(e["status"] == "shadow" for e in contracts)
+    assert all(e["holds"] == ["shadow_forward_pending"] for e in contracts)
+
+    # Gates satisfied: the same forward legs promote to serving.
+    monkeypatch.setattr(miner, "GATES", replace(miner.GATES, shadow_min_days=1))
+    after = promote_run(prepared)
+    contracts = [e for e in after["edges"] if e.get("contract_schema") == cc.SCHEMA]
+    for e in contracts:
+        assert e["status"] == "certified" and e["holds"] == []
+        rec = e["shadow_forward"]
+        assert rec["started_as_of"] == END and rec["promoted_as_of"] == DAY
+        assert rec["forward"]["n_priced"] >= 30 and rec["forward"]["roi"] >= 0
+        assert rec["forward"]["wilson_lb"] >= 0.5
+    # Serving resumes only after promotion.
+    assert picker.run_day(DAY, {}, None, None)[0]
+
+
+def test_shadow_fails_probation_on_negative_forward_roi(prepared):
+    enter_shadow(prepared)
+    db = prepared[0]
+    with duckdb.connect(str(db)) as con:
+        frame = pd.DataFrame([observation(END, f"Failed Probation Town {i:03d}", hs=0, gs=0)
+                              for i in range(40)])
+        con.register("fwd", frame)
+        con.execute("INSERT INTO scoutingstats SELECT * FROM fwd")
+    after = promote_run(prepared)
+    contracts = [e for e in after["edges"] if e.get("contract_schema") == cc.SCHEMA]
+    assert contracts
+    for e in contracts:
+        # 30 probation wins cannot outrun 40 forward losses: the forward
+        # window is negative, so the entry goes back to candidate.
+        assert e["status"] == "candidate"
+        assert e["holds"] == ["shadow_forward_failed"]
+        assert e["shadow_forward"]["forward"]["roi"] < 0
+        assert e["shadow_forward"]["ended_as_of"] == DAY
+    assert not picker.run_day(DAY, {}, None, None)[0]
+
+
+def test_shadow_stalls_until_priced_forward_sample(prepared, monkeypatch):
+    enter_shadow(prepared)
+    monkeypatch.setattr(miner, "GATES", replace(miner.GATES, shadow_min_priced=100))
+    after = promote_run(prepared)
+    contracts = [e for e in after["edges"] if e.get("contract_schema") == cc.SCHEMA]
+    assert contracts
+    for e in contracts:
+        # 30 priced legs cannot decide a 100-leg floor: neither promote nor
+        # fail — probation waits (and would expire at shadow_max_days).
+        assert e["status"] == "shadow"
+        assert e["holds"] == ["shadow_forward_pending"]
+        assert "shadow_forward" not in e
+
+
+def test_significance_at_entry_blocks_hairline_validation_roi(tmp_path, monkeypatch):
+    """A +2% validation ROI at n=120 sits inside one standard error (~7.6%).
+
+    Every retro gate passes (this is exactly the lucky-tail profile that
+    churned the 2026-12 fleet), but significance-at-entry refuses probation:
+    no shadow, no path to serving.
+    """
+    db, registry = tmp_path / "warehouse.duckdb", tmp_path / "edges_consensus.json"
+    with duckdb.connect(str(db)) as con:
+        rows = [observation("2026-09-01", f"Alpha Town {i:04d}", hs=4, gs=1)
+                for i in range(340)]
+        # 72/120 home wins at 1.70 -> valid ROI +2.0%, hit 60%.
+        rows += [observation("2026-10-01", f"Valid Town {i:04d}",
+                             hs=4 if i < 72 else 0, gs=1 if i < 72 else 0)
+                 for i in range(120)]
+        frame = pd.DataFrame(rows)
+        con.register("seed", frame)
+        con.execute("CREATE TABLE scoutingstats AS SELECT * FROM seed")
+        report = miner.remine_current_sources(con, start=START, split=SPLIT, as_of=END)
+    report["edges"] = [e for e in report["edges"] if e["threshold"] == 65]
+    assert report["edges"], "hairline recipes must reach the activation path"
+    for e in report["edges"]:
+        # Base gates pass — the point estimate looks profitable...
+        assert e["statistical_gates_passed"] is True
+        assert e["valid"]["roi"] >= 0 and e["valid"]["wilson_lb"] >= 0.5
+        # ...but the ROI is inside one standard error of zero.
+        assert not miner._entry_significant(e)
+    registry.write_text(json.dumps({"ml_model": {"frozen": True}, "edges": [
+        {"rule": "2way-unanimous avg_p>=65", "status": "certified"},
+        {"rule": "ml-meta avg_p>=55", "status": "benched", "decay": {"verdict": "DEAD"}},
+        {"rule": "ml-fade avg_p>=55", "status": "candidate"},
+    ]}))
+
+    class ActivationDate(date):
+        @classmethod
+        def today(cls):
+            return cls.fromisoformat(END)
+
+    monkeypatch.setattr(miner, "date", ActivationDate)
+    monkeypatch.setattr(miner, "OUT", registry)
+    with duckdb.connect(str(db)) as con:
+        assert miner.activate_post_forebet_contracts(con, report)
+    after = json.loads(registry.read_text())
+    # Nothing entered probation and nothing serves.
+    assert not [e for e in after["edges"] if e.get("contract_schema") == cc.SCHEMA]
+    assert not picker.run_day(DAY, {}, None, None)[0]
+
+
+def test_family_gets_one_probation_slot_at_strongest_threshold(prepared):
+    """Threshold variants of one recipe vote the same signal: one slot.
+
+    The full grid passes for every emitting threshold (identical stats);
+    only the strongest threshold per family may enter probation, so one edge
+    can never be certified — or benched — three times over.
+    """
+    db, path, _, _ = prepared
+    with duckdb.connect(str(db)) as con:
+        full = miner.remine_current_sources(con, start=START, split=SPLIT, as_of=END)
+    assert len(full["edges"]) > 5, "expected the full threshold grid"
+    with duckdb.connect(str(db)) as con:
+        assert miner.activate_post_forebet_contracts(con, full)
+    after = json.loads(path.read_text())
+    contracts = [e for e in after["edges"] if e.get("contract_schema") == cc.SCHEMA]
+    families = [miner._family_key(e) for e in contracts]
+    assert len(contracts) == len(set(families)) == 5
+    assert all(e["status"] == "shadow" for e in contracts)
+    # avg_p is 70 for 1x2 and 80 for totals/btts: the champion is the
+    # highest threshold that still emits every historical leg.
+    assert {e["threshold"] for e in contracts if e["market"] == "1x2"} == {70}
+    assert {e["threshold"] for e in contracts
+            if e["market"] in ("ou_1.5", "ou_2.5", "ou_3.5", "btts")} == {80}
+
+
+def test_activate_cli_enters_shadow_end_to_end(prepared, monkeypatch):
+    """The daily path (`mine_consensus.py --activate`) enters probation.
+
+    One process runs the real CLI: mine the full grid, activate the
+    shadow-first promotion, publish the research report — the exact
+    wiring .github/workflows/daily.yml invokes.
+    """
+    db, registry, _, _ = prepared
+    research = registry.parent / "edges_consensus_research.json"
+    monkeypatch.setattr(miner, "DB", db)
+    monkeypatch.setattr(miner, "RESEARCH_OUT", research)
+    monkeypatch.setattr(sys, "argv", ["mine_consensus.py", "--activate",
+                                      "--start", START, "--split", SPLIT, "--as-of", END])
+    miner.main()
+    after = json.loads(registry.read_text())
+    contracts = [e for e in after["edges"] if e.get("contract_schema") == cc.SCHEMA]
+    # One probation slot per recipe family, all serving-blocking.
+    assert len(contracts) == 5
+    assert all(e["status"] == "shadow" and e["holds"] == ["shadow_forward_pending"]
+               for e in contracts)
+    assert not picker.run_day(DAY, {}, None, None)[0]
+    payload = json.loads(research.read_text())
+    assert payload["activation"] == "validated_contracts_published"
+    assert any(e["statistical_gates_passed"] for e in payload["edges"])

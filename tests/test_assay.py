@@ -232,3 +232,21 @@ def test_weighted_consensus_score():
     total = 0.80 + 0.70 + 0.60
     # score is rounded to 4dp by assay.py — compare at that precision
     assert abs(score - round(0.80 / total, 4)) < 1e-9
+
+def test_roi_stderr_known_value_and_fail_closed():
+    from edgefactory.assay import roi_stderr
+    # hit=60% at avg 1.70, n=120: second moment = .6*.7^2 + .4 = .694,
+    # var = .694 - .02^2, se = sqrt(var/120) ~ 7.6 points — a +2% point
+    # estimate is inside one standard error of zero.
+    se = roi_stderr(0.02, 0.6, 1.7, 120)
+    assert se is not None and abs(se - 0.0760) < 5e-4
+    # A perfect record has zero variance: no uncertainty to hide behind.
+    assert roi_stderr(0.7, 1.0, 1.7, 120) == 0.0
+    # Fail closed: unknown summaries are never "significant".
+    assert roi_stderr(None, 0.6, 1.7, 120) is None
+    assert roi_stderr(0.02, 0.6, 1.7, 0) is None
+    assert roi_stderr(0.02, 1.6, 1.7, 120) is None      # hit outside [0,1]
+    assert roi_stderr(0.02, 0.6, 0.9, 120) is None      # impossible odds
+    assert roi_stderr(float("nan"), 0.6, 1.7, 120) is None
+    # Same edge, larger sample: the gate gets easier to clear honestly.
+    assert roi_stderr(0.02, 0.6, 1.7, 480) < se
