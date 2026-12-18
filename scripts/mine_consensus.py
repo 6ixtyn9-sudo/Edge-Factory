@@ -62,6 +62,17 @@ ACTIVATION_ROOT = ROOT / "localdata" / "phase5_activation"
 # write_registry regression guard then PRESERVED stale edges as if re-validated.
 MIN_PRE_SPLIT_SETTLED = 500   # well above min_n_train (340); trains on this
 
+# Certification window (Fix #1, 2026-12): the sliding validation window was
+# 28 days - only ~120-170 priced legs at the observed volume - so every gate
+# verdict rode a small sample and contracts churned in and out of
+# certification on sampling noise (2026-12: certified fleet collapsed
+# 11 -> 2 while 73 demoted contracts still passed every gate on stored
+# stats). Doubling the window roughly doubles n behind each verdict - cutting
+# sampling error ~30% (1/sqrt(2)) - with every threshold unchanged. The
+# recent-stats decay bench stays the fast demotion layer; this only slows the
+# revalidation layer's reaction to brand-new decay.
+DEFAULT_VALIDATION_WINDOW_DAYS = 56
+
 
 def _count_pre_split_settled(con, view: str, split: str) -> int:
     try:
@@ -1225,7 +1236,7 @@ def remine_current_sources(con, *, start, split, as_of):
 def _revalidation_grace_days() -> int:
     """Consecutive failed daily revalidations tolerated before demotion.
 
-    The sliding validation window (split = as-of minus 28 days) moves every
+    The sliding validation window (split = as-of minus 56 days) moves every
     run, so a hairline-ROI contract can cross the zero line on one bad settle
     day and cross back the next. Demoting on the first sub-zero day turns that
     coin flip into a serving outage (2026-12: the certified fleet collapsed
@@ -1738,19 +1749,25 @@ def _publish_remine_results(payload):
                 "passing_candidates": batch})
 
 
+def _default_split(as_of: str) -> str:
+    """Sliding certification boundary: as-of minus DEFAULT_VALIDATION_WINDOW_DAYS."""
+    return (date.fromisoformat(as_of)
+            - timedelta(days=DEFAULT_VALIDATION_WINDOW_DAYS)).isoformat()
+
+
 def main():
     ap = argparse.ArgumentParser(description="Re-mine current non-Forebet electorates using retained data only")
     ap.add_argument("--activate", action="store_true", help="publish re-created validated contracts to existing registry")
     ap.add_argument("--start", default=POST_FOREBET_START)
     ap.add_argument("--as-of", default=date.today().isoformat(), help="exclusive; never include the incomplete current day")
-    ap.add_argument("--split", default=None, help="chronological train/validation boundary (default: as-of minus 28 days)")
+    ap.add_argument("--split", default=None, help=f"chronological train/validation boundary (default: as-of minus {DEFAULT_VALIDATION_WINDOW_DAYS} days)")
     ap.add_argument("--output", type=Path, default=RESEARCH_OUT)
     args = ap.parse_args()
     try:
         for value in (args.start, args.as_of, args.split or args.as_of):
             if date.fromisoformat(value).isoformat() != value:
                 raise ValueError("dates must be ISO YYYY-MM-DD")
-        split = args.split or (date.fromisoformat(args.as_of) - timedelta(days=28)).isoformat()
+        split = args.split or _default_split(args.as_of)
     except ValueError as exc:
         ap.error(str(exc))
     if args.output.resolve() == OUT.resolve():

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+from datetime import date, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -38,6 +39,24 @@ def row(day="2026-09-01", **extra):
 
 def mine(con):
     return miner.remine_current_sources(con, start=START, split=SPLIT, as_of=END)
+
+
+def test_default_split_window_is_fifty_six_days():
+    """Fix #1 (2026-12): the sliding certification window is 56 days, not 28.
+
+    28 days held only ~120-170 priced legs at the observed volume - a small
+    sample behind each gate - so contracts churned in and out of
+    certification on sampling noise: the certified fleet collapsed 11 -> 2
+    while 73 demoted contracts still passed every gate on their stored
+    stats. The default boundary now sits 56 days back from as-of: roughly
+    double the legs behind each verdict, sampling error cut ~30%
+    (1/sqrt(2)), every threshold unchanged.
+    """
+    assert miner._default_split("2026-10-19") == "2026-08-24"
+    # The 28-day window lives on only as the SPLIT fixture above (END - 28);
+    # every mechanics test passes --split explicitly, so the widening does
+    # not move any fixture geometry.
+    assert (date(2026, 10, 19) - timedelta(days=28)).isoformat() == SPLIT
 
 
 def edges(report, strategy, sources, threshold=0, market="1x2", follow=None):
