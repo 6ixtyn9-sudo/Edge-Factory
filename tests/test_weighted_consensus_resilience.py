@@ -61,4 +61,12 @@ def test_weighted_consensus_accepts_probability_source_without_odds(monkeypatch)
     assert all(result["sources"] == ["zulubet", "statarea"] for result in results)
     assert all(result["train"]["n"] == 1 for result in results)
     assert all(result["valid"]["n"] == 1 for result in results)
+    # Parity with stats(): avg_odds is the mean over priced legs (None only
+    # when nothing is priced) so significance-at-entry can price this path.
+    for result in results:
+        for period in ("train", "valid"):
+            st = result[period]
+            assert (st["avg_odds"] is None) == (st["n_priced"] == 0)
+            if st["avg_odds"] is not None:
+                assert st["avg_odds"] > 1.0
     con.close()

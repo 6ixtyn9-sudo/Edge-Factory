@@ -557,7 +557,11 @@ def _run_weighted_consensus(con, split: str, source_lbs: dict[str, dict[str, flo
                         "n": n, "wins": wins_,
                         "hit": round(wins_ / n, 4) if n else 0.0,
                         "wilson_lb": round(wilson_lb(wins_, n), 4),
-                        "avg_odds": None, "roi": round(roi_, 4) if roi_ is not None else None,
+                        # Same definition as stats(): mean over priced rows,
+                        # so significance-at-entry can price this path too.
+                        "avg_odds": (round(sum(r["pick_odds"] for r in priced) / len(priced), 3)
+                                     if priced else None),
+                        "roi": round(roi_, 4) if roi_ is not None else None,
                         "n_priced": len(priced),
                     }
 
@@ -1309,8 +1313,16 @@ def _advance_shadow_contracts(con, edges, *, as_of, today):
 
       promote: n_priced >= shadow_min_priced, roi >= 0, wilson_lb >= 0.5
                and span >= shadow_min_days  -> status certified
-      fail:    n_priced >= shadow_min_priced and roi < 0 -> back to candidate
+      fail:    n_priced >= shadow_min_priced, roi < 0 and span >= shadow_min_days
+                                                           -> back to candidate
       expire:  span >= shadow_max_days without enough evidence -> candidate
+
+    Fail waits for the same span as promotion on purpose: at the 30-leg
+    floor (day 3-7 for real volumes) the ROI standard error is 10-18%, so
+    an early negative verdict kills genuinely positive recipes as often as
+    bad ones. Both verdicts are therefore decided at the same evidence
+    point (~day 14, SE 6-10%), where the sample can actually tell them
+    apart.
 
     A view that cannot be rebuilt leaves the contract in shadow untouched
     (never crash, never guess). Returns (counts, changed).
@@ -1358,7 +1370,8 @@ def _advance_shadow_contracts(con, edges, *, as_of, today):
             counts["promoted"] += 1
             changed = True
         elif (st["n_priced"] >= GATES.shadow_min_priced
-              and st["roi"] is not None and st["roi"] < 0):
+              and st["roi"] is not None and st["roi"] < 0
+              and span >= GATES.shadow_min_days):
             edge.update(status="candidate", holds=["shadow_forward_failed"],
                         shadow_forward={"started_as_of": start, "ended_as_of": today,
                                         "span_days": span, "forward": st})
@@ -1564,6 +1577,23 @@ def activate_post_forebet_contracts(con, report):
                     if retired.get("status") != "benched":
                         retired.update(status="retired", retirement_reason="post_forebet_contract_migration")
                     merged.append(retired)
+        # Age out benches so a recipe family is not locked for life: the
+        # entry cap counts benched members, and a decay bench is eventually
+        # inevitable for every serving recipe - without this, each family
+        # gets one lifetime of service and then closes forever. The bench
+        # record itself is never erased (benched_at/benched_reason/decay
+        # stay on the entry); only the status migrates, and re-entry then
+        # happens only through today's gates or forward probation, never
+        # on the old proof. Unstamped legacy benches are left untouched.
+        for entry in merged:
+            if entry.get("contract_schema") == SCHEMA and entry.get("status") == "benched":
+                stamp = str(entry.get("benched_at") or "")[:10]
+                try:
+                    age = (date.fromisoformat(today) - date.fromisoformat(stamp)).days
+                except ValueError:
+                    continue  # no usable stamp: never guess a bench age
+                if age >= GATES.bench_retire_days:
+                    entry.update(status="retired", retirement_reason="bench_aged_out")
     # Forward probation decides shadow contracts, on forward legs only. This
     # runs even on a systemic no-pass day: untouched evidence must not stall
     # because the retro window had a bad day.
