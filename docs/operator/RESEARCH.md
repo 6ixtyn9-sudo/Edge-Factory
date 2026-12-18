@@ -36,8 +36,24 @@ Wilson lower bound ≥0.50, finite returns and exact recreation of complete
 reported statistics before the atomic write. Missing incumbent/history or zero
 passes preserves the incumbent; a cold-cache gap is not failed certification.
 
-New contracts start **WATCH** with forward-only decay from the original
-activation date. Revalidation cannot erase a bench, reset an activation date
+**Shadow-first promotion.** A statistical pass is a selection statistic, not
+forward proof, so a fresh passer never serves off the retro sliding window.
+It must additionally clear significance-at-entry (validation ROI ≥ +1 standard
+error, `GATES.min_z_valid`) and enters `status: shadow` probation instead of
+`certified`. One probation slot per recipe family: threshold variants of the
+same market/electorate/strategy vote the same signal, so only the strongest
+threshold may enter. Probation is decided exclusively by untouched forward
+legs — fixture dates after `shadow_started_as_of`, priced on the
+contemporaneous donor basis the decay audit uses (`_advance_shadow_contracts`):
+`n_priced ≥ 30` with ROI ≥ 0 and Wilson LB ≥ 0.50 over a span of at least
+14 days promotes to certified; `n_priced ≥ 30` with negative ROI fails the
+entry back to candidate; 60 days without enough evidence expires it.
+Certified incumbents are not re-judged by the significance gate — the
+revalidation grace window governs them unchanged.
+
+New contracts start **WATCH** with forward-only decay from the promotion
+date (probation legs earn certification; they are not reused as decay
+evidence). Revalidation cannot erase a bench, reset an activation date
 or inherit another contract's purity contexts. Unpriced predictions are not
 synthetic losses. Historical donor-price ROI is not execution-safe ROI:
 newly selected rows start unpriced and must pass the existing live quote gates.

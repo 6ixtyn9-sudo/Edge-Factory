@@ -27,6 +27,38 @@ def wilson_lb(wins: int, n: int, z: float = Z95) -> float:
 def wilson_ub(wins: int, n: int, z: float = Z95) -> float:
     return wilson_bounds(wins, n, z)[1]
 
+def roi_stderr(roi, hit, avg_odds, n_priced):
+    """Standard error of per-leg ROI from summary statistics.
+
+    A per-leg return X is ``(avg_odds - 1)`` on a win and ``-1`` on a loss, so
+    ``E[X^2] = hit*(avg_odds-1)^2 + (1-hit)`` and ``Var(X) = E[X^2] - roi^2``;
+    the standard error of the mean over ``n_priced`` legs is
+    ``sqrt(Var(X)/n_priced)``. Returns ``None`` when the summaries cannot
+    support the estimate (missing/non-finite inputs, no priced legs, or
+    impossible odds), so callers fail closed instead of treating "unknown"
+    as "significant".
+
+    Approximation note: ``hit`` is measured over all settled legs while
+    ``roi``/``n_priced`` are priced-only. This feeds a certification gate
+    (a filter), not an accounting number, and is deliberately conservative
+    whenever the inputs disagree.
+    """
+    try:
+        roi, hit, avg_odds, n_priced = float(roi), float(hit), float(avg_odds), int(n_priced)
+    except (TypeError, ValueError):
+        return None
+    if n_priced <= 0:
+        return None
+    if not all(math.isfinite(v) for v in (roi, hit, avg_odds)):
+        return None
+    if not 0.0 <= hit <= 1.0 or avg_odds <= 1.0:
+        return None
+    second_moment = hit * (avg_odds - 1.0) ** 2 + (1.0 - hit)
+    variance = second_moment - roi * roi
+    # Only rounding of the inputs can push this negative.
+    variance = max(variance, 0.0)
+    return math.sqrt(variance / n_priced)
+
 # ---- grading -----------------------------------------------------------
 
 GRADES = [

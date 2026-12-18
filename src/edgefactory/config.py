@@ -16,6 +16,21 @@ class Gates:
     min_n_valid: int = 120
     min_roi_train: float = -0.10  # Relaxed to allow certification of rules with high valid ROI
     min_roi_valid: float = 0.00   # Critical: must be profitable out-of-sample
+    # Significance-at-entry: a NEW contract's validation ROI must clear
+    # +min_z_valid standard errors, not just zero. At the n>=120 floor the
+    # standard error of ROI is several points, so a point-estimate ROI>=0
+    # admits the lucky tail of a 182k-recipe search (selection statistics,
+    # not edge). Existing certified incumbents are NOT re-judged by this
+    # gate — it filters entries into shadow probation only.
+    min_z_valid: float = 1.0
+    # Shadow probation: an entry into the registry is NOT serving. It earns
+    # certification only from untouched forward legs (fixture dates after
+    # shadow_started_as_of), priced on the same contemporaneous donor basis
+    # the decay audit uses. Promotion/failure rules live in
+    # mine_consensus._advance_shadow_contracts.
+    shadow_min_days: int = 14     # minimum forward span before promotion
+    shadow_min_priced: int = 30   # minimum priced forward legs (mirror min_recent_n)
+    shadow_max_days: int = 60     # probation expires without enough evidence
     walkforward_split: str = "2025-06-01" 
     # consensus-specific
     min_overlap_n: int = 200      # min joined matches before a consensus rule is even scored
