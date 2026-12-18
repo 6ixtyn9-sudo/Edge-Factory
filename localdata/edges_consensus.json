@@ -4726,27 +4726,27 @@
       "contract_id": "pfc_1fcfc18366bc4ef0fecb48e8",
       "contract_schema": "post_forebet_v1",
       "decay": {
-        "verdict": "WATCH",
-        "window_days": 30,
+        "baseline_lb": 0.6052,
+        "bench": false,
+        "bench_min_priced_n": 30,
+        "bench_reason": "none",
         "checked_at": "2026-12-18",
         "recent": {
-          "n": 0,
-          "wins": 0,
-          "n_priced": 0,
           "hit": 0.0,
+          "n": 0,
+          "n_priced": 0,
+          "roi": null,
           "wilson_lb": 0.0,
-          "roi": null
+          "wins": 0
         },
-        "baseline_lb": 0.6052,
         "recent_lb": 0.0,
         "recent_ub": 1.0,
-        "bench": false,
-        "bench_reason": "none",
-        "bench_min_priced_n": 30
+        "verdict": "WATCH",
+        "window_days": 30
       },
       "follow_source": null,
       "holds": [
-        "revalidation_grace_active"
+        "current_revalidation_not_passed"
       ],
       "input_snapshot_id": "40445c37408b7db669bf2c995904278270640ead58d6de9b8979d722908686d9",
       "input_verification_status": "reproduced_at_activation",
@@ -4759,15 +4759,14 @@
       },
       "price_basis": "retrospective_same_side_donor; live prices require existing evidence gates",
       "research_rule": "1x2 single[feedinco] avg_p>=80",
-      "revalidation_failures": 2,
-      "revalidation_grace_days": 3,
+      "revalidation_failures": 3,
       "rule": "pfc_1fcfc18366bc4ef0fecb48e8",
       "sources": [
         "feedinco"
       ],
       "sport": "soccer",
       "statistical_gates_passed": true,
-      "status": "certified",
+      "status": "candidate",
       "strategy": "single",
       "threshold": 80,
       "train": {
