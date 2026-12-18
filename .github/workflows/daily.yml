@@ -185,7 +185,7 @@ jobs:
               try:
                   registry = json.loads((root / 'edges_consensus.json').read_text())
                   edges = [e for e in registry.get('edges', []) if e.get('contract_schema') == 'post_forebet_v1']
-                  out.write(f"Post-Forebet contracts: {len(edges)}; certified: {sum(e.get('status') == 'certified' for e in edges)}\n")
+                  out.write(f"Post-Forebet contracts: {len(edges)}; certified: {sum(e.get('status') == 'certified' for e in edges)}; shadow: {sum(e.get('status') == 'shadow' for e in edges)}\n")
                   for edge in edges:
                       evidence = {k: edge.get(k) for k in ('contract_id', 'research_rule', 'status', 'sources', 'strategy', 'threshold', 'activated_as_of', 'train', 'valid', 'decay')}
                       out.write('```json\n' + json.dumps(evidence, indent=2) + '\n```\n')
