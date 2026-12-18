@@ -152,3 +152,91 @@ def test_feed_inco_and_spn_do_not_become_settlement_donors():
     donor_block = body.split("donors = {", 1)[1].split("}", 1)[0]
     assert "feedinco" not in donor_block
     assert "soccerpredictions" not in donor_block
+
+
+def test_totals_and_btts_tip_votes_carry_their_own_line_and_published_chance():
+    """A categorical tip votes its own market/side with its published chance.
+
+    The chance is the provider's own number for that tip - never a
+    complement, never inferred - and the tip's odds price only the side the
+    tip names.
+    """
+    over = {"tip": "O2.5", "tip_class": "totals", "p_pick": 65.0, "tip_odds": 1.92}
+    assert cc._remine_signal(over, "ou_2.5") == ("over", {"over": 0.65})
+    # The tip's own line only: another line, or another market, never votes.
+    assert cc._remine_signal(over, "ou_1.5") is None
+    assert cc._remine_signal(over, "ou_3.5") is None
+    assert cc._remine_signal(over, "btts") is None
+    # Same-side pricing only: the under side never inherits the over quote,
+    # and the full-time vocabulary never prices a half-time market.
+    assert cc._remine_odds([over], "ou_2.5", "over") == 1.92
+    assert cc._remine_odds([over], "ou_2.5", "under") is None
+    assert cc._remine_odds([over], "ht_ou_2.5", "over") is None
+
+    under = {"tip": "U3.5", "tip_class": "totals", "p_pick": 70.0, "tip_odds": 1.85}
+    assert cc._remine_signal(under, "ou_3.5") == ("under", {"under": 0.70})
+    assert cc._remine_odds([under], "ou_3.5", "under") == 1.85
+    assert cc._remine_odds([under], "ou_3.5", "over") is None
+
+    no = {"tip": "btts_No", "tip_class": "btts", "p_pick": 98.0, "tip_odds": 2.1}
+    assert cc._remine_signal(no, "btts") == ("no", {"no": 0.98})
+    assert cc._remine_odds([no], "btts", "no") == 2.1
+    assert cc._remine_odds([no], "btts", "yes") is None
+
+
+def test_categorical_tip_without_a_published_chance_still_votes_the_floor():
+    # Missing chance: the side still votes (threshold-0 floor) and no
+    # probability is ever invented for it.
+    tip = {"tip": "O2.5", "tip_class": "totals", "p_pick": None}
+    assert cc._remine_signal(tip, "ou_2.5") == ("over", None)
+
+
+def test_double_chance_tip_votes_and_prices_no_bettable_market():
+    # dc has no bettable market: its chance and tip_odds must not leak into
+    # 1X2, totals or BTTS pools through any path.
+    dc = {"tip": "1X", "tip_class": "double_chance", "p_pick": 93.0, "tip_odds": 1.22}
+    for market in ("1x2", "ou_1.5", "ou_2.5", "ou_3.5", "btts"):
+        assert cc._remine_signal(dc, market) is None
+    assert cc._remine_odds([dc], "1x2", "home") is None
+    assert cc._remine_odds([dc], "ou_2.5", "over") is None
+    assert cc._remine_odds([dc], "btts", "yes") is None
+
+
+def test_feedinco_totals_tip_votes_through_collect_observations(tmp_path):
+    """End to end: a totals row in the warehouse votes and prices ou_2.5."""
+    con = duckdb.connect(str(tmp_path / "candidate-contracts.duckdb"))
+    try:
+        con.execute("""
+            CREATE TABLE feedinco (
+                date VARCHAR, home VARCHAR, away VARCHAR, tip VARCHAR,
+                tip_class VARCHAR, p_pick DOUBLE, tip_odds DOUBLE
+            )
+        """)
+        con.execute("""
+            INSERT INTO feedinco VALUES
+            ('2026-12-09', 'Arsenal', 'Chelsea', 'O2.5', 'totals', 65, 1.92)
+        """)
+        _, observations, ambiguous, _, _ = cc.collect_observations(
+            con, start="2026-06-13", as_of="2026-12-10")
+    finally:
+        con.close()
+
+    assert not ambiguous
+    votes = next(votes for (key, market), votes in observations.items()
+                 if market == "ou_2.5" and key[1] == "arsenal")
+    assert votes["feedinco"]["side"] == "over"
+    assert votes["feedinco"]["probs"] == {"over": 0.65}
+
+    key = cc._remine_key({"date": "2026-12-09", "home": "Arsenal", "away": "Chelsea"})
+    contract = cc.contract_spec({
+        "market": "ou_2.5", "sources": ["feedinco"],
+        "strategy": "single", "follow_source": None, "threshold": 65,
+    })
+    recipe = {**contract, "mining_window": {"start": "2026-06-13"}}
+    emitted = list(cc.contract_rows(
+        {(key, "ou_2.5"): observations[(key, "ou_2.5")]},
+        set(), {key: {"ft": (3, 0)}}, recipe))
+    assert len(emitted) == 1
+    row = emitted[0]
+    assert (row["pick"], row["outcome"], row["avg_p"], row["pick_odds"]) == (
+        "over", "over", 65.0, 1.92)

@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 
 import pytest
-from datetime import datetime, timezone
+from datetime import UTC, datetime, timezone
 from pathlib import Path
 
 import scripts.capture_oddspapi as cap
@@ -380,3 +380,111 @@ def test_budget_reserves_for_later_slate_window_without_extra_calls(tmp_path, mo
         assert calls[-1] == 'later' and len(calls) == 3
         assert stats['reserved_requests'] == 0
     assert sum(state['usage'].values()) == len(calls) <= 3
+
+
+
+# ---------------------------------------------------------------------------
+# Budget hold: coverage cannot spend the day the slate needs
+# ---------------------------------------------------------------------------
+
+def _wire_counting_capture(monkeypatch, tmp_path, state, day, allowance):
+    """Wire a capture whose only spend is counted fixture fetches."""
+    monkeypatch.setattr(cap, "OUT_DIR", tmp_path)
+    monkeypatch.setattr(cap, "_load_state", lambda: state)
+    monkeypatch.setattr(cap, "api_keys", lambda: ("test-key",))
+    monkeypatch.setattr(cap, "_read_markets_cache", lambda d: [])
+    monkeypatch.setattr(cap, "market_catalog", dict)
+    monkeypatch.setattr(cap, "market_catalog_entries", dict)
+    monkeypatch.setattr(cap, "_append_rows", lambda *args: 0)
+    calls: list[str] = []
+    monkeypatch.setattr(cap, "request_count", lambda: len(calls))
+    monkeypatch.setattr(
+        cap, "_budget_remaining",
+        lambda state, now, keys: allowance - state.get("usage", {}).get(day, 0))
+    monkeypatch.setattr(cap, "fetch_odds", lambda fid: (calls.append(fid) or {}))
+    return calls
+
+
+def _counting_fixtures(day, count=6):
+    return [{
+        "fixtureId": f"fx{i}",
+        "participant1Name": f"Home {i}",
+        "participant2Name": f"Away {i}",
+        "startTime": f"{day}T{4 + i:02d}:00:00Z",
+    } for i in range(count)]
+
+
+def test_night_coverage_is_capped_until_the_slate_is_readable(tmp_path, monkeypatch):
+    """Before the day's picks exist, coverage may spend only the cap.
+
+    2026-12: with no hold at all, the night and morning runs consumed 24/24
+    requests on non-slate fixtures and every afternoon slate row landed at
+    matched=0 - the day's price evidence never had a chance to exist.
+    """
+    day = "2026-10-03"
+    now = datetime(2026, 10, 3, 3, tzinfo=UTC)
+    state = {
+        "boards": {day: {"fetched_at": now.isoformat(),
+                         "fixtures": _counting_fixtures(day)}},
+        "captured": {},
+        "usage": {},
+    }
+    calls = _wire_counting_capture(monkeypatch, tmp_path, state, day, allowance=9)
+
+    stats = cap.capture(day, now_utc=now)
+
+    # cap = max(4, 9 // 3) = 4: four coverage requests, five held back.
+    assert stats["slate_state"] == "readable"
+    assert stats["status"] == "reserved"
+    assert len(calls) == 4
+    assert sum(state["usage"].values()) == 4
+    assert stats["budget_deferred"] == 2
+
+
+def test_held_budget_spends_on_the_slate_once_picks_appear(tmp_path, monkeypatch):
+    """The night's hold becomes the afternoon slate's budget."""
+    day = "2026-10-03"
+    now = datetime(2026, 10, 3, 3, tzinfo=UTC)
+    state = {
+        "boards": {day: {"fetched_at": now.isoformat(),
+                         "fixtures": _counting_fixtures(day)}},
+        "captured": {},
+        "usage": {},
+    }
+    calls = _wire_counting_capture(monkeypatch, tmp_path, state, day, allowance=9)
+    cap.capture(day, now_utc=now)
+    assert len(calls) == 4
+
+    # picks_today lands mid-morning; fx5 (09:00 kickoff) is the slate.
+    _write_slate(tmp_path, [{"date": day, "home": "Home 5", "away": "Away 5",
+                             "avg_p": 80}])
+    later = datetime(2026, 10, 3, 8, tzinfo=UTC)
+    stats = cap.capture(day, now_utc=later)
+
+    assert stats["slate_state"] == "readable"
+    # The slate fixture spends from the held budget before any coverage.
+    assert calls[4] == "fx5"
+    assert sum(state["usage"].values()) == len(calls)
+
+
+def test_slate_read_error_fails_open_without_a_hold(tmp_path, monkeypatch):
+    """A slate read failure must never break capture or starve it."""
+    day = "2026-10-03"
+    now = datetime(2026, 10, 3, 3, tzinfo=UTC)
+    state = {
+        "boards": {day: {"fetched_at": now.isoformat(),
+                         "fixtures": _counting_fixtures(day)}},
+        "captured": {},
+        "usage": {},
+    }
+    calls = _wire_counting_capture(monkeypatch, tmp_path, state, day, allowance=9)
+
+    def boom(_day):
+        raise RuntimeError("slate store unavailable")
+
+    monkeypatch.setattr(cap, "_load_slate_pairs", boom)
+    stats = cap.capture(day, now_utc=now)
+
+    assert stats["slate_state"] == "unreadable"
+    assert stats["reserved_requests"] == 0
+    assert len(calls) == 6  # status-quo full spend, nothing held

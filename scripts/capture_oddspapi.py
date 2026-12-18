@@ -12,9 +12,11 @@ Safety rails (operator-approved):
 - MONTHLY BUDGET: OddsPapi's free plan is 250 requests a month per key. Every
   HTTP attempt (board, /markets, /odds) is charged to the day it was spent,
   and each day may spend an even share of what is left in the month
-  (see FREE_REQUESTS_PER_KEY_MONTH). Slate fixtures are priced first; the
-  budget, not a fixed fixture count, is the real limit. --max-fixtures is a
-  ceiling only.
+    (see FREE_REQUESTS_PER_KEY_MONTH). Slate fixtures are priced first; the
+    budget, not a fixed fixture count, is the real limit. --max-fixtures is a
+    ceiling only. Before the day's slate is readable, non-slate coverage is
+    capped so it cannot spend the afternoon slate's budget; once readable,
+    the full cost of every later-window slate fixture is reserved.
 - FLAG-GATED: daily.py invokes this only when
   EDGE_FACTORY_ODDSPAPI_PRICES=1. It follows the non-ticketable candidate
   build and can be used only by the final timestamp-qualified pricing pass,
@@ -101,6 +103,17 @@ SCHEMA_VERSION = 4
 # the writer's own knob: no downstream consumer reads it, so the bound lives
 # here.
 CAPTURE_WINDOW_H = 6
+# The day's slate is only knowable once picks_today writes it (mid-morning
+# SAST); the night and morning runs cannot see it. Until it is readable,
+# non-slate coverage may spend at most this share of the day's allowance and
+# the rest is HELD for the slate windows that open in the afternoon. Without
+# that hold (the 2026-12 pattern) the night/morning runs consumed 24/24
+# requests on non-slate fixtures and every slate row landed at matched=0.
+PRE_SLATE_COVERAGE_DIVISOR = 3
+PRE_SLATE_COVERAGE_MIN = 4
+# Beyond the raw future odds cost, later runs still owe the slate its board
+# and catalog reads; keep this much extra under the non-slate floor only.
+SLATE_RUN_HEADROOM = 2
 
 COLUMNS = ["source", "source_type", "sport", "date", "kickoff", "league",
            "home", "away", "market", "selection", "odds", "bookmaker",
@@ -795,8 +808,10 @@ def capture(day: str, max_fixtures: int = MAX_FIXTURES_CEILING,
         # fixture_key_miss.
         pending, slate_n = _prioritise_slate_fixtures(pending, day)
         stats["slate_priority_fixtures"] = slate_n
-        # Reserve a share for uncaptured slate fixtures whose windows open
-        # later TODAY. Reuse the same board/slate matcher; never raise allowance.
+        # Reserve the FULL cost of uncaptured slate fixtures whose windows
+        # open later TODAY, never a proportional slice: coverage must not be
+        # able to consume the afternoon's slate budget. Reuse the same
+        # board/slate matcher; never raise allowance.
         future = [fx for fx in fixtures
                   if (start := _parse_utc(fx.get("startTime"))) is not None
                   and now < start - timedelta(hours=CAPTURE_WINDOW_H)
@@ -804,8 +819,41 @@ def capture(day: str, max_fixtures: int = MAX_FIXTURES_CEILING,
                   and str(fx.get("fixtureId") or fx.get("id") or "") not in state.get("captured", {})]
         _, future_n = _prioritise_slate_fixtures(future, day)
         remaining = _budget_remaining(state, now, len(keys))
-        reserved = min(future_n, remaining * future_n // max(1, future_n + slate_n))
-        stats.update(future_slate_fixtures=future_n, reserved_requests=reserved)
+        used_today = int((state.get("usage") or {}).get(_spend_day(now), 0))
+        allowance_today = remaining + used_today
+        # Headroom for the board/catalog reads later runs still owe the
+        # slate, scaled to the budget: a tiny budget has no slack to hold.
+        headroom = min(SLATE_RUN_HEADROOM, allowance_today // 6)
+        try:
+            slate_pairs = _load_slate_pairs(day)
+            slate_state = "readable"
+        except Exception:  # noqa: BLE001 - a slate read error must never break capture
+            # Fail open exactly as before the hold existed: a transient parse
+            # error must not starve the capture of its whole daily budget.
+            slate_pairs, slate_state = {}, "unreadable"
+        if slate_state == "readable" and slate_pairs:
+            # Pending slate fixtures spend down to the future reserve only
+            # (completing them now cannot starve the later windows);
+            # everything else stops above that reserve plus the headroom
+            # later runs need for their own board/catalog reads. If the
+            # remaining budget cannot cover the future windows anyway, the
+            # pending window (which closes at kickoff) takes all of it.
+            reserved = min(remaining, future_n)
+            floor_slate = future_n if remaining >= future_n else 0
+            floor_other = future_n + headroom
+        elif slate_state == "readable":
+            # The read succeeded but today's slate is empty - the night and
+            # early-morning case, before picks_today writes the day's picks.
+            # Hold everything beyond the coverage cap so the slate phase
+            # keeps its budget whenever the picks appear.
+            cap = max(PRE_SLATE_COVERAGE_MIN, allowance_today // PRE_SLATE_COVERAGE_DIVISOR)
+            reserved = max(0, remaining - max(0, cap - used_today))
+            floor_slate = reserved
+            floor_other = reserved
+        else:
+            reserved = floor_slate = floor_other = 0
+        stats.update(future_slate_fixtures=future_n, reserved_requests=reserved,
+                     slate_state=slate_state, coverage_floor=floor_other)
         # Market-id census: every id actually present in the payloads, with
         # its classification and catalog label, persisted for the month. This
         # is the durable enumeration of market_id / type / label triples that
@@ -817,9 +865,14 @@ def capture(day: str, max_fixtures: int = MAX_FIXTURES_CEILING,
             fid = str(fx.get("fixtureId") or fx.get("id") or "")
             if not fid:
                 continue
-            if _budget_remaining(state, now, len(keys)) <= reserved:
+            # Pending slate fixtures may spend down to the future reserve;
+            # coverage stops above it (or above the pre-slate hold). Slate
+            # ordering already ran, so reaching coverage means every pending
+            # slate fixture was attempted this run.
+            floor = floor_slate if (slate_pairs and _fixture_pair(fx) in slate_pairs) else floor_other
+            if _budget_remaining(state, now, len(keys)) <= floor:
                 # Keep later-window slate allowance; reconsider on the next run.
-                stats["status"] = "reserved" if reserved else "budget"
+                stats["status"] = "reserved" if floor else "budget"
                 stats["budget_deferred"] = len(candidates) - idx
                 break
             stats["attempted"] += 1
