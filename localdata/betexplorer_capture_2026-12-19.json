@@ -1,5 +1,5 @@
 {
-  "attempted": 4,
+  "attempted": 5,
   "attempted_fixtures": [
     {
       "avg_p": 77.15403195837978,
@@ -40,19 +40,31 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 64.30364011633361,
+      "away": "St Johnstone",
+      "date": "2026-12-19",
+      "home": "Hibernian",
+      "league": "Scotland - Premiership",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
     }
   ],
   "be_429": 2,
-  "be_cached": 3,
+  "be_cached": 4,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 3,
+  "cache_only": 4,
   "candidate_fixtures": 7,
-  "captured_at": "2026-12-19T07:27:09.390142+00:00",
+  "captured_at": "2026-12-19T10:20:55.028615+00:00",
   "date": "2026-12-19",
-  "deferred_fixtures": 3,
-  "errors": [],
+  "deferred_fixtures": 2,
+  "errors": [
+    "BetExplorerCoolingDown"
+  ],
   "fixtures_with_rows": 2,
   "market_budget_stop": false,
   "market_requests": 0,
@@ -92,7 +104,7 @@
       "w_score": 0.6656
     }
   ],
-  "requests": 4,
+  "requests": 2,
   "rows": 6,
   "schema": 1,
   "status": "ok"
