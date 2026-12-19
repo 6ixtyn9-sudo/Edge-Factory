@@ -1405,30 +1405,30 @@
       }
     },
     "pfc_4a3e5fbac72b2ebef11632f0": {
-      "input_snapshot_id": "31eb69ff630b967811b8c75c19e1a9454d49fcfd735ab7276dde0299b0b1d6d0",
+      "input_snapshot_id": "aa7f08ca10fae7d10876d46071b3518ef2aadaf65b008d1bd8943f855bf1d658",
       "mining_window": {
-        "as_of_exclusive": "2026-12-19",
-        "split": "2026-10-24",
+        "as_of_exclusive": "2026-12-20",
+        "split": "2026-10-25",
         "start": "2026-06-13"
       },
       "status": "reproduced_at_revalidation",
       "train": {
-        "avg_odds": 1.265,
-        "hit": 0.8049,
-        "n": 405,
-        "n_priced": 405,
-        "roi": 0.0084,
-        "wilson_lb": 0.7636,
-        "wins": 326
+        "avg_odds": 1.266,
+        "hit": 0.8029,
+        "n": 421,
+        "n_priced": 421,
+        "roi": 0.0072,
+        "wilson_lb": 0.7622,
+        "wins": 338
       },
       "valid": {
-        "avg_odds": 1.225,
-        "hit": 0.8308,
-        "n": 260,
-        "n_priced": 259,
-        "roi": 0.0134,
-        "wilson_lb": 0.7805,
-        "wins": 216
+        "avg_odds": 1.221,
+        "hit": 0.8327,
+        "n": 251,
+        "n_priced": 250,
+        "roi": 0.0116,
+        "wilson_lb": 0.7816,
+        "wins": 209
       }
     },
     "pfc_4c5d026eb71411fc8d3e609a": {
@@ -4526,6 +4526,74 @@
         "wins": 82
       },
       "view": "pfc_14c827df1f0bd5801d2ef540",
+      "where": "1=1"
+    },
+    {
+      "activated_as_of": "2026-11-11",
+      "contract_id": "pfc_079067dbb6dd2b8a93eb13a6",
+      "contract_schema": "post_forebet_v1",
+      "decay": {
+        "baseline_lb": 0.5083,
+        "bench": false,
+        "bench_min_priced_n": 30,
+        "bench_reason": "recent_roi_n_below_floor",
+        "checked_at": "2026-11-17",
+        "recent": {
+          "hit": 0.8571,
+          "n": 7,
+          "n_priced": 3,
+          "roi": 382.3333,
+          "wilson_lb": 0.4869,
+          "wins": 6
+        },
+        "recent_lb": 0.4869,
+        "recent_ub": 0.9743,
+        "verdict": "WATCH",
+        "window_days": 30
+      },
+      "follow_source": null,
+      "holds": [
+        "current_revalidation_not_passed"
+      ],
+      "input_snapshot_id": "891fb74d2eed4865fb92e9ea5c3a7f6b2f153ce718b4fbff569b7381522894e9",
+      "input_verification_status": "reproduced_at_activation",
+      "market": "1x2",
+      "mining_window": {
+        "as_of_exclusive": "2026-11-11",
+        "split": "2026-10-14",
+        "start": "2026-06-13"
+      },
+      "price_basis": "retrospective_same_side_donor; live prices require existing evidence gates",
+      "research_rule": "1x2 unanimous[predictz+statarea] avg_p>=0",
+      "rule": "pfc_079067dbb6dd2b8a93eb13a6",
+      "sources": [
+        "predictz",
+        "statarea"
+      ],
+      "sport": "soccer",
+      "statistical_gates_passed": true,
+      "status": "candidate",
+      "strategy": "unanimous",
+      "threshold": 0,
+      "train": {
+        "avg_odds": 72.551,
+        "hit": 0.5673,
+        "n": 550,
+        "n_priced": 353,
+        "roi": 38.6441,
+        "wilson_lb": 0.5255,
+        "wins": 312
+      },
+      "valid": {
+        "avg_odds": 73.707,
+        "hit": 0.5843,
+        "n": 166,
+        "n_priced": 150,
+        "roi": 46.2336,
+        "wilson_lb": 0.5083,
+        "wins": 97
+      },
+      "view": "pfc_079067dbb6dd2b8a93eb13a6",
       "where": "1=1"
     },
     {
@@ -13272,74 +13340,6 @@
         "wins": 155
       },
       "view": "pfc_9ae5a305a703bca83fd321b3",
-      "where": "1=1"
-    },
-    {
-      "activated_as_of": "2026-11-11",
-      "contract_id": "pfc_079067dbb6dd2b8a93eb13a6",
-      "contract_schema": "post_forebet_v1",
-      "decay": {
-        "baseline_lb": 0.5083,
-        "bench": false,
-        "bench_min_priced_n": 30,
-        "bench_reason": "recent_roi_n_below_floor",
-        "checked_at": "2026-11-17",
-        "recent": {
-          "hit": 0.8571,
-          "n": 7,
-          "n_priced": 3,
-          "roi": 382.3333,
-          "wilson_lb": 0.4869,
-          "wins": 6
-        },
-        "recent_lb": 0.4869,
-        "recent_ub": 0.9743,
-        "verdict": "WATCH",
-        "window_days": 30
-      },
-      "follow_source": null,
-      "holds": [
-        "current_revalidation_not_passed"
-      ],
-      "input_snapshot_id": "891fb74d2eed4865fb92e9ea5c3a7f6b2f153ce718b4fbff569b7381522894e9",
-      "input_verification_status": "reproduced_at_activation",
-      "market": "1x2",
-      "mining_window": {
-        "as_of_exclusive": "2026-11-11",
-        "split": "2026-10-14",
-        "start": "2026-06-13"
-      },
-      "price_basis": "retrospective_same_side_donor; live prices require existing evidence gates",
-      "research_rule": "1x2 unanimous[predictz+statarea] avg_p>=0",
-      "rule": "pfc_079067dbb6dd2b8a93eb13a6",
-      "sources": [
-        "predictz",
-        "statarea"
-      ],
-      "sport": "soccer",
-      "statistical_gates_passed": true,
-      "status": "candidate",
-      "strategy": "unanimous",
-      "threshold": 0,
-      "train": {
-        "avg_odds": 72.551,
-        "hit": 0.5673,
-        "n": 550,
-        "n_priced": 353,
-        "roi": 38.6441,
-        "wilson_lb": 0.5255,
-        "wins": 312
-      },
-      "valid": {
-        "avg_odds": 73.707,
-        "hit": 0.5843,
-        "n": 166,
-        "n_priced": 150,
-        "roi": 46.2336,
-        "wilson_lb": 0.5083,
-        "wins": 97
-      },
-      "view": "pfc_079067dbb6dd2b8a93eb13a6",
       "where": "1=1"
     },
     {
@@ -67085,6 +67085,317 @@
       },
       "start": "2026-06-13"
     },
+    "aa7f08ca10fae7d10876d46071b3518ef2aadaf65b008d1bd8943f855bf1d658": {
+      "as_of_exclusive": "2026-12-20",
+      "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+      "sources": {
+        "afootballreport": {
+          "first_date": "2026-08-28",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-19",
+          "market_votes": {
+            "1x2": 0,
+            "btts": 0,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 0,
+            "ou_2.5": 0,
+            "ou_3.5": 0,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "c4082462f95e1719386323c3c732473496b7100e3b5d930905c4fbcab119cbd3",
+          "rows": 30771,
+          "status": "present",
+          "table": "afootballreport"
+        },
+        "betclan": {
+          "first_date": "2026-08-28",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-19",
+          "market_votes": {
+            "1x2": 4488,
+            "btts": 0,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 0,
+            "ou_2.5": 0,
+            "ou_3.5": 0,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "7b50ac5f1b66e2d69a45e51b2d5bac1ed3f0f393a5b7761dde5772cebc9fdc0c",
+          "rows": 4712,
+          "status": "present",
+          "table": "betclan"
+        },
+        "betexplorer": {
+          "first_date": "2026-06-13",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-09-01",
+          "market_votes": {
+            "1x2": 0,
+            "btts": 0,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 0,
+            "ou_2.5": 0,
+            "ou_3.5": 0,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "624afb5badfb820ebc2bf85aa381bc7516c9a488bbacec5af6ee357c8b52b71a",
+          "rows": 28299,
+          "status": "present",
+          "table": "betexplorer_settled"
+        },
+        "bettingclosed": {
+          "first_date": "2026-07-29",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-19",
+          "market_votes": {
+            "1x2": 11841,
+            "btts": 31494,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 0,
+            "ou_2.5": 0,
+            "ou_3.5": 0,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "f50fb22bcc2214ff710122af48b03c42ee7cb1bc13f14669d75958414166c5f1",
+          "rows": 32308,
+          "status": "present",
+          "table": "bettingclosed"
+        },
+        "bzzoiro": {
+          "first_date": "2026-08-27",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-19",
+          "market_votes": {
+            "1x2": 7396,
+            "btts": 7289,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 7478,
+            "ou_2.5": 7334,
+            "ou_3.5": 7443,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "62cdb0943a46cd517cd17cf8f9f948d9d5059db29e34ea5e2f09fa5c36d58fb9",
+          "rows": 9537,
+          "status": "present",
+          "table": "bzzoiro"
+        },
+        "feedinco": {
+          "first_date": "2026-06-13",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-19",
+          "market_votes": {
+            "1x2": 1557,
+            "btts": 690,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 0,
+            "ou_2.5": 1906,
+            "ou_3.5": 77,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "ebcb984b9e51d9f30fa38d2b85933f9802df36e13fad036daaa5d1b420d902e3",
+          "rows": 5569,
+          "status": "present",
+          "table": "feedinco"
+        },
+        "freesupertips": {
+          "first_date": "2026-09-24",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-15",
+          "market_votes": {
+            "1x2": 0,
+            "btts": 0,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 0,
+            "ou_2.5": 0,
+            "ou_3.5": 0,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "9aee6731685ef06bb5dde9dd59e906ed1276fe79fc1f1861db8db58383e28f97",
+          "rows": 118,
+          "status": "present",
+          "table": "freesupertips"
+        },
+        "predictz": {
+          "first_date": "2026-08-08",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-01",
+          "market_votes": {
+            "1x2": 4153,
+            "btts": 0,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 0,
+            "ou_2.5": 0,
+            "ou_3.5": 0,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "eb877ea258e0c116b365afdbda47172614b2762656b2ca157d23aa359d7a77cf",
+          "rows": 4281,
+          "status": "present",
+          "table": "predictz_raw"
+        },
+        "prosoccer": {
+          "first_date": "2026-09-29",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-19",
+          "market_votes": {
+            "1x2": 6281,
+            "btts": 0,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 0,
+            "ou_2.5": 5911,
+            "ou_3.5": 0,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "4b4d29d2b8821ba3e49974aede9451e10d194e8809341c556316c312cc1f360a",
+          "rows": 6468,
+          "status": "present",
+          "table": "prosoccer"
+        },
+        "scoutingstats": {
+          "first_date": "2026-07-29",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-19",
+          "market_votes": {
+            "1x2": 16585,
+            "btts": 13368,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 14832,
+            "ou_2.5": 16202,
+            "ou_3.5": 14462,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "ead6b4fa38cb759061cdee4a8b35c77481d052acba4f7c9aceaed0952aa93d29",
+          "rows": 20197,
+          "status": "present",
+          "table": "scoutingstats"
+        },
+        "soccerpredictions": {
+          "first_date": "2026-11-25",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-19",
+          "market_votes": {
+            "1x2": 4497,
+            "btts": 0,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 0,
+            "ou_2.5": 0,
+            "ou_3.5": 0,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "18530d0925d9b402b88379d7767f8149bccad51ce882f25da15b19d2a12532ed",
+          "rows": 4679,
+          "status": "present",
+          "table": "soccerpredictions"
+        },
+        "soccervista": {
+          "rows": 0,
+          "status": "missing_table"
+        },
+        "statarea": {
+          "first_date": "2026-07-29",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-19",
+          "market_votes": {
+            "1x2": 17884,
+            "btts": 0,
+            "ht_1x2": 17504,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 18389,
+            "ou_2.5": 17856,
+            "ou_3.5": 18121,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "08d79cd282287453eee3e68a6caf36daf78266fe95a60a85261a824dccf24338",
+          "rows": 18707,
+          "status": "present",
+          "table": "statarea"
+        },
+        "vitibet": {
+          "first_date": "2026-07-29",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-19",
+          "market_votes": {
+            "1x2": 23723,
+            "btts": 0,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 0,
+            "ou_2.5": 0,
+            "ou_3.5": 0,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "bdf2829003a3283c7230a2be0cf2afe6cf2b264769ef3a0994ec659651503268",
+          "rows": 72278,
+          "status": "present",
+          "table": "vitibet"
+        },
+        "windrawwin": {
+          "first_date": "2026-08-29",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-09",
+          "market_votes": {
+            "1x2": 1769,
+            "btts": 0,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 0,
+            "ou_2.5": 0,
+            "ou_3.5": 0,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "fe99e3ad6148d4ad0d608873e4a7085290ed057b127c034949f776a498c0deed",
+          "rows": 1831,
+          "status": "present",
+          "table": "windrawwin"
+        },
+        "zulubet": {
+          "first_date": "2026-07-29",
+          "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
+          "last_date": "2026-12-19",
+          "market_votes": {
+            "1x2": 9384,
+            "btts": 0,
+            "ht_1x2": 0,
+            "ht_ou_1.5": 0,
+            "ht_ou_2.5": 0,
+            "ou_1.5": 0,
+            "ou_2.5": 0,
+            "ou_3.5": 0,
+            "ou_4.5": 0
+          },
+          "observation_sha256": "53696b52f8677ce16a961e7c29c6cdc1a85fcddb3c982cca7ea258fc4094d8c2",
+          "rows": 10144,
+          "status": "present",
+          "table": "zulubet"
+        }
+      },
+      "start": "2026-06-13"
+    },
     "ac048cec2b85e0c0223dab7d50cbceaacbd9c13311d5457a4a657bd1546d54e0": {
       "as_of_exclusive": "2026-12-16",
       "hash_basis": "sorted_query_rows_in_exclusive_mining_window",
@@ -93940,7 +94251,7 @@
   },
   "operating_contract": "post_forebet_v1",
   "post_forebet_validation": {
-    "as_of_exclusive": "2026-12-19",
+    "as_of_exclusive": "2026-12-20",
     "gates": {
       "bench_retire_days": 45,
       "min_n_train": 340,
@@ -93961,7 +94272,7 @@
       "Source quotes are retrospective donor prices, not execution-safe ROI.",
       "No probability is inferred from categorical tips or streak percentages."
     ],
-    "split": "2026-10-24",
+    "split": "2026-10-25",
     "start": "2026-06-13"
   },
   "split": "2025-06-01"
