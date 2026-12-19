@@ -80,9 +80,9 @@ def test_away_pick_is_priced_at_away_quote_with_complete_board():
     chosen = [e for e in board if e.get("chosen")]
     assert len(chosen) == 1 and chosen[0]["selection"] == "away"
     assert chosen[0]["odds"] == 1.03
-    # ScoutingStats alone is still not an execution-safe bookmaker price.
-    assert pick["price_push_eligible"] is False
-    assert pick["price_evidence"] == pt.PRICE_EVIDENCE_SCOUTINGSTATS_SOLE
+    # Operator accepts aggregate prices; orientation remains unchanged.
+    assert pick["price_push_eligible"] is True
+    assert pick["price_evidence"] == pt.PRICE_EVIDENCE_DONOR_PRICE
 
 
 def test_chosen_marker_requires_selection_identity():
@@ -156,16 +156,17 @@ def test_fuzzy_join_still_accepts_same_orientation_spelling_variant():
 
 # ---------------- live ticket gate vs frozen replay ----------------
 
-def test_unverified_scoutingstats_away_2_00_is_audit_only():
-    """The incident row: kept (with its evidence) for audit, never ticketed."""
+def test_approved_scoutingstats_away_2_00_is_ticket_eligible():
+    """Aggregate approval must not swap the selected side of the quote."""
     pick = _pick()
     pt.enrich_with_live_odds([pick], _empty_primary(),
                              _bundle([_source_row(odd1=2.05, odd2=2.00)]))
     assert pick["odds"] == 2.00                      # evidence retained on the row
-    assert pick["price_quarantine_reason"] == "scoutingstats_sole_source"
-    assert pick["price_push_eligible"] is False
+    assert "price_quarantine_reason" not in pick
+    assert pick["price_push_eligible"] is True
 
-    assert at.playable_legs([pick], day=DAY, execution_safe=True) == []
+    live = at.playable_legs([pick], day=DAY, execution_safe=True)
+    assert len(live) == 1 and live[0]["odds"] == 2.00
     # Historical replay/audit callers keep the legacy pool (frozen parity).
     legacy = at.playable_legs([pick], day=DAY)
     assert len(legacy) == 1 and legacy[0]["odds"] == 2.00

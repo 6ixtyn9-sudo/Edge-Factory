@@ -327,17 +327,18 @@ _SPECS: tuple[PriceSourceSpec, ...] = (
         ),
         enable_flag="EDGE_FACTORY_ENABLE_AVERAGE_PRICE_DONOR",
     ),
-    # --- audit-only price feeds -------------------------------------------
+    # --- operator-approved aggregate price feed --------------------------
     PriceSourceSpec(
         name="scoutingstats_odds",
         role=ROLE_AVERAGE_PRICE_DONOR,
         priority=80,
-        execution_eligible=False,
+        execution_eligible=True,
         corroboration_eligible=False,
         independence_family="scoutingstats_average",
         named_bookmaker=False,
-        label="ScoutingStats audit-only price",
-        notes="Retained for audit; quarantined from push eligibility (sole-source incident 2026-09-25).",
+        label="ScoutingStats aggregate price",
+        notes=("Operator-approved for live tickets; not a named-book quote. "
+               "Freshness, fixture identity and price-conflict checks still apply."),
     ),
     # Historical Forebet/miner fallback. It is registered so its provenance
     # cannot silently become an execution quote, but disabled unless the

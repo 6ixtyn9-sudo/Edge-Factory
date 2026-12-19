@@ -210,12 +210,14 @@ def test_a_timestamp_suspect_donor_row_cannot_push_a_price():
     assert pick["price_push_eligible"] is False
 
 
-def test_scoutingstats_remains_quarantined_from_execution():
+def test_scoutingstats_is_approved_without_named_book_mislabel():
     pick = _pick()
     secondary = _bundle("scoutingstats_odds", [_row("scoutingstats_odds", 2.00)])
     assert pt.enrich_with_live_odds([pick], _empty("bzzoiro_odds"), secondary) == 1
-    assert pick["price_push_eligible"] is False
-    assert pick["price_quarantine_reason"] == "scoutingstats_sole_source"
+    assert pick["price_push_eligible"] is True
+    assert pick["price_evidence"] == pt.PRICE_EVIDENCE_DONOR_PRICE
+    assert "price_quarantine_reason" not in pick
+    assert "not a named-book" in pick["price_disclosure"]
 
 
 def test_no_approved_quote_leaves_the_pick_unpriced():
@@ -281,3 +283,32 @@ def test_observed_execution_contributor_order_beats_cross_source_freshness():
         psrc.SourceCandidate(name="betexplorer_odds", healthy=True, exact_match=True, freshness_h=12.0),
     ]
     assert psrc.rank_candidates(candidates, execution_only=True)[0].name == "betexplorer_odds"
+
+
+def test_scoutingstats_aggregate_reaches_live_ticket_pool(monkeypatch):
+    from scripts import auto_tickets as at
+
+    pick = _pick(bucket="CAUTION", avg_p=70.0)
+    secondary = _bundle("scoutingstats_odds", [_row("scoutingstats_odds", 2.00)])
+    pt.enrich_with_live_odds([pick], _empty("bzzoiro_odds"), secondary)
+    assert psrc.spec("scoutingstats_odds").can_execute()
+    assert not psrc.spec("scoutingstats_odds").can_corroborate()
+    assert len(at.playable_legs([pick], day=DAY, execution_safe=True)) == 1
+
+    # Approval does not override explicit data-integrity failures or the
+    # optional independent-corroboration policy.
+    pick["price_push_eligible"] = False
+    assert at.playable_legs([pick], day=DAY, execution_safe=True) == []
+    pick["price_push_eligible"] = True
+    monkeypatch.setenv("EDGE_FACTORY_REQUIRE_PRICE_CORROBORATION", "1")
+    pick["price_corroboration_sufficient"] = False
+    assert at.playable_legs([pick], day=DAY, execution_safe=True) == []
+
+
+def test_scoutingstats_approval_does_not_override_fuzzy_join(monkeypatch):
+    pick = _pick()
+    secondary = {"provider": "scoutingstats_odds"}
+    monkeypatch.setattr(pt, "find_odds_row", lambda *_: (_row("scoutingstats_odds", 2.00), "alias_fuzzy"))
+    pt.enrich_with_live_odds([pick], secondary)
+    assert pick["price_push_eligible"] is False
+    assert pick["price_quarantine_reason"] == "alias_fuzzy"
