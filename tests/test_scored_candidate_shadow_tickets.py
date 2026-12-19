@@ -70,7 +70,7 @@ def _slate_rows():
                  "bucket": "CERTIFIED_CLEAN", "market": "1x2", "pick": "home",
                  "avg_p": 60.0, "odds": 1.50, "quarantine": "none",
                  "edge_rule": "ml-consensus",
-                 "odds_source": "scoutingstats_odds"})
+                 "odds_source": "forebet_best"})
     return rows
 
 

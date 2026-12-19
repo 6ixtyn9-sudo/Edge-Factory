@@ -4035,8 +4035,8 @@ def enrich_with_live_odds(
     match, execution eligibility, named-book provenance, freshness and only
     then configured priority.
 
-    What has NOT changed: a non-execution-eligible source (ScoutingStats
-    audit board) is still quarantined from push eligibility, an
+    ScoutingStats is an operator-approved aggregate donor, explicitly not
+    a named-book quote. Non-execution-eligible sources remain quarantined; an
     ``alias_fuzzy`` join is still never allowed to become the operational
     price, and a pick with no usable quote is still left unpriced.
     """
@@ -4175,13 +4175,7 @@ def enrich_with_live_odds(
             provider, row.get("bookmaker"))
         pick["price_disclosure"] = psrc.donor_disclosure(provider, row.get("bookmaker"))
 
-        if pick["odds_source"] == SCOUTINGSTATS_ODDS_SOURCE:
-            # The secondary fallback matched, but no execution-eligible
-            # provider had a corroborating price for this fixture/selection.
-            pick["price_evidence"] = PRICE_EVIDENCE_SCOUTINGSTATS_SOLE
-            pick["price_push_eligible"] = False
-            pick["price_quarantine_reason"] = "scoutingstats_sole_source"
-        elif not source_spec.can_execute():
+        if not source_spec.can_execute():
             # Registered, but the operator has not made it stakeable.
             pick["price_evidence"] = PRICE_EVIDENCE_DONOR_PRICE
             pick["price_push_eligible"] = False

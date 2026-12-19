@@ -83,7 +83,7 @@ def test_primary_bzzoiro_price_remains_push_eligible(monkeypatch):
     assert pick["price_evidence"] == pt.PRICE_EVIDENCE_BZZOIRO_PRIMARY
     assert pick["price_push_eligible"] is True
     assert pt.bucket_pick(pick, ALLOW_CTX, decay_verdict="HEALTHY") == pt.BUCKET_CERTIFIED
-def test_scoutingstats_sole_price_is_retained_for_audit_but_quarantined(monkeypatch):
+def test_scoutingstats_sole_price_is_approved_aggregate(monkeypatch):
     pick = _pick(odds=None, odds_source=None)
     primary = {"provider": pt.BZZOIRO_ODDS_SOURCE}
     secondary = {"provider": pt.SCOUTINGSTATS_ODDS_SOURCE}
@@ -93,12 +93,13 @@ def test_scoutingstats_sole_price_is_retained_for_audit_but_quarantined(monkeypa
 
     monkeypatch.setattr(pt, "find_odds_row", find)
     assert pt.enrich_with_live_odds([pick], primary, secondary) == 1
-    assert pick["odds"] == 1.91  # preserved for audit/settlement accounting
+    assert pick["odds"] == 1.91
     assert pick["odds_source"] == pt.SCOUTINGSTATS_ODDS_SOURCE
-    assert pick["price_evidence"] == pt.PRICE_EVIDENCE_SCOUTINGSTATS_SOLE
-    assert pick["price_push_eligible"] is False
-    assert pt.bucket_pick(pick, ALLOW_CTX) == pt.BUCKET_WL_UNCORROBORATED_PRICE
-    assert pick["price_quarantine_reason"] == "scoutingstats_sole_source"
+    assert pick["price_evidence"] == pt.PRICE_EVIDENCE_DONOR_PRICE
+    assert pick["price_push_eligible"] is True
+    assert pt.bucket_pick(pick, ALLOW_CTX) != pt.BUCKET_WL_UNCORROBORATED_PRICE
+    assert "price_quarantine_reason" not in pick
+    assert "not a named-book" in pick["price_disclosure"]
 
 
 def test_alias_fuzzy_price_never_replaces_operational_odds(monkeypatch):

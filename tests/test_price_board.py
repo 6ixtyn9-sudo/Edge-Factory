@@ -89,9 +89,9 @@ def test_board_records_every_source_row_and_marks_the_chosen_price(monkeypatch):
 
     monkeypatch.setattr(pt, "find_odds_row", find)
     assert pt.enrich_with_live_odds([pick], primary, secondary) == 1
-    # engine choice untouched: sole scoutingstats price is retained + quarantined
+    # Operator-approved aggregate price retains the complete evidence board
     assert pick["odds"] == 1.91
-    assert pick["price_evidence"] == pt.PRICE_EVIDENCE_SCOUTINGSTATS_SOLE
+    assert pick["price_evidence"] == pt.PRICE_EVIDENCE_DONOR_PRICE
     board = pick["price_board"]
     assert len(board) == 3                      # two primary rows + chosen secondary
     assert "Other FC" not in {e.get("home") for e in board}   # other fixture excluded
