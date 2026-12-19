@@ -1,5 +1,5 @@
 {
-  "attempted": 5,
+  "attempted": 6,
   "attempted_fixtures": [
     {
       "avg_p": 77.15403195837978,
@@ -50,29 +50,39 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 55.76065818997756,
+      "away": "Yokohama F. Marinos",
+      "date": "2026-12-19",
+      "home": "Vissel Kobe",
+      "league": "Japan - J1 League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
     }
   ],
   "be_429": 2,
-  "be_cached": 4,
+  "be_cached": 5,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 4,
+  "cache_only": 5,
   "candidate_fixtures": 7,
-  "captured_at": "2026-12-19T13:20:36.099818+00:00",
+  "captured_at": "2026-12-19T16:27:10.525656+00:00",
   "date": "2026-12-19",
-  "deferred_fixtures": 2,
+  "deferred_fixtures": 1,
   "errors": [],
-  "fixtures_with_rows": 2,
+  "fixtures_with_rows": 3,
   "market_budget_stop": false,
-  "market_requests": 0,
+  "market_requests": 5,
   "match_detail": {
-    "bookmakers": 16,
+    "bookmakers": 26,
     "challenge_pages": 0,
-    "fixtures": 2,
-    "market_rows": 60,
-    "markets": 8,
-    "named_rows": 60,
+    "fixtures": 3,
+    "market_rows": 92,
+    "markets": 13,
+    "named_rows": 92,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
@@ -100,10 +110,20 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 55.76065818997756,
+      "away": "Yokohama F. Marinos",
+      "date": "2026-12-19",
+      "home": "Vissel Kobe",
+      "league": "Japan - J1 League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
     }
   ],
-  "requests": 4,
-  "rows": 6,
+  "requests": 10,
+  "rows": 9,
   "schema": 1,
   "status": "ok"
 }
