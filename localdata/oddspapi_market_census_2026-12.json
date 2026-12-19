@@ -1,6 +1,6 @@
 {
   "catalog_size": 4814,
-  "last_run": "2026-12-19T01:29:47+00:00",
+  "last_run": "2026-12-19T04:27:16+00:00",
   "markets": {
     "101": {
       "catalog": true,
@@ -9293,24 +9293,8 @@
   },
   "month": "2026-12",
   "parse_skips": {
-    "expected": {
-      "alt_line_skipped": 8,
-      "market_inactive": 78,
-      "outcome_inactive": 230
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_cards": 22,
-      "market_unsupported_clean_sheet": 194,
-      "market_unsupported_corners": 2202,
-      "market_unsupported_correct_score": 454,
-      "market_unsupported_early_payout": 31,
-      "market_unsupported_handicap": 2394,
-      "market_unsupported_market_type": 1798,
-      "market_unsupported_non_goal": 250,
-      "market_unsupported_odd_even": 505,
-      "market_unsupported_period": 8834,
-      "market_unsupported_win_to_nil": 340
-    }
+    "expected": {},
+    "loss_or_diagnosis": {}
   },
   "schema": 1,
   "source": "oddspapi",
