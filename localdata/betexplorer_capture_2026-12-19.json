@@ -1,5 +1,5 @@
 {
-  "attempted": 1,
+  "attempted": 2,
   "attempted_fixtures": [
     {
       "avg_p": 77.15403195837978,
@@ -10,29 +10,39 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 68.72638482589413,
+      "away": "Portsmouth",
+      "date": "2026-12-19",
+      "home": "Middlesbrough",
+      "league": "England - Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
     }
   ],
   "be_429": 2,
-  "be_cached": 0,
+  "be_cached": 1,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 0,
+  "cache_only": 1,
   "candidate_fixtures": 7,
-  "captured_at": "2026-12-18T22:25:28.014497+00:00",
+  "captured_at": "2026-12-19T01:29:48.182070+00:00",
   "date": "2026-12-19",
-  "deferred_fixtures": 6,
+  "deferred_fixtures": 5,
   "errors": [],
-  "fixtures_with_rows": 1,
+  "fixtures_with_rows": 2,
   "market_budget_stop": false,
   "market_requests": 4,
   "match_detail": {
-    "bookmakers": 8,
+    "bookmakers": 16,
     "challenge_pages": 0,
-    "fixtures": 1,
-    "market_rows": 30,
-    "markets": 4,
-    "named_rows": 30,
+    "fixtures": 2,
+    "market_rows": 60,
+    "markets": 8,
+    "named_rows": 60,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
@@ -50,10 +60,20 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 68.72638482589413,
+      "away": "Portsmouth",
+      "date": "2026-12-19",
+      "home": "Middlesbrough",
+      "league": "England - Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
     }
   ],
   "requests": 9,
-  "rows": 3,
+  "rows": 6,
   "schema": 1,
   "status": "ok"
 }
