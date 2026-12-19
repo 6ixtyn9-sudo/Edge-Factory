@@ -8,8 +8,9 @@ RESEARCH-ONLY. This script never touches production surfaces:
     picks_today.py), the tracked settled_results.json facts, the tracked
     team-name aliases, and (read-only) the registry's ml_model payload for
     model-drift provenance;
-  - writes: the tracked research ledger (settlement updates only) and the
-    tracked checkpoint state, plus the tracked checkpoint report artifacts
+  - writes: the tracked research ledger (settlement and first-seen price
+    backfill updates) and the tracked checkpoint state, plus the tracked
+    checkpoint report artifacts
     under localdata/ (ml_fade_research_report_*.md, ml_fade_checkpoint_*.txt —
     git-tracked per operator direction 2026-09-21, like the CLV reports);
   - never: edges_consensus.json, picks archives, notifications, auto-tickets,
@@ -42,6 +43,7 @@ sys.path.insert(0, str(ROOT / "src"))
 LOCAL_TZ = ZoneInfo("Africa/Johannesburg")
 
 from edgefactory import ml_fade_checkpoint as ckpt
+from edgefactory import ml_fade_price_backfill as price_backfill
 from edgefactory import ml_fade_research as mfr
 from edgefactory.fade import FADE_FAMILY, PARENT_FAMILY
 from edgefactory.util import dated_artifact_path
@@ -209,8 +211,30 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
 
-    # ---- 1) settlement pass (only operator decisions may reopen conflicts) --------
+    # ---- 0) first-seen price backfill (data-path repair; NULL fields only) --
+    # Capture can miss a source's bet-day quote at first observation (the
+    # 00:15 SAST run reads zulubet's page before the day's slate is complete;
+    # Forebet left the production fetch after 2026-06-12). The frozen
+    # coverage monitor grades FIRST-seen quotes, so a missed quote is
+    # repaired from the source's own bet-day record — never from a later
+    # observation's price. See edgefactory.ml_fade_price_backfill.
     ledger = mfr.load_ledger(args.ledger)
+    if not args.no_settle:
+        try:
+            backfill_stats = price_backfill.run(
+                ledger, today=today, now=now, root=ROOT,
+                aliases_path=args.aliases,
+            )
+            if backfill_stats["changed"]:
+                mfr.save_ledger(args.ledger, ledger, now=now)
+            print(price_backfill.format_line(backfill_stats))
+        except Exception as exc:  # noqa: BLE001 — soft-fail like the band
+            print(
+                f"🚨 price backfill failed (settlement continues): {exc}",
+                file=sys.stderr,
+            )
+
+    # ---- 1) settlement pass (only operator decisions may reopen conflicts) --------
     if not args.no_settle:
         settled_rows = _load_settled_rows(args.settled)
         matcher = mfr.TeamMatcher(mfr.load_alias_groups(args.aliases))
