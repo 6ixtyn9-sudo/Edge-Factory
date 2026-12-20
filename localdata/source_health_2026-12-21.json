@@ -87,14 +87,14 @@
       "status": "cooldown"
     },
     "bzzoiro": {
-      "blocker": "no bzzoiro prediction rows for today in the warehouse; the prediction capture stage outcome is not carried into this build - the odds-lane status below is a different access",
-      "can_fetch_today": false,
+      "blocker": null,
+      "can_fetch_today": true,
       "can_price": false,
-      "can_vote": false,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
-      "status": null
+      "status": "ok"
     },
     "bzzoiro_odds": {
       "blocker": "bzz status=unavailable; quota_hint=auth_or_quota",
@@ -175,9 +175,12 @@
       "coherence_withheld_fixtures": 1,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 0,
-      "join_miss_counts": {},
-      "pa_matched": 0,
+      "join_matched_rows": 5,
+      "join_miss_counts": {
+        "fixture_key_miss": 10179,
+        "no_pick_for_fixture": 92
+      },
+      "pa_matched": 5,
       "pa_raw": 10276,
       "pa_scored": 10276,
       "reason": null,
@@ -265,7 +268,7 @@
           "unsupported_market:asian_handicap": 12,
           "unsupported_market:correct_score": 31
         },
-        "card_fixture_count": 0,
+        "card_fixture_count": 5,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
           "live_price": 3
@@ -278,7 +281,9 @@
       "canonicalization_dropped": 0,
       "freshness_h": null,
       "join_matched_rows": 0,
-      "join_miss_counts": {},
+      "join_miss_counts": {
+        "fixture_key_miss": 10
+      },
       "reason": "cache_rows_pending_join",
       "sa_matched": 0,
       "sa_raw": 10,
@@ -343,12 +348,12 @@
       "status": "absent"
     },
     "vitibet": {
-      "blocker": "not reliably fetched/observed today",
-      "can_fetch_today": false,
+      "blocker": null,
+      "can_fetch_today": true,
       "can_price": false,
-      "can_vote": false,
+      "can_vote": true,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
+      "freshness_h": 0.0,
       "reason": null,
       "status": null
     },

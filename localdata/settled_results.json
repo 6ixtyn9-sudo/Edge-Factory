@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T06:11:43",
+ "generated_at": "2026-12-20T07:13:40",
  "window_days": 90,
  "rows": [
   {
@@ -291748,6 +291748,15 @@
   },
   {
    "date": "2026-12-19",
+   "home": "Gama",
+   "away": "Uniao Recreativa",
+   "hs": 2,
+   "gs": 1,
+   "outcome": "home",
+   "src": "bettingclosed_settled"
+  },
+  {
+   "date": "2026-12-19",
    "home": "Gamba Osaka",
    "away": "Machida",
    "hs": 1,
@@ -294892,6 +294901,25 @@
    "outcome": "draw",
    "src": "scoutingstats_settled",
    "status": "FT"
+  },
+  {
+   "date": "2026-12-20",
+   "home": "Caiquetio",
+   "away": "Britannia",
+   "hs": 3,
+   "gs": 2,
+   "outcome": "home",
+   "src": "bettingclosed_settled"
+  },
+  {
+   "date": "2026-12-20",
+   "home": "Wellington Phoenix W",
+   "away": "Brisbane Roar W",
+   "hs": 4,
+   "gs": 0,
+   "outcome": "home",
+   "src": "scoutingstats_settled",
+   "status": "FT"
   }
  ],
  "period_holds": [
@@ -297932,6 +297960,13 @@
    "date": "2026-12-19",
    "home": "Kelantan Red Warrior",
    "away": "Melaka",
+   "disposition": "POSTPONED",
+   "src": "source_status:scoutingstats"
+  },
+  {
+   "date": "2026-12-20",
+   "home": "Sporting San Jos\u00e9",
+   "away": "Alajuelense",
    "disposition": "POSTPONED",
    "src": "source_status:scoutingstats"
   }

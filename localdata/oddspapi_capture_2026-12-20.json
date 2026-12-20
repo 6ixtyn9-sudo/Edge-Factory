@@ -1,47 +1,499 @@
 {
-  "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "added": 36510,
+  "attempted": 5,
+  "attempted_fixtures": [
+    {
+      "away": "Ayutthaya United FC",
+      "fixture_id": "id1000103272942626",
+      "home": "Chonburi FC"
+    },
+    {
+      "away": "FC Penafiel",
+      "fixture_id": "id1000023972531752",
+      "home": "FC Vizela"
+    },
+    {
+      "away": "AS Cittadella",
+      "fixture_id": "id1002655473293436",
+      "home": "Calcio Desenzano"
+    },
+    {
+      "away": "Sivasspor",
+      "fixture_id": "id1000009872735996",
+      "home": "Istanbulspor AS"
+    },
+    {
+      "away": "Corum FK",
+      "fixture_id": "id1000005272723402",
+      "home": "Genclerbirligi SK"
+    }
+  ],
   "budget": {
     "day": "2026-12-20",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 465,
-    "remaining_today": 16,
-    "spent_today": 8
+    "month_spent": 477,
+    "remaining_today": 4,
+    "spent_today": 20
   },
-  "budget_deferred": 37,
-  "captured_at": "2026-12-20T04:22:21+00:00",
-  "coverage_floor": 16,
+  "budget_deferred": 131,
+  "captured_at": "2026-12-20T05:55:30+00:00",
+  "coverage_floor": 28,
   "date": "2026-12-20",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
   "excluded_srl_fixtures": 33,
   "excluded_wrong_sport_fixtures": 0,
-  "fixtures": 616,
-  "future_slate_fixtures": 0,
+  "fixtures": 626,
+  "future_slate_fixtures": 26,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 0,
-  "markets": {},
-  "markets_source": "cache",
-  "matched": 0,
-  "odds_vocabulary": "unchanged",
-  "parse_skips_classified": {
-    "expected": {},
-    "loss_or_diagnosis": {}
+  "market_census_distinct": 610,
+  "markets": {
+    "1x2": 3238,
+    "btts": 1931,
+    "dc": 3016,
+    "dnb": 1621,
+    "ou_0.5": 1113,
+    "ou_0.75": 142,
+    "ou_1": 276,
+    "ou_1.25": 263,
+    "ou_1.5": 1694,
+    "ou_1.75": 413,
+    "ou_2": 695,
+    "ou_2.25": 810,
+    "ou_2.5": 2050,
+    "ou_2.75": 860,
+    "ou_3": 827,
+    "ou_3.25": 560,
+    "ou_3.5": 1787,
+    "ou_3.75": 280,
+    "ou_4": 399,
+    "ou_4.25": 245,
+    "ou_4.5": 1320,
+    "ou_4.75": 181,
+    "ou_5": 172,
+    "ou_5.25": 90,
+    "ou_5.5": 759,
+    "ou_5.75": 40,
+    "ou_6": 40,
+    "ou_6.25": 40,
+    "ou_6.5": 421,
+    "ou_6.75": 24,
+    "ou_7": 24,
+    "ou_7.25": 24,
+    "ou_7.5": 132,
+    "ou_7.75": 20,
+    "ou_8": 20,
+    "ou_8.25": 20,
+    "ou_8.5": 36,
+    "tt_away_0.5": 1518,
+    "tt_away_0.75": 80,
+    "tt_away_1": 92,
+    "tt_away_1.25": 92,
+    "tt_away_1.5": 1422,
+    "tt_away_1.75": 80,
+    "tt_away_2": 86,
+    "tt_away_2.25": 48,
+    "tt_away_2.5": 1249,
+    "tt_away_2.75": 16,
+    "tt_away_3": 16,
+    "tt_away_3.5": 601,
+    "tt_away_4": 1,
+    "tt_away_4.5": 134,
+    "tt_away_5.5": 11,
+    "tt_home_0.5": 1314,
+    "tt_home_0.75": 86,
+    "tt_home_1": 114,
+    "tt_home_1.25": 94,
+    "tt_home_1.5": 1592,
+    "tt_home_1.75": 82,
+    "tt_home_2": 78,
+    "tt_home_2.25": 64,
+    "tt_home_2.5": 1247,
+    "tt_home_3": 34,
+    "tt_home_3.5": 583,
+    "tt_home_4": 1,
+    "tt_home_4.5": 172,
+    "tt_home_5.5": 20
   },
-  "pending_fixtures": 37,
-  "quoted_fixtures": [],
-  "reserved_requests": 16,
-  "rows": 0,
+  "markets_source": "cache",
+  "matched": 5,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "alt_line_skipped": 27,
+    "market_inactive": 233,
+    "market_unsupported_cards": 496,
+    "market_unsupported_clean_sheet": 534,
+    "market_unsupported_corners": 4659,
+    "market_unsupported_correct_score": 1737,
+    "market_unsupported_early_payout": 98,
+    "market_unsupported_handicap": 8009,
+    "market_unsupported_market_type": 6457,
+    "market_unsupported_non_goal": 976,
+    "market_unsupported_odd_even": 1766,
+    "market_unsupported_period": 30366,
+    "market_unsupported_win_to_nil": 982,
+    "outcome_inactive": 1367
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "alt_line_skipped": 27,
+      "market_inactive": 233,
+      "outcome_inactive": 1367
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_cards": 496,
+      "market_unsupported_clean_sheet": 534,
+      "market_unsupported_corners": 4659,
+      "market_unsupported_correct_score": 1737,
+      "market_unsupported_early_payout": 98,
+      "market_unsupported_handicap": 8009,
+      "market_unsupported_market_type": 6457,
+      "market_unsupported_non_goal": 976,
+      "market_unsupported_odd_even": 1766,
+      "market_unsupported_period": 30366,
+      "market_unsupported_win_to_nil": 982
+    }
+  },
+  "pending_fixtures": 136,
+  "quoted_fixtures": [
+    {
+      "away": "Ayutthaya United FC",
+      "fixture_id": "id1000103272942626",
+      "home": "Chonburi FC"
+    },
+    {
+      "away": "FC Penafiel",
+      "fixture_id": "id1000023972531752",
+      "home": "FC Vizela"
+    },
+    {
+      "away": "AS Cittadella",
+      "fixture_id": "id1002655473293436",
+      "home": "Calcio Desenzano"
+    },
+    {
+      "away": "Sivasspor",
+      "fixture_id": "id1000009872735996",
+      "home": "Istanbulspor AS"
+    },
+    {
+      "away": "Corum FK",
+      "fixture_id": "id1000005272723402",
+      "home": "Genclerbirligi SK"
+    }
+  ],
+  "reserved_requests": 14,
+  "rows": 36510,
   "schema": 1,
-  "slate_candidate_fixtures": 0,
+  "slate_candidate_fixtures": 95,
   "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 0,
-  "slate_provider_overlap_fixtures": 0,
+  "slate_priority_fixtures": 5,
+  "slate_provider_overlap_fixtures": 31,
   "slate_state": "readable",
-  "slate_unmatched_fixtures": [],
+  "slate_unmatched_fixtures": [
+    {
+      "away": "Elche",
+      "home": "Alaves",
+      "league": "Spain - LaLiga",
+      "normalized_pair": "alaves|elche"
+    },
+    {
+      "away": "Reipertswiller",
+      "home": "Lens",
+      "league": "Coupe de France",
+      "normalized_pair": "lens|reipertswiller"
+    },
+    {
+      "away": "Lille",
+      "home": "Valenciennes",
+      "league": "France - Coupe de France",
+      "normalized_pair": "lille|valenciennes"
+    },
+    {
+      "away": "Olympique Marseille",
+      "home": "Castanet",
+      "league": "Coupe de France",
+      "normalized_pair": "castanet|olympique marseille"
+    },
+    {
+      "away": "Panaitolikos",
+      "home": "Olympiacos F.C.",
+      "league": "Super League",
+      "normalized_pair": "olympiacos f.c.|panaitolikos"
+    },
+    {
+      "away": "Ajax",
+      "home": "G.A. Eagles",
+      "league": "Netherlands - Eredivisie",
+      "normalized_pair": "ajax|g.a. eagles"
+    },
+    {
+      "away": "Arsenal W",
+      "home": "Charlton Athletic W",
+      "league": "Women's Super League",
+      "normalized_pair": "arsenal w|charlton athletic w"
+    },
+    {
+      "away": "Rennes",
+      "home": "Sabl\u00e9",
+      "league": "Coupe de France",
+      "normalized_pair": "rennes|sable"
+    },
+    {
+      "away": "Nancy",
+      "home": "Lyon",
+      "league": "France - Coupe de France",
+      "normalized_pair": "lyon|nancy"
+    },
+    {
+      "away": "Iraklis 1908 FC",
+      "home": "Panathinaikos",
+      "league": "Super League",
+      "normalized_pair": "iraklis 1908|panathinaikos"
+    },
+    {
+      "away": "Real Madrid",
+      "home": "Deportivo A Coru\u00f1a",
+      "league": "La Liga",
+      "normalized_pair": "deportivo a coruna|real madrid"
+    },
+    {
+      "away": "Ipswich",
+      "home": "Brighton",
+      "league": "England: Premier League",
+      "normalized_pair": "brighton|ipswich"
+    },
+    {
+      "away": "Everton W",
+      "home": "Manchester City W",
+      "league": "Women's Super League",
+      "normalized_pair": "everton w|manchester city w"
+    },
+    {
+      "away": "Sochaux",
+      "home": "Paris",
+      "league": "Coupe de France",
+      "normalized_pair": "paris|sochaux"
+    },
+    {
+      "away": "IRAKLIS",
+      "home": "PANATHINAIKOS",
+      "league": "GR1",
+      "normalized_pair": "iraklis|panathinaikos"
+    },
+    {
+      "away": "Carpi",
+      "home": "Treviso",
+      "league": "Serie C, Girone A",
+      "normalized_pair": "carpi|treviso"
+    },
+    {
+      "away": "Lamphun Warrior",
+      "home": "Buriram United",
+      "league": "Thai Premier League",
+      "normalized_pair": "buriram united|lamphun warrior"
+    },
+    {
+      "away": "RIZESPOR",
+      "home": "BESIKTAS",
+      "league": "TR1",
+      "normalized_pair": "besiktas|rizespor"
+    },
+    {
+      "away": "Arezzo",
+      "home": "Catanzaro",
+      "league": "Serie B",
+      "normalized_pair": "arezzo|catanzaro"
+    },
+    {
+      "away": "Bologna",
+      "home": "Fiorentina",
+      "league": "Serie A",
+      "normalized_pair": "bologna|fiorentina"
+    },
+    {
+      "away": "Foggia",
+      "home": "Catania",
+      "league": "Serie C, Girone C",
+      "normalized_pair": "catania|foggia"
+    },
+    {
+      "away": "Celtic",
+      "home": "Aberdeen",
+      "league": "Premiership",
+      "normalized_pair": "aberdeen|celtic"
+    },
+    {
+      "away": "Nancy",
+      "home": "Olympique Lyonnais",
+      "league": "Coupe de France",
+      "normalized_pair": "nancy|olympique lyonnais"
+    },
+    {
+      "away": "Vanspor FK",
+      "home": "I\u011fd\u0131r FK",
+      "league": "Trendyol 1. Lig",
+      "normalized_pair": "igdir|vanspor"
+    },
+    {
+      "away": "\u00c7aykur Rizespor",
+      "home": "Be\u015fikta\u015f JK",
+      "league": "Trendyol Super Lig",
+      "normalized_pair": "besiktas jk|caykur rizespor"
+    },
+    {
+      "away": "AlbinoLeffe",
+      "home": "Pro Vercelli",
+      "league": "Serie C, Girone A",
+      "normalized_pair": "albinoleffe|pro vercelli"
+    },
+    {
+      "away": "Stade Tunisien",
+      "home": "Etoile du Sahel",
+      "league": "Ligue 1",
+      "normalized_pair": "etoile du sahel|stade tunisien"
+    },
+    {
+      "away": "Hapoel Ramat Gan",
+      "home": "Hapoel Be'er Sheva",
+      "league": "Ligat ha'Al",
+      "normalized_pair": "hapoel be'er sheva|hapoel ramat gan"
+    },
+    {
+      "away": "Casarano",
+      "home": "Inter U23",
+      "league": "Serie C, Girone C",
+      "normalized_pair": "casarano|inter u23"
+    },
+    {
+      "away": "Renate",
+      "home": "Lecco",
+      "league": "Serie C, Girone A",
+      "normalized_pair": "lecco|renate"
+    },
+    {
+      "away": "WARRI WOLVES",
+      "home": "ABIA WARRIORS",
+      "league": "NG1",
+      "normalized_pair": "abia warriors|warri wolves"
+    },
+    {
+      "away": "Ke\u00e7i\u00f6reng\u00fcc\u00fc",
+      "home": "Mu\u011flaspor",
+      "league": "Trendyol 1. Lig",
+      "normalized_pair": "keciorengucu|muglaspor"
+    },
+    {
+      "away": "Nea Salamis",
+      "home": "AEK Larnaca",
+      "league": "1. Division",
+      "normalized_pair": "aek larnaca|nea salamis"
+    },
+    {
+      "away": "Crystal Palace W",
+      "home": "Liverpool W",
+      "league": "Women's Super League",
+      "normalized_pair": "crystal palace w|liverpool w"
+    },
+    {
+      "away": "HEARTS",
+      "home": "RANGERS FC",
+      "league": "SCP",
+      "normalized_pair": "hearts|rangers"
+    },
+    {
+      "away": "Napoli",
+      "home": "Atalanta",
+      "league": "Serie A",
+      "normalized_pair": "atalanta|napoli"
+    },
+    {
+      "away": "Granada CF",
+      "home": "Castellon",
+      "league": "Spain - LaLiga2",
+      "normalized_pair": "castellon|granada"
+    },
+    {
+      "away": "Eintracht Braunschweig",
+      "home": "FC Heidenheim",
+      "league": "2. Bundesliga",
+      "normalized_pair": "eintracht braunschweig|heidenheim"
+    },
+    {
+      "away": "Feirense",
+      "home": "Torreense",
+      "league": "Portugal - Liga Portugal 2",
+      "normalized_pair": "feirense|torreense"
+    },
+    {
+      "away": "Havelse",
+      "home": "Verl",
+      "league": "3. Liga",
+      "normalized_pair": "havelse|verl"
+    },
+    {
+      "away": "Selangor",
+      "home": "Kuching FA",
+      "league": "Super League",
+      "normalized_pair": "kuching fa|selangor"
+    },
+    {
+      "away": "Borac Banja Luka",
+      "home": "Velez",
+      "league": "Premier Liga",
+      "normalized_pair": "borac banja luka|velez"
+    },
+    {
+      "away": "Borussia M'gladbach",
+      "home": "FC Schalke 04",
+      "league": "Bundesliga",
+      "normalized_pair": "borussia m'gladbach|schalke 04"
+    },
+    {
+      "away": "MARITIMO",
+      "home": "ESTRELA",
+      "league": "PT1",
+      "normalized_pair": "estrela|maritimo"
+    },
+    {
+      "away": "TWENTE",
+      "home": "FEYENOORD",
+      "league": "NL1",
+      "normalized_pair": "feyenoord|twente"
+    },
+    {
+      "away": "Ajax",
+      "home": "Go Ahead Eagles",
+      "league": "Eredivisie",
+      "normalized_pair": "ajax|go ahead eagles"
+    },
+    {
+      "away": "CAGLIARI",
+      "home": "TORINO",
+      "league": "IT1",
+      "normalized_pair": "cagliari|torino"
+    },
+    {
+      "away": "PLATEAU UNITED",
+      "home": "BENDEL INSURANCE",
+      "league": "NG1",
+      "normalized_pair": "bendel insurance|plateau united"
+    },
+    {
+      "away": "SSC Napoli",
+      "home": "Atalanta",
+      "league": "Serie A",
+      "normalized_pair": "atalanta|ssc napoli"
+    },
+    {
+      "away": "Ospitaletto",
+      "home": "Folgore Caratese",
+      "league": "Serie C: Girone A",
+      "normalized_pair": "folgore caratese|ospitaletto"
+    }
+  ],
   "source": "oddspapi_odds",
   "status": "reserved"
 }
