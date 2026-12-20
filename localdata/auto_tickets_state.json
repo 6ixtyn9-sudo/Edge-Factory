@@ -1,97 +1,8 @@
 {
   "base_pct": 100.0,
-  "bank": 196.64559799999995,
+  "bank": 193.69591399999993,
   "cycle_base": 456.154568,
-  "open_slips": [
-    {
-      "date": "2026-12-20",
-      "accas": [
-        {
-          "legs": [
-            {
-              "match": "BESIKTAS vs RIZESPOR",
-              "pick": "HOME",
-              "prob": 0.7138324354449191,
-              "odds": 1.36,
-              "result": null,
-              "market": "1x2",
-              "price_book": "scoutingstats_odds",
-              "price_source": "scoutingstats_odds",
-              "fixture_key": [
-                "2026-12-20",
-                "BESIKTAS",
-                "RIZESPOR"
-              ]
-            },
-            {
-              "match": "Union Brescia vs Lumezzane",
-              "pick": "HOME",
-              "prob": 0.647819210549764,
-              "odds": 1.38,
-              "result": null,
-              "market": "1x2",
-              "price_book": "scoutingstats_odds",
-              "price_source": "scoutingstats_odds",
-              "fixture_key": [
-                "2026-12-20",
-                "Union Brescia",
-                "Lumezzane"
-              ]
-            }
-          ],
-          "odds": 1.88,
-          "stake_pct": 24.5807,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        },
-        {
-          "legs": [
-            {
-              "match": "Olympique Lyonnais vs Nancy",
-              "pick": "HOME",
-              "prob": 0.6857421090711766,
-              "odds": 1.33,
-              "result": null,
-              "market": "1x2",
-              "price_book": "scoutingstats_odds",
-              "price_source": "scoutingstats_odds",
-              "fixture_key": [
-                "2026-12-20",
-                "Olympique Lyonnais",
-                "Nancy"
-              ]
-            },
-            {
-              "match": "Liverpool W vs Crystal Palace W",
-              "pick": "HOME",
-              "prob": 0.6481069958847736,
-              "odds": 1.36,
-              "result": null,
-              "market": "1x2",
-              "price_book": "scoutingstats_odds",
-              "price_source": "scoutingstats_odds",
-              "fixture_key": [
-                "2026-12-20",
-                "Liverpool W",
-                "Crystal Palace W"
-              ]
-            }
-          ],
-          "odds": 1.81,
-          "stake_pct": 24.5807,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        }
-      ],
-      "staked_pct": 49.1614
-    }
-  ],
+  "open_slips": [],
   "history": [
     {
       "date": "2026-08-28",
@@ -4768,6 +4679,87 @@
       ],
       "bank_pct": 196.6456,
       "close_pct": 196.6456
+    },
+    {
+      "date": "2026-12-20",
+      "staked_pct": 49.1614,
+      "returned_pct": 46.2117,
+      "accas": [
+        {
+          "odds": 1.88,
+          "won": true,
+          "stake_pct": 24.5807,
+          "returned_pct": 46.2117,
+          "legs": [
+            {
+              "match": "BESIKTAS vs RIZESPOR",
+              "pick": "HOME",
+              "odds": 1.36,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-20",
+                "BESIKTAS",
+                "RIZESPOR"
+              ]
+            },
+            {
+              "match": "Union Brescia vs Lumezzane",
+              "pick": "HOME",
+              "odds": 1.38,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-20",
+                "Union Brescia",
+                "Lumezzane"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 1.81,
+          "won": false,
+          "stake_pct": 24.5807,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Olympique Lyonnais vs Nancy",
+              "pick": "HOME",
+              "odds": 1.33,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-20",
+                "Olympique Lyonnais",
+                "Nancy"
+              ]
+            },
+            {
+              "match": "Liverpool W vs Crystal Palace W",
+              "pick": "HOME",
+              "odds": 1.36,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-20",
+                "Liverpool W",
+                "Crystal Palace W"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 193.6959,
+      "close_pct": 193.6959
     }
   ],
   "events": [
