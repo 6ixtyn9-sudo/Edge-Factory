@@ -635,8 +635,26 @@ def load_post_forebet_registry():
     return None
 
 
+def revalidation_caution_contract(edge: dict) -> bool:
+    """Operator-approved CAUTION lane for a previously activated contract only.
+
+    Never admits a new research candidate, a probationary contract or a bench.
+    Registry status stays unchanged; current revalidation is NOT certification.
+    """
+    return (
+        edge.get("status") == "candidate"
+        and edge.get("holds") == ["current_revalidation_not_passed"]
+        and bool(edge.get("activated_as_of"))
+        and edge.get("input_verification_status") == "reproduced_at_activation"
+        and edge.get("statistical_gates_passed") is True
+        and not (edge.get("decay") or {}).get("bench")
+        and (edge.get("decay") or {}).get("verdict") not in ("DEAD", "DECAYING")
+        and not edge.get("benched_at")
+    )
+
+
 def eval_post_forebet(day, registry, fixture_audit=None):
-    """Serve only exact validated subsets from the existing warehouse capture.
+    """Serve exact certified and explicitly approved revalidation-CAUTION subsets.
 
     No network re-fetch changes a recipe's units/identity, and absent capture
     never falls back to a retired electorate. Historical donor odds are NOT
@@ -656,7 +674,8 @@ def eval_post_forebet(day, registry, fixture_audit=None):
         if not isinstance(edge, dict):
             print("POST_FOREBET_SELECTION blocked malformed contract", file=sys.stderr)
             continue
-        if edge.get("status") != "certified" or edge.get("contract_schema") != SCHEMA:
+        if (edge.get("contract_schema") != SCHEMA
+                or not (edge.get("status") == "certified" or revalidation_caution_contract(edge))):
             continue
         try:
             validate_contract(edge)
@@ -668,10 +687,11 @@ def eval_post_forebet(day, registry, fixture_audit=None):
     data, picks = {}, []
     voter_sources = ("soccerpredictions", "feedinco")
     certified_counts = {
-        source: sum(source in edge.get("sources", []) for edge in edges)
+        source: sum(source in edge.get("sources", []) and edge.get("status") == "certified"
+                    for edge in edges)
         for source in voter_sources
     }
-    if not edges or not (LOCALDATA / "warehouse.duckdb").exists():
+    if not (LOCALDATA / "warehouse.duckdb").exists():
         print(
             "POST_FOREBET_VOTERS " + day + ": " + "; ".join(
                 f"{source}=candidate_eligible/{'certified' if certified_counts[source] else 'no_certified_contract'}"
@@ -720,6 +740,9 @@ def eval_post_forebet(day, registry, fixture_audit=None):
                 "rule": edge["rule"], "edge_rule": edge["rule"],
                 "display_rule": edge.get("research_rule", edge["rule"]),
                 "contract_schema": SCHEMA, "contract_id": edge["contract_id"],
+                "revalidation_caution": revalidation_caution_contract(edge),
+                "contract_status": edge["status"],
+                "contract_holds": list(edge.get("holds") or []),
                 "n_way": len(edge["sources"]), "edge_n_way": len(edge["sources"]),
                 "sources_used": list(edge["sources"]), "source_weights": {},
             })
@@ -1223,6 +1246,9 @@ def lookup_context(purity: dict, pick: dict) -> dict:
 
 def bucket_pick(pick: dict, ctx: dict, edge_status: str = "certified",
                 decay_verdict: str = "WATCH") -> str | None:
+    if pick.get("revalidation_caution"):
+        # Cap the label, never bypass a context, price or decay veto below.
+        decay_verdict = "WATCH" if decay_verdict == "HEALTHY" else decay_verdict
     if edge_status == "benched":
         return BUCKET_SKIP_DEAD
     if decay_verdict in ("DEAD", "DECAYING"):

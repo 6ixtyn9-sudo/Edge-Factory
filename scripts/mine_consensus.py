@@ -1659,7 +1659,8 @@ def activate_post_forebet_contracts(con, report):
             edge["holds"] = ([] if live["status"] == "certified"
                              else ["operational_shadow_pending"] if live["status"] == "shadow"
                              else ["operational_contract_benched"])
-    print(f"POST_FOREBET_ACTIVATION operational contracts={len(accepted)}; "
+    print(f"POST_FOREBET_ACTIVATION statistical_passers={len(accepted)}; "
+          f"serving_certified={sum(e.get('status') == 'certified' for e in operational.values())}; "
           f"shadow: promoted={shadow_counts['promoted']} failed={shadow_counts['failed']} "
           f"expired={shadow_counts['expired']}; "
           f"revalidation_grace: kept={grace_kept} demoted={grace_demoted} "
