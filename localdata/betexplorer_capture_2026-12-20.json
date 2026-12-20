@@ -1,5 +1,5 @@
 {
-  "attempted": 4,
+  "attempted": 5,
   "attempted_fixtures": [
     {
       "avg_p": 93.0,
@@ -32,6 +32,16 @@
       "w_score": 0.8189
     },
     {
+      "avg_p": 92.0,
+      "away": "Lille",
+      "date": "2026-12-20",
+      "home": "Valenciennes",
+      "league": "France - Coupe de France",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6052
+    },
+    {
       "avg_p": 65.99999999999999,
       "away": "ELCHE",
       "date": "2026-12-20",
@@ -43,33 +53,33 @@
     }
   ],
   "be_429": 2,
-  "be_cached": 1,
+  "be_cached": 4,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 1,
+  "cache_only": 4,
   "candidate_fixtures": 91,
-  "captured_at": "2026-12-20T05:55:30.562947+00:00",
+  "captured_at": "2026-12-20T08:09:25.267804+00:00",
   "date": "2026-12-20",
-  "deferred_fixtures": 87,
+  "deferred_fixtures": 86,
   "errors": [],
-  "fixtures_with_rows": 4,
+  "fixtures_with_rows": 5,
   "market_budget_stop": false,
-  "market_requests": 14,
+  "market_requests": 4,
   "match_detail": {
-    "bookmakers": 31,
+    "bookmakers": 39,
     "challenge_pages": 0,
-    "fixtures": 3,
-    "market_rows": 95,
-    "markets": 16,
-    "named_rows": 95,
+    "fixtures": 4,
+    "market_rows": 125,
+    "markets": 20,
+    "named_rows": 125,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 3,
+  "network_attempted": 1,
   "quoted_fixtures": [
     {
       "avg_p": 93.0,
@@ -102,6 +112,16 @@
       "w_score": 0.8189
     },
     {
+      "avg_p": 92.0,
+      "away": "Lille",
+      "date": "2026-12-20",
+      "home": "Valenciennes",
+      "league": "France - Coupe de France",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6052
+    },
+    {
       "avg_p": 65.99999999999999,
       "away": "ELCHE",
       "date": "2026-12-20",
@@ -112,8 +132,8 @@
       "w_score": 0.5523
     }
   ],
-  "requests": 23,
-  "rows": 12,
+  "requests": 9,
+  "rows": 15,
   "schema": 1,
   "status": "ok"
 }

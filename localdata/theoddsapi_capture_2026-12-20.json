@@ -1,80 +1,12 @@
 {
   "added": 0,
-  "attempted": 9,
-  "attempted_fixtures": [
-    {
-      "away": "IPSWICH",
-      "date": "2026-12-20",
-      "home": "BRIGHTON",
-      "kickoff": "14:00",
-      "league": "ENP"
-    },
-    {
-      "away": "MANCHESTER UNITED",
-      "date": "2026-12-20",
-      "home": "ARSENAL",
-      "kickoff": "16:30",
-      "league": "ENP"
-    },
-    {
-      "away": "ELCHE",
-      "date": "2026-12-20",
-      "home": "ALAVES",
-      "kickoff": "17:30",
-      "league": "ES1"
-    },
-    {
-      "away": "MALAGA",
-      "date": "2026-12-20",
-      "home": "RAYO VALLECANO",
-      "kickoff": "13:00",
-      "league": "ES1"
-    },
-    {
-      "away": "Granada CF",
-      "date": "2026-12-20",
-      "home": "Castellon",
-      "kickoff": "20:00",
-      "league": "Spain - LaLiga2"
-    },
-    {
-      "away": "TWENTE",
-      "date": "2026-12-20",
-      "home": "FEYENOORD",
-      "kickoff": "13:30",
-      "league": "NL1"
-    },
-    {
-      "away": "MAMELODI SUNDOWNS",
-      "date": "2026-12-20",
-      "home": "STELLENBOSCH",
-      "kickoff": "13:30",
-      "league": "ZA1"
-    },
-    {
-      "away": "Udinese",
-      "date": "2026-12-20",
-      "home": "Genoa",
-      "kickoff": "2026-12-20T17:00:00Z",
-      "league": "Serie A"
-    },
-    {
-      "away": "NAPOLI",
-      "date": "2026-12-20",
-      "home": "ATALANTA",
-      "kickoff": "19:45",
-      "league": "IT1"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 106,
-  "captured_at": "2026-12-20T06:53:36+00:00",
+  "captured_at": "2026-12-20T09:01:38+00:00",
   "date": "2026-12-20",
-  "due_reasons": {
-    "first_at": 9
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -90,7 +22,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 97
+    "retry_cooldown": 106
   },
   "skipped": [
     "Lens|Reipertswiller (retry cooldown (6h after failed attempt))",
@@ -113,11 +45,13 @@
     "BESIKTAS|RIZESPOR (retry cooldown (6h after failed attempt))",
     "Vaduz|Lugano (retry cooldown (6h after failed attempt))",
     "Carlisle United|Aldershot Town (retry cooldown (6h after failed attempt))",
+    "BRIGHTON|IPSWICH (retry cooldown (6h after failed attempt))",
     "Be\u015fikta\u015f|Rizespor (retry cooldown (6h after failed attempt))",
     "Catanzaro|Arezzo (retry cooldown (6h after failed attempt))",
     "Fiorentina|Bologna (retry cooldown (6h after failed attempt))",
     "Catania|Foggia (retry cooldown (6h after failed attempt))",
     "Sunderland|Crystal Palace (retry cooldown (6h after failed attempt))",
+    "ARSENAL|MANCHESTER UNITED (retry cooldown (6h after failed attempt))",
     "Aberdeen|Celtic (retry cooldown (6h after failed attempt))",
     "Thun|Sion (retry cooldown (6h after failed attempt))",
     "Olympique Lyonnais|Nancy (retry cooldown (6h after failed attempt))",
@@ -132,9 +66,11 @@
     "Lecco|Renate (retry cooldown (6h after failed attempt))",
     "ABIA WARRIORS|WARRI WOLVES (retry cooldown (6h after failed attempt))",
     "UTA Arad|FC Universitatea Cluj (retry cooldown (6h after failed attempt))",
+    "ALAVES|ELCHE (retry cooldown (6h after failed attempt))",
     "Palermo|Virtus Entella (retry cooldown (6h after failed attempt))",
     "Panathinaikos|Iraklis 1908 FC (retry cooldown (6h after failed attempt))",
     "Deportivo Alav\u00e9s|Elche (retry cooldown (6h after failed attempt))",
+    "RAYO VALLECANO|MALAGA (retry cooldown (6h after failed attempt))",
     "Mu\u011flaspor|Ke\u00e7i\u00f6reng\u00fcc\u00fc (retry cooldown (6h after failed attempt))",
     "AEK Larnaca|Nea Salamis (retry cooldown (6h after failed attempt))",
     "Liverpool W|Crystal Palace W (retry cooldown (6h after failed attempt))",
@@ -142,6 +78,7 @@
     "RANGERS FC|HEARTS (retry cooldown (6h after failed attempt))",
     "CD Castell\u00f3n|Granada (retry cooldown (6h after failed attempt))",
     "Atalanta|Napoli (retry cooldown (6h after failed attempt))",
+    "Castellon|Granada CF (retry cooldown (6h after failed attempt))",
     "Rayo Vallecano|M\u00e1laga CF (retry cooldown (6h after failed attempt))",
     "FC Heidenheim|Eintracht Braunschweig (retry cooldown (6h after failed attempt))",
     "Rangers|Hearts (retry cooldown (6h after failed attempt))",
@@ -158,6 +95,7 @@
     "Chonburi FC|Ayutthaya United (retry cooldown (6h after failed attempt))",
     "ESTRELA|MARITIMO (retry cooldown (6h after failed attempt))",
     "FC Halifax Town|Solihull Moors (retry cooldown (6h after failed attempt))",
+    "FEYENOORD|TWENTE (retry cooldown (6h after failed attempt))",
     "Go Ahead Eagles|Ajax (retry cooldown (6h after failed attempt))",
     "BENDEL INSURANCE|PLATEAU UNITED (retry cooldown (6h after failed attempt))",
     "Atalanta|SSC Napoli (retry cooldown (6h after failed attempt))",
@@ -169,6 +107,7 @@
     "Vizela|Penafiel (retry cooldown (6h after failed attempt))",
     "GETAFE|LEVANTE (retry cooldown (6h after failed attempt))",
     "Wiliete SC|FC Nouadhibou (retry cooldown (6h after failed attempt))",
+    "STELLENBOSCH|MAMELODI SUNDOWNS (retry cooldown (6h after failed attempt))",
     "CELTA VIGO|ATLETICO MADRID (retry cooldown (6h after failed attempt))",
     "Treviso|AC Carpi (retry cooldown (6h after failed attempt))",
     "Dinamo Bucure\u015fti|Rapid Bucuresti (retry cooldown (6h after failed attempt))",
@@ -186,12 +125,14 @@
     "VIZELA|PENAFIEL (retry cooldown (6h after failed attempt))",
     "Nottingham Forest|Everton (retry cooldown (6h after failed attempt))",
     "GENCLERBIRLIGI|CORUM (retry cooldown (6h after failed attempt))",
+    "Genoa|Udinese (retry cooldown (6h after failed attempt))",
     "Leix\u00f5es SC|SC Farense (retry cooldown (6h after failed attempt))",
     "STANDARD LIEGE|ANDERLECHT (retry cooldown (6h after failed attempt))",
+    "ATALANTA|NAPOLI (retry cooldown (6h after failed attempt))",
     "CD Nacional|Moreirense (retry cooldown (6h after failed attempt))",
     "Dolomiti Bellunesi|Pergolettese (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }
