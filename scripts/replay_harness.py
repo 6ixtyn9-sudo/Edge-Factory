@@ -664,6 +664,73 @@ def summarise(days):
     }
 
 
+# Fixed probes, not an expanding optimizer. Monitoring never changes live policy.
+MONITOR_PROBES = {
+    "live": {},
+    "floor_1.35": {"floor": 1.35},
+    "floor_1.45": {"floor": 1.45},
+    "rank_ev": {"rank": "ev"},
+    "consecutive": {"pairing": "consecutive"},
+    "one_ticket": {"max_accas": 1},
+}
+
+
+def ticket_diagnostics(days):
+    """Descriptive resolved-card metrics; pending cards stay explicitly counted."""
+    tickets = [a for d in days.values() for a in d["accas"]]
+    split = [d for d in days.values()
+             if len(d["accas"]) == 2 and sum(bool(w) for _, w in d["accas"]) == 1]
+    return {
+        "resolved_days": len(days),
+        "pending_days": len(getattr(days, "pending", {})),
+        "tickets": len(tickets),
+        "ticket_hit_rate": sum(bool(w) for _, w in tickets) / len(tickets) if tickets else None,
+        "mean_ticket_odds": sum(o for o, _ in tickets) / len(tickets) if tickets else None,
+        "split_days": len(split),
+        "losing_split_days": sum(d["growth"] < 1 - 1e-12 for d in split),
+        "small_sample": len(tickets) < 30,
+        "summary": summarise(days),
+    }
+
+
+def profit_monitor(universe):
+    """Repeated exploratory evidence, NOT a fresh blind test or promotion gate."""
+    earlier, later, cut = split_universe(universe)
+    variants = {}
+    for name, spec in MONITOR_PROBES.items():
+        variants[name] = {
+            "spec": spec,
+            "changed_card_days": card_diff_days(universe, {}, spec),
+            **{window: ticket_diagnostics(replay(pool, spec))
+               for window, pool in (("all", universe), ("earlier", earlier), ("later", later))},
+        }
+    return {
+        "schema_version": 1,
+        "generated_at": datetime.now().astimezone().isoformat(),
+        "candidate_days": len(universe), "split_date": cut,
+        "policy": "read_only_no_automatic_promotion",
+        "warning": "Repeated exploratory comparisons; later window is not untouched holdout. "
+                   "No guarantee of higher odds at equal accuracy. Pending outcomes invalidate complete returns. "
+                   "Replay parity must be checked before policy decisions; live ledger is authoritative.",
+        "variants": variants,
+    }
+
+
+def write_profit_monitor(universe, destination):
+    def safe(value):
+        if isinstance(value, float) and not math.isfinite(value):
+            return None
+        if isinstance(value, dict):
+            return {k: safe(v) for k, v in value.items()}
+        if isinstance(value, (list, tuple)):
+            return [safe(v) for v in value]
+        return value
+    path = Path(destination)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(safe(profit_monitor(universe)), indent=2, allow_nan=False) + "\n")
+    print(f"Read-only profit monitor: {path} ({len(universe)} candidate-days; no policy changes)")
+
+
 def noise_flag(n):
     return "  ⚠ small-n" if n < 30 else ""
 
@@ -3206,7 +3273,6 @@ class _ParityBudgetExpired(BaseException):
     """Incomplete diagnostic, never swallowed by a planner's data-error handler."""
 
 
-@contextmanager
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--variant", action="append", metavar="SPEC",
@@ -3322,6 +3388,8 @@ def main():
     ap.add_argument("--volume-pool", type=int)
     ap.add_argument("--gate-mode", choices=("off", "pool", "acca"))
     ap.add_argument("--no-fallback", action="store_true")
+    ap.add_argument("--profit-monitor", metavar="JSON",
+                    help="write bounded read-only recurring profit-lever comparisons")
     args = ap.parse_args()
     if args.drop_pending_days:
         globals()["_DROP_PENDING_DAYS"] = True
@@ -3361,6 +3429,12 @@ def main():
         print(f"COVERAGE: {unresolved_count} unresolved admitted candidates retained until selection; "
               "selected pending cards are excluded from realized growth, never re-paired. "
               "Leg/rank descriptive tables use resolved outcomes only.")
+
+    if args.profit_monitor and (args.unfaithful_pool or args.pessimistic or args.drop_pending_days):
+        ap.error("--profit-monitor requires faithful inputs with pending outcomes retained")
+    if args.profit_monitor:
+        write_profit_monitor(universe, args.profit_monitor)
+        return 0
 
     if args.kickoff_contract:
         return cmd_kickoff_contract(universe,
