@@ -899,3 +899,40 @@ def test_activate_cli_enters_shadow_end_to_end(prepared, monkeypatch):
     payload = json.loads(research.read_text())
     assert payload["activation"] == "validated_contracts_published"
     assert any(e["statistical_gates_passed"] for e in payload["edges"])
+
+
+def test_operator_revalidation_caution_lane_preserves_registry_and_gates(prepared):
+    registry = activate(prepared)
+    contract = deepcopy(next(e for e in registry['edges']
+                             if e.get('contract_schema') == cc.SCHEMA and e['market'] == '1x2'))
+    contract.update(status='candidate', holds=['current_revalidation_not_passed'],
+                    input_verification_status='reproduced_at_activation',
+                    statistical_gates_passed=True)
+    before = deepcopy(contract)
+    picks, _, matches, data = picker.eval_post_forebet(DAY, {'edges': [contract]})
+    assert picks and matches and data.get('scoutingstats')
+    assert contract == before  # no registry re-certification
+    pick = picks[0]
+    assert pick['revalidation_caution'] is True
+    assert pick['contract_status'] == 'candidate'
+    pick.update(odds=1.7, price_push_eligible=True, price_evidence='APPROVED_DONOR_PRICE')
+    ctx = dict.fromkeys(('league', 'team_h', 'team_a', 'odds_band', 'competition_type', 'niche'), 'ALLOW')
+    assert picker.bucket_pick(pick, ctx, edge_status='candidate', decay_verdict='HEALTHY') == picker.BUCKET_CAUTION
+    assert picker.bucket_pick(pick, ctx | {'league': 'VETO'}) == picker.BUCKET_SKIP_VETO
+    assert picker.bucket_pick(pick, ctx, decay_verdict='DEAD') == picker.BUCKET_SKIP_DEAD
+    pick['price_evidence'] = picker.PRICE_EVIDENCE_SUSPECT_SOURCE_CONFLICT
+    assert picker.bucket_pick(pick, ctx) == picker.BUCKET_WL_SUSPECT_PRICE
+
+    for changes in (
+        {'status': 'benched'}, {'status': 'shadow'}, {'status': 'retired'},
+        {'holds': []}, {'activated_as_of': None}, {'input_verification_status': None},
+        {'statistical_gates_passed': False}, {'decay': {'verdict': 'DEAD'}},
+        {'decay': {'bench': True}}, {'benched_at': DAY},
+    ):
+        assert not picker.revalidation_caution_contract(contract | changes)
+
+
+def test_no_serving_contract_still_observes_source_health(prepared):
+    _, _, matches, data = picker.eval_post_forebet(DAY, {'edges': []})
+    assert matches > 0
+    assert data.get('scoutingstats')
