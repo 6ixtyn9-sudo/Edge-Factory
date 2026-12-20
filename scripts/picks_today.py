@@ -17,6 +17,7 @@ from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from statistics import mean
+from time import perf_counter
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -2639,9 +2640,26 @@ def _odds_bundle_from_rows(rows: list[dict], *, provider: str, stats: dict | Non
             "coherence_reason_counts": dict(coherence_summary["reason_counts"]),
         })
 
+    # Preserve the existing sorted board order, but avoid normalizing every
+    # quote again for every pick. Refused quotes remain evidence here.
+    fixture_market_candidates: dict[tuple, list[dict]] = {}
+    for (day, market, selection), candidates in market_candidates.items():
+        for row in candidates:
+            key = (day, market, selection,
+                   odds_match_team_key(row.get("home") or ""),
+                   odds_match_team_key(row.get("away") or ""))
+            fixture_market_candidates.setdefault(key, []).append(row)
+    fuzzy_candidates: dict[tuple, list[dict]] = {}
+    for row in exact.values():
+        # The historical fuzzy fallback is NOT date-filtered. Preserve that
+        # behaviour and insertion order; index only its existing predicates.
+        fuzzy_candidates.setdefault((str(row.get("market")), str(row.get("selection"))), []).append(row)
+
     return {
         "provider": provider,
         "exact": exact,
+        "fixture_market_candidates": fixture_market_candidates,
+        "fuzzy_candidates": fuzzy_candidates,
         "time_candidates": time_candidates,
         "market_candidates": market_candidates,
         "raw_rows_list": list(exact.values()),
@@ -2843,6 +2861,9 @@ def find_odds_row(pick: dict, odds_data: dict) -> tuple[dict | None, str | None]
 
     # Systematic Fallback: if exact and time candidate joins fail, fallback to Event-String Fuzzy Jaccard Matcher
     raw_list = odds_data.get("raw_rows_list", [])
+    if "fuzzy_candidates" in odds_data:
+        raw_list = odds_data["fuzzy_candidates"].get(
+            (str(pick.get("market")), str(pick.get("pick"))), [])
     if raw_list:
         pick_str = f"{pick.get('home', '')} {pick.get('away', '')}"
         pick_kickoff = _kickoff_value(pick)
@@ -3000,10 +3021,15 @@ def _collect_price_board(pick: dict, *bundles: dict) -> list[dict]:
             # under its own side key. Looking only at the selected side is
             # how a positional home/away regression can survive unnoticed in
             # an otherwise plausible price.
+            fixture_index = bundle.get("fixture_market_candidates")
             cands = [
                 row
                 for board_selection in _board_selections(market, selection)
-                for row in market_candidates.get((day, market, board_selection), [])
+                for row in (
+                    fixture_index.get((day, market, board_selection, hk, ak), [])
+                    if fixture_index is not None else
+                    market_candidates.get((day, market, board_selection), [])
+                )
             ]
             for row in cands:
                 if not row:
@@ -3559,6 +3585,24 @@ def donor_join_diagnostics(
     """
     report: dict[str, dict] = {}
     pick_days = {str(pick.get("date") or "")[:10] for pick in picks}
+    picks_by_side: dict[tuple, list[dict]] = {}
+    exact_fixtures: dict[str, set] = {}
+    alias_fixtures: dict[str, set] = {}
+    seen_picks: set[tuple] = set()
+    for pick in picks:
+        day = str(pick.get("date") or "")[:10]
+        exact_fixtures.setdefault(day, set()).add((
+            odds_team_key(pick.get("home") or ""), odds_team_key(pick.get("away") or "")))
+        alias_fixtures.setdefault(day, set()).add((
+            odds_match_team_key(pick.get("home") or ""), odds_match_team_key(pick.get("away") or "")))
+        # Only these fields are read by find_side_keyed_odds_row. Different
+        # rule/probability copies of one pick cannot change an any() verdict.
+        signature = tuple(str(pick.get(k, "")) for k in
+                          ("date", "home", "away", "market", "pick")) + (_kickoff_value(pick),)
+        if signature not in seen_picks:
+            seen_picks.add(signature)
+            picks_by_side.setdefault((day, str(pick.get("market") or ""),
+                                      str(pick.get("pick") or "")), []).append(pick)
     for bundle in donor_bundles or []:
         source = str(bundle.get("provider") or "").strip()
         if not source:
@@ -3566,6 +3610,8 @@ def donor_join_diagnostics(
         misses: Counter = Counter()
         vocabulary: Counter = Counter()
         matched_rows = 0
+        started = perf_counter()
+        join_verdicts: dict[tuple, bool] = {}
         # Misses the board already recorded before this bundle was built
         # (e.g. persisted rows with no fixture identity).
         prebundle = Counter({
@@ -3622,12 +3668,24 @@ def donor_join_diagnostics(
                 continue
 
             one_row_bundle = _odds_bundle_from_rows([normalized], provider=source)
-            same_day_picks = [
-                pick for pick in picks
-                if str(pick.get("date") or "")[:10] == row_day
-            ]
-            if any(find_side_keyed_odds_row(pick, one_row_bundle)[0] is not None
-                   for pick in same_day_picks):
+            # Cache AFTER canonicalization and the one-row coherence gate.
+            # The signature covers the entire matcher-visible state. Quote
+            # value/bookmaker cannot change a single surviving row's join.
+            signature = (
+                tuple(one_row_bundle["exact"]),
+                tuple(one_row_bundle["time_candidates"]),
+                tuple((str(r.get("home") or ""), str(r.get("away") or ""),
+                       str(r.get("market")), str(r.get("selection")), _kickoff_value(r))
+                      for r in one_row_bundle["raw_rows_list"]),
+            )
+            if signature not in join_verdicts:
+                same_side_picks = picks_by_side.get((row_day,
+                    str(normalized.get("market") or ""),
+                    str(normalized.get("selection") or "")), [])
+                join_verdicts[signature] = any(
+                    find_side_keyed_odds_row(pick, one_row_bundle)[0] is not None
+                    for pick in same_side_picks)
+            if join_verdicts[signature]:
                 matched_rows += 1
                 continue
 
@@ -3639,14 +3697,12 @@ def donor_join_diagnostics(
                 odds_match_team_key(normalized.get("home") or ""),
                 odds_match_team_key(normalized.get("away") or ""),
             )
-            fixture_exists = any(
-                ((odds_team_key(pick.get("home") or ""),
-                  odds_team_key(pick.get("away") or "")) == row_exact)
-                or ((odds_match_team_key(pick.get("home") or ""),
-                     odds_match_team_key(pick.get("away") or "")) == row_alias)
-                for pick in same_day_picks
-            )
+            fixture_exists = (row_exact in exact_fixtures.get(row_day, set())
+                              or row_alias in alias_fixtures.get(row_day, set()))
             misses["no_pick_for_fixture" if fixture_exists else "fixture_key_miss"] += 1
+        print(f"price join diagnostics {source}: rows={len(input_rows)} "
+              f"unique_join_states={len(join_verdicts)} "
+              f"seconds={perf_counter() - started:.2f}", flush=True)
         report[source] = {
             "raw_rows": len(input_rows) + sum(prebundle.values()),
             "matched_rows": matched_rows,
@@ -6309,8 +6365,11 @@ def main():
             betexplorer_bundle, theodds_bundle, oddspapi_bundle,
             *donor_odds_bundles(day),
         ]
+        pricing_started = perf_counter()
+        print(f"price enrichment start: picks={len(picks)} bundles={len(donor_bundles) + 2}", flush=True)
         enriched_n = enrich_with_live_odds(
             picks, odds_bundle, secondary_bundle, donor_bundles=donor_bundles)
+        print(f"price enrichment complete: seconds={perf_counter() - pricing_started:.2f}", flush=True)
         theodds_matches = donor_match_counts(picks, [theodds_bundle]).get(THEODDSAPI_ODDS_SOURCE, 0)
         oddspapi_matches = donor_match_counts(picks, [oddspapi_bundle]).get(ODDSPAPI_ODDS_SOURCE, 0)
         betexplorer_matches = donor_match_counts(picks, [betexplorer_bundle]).get(BETEXPLORER_ODDS_SOURCE, 0)
