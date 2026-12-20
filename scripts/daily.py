@@ -1129,6 +1129,11 @@ def run_pipeline(
             "PYTHONPATH=src python3 scripts/auto_tickets_grade.py",
             "auto_tickets_grade (settle past slips)",
         )
+        run_soft(
+            f"PYTHONPATH=src python3 scripts/replay_harness.py --until {target_date} "
+            f"--profit-monitor localdata/profit_monitor_{target_date}.json",
+            "replay harness (read-only profit monitor)",
+        )
         ml_fade_research_maintenance(target_date)
         run_soft(
             "PYTHONPATH=src python3 scripts/phase5_certify.py",
@@ -1270,6 +1275,11 @@ def run_pipeline(
         run_soft(
             "PYTHONPATH=src python3 scripts/auto_tickets_grade.py",
             "auto_tickets_grade (settle past slips)",
+        )
+        run_soft(
+            f"PYTHONPATH=src python3 scripts/replay_harness.py --until {target_date} "
+            f"--profit-monitor localdata/profit_monitor_{target_date}.json",
+            "replay harness (read-only profit monitor)",
         )
         ml_fade_research_maintenance(target_date)
         print(f"\n=== Autonomous Intraday Service Complete — {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} ===")
