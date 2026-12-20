@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from edgefactory.util import dated_artifact_path
 from edgefactory.notifier import (  # noqa: E402
+    with_rule_audit,
     BUCKET_CAUTION,
     BUCKET_CLEAN,
     BUCKET_WL_CTX,
@@ -348,6 +349,7 @@ def main() -> int:
         return 0
 
     raw_picks = _load_json_list(picks_file)
+    raw_picks = with_rule_audit(raw_picks, LOCALDATA / "picks_audit_rolling.json", target_date)
     logging.info(f"Loaded {len(raw_picks)} total operational picks from {picks_file}")
 
     notifiable_picks = [p for p in raw_picks if p.get("bucket") in (BUCKET_CLEAN, BUCKET_CAUTION)
