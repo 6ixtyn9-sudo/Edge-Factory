@@ -14,7 +14,9 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+import math
 from typing import Any
 
 from edgefactory.util import honest_display_label, format_pick_probability, pick_probability_pct
@@ -77,6 +79,83 @@ def _pick_rule_label(pick: dict[str, Any]) -> str:
     return str(honest_display_label(pick))
 
 
+def with_rule_audit(picks: list[dict[str, Any]], audit_path: Path,
+                    target_date: str) -> list[dict[str, Any]]:
+    """Display-only exact-key join to the EXISTING rolling audit. No grading.
+
+    Never write these overlays back to picks/frozen archives. Older audit dates
+    remain labelled; future or malformed audit windows are not attached.
+    """
+    try:
+        payload = json.loads(audit_path.read_text())["rule_performance_windows"]
+        end = payload["end"]
+        if date.fromisoformat(end) > date.fromisoformat(target_date):
+            raise ValueError("future audit")
+        rules = payload["rules"]
+        if not isinstance(rules, dict):
+            raise ValueError("malformed rules")
+    except (OSError, ValueError, KeyError, TypeError):
+        end, rules = None, {}
+    out = []
+    for pick in picks:
+        key = str(pick.get("contract_id") or pick.get("edge_rule") or pick.get("rule") or "")
+        record = rules.get(key)
+        out.append({**pick, "_rule_audit": {
+            "key": key, "end": end,
+            "stale": end is not None and end != target_date,
+            "record": record if isinstance(record, dict) else None,
+        }})
+    return out
+
+
+def format_pick_rule_record(pick: dict[str, Any]) -> list[str]:
+    """Present existing audit metrics; never substitute bucket/model records."""
+    attached = pick.get("_rule_audit") or {}
+    record = attached.get("record")
+    key = attached.get("key") or pick.get("contract_id") or ""
+    if not isinstance(record, dict) or not record:
+        return [f"Rule {key}: performance unavailable"] if str(key).startswith("pfc_") else []
+
+    def pct(value, signed=False):
+        try:
+            number = float(value)
+            if not math.isfinite(number):
+                return "unavailable"
+            return format(number, "+.1%" if signed else ".1%")
+        except (ValueError, TypeError):
+            return "unavailable"
+
+    def count(value):
+        return str(value) if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else "unavailable"
+
+    lines = [f"Rule {key} | status={record.get('registry_status') or 'unavailable'} | "
+             f"audit through {attached.get('end') or 'unavailable'}" +
+             (" [STALE]" if attached.get("stale") else "")]
+    def mapping(value):
+        return value if isinstance(value, dict) else {}
+
+    validation = mapping(record.get("historical_validation"))
+    metrics = mapping(validation.get("metrics"))
+    window = mapping(validation.get("mining_window"))
+    lines.append(
+        f"Historical validation (NOT live): ROI {pct(metrics.get('roi'), True)}; "
+        f"hit {pct(metrics.get('hit'))}; settled/priced {count(metrics.get('n'))}/{count(metrics.get('n_priced'))}; "
+        f"window [{window.get('split') or 'unavailable'}, {window.get('as_of_exclusive') or 'unavailable'})")
+    lines.append(f"Historical price basis: {validation.get('price_basis') or 'unavailable'}")
+    for label, field in (("Since activation", "since_activation"), ("Last 30d", "last_30_days")):
+        stats = record.get(field)
+        if not isinstance(stats, dict):
+            lines.append(f"{label}: unavailable")
+            continue
+        lines.append(
+            f"{label} ({stats.get('start') or 'unavailable'}..{stats.get('end') or 'unavailable'}): "
+            f"ROI {pct(stats.get('roi'), True)}; hit {pct(stats.get('hit_rate'))}; "
+            f"settled/priced {count(stats.get('settled_picks'))}/{count(stats.get('priced_picks'))}; "
+            f"archives {count(stats.get('archive_days_available'))}/{count(stats.get('archive_days_expected'))}")
+    lines.append("Recorded pick rows incl. skipped/watchlist, NOT ticket returns; priced ROI may include quarantined/fallback quotes.")
+    return lines
+
+
 def bet_alert_eligible(pick: dict[str, Any]) -> bool:
     """Honor explicit execution-price refusals, including legacy quarantines.
 
@@ -134,6 +213,7 @@ def format_whatsapp_summary(
             rule = _pick_rule_label(p)
             lines.append(f"• *{match}* ➡️ *{selection}* {odds}")
             lines.append(f"   └ [KO: {ko}] | Rule: {rule} | Prob: {prob}{w_str}\n")
+            lines.extend(f"     {line}" for line in format_pick_rule_record(p))
 
     caution_picks = buckets.get(BUCKET_CAUTION, [])
     if caution_picks:
@@ -149,6 +229,7 @@ def format_whatsapp_summary(
             rule = _pick_rule_label(p)
             lines.append(f"• *{match}* ➡️ *{selection}* {odds}")
             lines.append(f"   └ [KO: {ko}] | Rule: {rule} | Prob: {prob}{w_str}\n")
+            lines.extend(f"     {line}" for line in format_pick_rule_record(p))
 
     skipped_count = sum(len(v) for k, v in buckets.items() if str(k).startswith("SKIPPED"))
     watchlist_count = sum(len(v) for k, v in buckets.items() if str(k).startswith("WATCHLIST"))
@@ -258,6 +339,7 @@ def _tg_pick_card(p: dict[str, Any]) -> str:
         f"  {match}",
         f"     ➜ {selection}  @ {odds_txt}{book_txt}   [{prob} · {ko} · {rule}]",
     ]
+    lines.extend(f"     {line}" for line in format_pick_rule_record(p))
     return "\n".join(lines)
 
 

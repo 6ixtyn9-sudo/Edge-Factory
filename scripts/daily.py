@@ -46,7 +46,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from edgefactory.util import dated_artifact_path
-from edgefactory.notifier import format_kickoff  # noqa: E402
+from edgefactory.notifier import format_kickoff, with_rule_audit, format_pick_rule_record  # noqa: E402
 from edgefactory.step_timing import timed, timed_step  # noqa: E402
 from edgefactory.util import (  # noqa: E402
     kickoff_date,
@@ -545,6 +545,7 @@ def generate_daily_report(
 
     try:
         picks = source_picks if source_picks is not None else load_picks_file()
+        picks = with_rule_audit(picks, REPORT_DIR / "picks_audit_rolling.json", target_date)
         now_ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         lines = [
             header_title or f"Edge Factory Picks — {target_date}",
@@ -608,6 +609,7 @@ def generate_daily_report(
                     f"league={ctx.get('league_key', 'UNKNOWN')}:{ctx.get('league', '?')}  "
                     f"odds_band={ctx.get('odds_band_name', '?')}:{ctx.get('odds_band', '?')}"
                 )
+                lines.extend(f"     {line}" for line in format_pick_rule_record(p))
                 statistical_comment = strip_retired_top_scores(p.get("statistical_comment"))
                 if statistical_comment:
                     lines.append(f"     {statistical_comment}")
@@ -1121,6 +1123,7 @@ def run_pipeline(
             f"PYTHONPATH=src python3 scripts/audit_recent_picks.py --end {target_date} --days 30",
             f"audit_recent_picks {target_date} [30d]",
         )
+        generate_daily_report(target_date)
         run_soft(
             "PYTHONPATH=src python3 scripts/auto_tickets.py",
             "auto_tickets (generate/freeze)",
@@ -1268,6 +1271,7 @@ def run_pipeline(
             f"PYTHONPATH=src python3 scripts/audit_recent_picks.py --end {target_date} --days 30",
             f"audit_recent_picks {target_date} [30d]",
         )
+        generate_daily_report(target_date)
         run_soft(
             "PYTHONPATH=src python3 scripts/auto_tickets.py",
             "auto_tickets (generate/freeze)",
