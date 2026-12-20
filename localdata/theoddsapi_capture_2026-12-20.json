@@ -1,12 +1,24 @@
 {
   "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
-  "candidate_fixtures": 105,
-  "captured_at": "2026-12-20T10:30:44+00:00",
+  "attempted": 1,
+  "attempted_fixtures": [
+    {
+      "away": "FC Sion",
+      "date": "2026-12-20",
+      "home": "FC Thun",
+      "kickoff": "2026-12-20T15:30:00Z",
+      "league": "Super League"
+    }
+  ],
+  "candidate_fixtures": 104,
+  "captured_at": "2026-12-20T13:34:54+00:00",
   "date": "2026-12-20",
-  "due_reasons": {},
-  "errors": [],
+  "due_reasons": {
+    "first_at": 1
+  },
+  "errors": [
+    "KeysExhausted"
+  ],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -22,7 +34,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 105
+    "retry_cooldown": 103
   },
   "skipped": [
     "Lens|Reipertswiller (retry cooldown (6h after failed attempt))",
@@ -35,10 +47,10 @@
     "Charlton Athletic W|Arsenal W (retry cooldown (6h after failed attempt))",
     "Sabl\u00e9|Rennes (retry cooldown (6h after failed attempt))",
     "Lyon|Nancy (retry cooldown (6h after failed attempt))",
+    "Panathinaikos|Iraklis 1908 FC (retry cooldown (6h after failed attempt))",
     "Deportivo A Coru\u00f1a|Real Madrid (retry cooldown (6h after failed attempt))",
     "Manchester City W|Everton W (retry cooldown (6h after failed attempt))",
     "Paris|Sochaux (retry cooldown (6h after failed attempt))",
-    "PANATHINAIKOS|IRAKLIS (retry cooldown (6h after failed attempt))",
     "Treviso|Carpi (retry cooldown (6h after failed attempt))",
     "Buriram United|Lamphun Warrior (retry cooldown (6h after failed attempt))",
     "Giana Erminio|Arzignano Valchiampo (retry cooldown (6h after failed attempt))",
@@ -68,7 +80,6 @@
     "UTA Arad|FC Universitatea Cluj (retry cooldown (6h after failed attempt))",
     "ALAVES|ELCHE (retry cooldown (6h after failed attempt))",
     "Palermo|Virtus Entella (retry cooldown (6h after failed attempt))",
-    "Panathinaikos|Iraklis 1908 FC (retry cooldown (6h after failed attempt))",
     "Deportivo Alav\u00e9s|Elche (retry cooldown (6h after failed attempt))",
     "RAYO VALLECANO|MALAGA (retry cooldown (6h after failed attempt))",
     "Mu\u011flaspor|Ke\u00e7i\u00f6reng\u00fcc\u00fc (retry cooldown (6h after failed attempt))",
@@ -112,7 +123,6 @@
     "Treviso|AC Carpi (retry cooldown (6h after failed attempt))",
     "Dinamo Bucure\u015fti|Rapid Bucuresti (retry cooldown (6h after failed attempt))",
     "Paredes|Varzim (retry cooldown (6h after failed attempt))",
-    "THUN|SION (retry cooldown (6h after failed attempt))",
     "VADUZ|LUGANO (retry cooldown (6h after failed attempt))",
     "Koninklijke Lierse Sportkring|Jong KRC Genk U23 (retry cooldown (6h after failed attempt))",
     "Sporting Gij\u00f3n|Legan\u00e9s (retry cooldown (6h after failed attempt))",
@@ -132,6 +142,6 @@
     "Dolomiti Bellunesi|Pergolettese (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "not_due",
+  "status": "error",
   "unmatched_reasons": {}
 }
