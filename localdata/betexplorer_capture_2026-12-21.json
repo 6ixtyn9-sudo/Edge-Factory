@@ -1,5 +1,5 @@
 {
-  "attempted": 10,
+  "attempted": 5,
   "attempted_fixtures": [
     {
       "avg_p": 95.0,
@@ -7,16 +7,6 @@
       "date": "2026-12-21",
       "home": "Chapelton",
       "league": "Jamaica - Premier League",
-      "market": "1x2",
-      "pick": "away",
-      "w_score": 0.6052
-    },
-    {
-      "avg_p": 94.0,
-      "away": "Pafos",
-      "date": "2026-12-21",
-      "home": "Ol. Nicosia",
-      "league": "Cyprus - Cyprus League",
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6052
@@ -42,54 +32,14 @@
       "w_score": 0.6656
     },
     {
-      "avg_p": 86.21848739495798,
-      "away": "Al Hilal",
+      "avg_p": 66.89578426754592,
+      "away": "FC Porto",
       "date": "2026-12-21",
-      "home": "Al Riyadh",
-      "league": "Pro League",
+      "home": "Famalic\u00e3o",
+      "league": "Liga Portugal Betclic",
       "market": "1x2",
       "pick": "away",
-      "w_score": 0.8189
-    },
-    {
-      "avg_p": 72.00072000720007,
-      "away": "Qaraba\u011f",
-      "date": "2026-12-21",
-      "home": "Safa",
-      "league": "Premier League",
-      "market": "1x2",
-      "pick": "away",
-      "w_score": 0.7918
-    },
-    {
-      "avg_p": 70.13757554212584,
-      "away": "Maccabi Tel Aviv",
-      "date": "2026-12-21",
-      "home": "Maccabi Haifa",
-      "league": "Israel - Ligat ha'Al",
-      "market": "1x2",
-      "pick": "away",
-      "w_score": 0.6656
-    },
-    {
-      "avg_p": 70.07437355606896,
-      "away": "Inter Kashi",
-      "date": "2026-12-21",
-      "home": "Mumbai City",
-      "league": "Indian Super League",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.706
-    },
-    {
-      "avg_p": 69.47939661515821,
-      "away": "KOCAELISPOR",
-      "date": "2026-12-21",
-      "home": "TRABZONSPOR",
-      "league": "TR1",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.5917
+      "w_score": 0.7162
     },
     {
       "avg_p": 63.81909492273731,
@@ -103,26 +53,26 @@
     }
   ],
   "be_429": 2,
-  "be_cached": 9,
+  "be_cached": 4,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 9,
-  "candidate_fixtures": 18,
-  "captured_at": "2026-12-21T13:20:29.960651+00:00",
+  "cache_only": 4,
+  "candidate_fixtures": 12,
+  "captured_at": "2026-12-21T16:20:57.306679+00:00",
   "date": "2026-12-21",
-  "deferred_fixtures": 8,
+  "deferred_fixtures": 7,
   "errors": [],
-  "fixtures_with_rows": 3,
+  "fixtures_with_rows": 2,
   "market_budget_stop": false,
-  "market_requests": 5,
+  "market_requests": 2,
   "match_detail": {
-    "bookmakers": 17,
+    "bookmakers": 21,
     "challenge_pages": 0,
-    "fixtures": 3,
-    "market_rows": 44,
-    "markets": 11,
-    "named_rows": 44,
+    "fixtures": 4,
+    "market_rows": 61,
+    "markets": 13,
+    "named_rows": 61,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
@@ -132,24 +82,14 @@
   "network_attempted": 1,
   "quoted_fixtures": [
     {
-      "avg_p": 94.0,
-      "away": "Pafos",
+      "avg_p": 66.89578426754592,
+      "away": "FC Porto",
       "date": "2026-12-21",
-      "home": "Ol. Nicosia",
-      "league": "Cyprus - Cyprus League",
+      "home": "Famalic\u00e3o",
+      "league": "Liga Portugal Betclic",
       "market": "1x2",
       "pick": "away",
-      "w_score": 0.6052
-    },
-    {
-      "avg_p": 69.47939661515821,
-      "away": "KOCAELISPOR",
-      "date": "2026-12-21",
-      "home": "TRABZONSPOR",
-      "league": "TR1",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.5917
+      "w_score": 0.7162
     },
     {
       "avg_p": 63.81909492273731,
@@ -162,8 +102,8 @@
       "w_score": 0.7021
     }
   ],
-  "requests": 10,
-  "rows": 9,
+  "requests": 7,
+  "rows": 6,
   "schema": 1,
   "status": "ok"
 }
