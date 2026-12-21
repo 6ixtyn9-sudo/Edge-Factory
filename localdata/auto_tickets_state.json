@@ -40,7 +40,12 @@
             }
           ],
           "odds": 2.01,
-          "stake_pct": 24.212
+          "stake_pct": 24.212,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         },
         {
           "legs": [
@@ -76,7 +81,12 @@
             }
           ],
           "odds": 1.93,
-          "stake_pct": 24.212
+          "stake_pct": 24.212,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         }
       ],
       "staked_pct": 48.424
@@ -5140,6 +5150,11 @@
     },
     "2026-12-20": {
       "frozen_at": "2026-12-20T11:04:33+02:00",
+      "final": true,
+      "lock_source": "state"
+    },
+    "2026-12-21": {
+      "frozen_at": "2026-12-21T09:34:14+02:00",
       "final": true,
       "lock_source": "state"
     }

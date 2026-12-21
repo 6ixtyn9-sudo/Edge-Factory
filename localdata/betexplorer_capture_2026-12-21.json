@@ -1,5 +1,5 @@
 {
-  "attempted": 7,
+  "attempted": 9,
   "attempted_fixtures": [
     {
       "avg_p": 95.0,
@@ -70,18 +70,38 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 81.63284048121959,
+      "away": "Al Tai",
+      "date": "2026-12-21",
+      "home": "Al Ula",
+      "league": "Division 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.8189
+    },
+    {
+      "avg_p": 72.00072000720007,
+      "away": "Qaraba\u011f",
+      "date": "2026-12-21",
+      "home": "Safa",
+      "league": "Premier League",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.7918
     }
   ],
   "be_429": 2,
-  "be_cached": 5,
+  "be_cached": 7,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 5,
+  "cache_only": 7,
   "candidate_fixtures": 21,
-  "captured_at": "2026-12-21T04:24:20.224115+00:00",
+  "captured_at": "2026-12-21T07:27:30.788803+00:00",
   "date": "2026-12-21",
-  "deferred_fixtures": 14,
+  "deferred_fixtures": 12,
   "errors": [],
   "fixtures_with_rows": 1,
   "market_budget_stop": false,
@@ -112,7 +132,7 @@
       "w_score": 0.6052
     }
   ],
-  "requests": 6,
+  "requests": 5,
   "rows": 3,
   "schema": 1,
   "status": "ok"
