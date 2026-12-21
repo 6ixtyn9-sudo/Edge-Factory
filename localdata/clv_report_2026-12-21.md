@@ -2,14 +2,14 @@
 
 ## Overall
 
-- total unique picks: 838
+- total unique picks: 839
 - picks with at least two prices: 685
 - average raw odds delta: -0.000344
 - average implied-probability delta: 0.000189
 - beat-later-price rate: 0.013139
 - beat-later-price sample: 685
 - unmatched picks: 143
-- picks with fewer than two snapshots: 9
+- picks with fewer than two snapshots: 10
 
 ## By rule
 
@@ -22,7 +22,7 @@
 - `pfc_1607fec83282d02c5254c2bf`: n=17, two_prices=9, avg_raw=-0.0041, avg_ip=0.001105, beat_rate=0.111111
 - `pfc_1c8a3f09b0a9d1af3f2fc6e9`: n=1, two_prices=1, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_1fcfc18366bc4ef0fecb48e8`: n=15, two_prices=6, avg_raw=0.003283, avg_ip=-0.002004, beat_rate=0.0
-- `pfc_26f7315efeea3f75f7feac53`: n=30, two_prices=29, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
+- `pfc_26f7315efeea3f75f7feac53`: n=31, two_prices=29, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_2a4f2be544cd9d59f3cb7098`: n=1, two_prices=1, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_31a651bb4038b2a2acf7a954`: n=72, two_prices=70, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_36393ea9c9cad8508e33ea28`: n=28, two_prices=24, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
@@ -62,7 +62,7 @@
 
 ## By bucket
 
-- `CAUTION`: n=254, two_prices=252, avg_raw=-0.000609, avg_ip=0.00035, beat_rate=0.011905
+- `CAUTION`: n=255, two_prices=252, avg_raw=-0.000609, avg_ip=0.00035, beat_rate=0.011905
 - `CERTIFIED_CLEAN`: n=15, two_prices=15, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `SKIPPED_VETO`: n=340, two_prices=327, avg_raw=-0.000271, avg_ip=0.000143, beat_rate=0.015291
 - `WATCHLIST_NO_ODDS`: n=128, two_prices=12, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0

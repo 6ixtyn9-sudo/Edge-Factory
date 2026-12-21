@@ -22,16 +22,6 @@
       "w_score": 0.6052
     },
     {
-      "avg_p": 94.0,
-      "away": "Kun Khalifa",
-      "date": "2026-12-21",
-      "home": "Ranchers Bees",
-      "league": "Nigeria - NPFL",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.6052
-    },
-    {
       "avg_p": 87.0,
       "away": "Worcester",
       "date": "2026-12-21",
@@ -62,26 +52,6 @@
       "w_score": 0.8189
     },
     {
-      "avg_p": 82.07437355606895,
-      "away": "Inter Kashi",
-      "date": "2026-12-21",
-      "home": "Mumbai City",
-      "league": "India - ISL",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.6656
-    },
-    {
-      "avg_p": 81.63284048121959,
-      "away": "Al Tai",
-      "date": "2026-12-21",
-      "home": "Al Ula",
-      "league": "Division 1",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.8189
-    },
-    {
       "avg_p": 72.00072000720007,
       "away": "Qaraba\u011f",
       "date": "2026-12-21",
@@ -100,6 +70,36 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 70.07437355606896,
+      "away": "Inter Kashi",
+      "date": "2026-12-21",
+      "home": "Mumbai City",
+      "league": "Indian Super League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 69.47939661515821,
+      "away": "KOCAELISPOR",
+      "date": "2026-12-21",
+      "home": "TRABZONSPOR",
+      "league": "TR1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 63.81909492273731,
+      "away": "Kocaelispor",
+      "date": "2026-12-21",
+      "home": "Trabzonspor",
+      "league": "Trendyol Super Lig",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7021
     }
   ],
   "be_429": 2,
@@ -108,21 +108,21 @@
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
   "cache_only": 9,
-  "candidate_fixtures": 20,
-  "captured_at": "2026-12-21T10:21:09.671176+00:00",
+  "candidate_fixtures": 18,
+  "captured_at": "2026-12-21T13:20:29.960651+00:00",
   "date": "2026-12-21",
-  "deferred_fixtures": 10,
+  "deferred_fixtures": 8,
   "errors": [],
-  "fixtures_with_rows": 1,
+  "fixtures_with_rows": 3,
   "market_budget_stop": false,
-  "market_requests": 0,
+  "market_requests": 5,
   "match_detail": {
-    "bookmakers": 7,
+    "bookmakers": 17,
     "challenge_pages": 0,
-    "fixtures": 2,
-    "market_rows": 12,
-    "markets": 6,
-    "named_rows": 12,
+    "fixtures": 3,
+    "market_rows": 44,
+    "markets": 11,
+    "named_rows": 44,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
@@ -140,10 +140,30 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6052
+    },
+    {
+      "avg_p": 69.47939661515821,
+      "away": "KOCAELISPOR",
+      "date": "2026-12-21",
+      "home": "TRABZONSPOR",
+      "league": "TR1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 63.81909492273731,
+      "away": "Kocaelispor",
+      "date": "2026-12-21",
+      "home": "Trabzonspor",
+      "league": "Trendyol Super Lig",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7021
     }
   ],
-  "requests": 4,
-  "rows": 3,
+  "requests": 10,
+  "rows": 9,
   "schema": 1,
   "status": "ok"
 }
