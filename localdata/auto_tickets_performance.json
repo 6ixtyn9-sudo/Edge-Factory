@@ -1,23 +1,18 @@
 {
-  "generated_at": "2026-12-21T21:34:48",
+  "generated_at": "2026-12-22T00:39:26",
   "lane": "main",
   "unit": "percent_of_capital",
   "base_pct": 100.0,
-  "bank_pct": 193.69591399999993,
-  "multiple": 1.9369591399999992,
+  "bank_pct": 145.27191399999995,
+  "multiple": 1.4527191399999995,
   "cycle_base_pct": 456.154568,
   "next_take_profit_pct": 912.31,
-  "bet_days": 93,
+  "bet_days": 94,
   "accas": {
     "wins": 105,
-    "losses": 101
+    "losses": 103
   },
-  "open_slips": [
-    {
-      "date": "2026-12-21",
-      "staked_pct": 48.424
-    }
-  ],
+  "open_slips": [],
   "events": [
     {
       "date": "2026-10-11",
@@ -4791,6 +4786,87 @@
       ],
       "bank_pct": 193.6959,
       "close_pct": 193.6959
+    },
+    {
+      "date": "2026-12-21",
+      "staked_pct": 48.424,
+      "returned_pct": 0.0,
+      "accas": [
+        {
+          "odds": 2.01,
+          "won": false,
+          "stake_pct": 24.212,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Ol. Nicosia vs Pafos",
+              "pick": "AWAY",
+              "odds": 1.61,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-21",
+                "Ol. Nicosia",
+                "Pafos"
+              ]
+            },
+            {
+              "match": "Safa vs Qaraba\u011f",
+              "pick": "AWAY",
+              "odds": 1.25,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-21",
+                "Safa",
+                "Qaraba\u011f"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 1.93,
+          "won": false,
+          "stake_pct": 24.212,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Mumbai City vs Inter Kashi",
+              "pick": "HOME",
+              "odds": 1.304,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-21",
+                "Mumbai City",
+                "Inter Kashi"
+              ]
+            },
+            {
+              "match": "TRABZONSPOR vs KOCAELISPOR",
+              "pick": "HOME",
+              "odds": 1.4808,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-21",
+                "TRABZONSPOR",
+                "KOCAELISPOR"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 145.2719,
+      "close_pct": 145.2719
     }
   ]
 }

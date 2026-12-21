@@ -1,0 +1,195 @@
+{
+  "added": 6951,
+  "attempted": 2,
+  "attempted_fixtures": [
+    {
+      "away": "SV Racing Club Aruba",
+      "fixture_id": "id1005104677465080",
+      "home": "SV Estrella"
+    },
+    {
+      "away": "Racing United FC",
+      "fixture_id": "id1000189277467394",
+      "home": "Arnett Gardens FC"
+    }
+  ],
+  "budget": {
+    "day": "2026-12-22",
+    "keys": 3,
+    "month_budget": 750,
+    "month_spent": 513,
+    "remaining_today": 16,
+    "spent_today": 8
+  },
+  "captured_at": "2026-12-21T22:30:46+00:00",
+  "coverage_floor": 4,
+  "date": "2026-12-22",
+  "errors": [],
+  "excluded_nonprematch_fixtures": 0,
+  "excluded_srl_fixtures": 9,
+  "excluded_wrong_sport_fixtures": 0,
+  "fixtures": 84,
+  "future_slate_fixtures": 2,
+  "keys": 3,
+  "market_census": "oddspapi_market_census_2026-12.json",
+  "market_census_distinct": 305,
+  "markets": {
+    "1x2": 897,
+    "btts": 464,
+    "dc": 823,
+    "dnb": 391,
+    "ou_0.5": 115,
+    "ou_0.75": 16,
+    "ou_1": 49,
+    "ou_1.25": 25,
+    "ou_1.5": 259,
+    "ou_1.75": 45,
+    "ou_2": 83,
+    "ou_2.25": 62,
+    "ou_2.5": 371,
+    "ou_2.75": 81,
+    "ou_3": 147,
+    "ou_3.25": 128,
+    "ou_3.5": 453,
+    "ou_3.75": 128,
+    "ou_4": 108,
+    "ou_4.25": 91,
+    "ou_4.5": 430,
+    "ou_4.75": 49,
+    "ou_5": 73,
+    "ou_5.25": 42,
+    "ou_5.5": 198,
+    "ou_5.75": 25,
+    "ou_6": 33,
+    "ou_6.25": 17,
+    "ou_6.5": 30,
+    "ou_6.75": 16,
+    "ou_7": 17,
+    "ou_7.25": 16,
+    "ou_7.5": 19,
+    "ou_7.75": 12,
+    "ou_8": 12,
+    "ou_8.25": 12,
+    "ou_8.5": 13,
+    "tt_away_0.5": 96,
+    "tt_away_1": 16,
+    "tt_away_1.5": 206,
+    "tt_away_2": 16,
+    "tt_away_2.5": 89,
+    "tt_away_3": 16,
+    "tt_away_3.5": 91,
+    "tt_away_4": 16,
+    "tt_away_4.5": 9,
+    "tt_away_5.5": 3,
+    "tt_home_0.5": 164,
+    "tt_home_1": 32,
+    "tt_home_1.5": 222,
+    "tt_home_2": 32,
+    "tt_home_2.5": 89,
+    "tt_home_3": 16,
+    "tt_home_3.5": 70,
+    "tt_home_4.5": 15,
+    "tt_home_5.5": 3
+  },
+  "markets_source": "fetch",
+  "matched": 2,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "market_inactive": 82,
+    "market_unsupported_clean_sheet": 48,
+    "market_unsupported_corners": 262,
+    "market_unsupported_correct_score": 296,
+    "market_unsupported_early_payout": 24,
+    "market_unsupported_handicap": 1420,
+    "market_unsupported_market_type": 875,
+    "market_unsupported_non_goal": 20,
+    "market_unsupported_odd_even": 249,
+    "market_unsupported_period": 3545,
+    "market_unsupported_win_to_nil": 84,
+    "outcome_inactive": 715
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "market_inactive": 82,
+      "outcome_inactive": 715
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_clean_sheet": 48,
+      "market_unsupported_corners": 262,
+      "market_unsupported_correct_score": 296,
+      "market_unsupported_early_payout": 24,
+      "market_unsupported_handicap": 1420,
+      "market_unsupported_market_type": 875,
+      "market_unsupported_non_goal": 20,
+      "market_unsupported_odd_even": 249,
+      "market_unsupported_period": 3545,
+      "market_unsupported_win_to_nil": 84
+    }
+  },
+  "pending_fixtures": 2,
+  "quoted_fixtures": [
+    {
+      "away": "SV Racing Club Aruba",
+      "fixture_id": "id1005104677465080",
+      "home": "SV Estrella"
+    },
+    {
+      "away": "Racing United FC",
+      "fixture_id": "id1000189277467394",
+      "home": "Arnett Gardens FC"
+    }
+  ],
+  "reserved_requests": 2,
+  "rows": 6951,
+  "schema": 1,
+  "slate_candidate_fixtures": 9,
+  "slate_match_mode": "exact_normalized_pair",
+  "slate_priority_fixtures": 0,
+  "slate_provider_overlap_fixtures": 2,
+  "slate_state": "readable",
+  "slate_unmatched_fixtures": [
+    {
+      "away": "Estoril",
+      "home": "Sporting CP",
+      "league": "Portugal - Liga Portugal",
+      "normalized_pair": "estoril|sporting cp"
+    },
+    {
+      "away": "Leicester",
+      "home": "Barnet",
+      "league": "England - EFL Trophy",
+      "normalized_pair": "barnet|leicester"
+    },
+    {
+      "away": "Viettel",
+      "home": "Phu Dong Ninh Binh",
+      "league": "Vietnam - V.League 1",
+      "normalized_pair": "phu dong ninh binh|viettel"
+    },
+    {
+      "away": "Academico Viseu",
+      "home": "Braga",
+      "league": "Portugal - Liga Portugal",
+      "normalized_pair": "academico viseu|braga"
+    },
+    {
+      "away": "Persija",
+      "home": "Persijap",
+      "league": "Liga 1",
+      "normalized_pair": "persija|persijap"
+    },
+    {
+      "away": "Acad\u00e9mico Viseu FC",
+      "home": "Sporting Braga",
+      "league": "Liga Portugal Betclic",
+      "normalized_pair": "academico viseu|sporting braga"
+    },
+    {
+      "away": "Leyton Orient",
+      "home": "Mansfield Town",
+      "league": "League One",
+      "normalized_pair": "leyton orient|mansfield town"
+    }
+  ],
+  "source": "oddspapi_odds"
+}
