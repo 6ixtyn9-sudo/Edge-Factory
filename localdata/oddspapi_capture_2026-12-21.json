@@ -1,23 +1,7 @@
 {
-  "added": 7257,
-  "attempted": 3,
-  "attempted_fixtures": [
-    {
-      "away": "CSD Xelaju MC",
-      "fixture_id": "id1002739677822624",
-      "home": "CSD Municipal"
-    },
-    {
-      "away": "SV River Plate Aruba",
-      "fixture_id": "id1005104677465078",
-      "home": "Bubali"
-    },
-    {
-      "away": "Sreenidhi Sports Academy U21",
-      "fixture_id": "id1005413277587838",
-      "home": "FC Madras U21"
-    }
-  ],
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
   "budget": {
     "day": "2026-12-21",
     "keys": 3,
@@ -26,142 +10,24 @@
     "remaining_today": 14,
     "spent_today": 10
   },
-  "captured_at": "2026-12-20T22:26:03+00:00",
-  "coverage_floor": 9,
+  "captured_at": "2026-12-21T01:22:27+00:00",
   "date": "2026-12-21",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
   "excluded_srl_fixtures": 11,
   "excluded_wrong_sport_fixtures": 0,
   "fixtures": 104,
-  "future_slate_fixtures": 7,
   "keys": 3,
-  "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 299,
-  "markets": {
-    "1x2": 951,
-    "btts": 442,
-    "dc": 894,
-    "dnb": 396,
-    "ou_0.5": 171,
-    "ou_0.75": 24,
-    "ou_1": 52,
-    "ou_1.25": 45,
-    "ou_1.5": 349,
-    "ou_1.75": 54,
-    "ou_2": 98,
-    "ou_2.25": 110,
-    "ou_2.5": 453,
-    "ou_2.75": 110,
-    "ou_3": 115,
-    "ou_3.25": 55,
-    "ou_3.5": 440,
-    "ou_3.75": 67,
-    "ou_4": 107,
-    "ou_4.25": 51,
-    "ou_4.5": 415,
-    "ou_4.75": 77,
-    "ou_5": 52,
-    "ou_5.25": 50,
-    "ou_5.5": 211,
-    "ou_5.75": 34,
-    "ou_6": 32,
-    "ou_6.25": 17,
-    "ou_6.5": 37,
-    "ou_6.75": 13,
-    "ou_7": 12,
-    "ou_7.25": 12,
-    "ou_7.5": 16,
-    "ou_7.75": 12,
-    "ou_8": 12,
-    "ou_8.25": 12,
-    "ou_8.5": 13,
-    "tt_away_0.5": 242,
-    "tt_away_1": 32,
-    "tt_away_1.5": 180,
-    "tt_away_2": 16,
-    "tt_away_2.5": 47,
-    "tt_away_3.5": 11,
-    "tt_away_4.5": 7,
-    "tt_away_5.5": 6,
-    "tt_home_0.5": 107,
-    "tt_home_1": 16,
-    "tt_home_1.5": 226,
-    "tt_home_2": 16,
-    "tt_home_2.5": 171,
-    "tt_home_3": 32,
-    "tt_home_3.5": 107,
-    "tt_home_4.5": 21,
-    "tt_home_5.5": 9
-  },
-  "markets_source": "fetch",
-  "matched": 3,
-  "odds_vocabulary": "unchanged",
-  "parse_skips": {
-    "market_inactive": 41,
-    "market_unsupported_clean_sheet": 16,
-    "market_unsupported_corners": 232,
-    "market_unsupported_correct_score": 331,
-    "market_unsupported_early_payout": 23,
-    "market_unsupported_handicap": 1289,
-    "market_unsupported_market_type": 871,
-    "market_unsupported_non_goal": 22,
-    "market_unsupported_odd_even": 266,
-    "market_unsupported_period": 3741,
-    "market_unsupported_win_to_nil": 64,
-    "outcome_inactive": 699
-  },
-  "parse_skips_classified": {
-    "expected": {
-      "market_inactive": 41,
-      "outcome_inactive": 699
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_clean_sheet": 16,
-      "market_unsupported_corners": 232,
-      "market_unsupported_correct_score": 331,
-      "market_unsupported_early_payout": 23,
-      "market_unsupported_handicap": 1289,
-      "market_unsupported_market_type": 871,
-      "market_unsupported_non_goal": 22,
-      "market_unsupported_odd_even": 266,
-      "market_unsupported_period": 3741,
-      "market_unsupported_win_to_nil": 64
-    }
-  },
-  "pending_fixtures": 3,
-  "quoted_fixtures": [
-    {
-      "away": "CSD Xelaju MC",
-      "fixture_id": "id1002739677822624",
-      "home": "CSD Municipal"
-    },
-    {
-      "away": "SV River Plate Aruba",
-      "fixture_id": "id1005104677465078",
-      "home": "Bubali"
-    },
-    {
-      "away": "Sreenidhi Sports Academy U21",
-      "fixture_id": "id1005413277587838",
-      "home": "FC Madras U21"
-    }
-  ],
-  "reserved_requests": 7,
-  "rows": 7257,
+  "markets": {},
+  "matched": 0,
+  "pending_fixtures": 0,
+  "quoted_fixtures": [],
+  "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 20,
+  "slate_candidate_fixtures": 19,
   "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 0,
   "slate_provider_overlap_fixtures": 7,
-  "slate_state": "readable",
   "slate_unmatched_fixtures": [
-    {
-      "away": "Otelul",
-      "home": "Univ. Craiova",
-      "league": "Romania - Superliga",
-      "normalized_pair": "otelul|univ. craiova"
-    },
     {
       "away": "Montego Bay",
       "home": "Chapelton",
@@ -235,5 +101,6 @@
       "normalized_pair": "al-ittihad|al-shabab"
     }
   ],
-  "source": "oddspapi_odds"
+  "source": "oddspapi_odds",
+  "status": "nothing_pending"
 }

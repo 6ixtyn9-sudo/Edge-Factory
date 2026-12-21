@@ -1,24 +1,12 @@
 {
   "added": 0,
-  "attempted": 1,
-  "attempted_fixtures": [
-    {
-      "away": "Benfica",
-      "date": "2026-12-21",
-      "home": "Rio Ave",
-      "kickoff": "18:45",
-      "league": "Portugal - Liga Portugal"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 25,
-  "captured_at": "2026-12-20T22:29:15+00:00",
+  "captured_at": "2026-12-21T01:26:17+00:00",
   "date": "2026-12-21",
-  "due_reasons": {
-    "first_at": 1
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -34,7 +22,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 24
+    "retry_cooldown": 25
   },
   "skipped": [
     "Univ. Craiova|Otelul (retry cooldown (6h after failed attempt))",
@@ -42,6 +30,7 @@
     "Ol. Nicosia|Pafos (retry cooldown (6h after failed attempt))",
     "Ranchers Bees|Kun Khalifa (retry cooldown (6h after failed attempt))",
     "Redditch|Worcester (retry cooldown (6h after failed attempt))",
+    "Rio Ave|Benfica (retry cooldown (6h after failed attempt))",
     "Al Riyadh|Al Hilal (retry cooldown (6h after failed attempt))",
     "Mumbai City|Inter Kashi (retry cooldown (6h after failed attempt))",
     "Al Ula|Al Tai (retry cooldown (6h after failed attempt))",
@@ -63,6 +52,6 @@
     "Al-Ittihad|Al-Shabab (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }
