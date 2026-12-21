@@ -2,7 +2,86 @@
   "base_pct": 100.0,
   "bank": 193.69591399999993,
   "cycle_base": 456.154568,
-  "open_slips": [],
+  "open_slips": [
+    {
+      "date": "2026-12-21",
+      "accas": [
+        {
+          "legs": [
+            {
+              "match": "Ol. Nicosia vs Pafos",
+              "pick": "AWAY",
+              "prob": 0.94,
+              "odds": 1.61,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-21",
+                "Ol. Nicosia",
+                "Pafos"
+              ]
+            },
+            {
+              "match": "Safa vs Qaraba\u011f",
+              "pick": "AWAY",
+              "prob": 0.7200072000720007,
+              "odds": 1.25,
+              "result": null,
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-21",
+                "Safa",
+                "Qaraba\u011f"
+              ]
+            }
+          ],
+          "odds": 2.01,
+          "stake_pct": 24.212
+        },
+        {
+          "legs": [
+            {
+              "match": "Mumbai City vs Inter Kashi",
+              "pick": "HOME",
+              "prob": 0.8207437355606895,
+              "odds": 1.304,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-21",
+                "Mumbai City",
+                "Inter Kashi"
+              ]
+            },
+            {
+              "match": "TRABZONSPOR vs KOCAELISPOR",
+              "pick": "HOME",
+              "prob": 0.6947939661515821,
+              "odds": 1.4808,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-21",
+                "TRABZONSPOR",
+                "KOCAELISPOR"
+              ]
+            }
+          ],
+          "odds": 1.93,
+          "stake_pct": 24.212
+        }
+      ],
+      "staked_pct": 48.424
+    }
+  ],
   "history": [
     {
       "date": "2026-08-28",

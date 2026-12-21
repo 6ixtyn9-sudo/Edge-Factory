@@ -123,6 +123,7 @@
     }
   },
   "by_event_disposition": {
+    "CANCELLED": 1,
     "POSTPONED": 4
   },
   "by_odds_match_method": {
@@ -575,7 +576,7 @@
     "settled_picks": 473,
     "wins": 305
   },
-  "pending_result_picks": 8,
+  "pending_result_picks": 7,
   "population_definitions": {
     "hit_rate": "wins / all settled picks, including unpriced",
     "roi": "priced-leg P&L / valid priced picks",
@@ -40495,27 +40496,9 @@
       "pick": "away",
       "reason": "pending_or_unmatched_result",
       "rule": "pfc_1607fec83282d02c5254c2bf"
-    },
-    {
-      "away": "Reipertswiller",
-      "away_key_candidates": [
-        "reipertsw"
-      ],
-      "bucket": "WATCHLIST_UNKNOWN_CTX",
-      "date": "2026-12-20",
-      "home": "Lens",
-      "home_key_candidates": [
-        "lens"
-      ],
-      "league": "Coupe de France",
-      "match": "Lens vs Reipertswiller",
-      "odds": 1.03,
-      "pick": "home",
-      "reason": "pending_or_unmatched_result",
-      "rule": "pfc_525dc2c472f6720942b435dc"
     }
   ],
-  "unmatched_result_picks": 8,
+  "unmatched_result_picks": 7,
   "unsafe_regular_ledger_dates": [
     "2026-11-22",
     "2026-11-23",
@@ -41282,7 +41265,27 @@
       "pick": "away",
       "reason": "void_event",
       "rule": "pfc_31a651bb4038b2a2acf7a954"
+    },
+    {
+      "away": "Reipertswiller",
+      "away_key_candidates": [
+        "reipertsw"
+      ],
+      "bucket": "WATCHLIST_UNKNOWN_CTX",
+      "date": "2026-12-20",
+      "disposition": "CANCELLED",
+      "home": "Lens",
+      "home_key_candidates": [
+        "lens"
+      ],
+      "league": "Coupe de France",
+      "match": "Lens vs Reipertswiller",
+      "odds": 1.03,
+      "origin": "source_status:scoutingstats",
+      "pick": "home",
+      "reason": "void_event",
+      "rule": "pfc_525dc2c472f6720942b435dc"
     }
   ],
-  "voided_event_picks": 4
+  "voided_event_picks": 5
 }
