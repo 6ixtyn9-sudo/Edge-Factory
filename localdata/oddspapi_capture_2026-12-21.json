@@ -10,87 +10,16 @@
     "remaining_today": 0,
     "spent_today": 24
   },
-  "budget_deferred": 32,
-  "captured_at": "2026-12-21T16:20:57+00:00",
-  "coverage_floor": 2,
+  "captured_at": "2026-12-21T19:26:33+00:00",
   "date": "2026-12-21",
   "errors": [],
-  "excluded_nonprematch_fixtures": 0,
-  "excluded_srl_fixtures": 0,
-  "excluded_wrong_sport_fixtures": 0,
-  "fixtures": 33,
-  "future_slate_fixtures": 0,
+  "fixtures": 0,
   "keys": 3,
-  "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 0,
   "markets": {},
-  "markets_source": "cache",
   "matched": 0,
-  "odds_vocabulary": "unchanged",
-  "parse_skips_classified": {
-    "expected": {},
-    "loss_or_diagnosis": {}
-  },
-  "pending_fixtures": 32,
   "quoted_fixtures": [],
-  "reserved_requests": 0,
   "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 12,
-  "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 4,
-  "slate_provider_overlap_fixtures": 4,
-  "slate_state": "readable",
-  "slate_unmatched_fixtures": [
-    {
-      "away": "Montego Bay",
-      "home": "Chapelton",
-      "league": "Jamaica - Premier League",
-      "normalized_pair": "chapelton|montego bay"
-    },
-    {
-      "away": "Worcester",
-      "home": "Redditch",
-      "league": "England - Southern League Premier Central",
-      "normalized_pair": "redditch|worcester"
-    },
-    {
-      "away": "Benfica",
-      "home": "Rio Ave",
-      "league": "Portugal - Liga Portugal",
-      "normalized_pair": "benfica|rio ave"
-    },
-    {
-      "away": "Sar\u0131yer",
-      "home": "Manisa FK",
-      "league": "Trendyol 1. Lig",
-      "normalized_pair": "manisa|sariyer"
-    },
-    {
-      "away": "Real Betis",
-      "home": "Athletic Club",
-      "league": "La Liga",
-      "normalized_pair": "athletic|real betis"
-    },
-    {
-      "away": "Pafos FC",
-      "home": "Olympiakos",
-      "league": "1. Division",
-      "normalized_pair": "olympiakos|pafos"
-    },
-    {
-      "away": "BETIS",
-      "home": "ATHLETIC BILBAO",
-      "league": "ES1",
-      "normalized_pair": "athletic bilbao|betis"
-    },
-    {
-      "away": "Al-Shabab",
-      "home": "Al-Ittihad",
-      "league": "Saudi Pro League",
-      "normalized_pair": "al-ittihad|al-shabab"
-    }
-  ],
   "source": "oddspapi_odds",
   "status": "budget"
 }
