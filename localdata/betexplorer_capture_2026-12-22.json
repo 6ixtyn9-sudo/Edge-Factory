@@ -2,16 +2,6 @@
   "attempted": 7,
   "attempted_fixtures": [
     {
-      "avg_p": 86.1952648851383,
-      "away": "Estoril",
-      "date": "2026-12-22",
-      "home": "Sporting CP",
-      "league": "Portugal - Liga Portugal",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.6656
-    },
-    {
       "avg_p": 85.0,
       "away": "Leicester",
       "date": "2026-12-22",
@@ -22,14 +12,24 @@
       "w_score": 0.6052
     },
     {
-      "avg_p": 81.0,
-      "away": "Viettel",
+      "avg_p": 79.3905297702766,
+      "away": "Estoril",
       "date": "2026-12-22",
-      "home": "Phu Dong Ninh Binh",
-      "league": "Vietnam - V.League 1",
+      "home": "Sporting CP",
+      "league": "Liga Portugal",
       "market": "1x2",
       "pick": "home",
-      "w_score": 0.6052
+      "w_score": 0.8189
+    },
+    {
+      "avg_p": 77.46350992342553,
+      "away": "ESTORIL",
+      "date": "2026-12-22",
+      "home": "SPORTING LISBON",
+      "league": "PT1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
     },
     {
       "avg_p": 73.72638482589413,
@@ -78,11 +78,13 @@
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
   "cache_only": 6,
-  "candidate_fixtures": 7,
-  "captured_at": "2026-12-22T07:28:37.930660+00:00",
+  "candidate_fixtures": 9,
+  "captured_at": "2026-12-22T10:20:39.907926+00:00",
   "date": "2026-12-22",
-  "deferred_fixtures": 0,
-  "errors": [],
+  "deferred_fixtures": 2,
+  "errors": [
+    "BetExplorerCoolingDown"
+  ],
   "fixtures_with_rows": 1,
   "market_budget_stop": false,
   "market_requests": 0,
@@ -112,7 +114,7 @@
       "w_score": 0.6656
     }
   ],
-  "requests": 4,
+  "requests": 2,
   "rows": 3,
   "schema": 1,
   "status": "ok"

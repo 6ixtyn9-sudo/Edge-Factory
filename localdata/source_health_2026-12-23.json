@@ -175,9 +175,12 @@
       "coherence_withheld_fixtures": 4,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 0,
-      "join_miss_counts": {},
-      "pa_matched": 0,
+      "join_matched_rows": 2,
+      "join_miss_counts": {
+        "fixture_key_miss": 7469,
+        "no_pick_for_fixture": 32
+      },
+      "pa_matched": 2,
       "pa_raw": 7503,
       "pa_scored": 7503,
       "reason": null,
@@ -261,7 +264,7 @@
           "unknown_market:halftime_fulltime": 9,
           "unsupported_market:correct_score": 36
         },
-        "card_fixture_count": 0,
+        "card_fixture_count": 2,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
           "live_price": 4
@@ -274,7 +277,9 @@
       "canonicalization_dropped": 0,
       "freshness_h": null,
       "join_matched_rows": 0,
-      "join_miss_counts": {},
+      "join_miss_counts": {
+        "fixture_key_miss": 20
+      },
       "reason": "cache_rows_pending_join",
       "sa_matched": 0,
       "sa_raw": 20,

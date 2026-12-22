@@ -10,81 +10,16 @@
     "remaining_today": 0,
     "spent_today": 24
   },
-  "budget_deferred": 31,
-  "captured_at": "2026-12-22T07:28:37+00:00",
-  "coverage_floor": 2,
+  "captured_at": "2026-12-22T10:20:39+00:00",
   "date": "2026-12-22",
   "errors": [],
-  "excluded_nonprematch_fixtures": 0,
-  "excluded_srl_fixtures": 9,
-  "excluded_wrong_sport_fixtures": 0,
-  "fixtures": 83,
-  "future_slate_fixtures": 0,
+  "fixtures": 0,
   "keys": 3,
-  "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 0,
   "markets": {},
-  "markets_source": "cache",
   "matched": 0,
-  "odds_vocabulary": "unchanged",
-  "parse_skips_classified": {
-    "expected": {},
-    "loss_or_diagnosis": {}
-  },
-  "pending_fixtures": 31,
   "quoted_fixtures": [],
-  "reserved_requests": 0,
   "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 7,
-  "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 0,
-  "slate_provider_overlap_fixtures": 0,
-  "slate_state": "readable",
-  "slate_unmatched_fixtures": [
-    {
-      "away": "Estoril",
-      "home": "Sporting CP",
-      "league": "Portugal - Liga Portugal",
-      "normalized_pair": "estoril|sporting cp"
-    },
-    {
-      "away": "Leicester",
-      "home": "Barnet",
-      "league": "England - EFL Trophy",
-      "normalized_pair": "barnet|leicester"
-    },
-    {
-      "away": "Viettel",
-      "home": "Phu Dong Ninh Binh",
-      "league": "Vietnam - V.League 1",
-      "normalized_pair": "phu dong ninh binh|viettel"
-    },
-    {
-      "away": "Academico Viseu",
-      "home": "Braga",
-      "league": "Portugal - Liga Portugal",
-      "normalized_pair": "academico viseu|braga"
-    },
-    {
-      "away": "Persija",
-      "home": "Persijap",
-      "league": "Liga 1",
-      "normalized_pair": "persija|persijap"
-    },
-    {
-      "away": "Acad\u00e9mico Viseu FC",
-      "home": "Sporting Braga",
-      "league": "Liga Portugal Betclic",
-      "normalized_pair": "academico viseu|sporting braga"
-    },
-    {
-      "away": "Leyton Orient",
-      "home": "Mansfield Town",
-      "league": "League One",
-      "normalized_pair": "leyton orient|mansfield town"
-    }
-  ],
   "source": "oddspapi_odds",
-  "status": "reserved"
+  "status": "budget"
 }
