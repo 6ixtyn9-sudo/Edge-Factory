@@ -1,5 +1,5 @@
 {
-  "attempted": 3,
+  "attempted": 7,
   "attempted_fixtures": [
     {
       "avg_p": 87.0,
@@ -30,39 +30,90 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6052
+    },
+    {
+      "avg_p": 81.0,
+      "away": "Viettel",
+      "date": "2026-12-22",
+      "home": "Phu Dong Ninh Binh",
+      "league": "Vietnam - V.League 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6052
+    },
+    {
+      "avg_p": 73.72638482589413,
+      "away": "Academico Viseu",
+      "date": "2026-12-22",
+      "home": "Braga",
+      "league": "Portugal - Liga Portugal",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 72.00072000720007,
+      "away": "Persija",
+      "date": "2026-12-22",
+      "home": "Persijap",
+      "league": "Liga 1",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 66.72638482589413,
+      "away": "Acad\u00e9mico Viseu FC",
+      "date": "2026-12-22",
+      "home": "Sporting Braga",
+      "league": "Liga Portugal Betclic",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
     }
   ],
   "be_429": 2,
-  "be_cached": 2,
+  "be_cached": 3,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 2,
+  "cache_only": 3,
   "candidate_fixtures": 9,
-  "captured_at": "2026-12-22T01:21:04.618025+00:00",
+  "captured_at": "2026-12-22T04:24:07.024744+00:00",
   "date": "2026-12-22",
-  "deferred_fixtures": 6,
+  "deferred_fixtures": 2,
   "errors": [],
-  "fixtures_with_rows": 0,
+  "fixtures_with_rows": 1,
   "market_budget_stop": false,
-  "market_requests": 0,
+  "market_requests": 5,
   "match_detail": {
-    "bookmakers": 0,
+    "bookmakers": 12,
     "challenge_pages": 0,
-    "fixtures": 0,
-    "market_rows": 0,
-    "markets": 0,
-    "named_rows": 0,
+    "fixtures": 1,
+    "market_rows": 34,
+    "markets": 6,
+    "named_rows": 34,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 1,
-  "quoted_fixtures": [],
-  "requests": 4,
-  "rows": 0,
+  "network_attempted": 4,
+  "quoted_fixtures": [
+    {
+      "avg_p": 73.72638482589413,
+      "away": "Academico Viseu",
+      "date": "2026-12-22",
+      "home": "Braga",
+      "league": "Portugal - Liga Portugal",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
+    }
+  ],
+  "requests": 15,
+  "rows": 3,
   "schema": 1,
-  "status": "empty"
+  "status": "ok"
 }

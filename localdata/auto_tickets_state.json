@@ -2,7 +2,86 @@
   "base_pct": 100.0,
   "bank": 145.27191399999995,
   "cycle_base": 456.154568,
-  "open_slips": [],
+  "open_slips": [
+    {
+      "date": "2026-12-22",
+      "accas": [
+        {
+          "legs": [
+            {
+              "match": "Java United vs PSS Sleman",
+              "pick": "HOME",
+              "prob": 0.87,
+              "odds": 1.4717,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-22",
+                "Java United",
+                "PSS Sleman"
+              ]
+            },
+            {
+              "match": "Persijap vs Persija",
+              "pick": "AWAY",
+              "prob": 0.7200072000720007,
+              "odds": 1.25,
+              "result": null,
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-22",
+                "Persijap",
+                "Persija"
+              ]
+            }
+          ],
+          "odds": 1.84,
+          "stake_pct": 18.159
+        },
+        {
+          "legs": [
+            {
+              "match": "Barnet vs Leicester",
+              "pick": "AWAY",
+              "prob": 0.85,
+              "odds": 1.6579,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-22",
+                "Barnet",
+                "Leicester"
+              ]
+            },
+            {
+              "match": "Braga vs Academico Viseu",
+              "pick": "HOME",
+              "prob": 0.7372638482589413,
+              "odds": 1.42,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-22",
+                "Braga",
+                "Academico Viseu"
+              ]
+            }
+          ],
+          "odds": 2.35,
+          "stake_pct": 18.159
+        }
+      ],
+      "staked_pct": 36.318
+    }
+  ],
   "history": [
     {
       "date": "2026-08-28",
