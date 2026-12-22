@@ -37,7 +37,7 @@
     },
     "betexplorer": {
       "be_matched": 17,
-      "be_raw": 3,
+      "be_raw": 6,
       "be_usable": 3,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
@@ -99,14 +99,14 @@
       "status": "ok"
     },
     "bzzoiro_odds": {
-      "blocker": "bzz status=unavailable; quota_hint=auth_or_quota",
-      "can_fetch_today": false,
-      "can_price": false,
+      "blocker": null,
+      "can_fetch_today": true,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
-      "reason": "http_403_unavailable",
-      "status": "unavailable"
+      "freshness_h": 0.0,
+      "reason": null,
+      "status": "ok"
     },
     "feedinco": {
       "blocker": null,
@@ -266,7 +266,7 @@
           "unknown_market:halftime_fulltime": 10,
           "unsupported_market:correct_score": 69
         },
-        "card_fixture_count": 19,
+        "card_fixture_count": 18,
         "league_filter_requested": false,
         "requested_limit": 1000
       },
