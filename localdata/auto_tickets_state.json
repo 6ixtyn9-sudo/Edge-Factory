@@ -1,97 +1,8 @@
 {
   "base_pct": 100.0,
-  "bank": 145.27191399999995,
+  "bank": 151.62756399999995,
   "cycle_base": 456.154568,
-  "open_slips": [
-    {
-      "date": "2026-12-22",
-      "accas": [
-        {
-          "legs": [
-            {
-              "match": "Java United vs PSS Sleman",
-              "pick": "HOME",
-              "prob": 0.87,
-              "odds": 1.4717,
-              "result": null,
-              "market": "1x2",
-              "price_book": "Pinnacle",
-              "price_source": "pinnapi_odds",
-              "fixture_key": [
-                "2026-12-22",
-                "Java United",
-                "PSS Sleman"
-              ]
-            },
-            {
-              "match": "Persijap vs Persija",
-              "pick": "AWAY",
-              "prob": 0.7200072000720007,
-              "odds": 1.25,
-              "result": null,
-              "market": "1x2",
-              "price_book": "scoutingstats_odds",
-              "price_source": "scoutingstats_odds",
-              "fixture_key": [
-                "2026-12-22",
-                "Persijap",
-                "Persija"
-              ]
-            }
-          ],
-          "odds": 1.84,
-          "stake_pct": 18.159,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        },
-        {
-          "legs": [
-            {
-              "match": "Barnet vs Leicester",
-              "pick": "AWAY",
-              "prob": 0.85,
-              "odds": 1.6579,
-              "result": null,
-              "market": "1x2",
-              "price_book": "Pinnacle",
-              "price_source": "pinnapi_odds",
-              "fixture_key": [
-                "2026-12-22",
-                "Barnet",
-                "Leicester"
-              ]
-            },
-            {
-              "match": "Braga vs Academico Viseu",
-              "pick": "HOME",
-              "prob": 0.7372638482589413,
-              "odds": 1.42,
-              "result": null,
-              "market": "1x2",
-              "price_book": "betexplorer_best",
-              "price_source": "betexplorer_odds",
-              "fixture_key": [
-                "2026-12-22",
-                "Braga",
-                "Academico Viseu"
-              ]
-            }
-          ],
-          "odds": 2.35,
-          "stake_pct": 18.159,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        }
-      ],
-      "staked_pct": 36.318
-    }
-  ],
+  "open_slips": [],
   "history": [
     {
       "date": "2026-08-28",
@@ -4930,6 +4841,87 @@
       ],
       "bank_pct": 145.2719,
       "close_pct": 145.2719
+    },
+    {
+      "date": "2026-12-22",
+      "staked_pct": 36.318,
+      "returned_pct": 42.6737,
+      "accas": [
+        {
+          "odds": 1.84,
+          "won": false,
+          "stake_pct": 18.159,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Java United vs PSS Sleman",
+              "pick": "HOME",
+              "odds": 1.4717,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-22",
+                "Java United",
+                "PSS Sleman"
+              ]
+            },
+            {
+              "match": "Persijap vs Persija",
+              "pick": "AWAY",
+              "odds": 1.25,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-22",
+                "Persijap",
+                "Persija"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 2.35,
+          "won": true,
+          "stake_pct": 18.159,
+          "returned_pct": 42.6737,
+          "legs": [
+            {
+              "match": "Barnet vs Leicester",
+              "pick": "AWAY",
+              "odds": 1.6579,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-22",
+                "Barnet",
+                "Leicester"
+              ]
+            },
+            {
+              "match": "Braga vs Academico Viseu",
+              "pick": "HOME",
+              "odds": 1.42,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-22",
+                "Braga",
+                "Academico Viseu"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 151.6276,
+      "close_pct": 151.6276
     }
   ],
   "events": [

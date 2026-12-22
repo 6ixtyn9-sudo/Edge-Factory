@@ -1,0 +1,232 @@
+{
+  "added": 9566,
+  "attempted": 4,
+  "attempted_fixtures": [
+    {
+      "away": "Sporting FC",
+      "fixture_id": "id1004242177838872",
+      "home": "LD Alajuelense"
+    },
+    {
+      "away": "Sudeva Delhi FC",
+      "fixture_id": "id1005413277587848",
+      "home": "Rangdajied United FC"
+    },
+    {
+      "away": "CF Monterrey",
+      "fixture_id": "id1002895377877742",
+      "home": "Club America"
+    },
+    {
+      "away": "FC Madras U21",
+      "fixture_id": "id1005413277587842",
+      "home": "Bengaluru Football Club U21"
+    }
+  ],
+  "budget": {
+    "day": "2026-12-23",
+    "keys": 3,
+    "month_budget": 750,
+    "month_spent": 541,
+    "remaining_today": 12,
+    "spent_today": 12
+  },
+  "captured_at": "2026-12-22T22:23:38+00:00",
+  "coverage_floor": 9,
+  "date": "2026-12-23",
+  "errors": [],
+  "excluded_nonprematch_fixtures": 0,
+  "excluded_srl_fixtures": 9,
+  "excluded_wrong_sport_fixtures": 0,
+  "fixtures": 117,
+  "future_slate_fixtures": 7,
+  "keys": 3,
+  "market_census": "oddspapi_market_census_2026-12.json",
+  "market_census_distinct": 412,
+  "markets": {
+    "1x2": 1280,
+    "btts": 402,
+    "dc": 1178,
+    "dnb": 535,
+    "ou_0.5": 187,
+    "ou_0.75": 16,
+    "ou_1": 25,
+    "ou_1.25": 25,
+    "ou_1.5": 283,
+    "ou_1.75": 55,
+    "ou_2": 119,
+    "ou_2.25": 109,
+    "ou_2.5": 620,
+    "ou_2.75": 150,
+    "ou_3": 218,
+    "ou_3.25": 196,
+    "ou_3.5": 759,
+    "ou_3.75": 194,
+    "ou_4": 167,
+    "ou_4.25": 131,
+    "ou_4.5": 476,
+    "ou_4.75": 81,
+    "ou_5": 118,
+    "ou_5.25": 61,
+    "ou_5.5": 237,
+    "ou_5.75": 39,
+    "ou_6": 45,
+    "ou_6.25": 24,
+    "ou_6.5": 44,
+    "ou_6.75": 16,
+    "ou_7": 16,
+    "ou_7.25": 16,
+    "ou_7.5": 27,
+    "ou_7.75": 8,
+    "ou_8": 8,
+    "ou_8.25": 8,
+    "ou_8.5": 16,
+    "tt_away_0.5": 213,
+    "tt_away_0.75": 16,
+    "tt_away_1": 64,
+    "tt_away_1.25": 16,
+    "tt_away_1.5": 316,
+    "tt_away_2": 48,
+    "tt_away_2.5": 90,
+    "tt_away_3.5": 31,
+    "tt_away_4.5": 9,
+    "tt_away_5.5": 3,
+    "tt_home_0.5": 76,
+    "tt_home_1": 16,
+    "tt_home_1.5": 168,
+    "tt_home_2": 48,
+    "tt_home_2.25": 16,
+    "tt_home_2.5": 360,
+    "tt_home_2.75": 16,
+    "tt_home_3": 32,
+    "tt_home_3.5": 86,
+    "tt_home_4.5": 36,
+    "tt_home_5.5": 11,
+    "tt_home_6.5": 6
+  },
+  "markets_source": "fetch",
+  "matched": 4,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "alt_line_skipped": 1,
+    "market_inactive": 49,
+    "market_unsupported_clean_sheet": 78,
+    "market_unsupported_corners": 720,
+    "market_unsupported_correct_score": 436,
+    "market_unsupported_early_payout": 37,
+    "market_unsupported_handicap": 1999,
+    "market_unsupported_market_type": 1169,
+    "market_unsupported_non_goal": 43,
+    "market_unsupported_odd_even": 449,
+    "market_unsupported_period": 6430,
+    "market_unsupported_win_to_nil": 72,
+    "outcome_inactive": 1046
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "alt_line_skipped": 1,
+      "market_inactive": 49,
+      "outcome_inactive": 1046
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_clean_sheet": 78,
+      "market_unsupported_corners": 720,
+      "market_unsupported_correct_score": 436,
+      "market_unsupported_early_payout": 37,
+      "market_unsupported_handicap": 1999,
+      "market_unsupported_market_type": 1169,
+      "market_unsupported_non_goal": 43,
+      "market_unsupported_odd_even": 449,
+      "market_unsupported_period": 6430,
+      "market_unsupported_win_to_nil": 72
+    }
+  },
+  "pending_fixtures": 4,
+  "quoted_fixtures": [
+    {
+      "away": "Sporting FC",
+      "fixture_id": "id1004242177838872",
+      "home": "LD Alajuelense"
+    },
+    {
+      "away": "Sudeva Delhi FC",
+      "fixture_id": "id1005413277587848",
+      "home": "Rangdajied United FC"
+    },
+    {
+      "away": "CF Monterrey",
+      "fixture_id": "id1002895377877742",
+      "home": "Club America"
+    },
+    {
+      "away": "FC Madras U21",
+      "fixture_id": "id1005413277587842",
+      "home": "Bengaluru Football Club U21"
+    }
+  ],
+  "reserved_requests": 7,
+  "rows": 9566,
+  "schema": 1,
+  "slate_candidate_fixtures": 16,
+  "slate_match_mode": "exact_normalized_pair",
+  "slate_priority_fixtures": 0,
+  "slate_provider_overlap_fixtures": 7,
+  "slate_state": "readable",
+  "slate_unmatched_fixtures": [
+    {
+      "away": "Niki Volos",
+      "home": "Aris",
+      "league": "Greece - Greek Cup",
+      "normalized_pair": "aris|niki volos"
+    },
+    {
+      "away": "Inverness",
+      "home": "Arbroath",
+      "league": "Scotland - Championship",
+      "normalized_pair": "arbroath|inverness"
+    },
+    {
+      "away": "Kalamata",
+      "home": "Kifisia",
+      "league": "Greece - Greek Cup",
+      "normalized_pair": "kalamata|kifisia"
+    },
+    {
+      "away": "LARISA",
+      "home": "PAOK",
+      "league": "GRC",
+      "normalized_pair": "larisa|paok"
+    },
+    {
+      "away": "Moghreb T\u00e9touan",
+      "home": "Maghreb F\u00e8s",
+      "league": "Botola Pro",
+      "normalized_pair": "maghreb fes|moghreb tetouan"
+    },
+    {
+      "away": "Chippa United",
+      "home": "Durban City",
+      "league": "Premier League",
+      "normalized_pair": "chippa united|durban city"
+    },
+    {
+      "away": "Inverness CT",
+      "home": "Arbroath",
+      "league": "Championship",
+      "normalized_pair": "arbroath|inverness ct"
+    },
+    {
+      "away": "Kuching FA",
+      "home": "Terengganu",
+      "league": "Super League",
+      "normalized_pair": "kuching fa|terengganu"
+    },
+    {
+      "away": "Chippa Utd.",
+      "home": "Durban City",
+      "league": "South Africa - Betway Premiership",
+      "normalized_pair": "chippa utd.|durban city"
+    }
+  ],
+  "source": "oddspapi_odds"
+}
