@@ -1,6 +1,6 @@
 Edge Factory Picks — 2026-12-22
 ============================================================
-Generated at: 2026-12-22 15:27:46
+Generated at: 2026-12-22 18:24:29
 
 
 CERTIFIED CLEAN PICKS
@@ -33,13 +33,13 @@ CAUTION PICKS
      Since activation (2026-11-02..2026-12-22): ROI +3.5%; hit 75.0%; settled/priced 36/34; archives 50/50
      Last 30d (2026-11-23..2026-12-22): ROI +12.2%; hit 80.0%; settled/priced 10/10; archives 29/29
      Recorded pick rows incl. skipped/watchlist, NOT ticket returns; priced ROI may include quarantined/fallback quotes.
-  [1x2 unanimous[feedinco+scoutingstats] avg_p>=50] Braga vs Academico Viseu                   KO 2026-12-22 20:45 SAST -> HOME   avg 74%  w=0.67 @1.42
-     bucket=CAUTION  league=pt1:UNKNOWN  odds_band=1.35-1.50:CAUTION
-     Rule pfc_9220d6950011a519f66bec7b | status=candidate | audit through 2026-12-22
-     Historical validation (NOT live): ROI +8.4%; hit 75.0%; settled/priced 120/120; window [2026-11-15, 2026-12-13)
+  [1x2 unanimous[bzzoiro+scoutingstats] avg_p>=65] Sporting Braga vs Académico Viseu FC       KO 2026-12-22 20:45 SAST -> HOME   avg 67%  w=0.72 @1.42
+     bucket=CAUTION  league=liga portugal betclic:UNKNOWN  odds_band=1.35-1.50:UNKNOWN
+     Rule pfc_78d1c74ac26cc5ca48b2e952 | status=candidate | audit through 2026-12-22
+     Historical validation (NOT live): ROI +0.3%; hit 78.9%; settled/priced 147/146; window [2026-11-13, 2026-12-11)
      Historical price basis: retrospective_same_side_donor; live prices require existing evidence gates
-     Since activation (2026-12-13..2026-12-22): ROI +5.0%; hit 75.0%; settled/priced 36/35; archives 9/9
-     Last 30d (2026-11-23..2026-12-22): ROI +0.8%; hit 71.4%; settled/priced 49/46; archives 29/29
+     Since activation (2026-12-11..2026-12-22): ROI -10.0%; hit 70.0%; settled/priced 20/14; archives 11/11
+     Last 30d (2026-11-23..2026-12-22): ROI -8.2%; hit 66.7%; settled/priced 33/25; archives 29/29
      Recorded pick rows incl. skipped/watchlist, NOT ticket returns; priced ROI may include quarantined/fallback quotes.
   [ou_3.5 unanimous[bzzoiro+scoutingstats+statarea] avg_p>=55] Sporting Braga vs Académico Viseu FC       KO 2026-12-22 20:45 SAST -> UNDER  avg 63%  w=0.67 @1.42
      bucket=CAUTION  league=liga portugal betclic:UNKNOWN  odds_band=1.35-1.50:UNKNOWN
@@ -84,14 +84,6 @@ WATCHLIST — NO MATCHED ODDS
      Since activation (2026-12-18..2026-12-22): ROI -13.7%; hit 44.4%; settled/priced 9/3; archives 4/4
      Last 30d (2026-11-23..2026-12-22): ROI +12.0%; hit 57.1%; settled/priced 14/6; archives 29/29
      Recorded pick rows incl. skipped/watchlist, NOT ticket returns; priced ROI may include quarantined/fallback quotes.
-  [1x2 unanimous[prosoccer+statarea] avg_p>=50] INTER MILAN vs LAZIO                       KO n/a   -> HOME   avg 68%  w=0.58 @n/a
-     bucket=WATCHLIST_NO_ODDS  league=its:UNKNOWN  odds_band=NO_ODDS:UNKNOWN
-     Rule pfc_68b634f28f5ef3e8beb682ba | status=candidate | audit through 2026-12-22
-     Historical validation (NOT live): ROI +0.2%; hit 63.6%; settled/priced 341/338; window [2026-10-29, 2026-11-26)
-     Historical price basis: retrospective_same_side_donor; live prices require existing evidence gates
-     Since activation (2026-11-26..2026-12-22): ROI +13.3%; hit 56.2%; settled/priced 32/20; archives 26/26
-     Last 30d (2026-11-23..2026-12-22): ROI +7.2%; hit 59.1%; settled/priced 44/29; archives 29/29
-     Recorded pick rows incl. skipped/watchlist, NOT ticket returns; priced ROI may include quarantined/fallback quotes.
 
 WATCHLIST — UNCORROBORATED SCOUTINGSTATS PRICE
 ============================================================
@@ -99,7 +91,14 @@ WATCHLIST — UNCORROBORATED SCOUTINGSTATS PRICE
 
 WATCHLIST — SUSPECT FUZZY PRICE MATCH
 ============================================================
-  (none)
+  [1x2 unanimous[prosoccer+statarea] avg_p>=50] INTER MILAN vs LAZIO                       KO n/a   -> HOME   avg 68%  w=0.58 @n/a
+     bucket=WATCHLIST_SUSPECT_PRICE  league=its:UNKNOWN  odds_band=NO_ODDS:UNKNOWN
+     Rule pfc_68b634f28f5ef3e8beb682ba | status=candidate | audit through 2026-12-22
+     Historical validation (NOT live): ROI +0.2%; hit 63.6%; settled/priced 341/338; window [2026-10-29, 2026-11-26)
+     Historical price basis: retrospective_same_side_donor; live prices require existing evidence gates
+     Since activation (2026-11-26..2026-12-22): ROI +13.3%; hit 56.2%; settled/priced 32/20; archives 26/26
+     Last 30d (2026-11-23..2026-12-22): ROI +7.2%; hit 59.1%; settled/priced 44/29; archives 29/29
+     Recorded pick rows incl. skipped/watchlist, NOT ticket returns; priced ROI may include quarantined/fallback quotes.
 
 WATCHLIST — UNKNOWN CONTEXT
 ============================================================
