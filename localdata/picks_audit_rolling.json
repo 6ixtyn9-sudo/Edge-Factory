@@ -94,10 +94,10 @@
       "wins": 92
     },
     "WATCHLIST_NO_ODDS": {
-      "hit_rate": 0.5625,
+      "hit_rate": 0.545455,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 32,
+      "settled_picks": 33,
       "wins": 18
     },
     "WATCHLIST_SUSPECT_PRICE": {
@@ -142,19 +142,19 @@
       "wins": 235
     },
     "none": {
-      "hit_rate": 0.545455,
+      "hit_rate": 0.529412,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 33,
+      "settled_picks": 34,
       "wins": 18
     }
   },
   "by_odds_source": {
     "UNKNOWN": {
-      "hit_rate": 0.6,
+      "hit_rate": 0.590164,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 60,
+      "settled_picks": 61,
       "wins": 36
     },
     "betexplorer_odds": {
@@ -223,20 +223,20 @@
       "wins": 1
     },
     "UNMATCHED": {
-      "hit_rate": 0.545455,
+      "hit_rate": 0.529412,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 33,
+      "settled_picks": 34,
       "wins": 18
     }
   },
   "by_price_quarantine_reason": {
     "NONE": {
       "avg_suspect_price": null,
-      "hit_rate": 0.636612,
+      "hit_rate": 0.634877,
       "priced_picks": 333,
       "roi": 0.021131,
-      "settled_picks": 366,
+      "settled_picks": 367,
       "suspect_price_captures": 0,
       "wins": 233
     },
@@ -305,10 +305,10 @@
       "wins": 1
     },
     "pfc_1fcfc18366bc4ef0fecb48e8": {
-      "hit_rate": 0.615385,
+      "hit_rate": 0.571429,
       "priced_picks": 6,
       "roi": 0.12005,
-      "settled_picks": 13,
+      "settled_picks": 14,
       "wins": 8
     },
     "pfc_26f7315efeea3f75f7feac53": {
@@ -526,13 +526,13 @@
   "late_additions_on_rewritten_ledgers": 9,
   "morning_baseline_rows": 507,
   "overall": {
-    "hit_rate": 0.645933,
+    "hit_rate": 0.644391,
     "priced_picks": 358,
     "roi": 0.020493,
-    "settled_picks": 418,
+    "settled_picks": 419,
     "wins": 270
   },
-  "pending_result_picks": 7,
+  "pending_result_picks": 6,
   "population_definitions": {
     "hit_rate": "wins / all settled picks, including unpriced",
     "roi": "priced-leg P&L / valid priced picks",
@@ -4603,31 +4603,31 @@
               "wins": 5
             },
             "UNMATCHED": {
-              "hit_rate": 0.428571,
+              "hit_rate": 0.375,
               "priced_picks": 0,
               "roi": null,
-              "settled_picks": 7,
+              "settled_picks": 8,
               "wins": 3
             }
           },
           "by_price_quarantine_reason": {
             "NONE": {
-              "hit_rate": 0.615385,
+              "hit_rate": 0.571429,
               "priced_picks": 6,
               "roi": 0.12005,
-              "settled_picks": 13,
+              "settled_picks": 14,
               "wins": 8
             }
           },
           "end": "2026-12-22",
           "first_observed_pick": "2026-12-15",
-          "hit_rate": 0.615385,
+          "hit_rate": 0.571429,
           "last_observed_pick": "2026-12-21",
           "missing_archive_dates": [],
           "priced_picks": 6,
-          "pricing_coverage": 0.46153846153846156,
+          "pricing_coverage": 0.42857142857142855,
           "roi": 0.12005,
-          "settled_picks": 13,
+          "settled_picks": 14,
           "start": "2026-11-23",
           "wins": 8
         },
@@ -4654,31 +4654,31 @@
               "wins": 2
             },
             "UNMATCHED": {
-              "hit_rate": 0.4,
+              "hit_rate": 0.333333,
               "priced_picks": 0,
               "roi": null,
-              "settled_picks": 5,
+              "settled_picks": 6,
               "wins": 2
             }
           },
           "by_price_quarantine_reason": {
             "NONE": {
-              "hit_rate": 0.5,
+              "hit_rate": 0.444444,
               "priced_picks": 3,
               "roi": -0.136567,
-              "settled_picks": 8,
+              "settled_picks": 9,
               "wins": 4
             }
           },
           "end": "2026-12-22",
           "first_observed_pick": "2026-12-18",
-          "hit_rate": 0.5,
+          "hit_rate": 0.444444,
           "last_observed_pick": "2026-12-21",
           "missing_archive_dates": [],
           "priced_picks": 3,
-          "pricing_coverage": 0.375,
+          "pricing_coverage": 0.3333333333333333,
           "roi": -0.136567,
-          "settled_picks": 8,
+          "settled_picks": 9,
           "start": "2026-12-18",
           "wins": 4
         },
@@ -25855,11 +25855,11 @@
   "same_day_cutoff": "2026-12-22",
   "same_day_excluded": 11,
   "secondary_stats": {
-    "btts_total": 381,
-    "btts_wins": 208,
-    "over25_total": 381,
-    "over25_wins": 240,
-    "team_o15_total": 381,
+    "btts_total": 382,
+    "btts_wins": 209,
+    "over25_total": 382,
+    "over25_wins": 241,
+    "team_o15_total": 382,
     "team_o15_wins": 244
   },
   "settled_ledger": [
@@ -38418,6 +38418,35 @@
       "won": true
     },
     {
+      "avg_p": 95.0,
+      "date": "2026-12-21",
+      "gs": 1,
+      "hs": 2,
+      "market": "1x2",
+      "match": "Chapelton vs Montego Bay",
+      "notes_audit": [],
+      "odds": null,
+      "odds_match_method": "none",
+      "odds_source": "UNKNOWN",
+      "outcome": "home",
+      "parsed_stats": {
+        "away_o15_expected": null,
+        "away_o15_hit": null,
+        "btts_expected": null,
+        "btts_hit": null,
+        "home_o15_expected": null,
+        "home_o15_hit": null,
+        "over25_expected": null,
+        "over25_hit": null,
+        "top_scores": []
+      },
+      "price_evidence": "UNMATCHED",
+      "price_quarantine_reason": "NONE",
+      "selection": "away",
+      "suspect_price": null,
+      "won": false
+    },
+    {
       "avg_p": 94.0,
       "date": "2026-12-21",
       "gs": 1,
@@ -38737,24 +38766,6 @@
       "rule": "pfc_1607fec83282d02c5254c2bf"
     },
     {
-      "away": "Montego Bay",
-      "away_key_candidates": [
-        "montegoba"
-      ],
-      "bucket": "WATCHLIST_NO_ODDS",
-      "date": "2026-12-21",
-      "home": "Chapelton",
-      "home_key_candidates": [
-        "chapelton"
-      ],
-      "league": "Jamaica - Premier League",
-      "match": "Chapelton vs Montego Bay",
-      "odds": null,
-      "pick": "away",
-      "reason": "pending_or_unmatched_result",
-      "rule": "pfc_1fcfc18366bc4ef0fecb48e8"
-    },
-    {
       "away": "Pafos",
       "away_key_candidates": [
         "pafos"
@@ -38773,7 +38784,7 @@
       "rule": "pfc_1fcfc18366bc4ef0fecb48e8"
     }
   ],
-  "unmatched_result_picks": 7,
+  "unmatched_result_picks": 6,
   "unsafe_regular_ledger_dates": [
     "2026-11-23",
     "2026-11-24",
@@ -38969,11 +38980,11 @@
         "z_vs_implied": null
       },
       "WATCHLIST_NO_ODDS|unpriced|UNMATCHED": {
-        "hit_rate": 0.5625,
+        "hit_rate": 0.545455,
         "implied_hit_rate": null,
         "priced_picks": 0,
         "roi": null,
-        "settled_picks": 32,
+        "settled_picks": 33,
         "wins": 18,
         "z_vs_implied": null
       },
