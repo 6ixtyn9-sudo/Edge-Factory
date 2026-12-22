@@ -1,31 +1,12 @@
 {
   "added": 0,
-  "attempted": 2,
-  "attempted_fixtures": [
-    {
-      "away": "LAZIO",
-      "date": "2026-12-22",
-      "home": "INTER MILAN",
-      "kickoff": "20:00",
-      "league": "ITS"
-    },
-    {
-      "away": "KAPAZ",
-      "date": "2026-12-22",
-      "home": "SUMQAYIT",
-      "kickoff": "15:00",
-      "league": "AZ1"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 11,
-  "captured_at": "2026-12-22T16:23:16+00:00",
+  "captured_at": "2026-12-22T19:22:20+00:00",
   "date": "2026-12-22",
-  "due_reasons": {
-    "first_at": 2
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -41,7 +22,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 9
+    "retry_cooldown": 11
   },
   "skipped": [
     "Java United|PSS Sleman (retry cooldown (6h after failed attempt))",
@@ -49,12 +30,14 @@
     "Phu Dong Ninh Binh|Viettel (retry cooldown (6h after failed attempt))",
     "Sporting CP|Estoril (retry cooldown (6h after failed attempt))",
     "Persijap|Persija (retry cooldown (6h after failed attempt))",
+    "INTER MILAN|LAZIO (retry cooldown (6h after failed attempt))",
     "Sporting Braga|Acad\u00e9mico Viseu FC (retry cooldown (6h after failed attempt))",
     "Dewa United|Bali United (retry cooldown (6h after failed attempt))",
     "Sporting Braga|Academico Viseu (retry cooldown (6h after failed attempt))",
+    "SUMQAYIT|KAPAZ (retry cooldown (6h after failed attempt))",
     "Mansfield Town|Leyton Orient (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }

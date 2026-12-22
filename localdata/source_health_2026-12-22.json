@@ -36,7 +36,7 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 14,
+      "be_matched": 0,
       "be_raw": 6,
       "be_usable": 6,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
@@ -45,10 +45,9 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 2,
+      "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 2,
-        "no_pick_for_fixture": 2
+        "fixture_key_miss": 6
       },
       "reason": null,
       "status": "cache_only"
@@ -181,12 +180,12 @@
       "coherence_withheld_fixtures": 4,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 8,
+      "join_matched_rows": 2,
       "join_miss_counts": {
-        "fixture_key_miss": 6160,
-        "no_pick_for_fixture": 69
+        "fixture_key_miss": 6216,
+        "no_pick_for_fixture": 19
       },
-      "pa_matched": 28,
+      "pa_matched": 6,
       "pa_raw": 6237,
       "pa_scored": 6237,
       "reason": null,
@@ -267,7 +266,7 @@
           "unknown_market:halftime_fulltime": 10,
           "unsupported_market:correct_score": 69
         },
-        "card_fixture_count": 16,
+        "card_fixture_count": 11,
         "league_filter_requested": false,
         "requested_limit": 1000
       },
