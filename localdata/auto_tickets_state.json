@@ -9,54 +9,18 @@
         {
           "legs": [
             {
-              "match": "Kifisia vs Kalamata",
-              "pick": "HOME",
-              "prob": 0.87,
-              "odds": 2.2,
-              "result": null,
-              "market": "1x2",
-              "price_book": "betexplorer_best",
-              "price_source": "betexplorer_odds",
-              "fixture_key": [
-                "2026-12-23",
-                "Kifisia",
-                "Kalamata"
-              ]
-            },
-            {
-              "match": "Maghreb F\u00e8s vs Moghreb T\u00e9touan",
-              "pick": "HOME",
-              "prob": 0.7053027588677893,
-              "odds": 1.3195,
-              "result": null,
-              "market": "1x2",
-              "price_book": "Pinnacle",
-              "price_source": "pinnapi_odds",
-              "fixture_key": [
-                "2026-12-23",
-                "Maghreb F\u00e8s",
-                "Moghreb T\u00e9touan"
-              ]
-            }
-          ],
-          "odds": 2.9,
-          "stake_pct": 18.9534
-        },
-        {
-          "legs": [
-            {
-              "match": "Arbroath vs Inverness",
+              "match": "Terengganu vs Kuching City FC",
               "pick": "AWAY",
-              "prob": 0.87,
-              "odds": 1.75,
+              "prob": 0.89,
+              "odds": 2.083,
               "result": null,
               "market": "1x2",
-              "price_book": "betexplorer_best",
-              "price_source": "betexplorer_odds",
+              "price_book": "kalshi",
+              "price_source": "oddspapi_odds",
               "fixture_key": [
                 "2026-12-23",
-                "Arbroath",
-                "Inverness"
+                "Terengganu",
+                "Kuching City FC"
               ]
             },
             {
@@ -75,8 +39,54 @@
               ]
             }
           ],
-          "odds": 2.72,
-          "stake_pct": 18.9534
+          "odds": 3.23,
+          "stake_pct": 18.9534,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
+        },
+        {
+          "legs": [
+            {
+              "match": "Kifisia vs Kalamata",
+              "pick": "HOME",
+              "prob": 0.87,
+              "odds": 2.2,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-23",
+                "Kifisia",
+                "Kalamata"
+              ]
+            },
+            {
+              "match": "Arbroath vs Inverness",
+              "pick": "AWAY",
+              "prob": 0.87,
+              "odds": 1.75,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-23",
+                "Arbroath",
+                "Inverness"
+              ]
+            }
+          ],
+          "odds": 3.85,
+          "stake_pct": 18.9534,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         }
       ],
       "staked_pct": 37.9068
@@ -5312,6 +5322,11 @@
     },
     "2026-12-22": {
       "frozen_at": "2026-12-22T09:35:29+02:00",
+      "final": true,
+      "lock_source": "state"
+    },
+    "2026-12-23": {
+      "frozen_at": "2026-12-23T09:26:13+02:00",
       "final": true,
       "lock_source": "state"
     }
