@@ -1,24 +1,12 @@
 {
   "added": 0,
-  "attempted": 1,
-  "attempted_fixtures": [
-    {
-      "away": "Montrose",
-      "date": "2026-12-23",
-      "home": "Ross County",
-      "kickoff": "2026-12-23T19:45:00Z",
-      "league": "League One"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 17,
-  "captured_at": "2026-12-22T22:26:49+00:00",
+  "captured_at": "2026-12-23T01:26:00+00:00",
   "date": "2026-12-23",
-  "due_reasons": {
-    "first_at": 1
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -34,7 +22,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 16
+    "retry_cooldown": 17
   },
   "skipped": [
     "Aris|Niki Volos (retry cooldown (6h after failed attempt))",
@@ -42,6 +30,7 @@
     "Arbroath|Inverness (retry cooldown (6h after failed attempt))",
     "Kifisia|Kalamata (retry cooldown (6h after failed attempt))",
     "Elgin City|Forfar Athletic (retry cooldown (6h after failed attempt))",
+    "Ross County|Montrose (retry cooldown (6h after failed attempt))",
     "PAOK|LARISA (retry cooldown (6h after failed attempt))",
     "Maghreb F\u00e8s|Moghreb T\u00e9touan (retry cooldown (6h after failed attempt))",
     "Uthai Thani|Buriram United (retry cooldown (6h after failed attempt))",
@@ -55,6 +44,6 @@
     "Alloa Athletic|East Fife (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }
