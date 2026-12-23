@@ -1,118 +1,20 @@
 {
   "added": 0,
-  "attempted": 15,
+  "attempted": 1,
   "attempted_fixtures": [
     {
-      "away": "Niki Volos",
+      "away": "Montrose",
       "date": "2026-12-23",
-      "home": "Aris",
-      "kickoff": "13:00",
-      "league": "Greece - Greek Cup"
-    },
-    {
-      "away": "Kuching City FC",
-      "date": "2026-12-23",
-      "home": "Terengganu",
-      "kickoff": "13:00",
-      "league": "Malaysia - Super League"
-    },
-    {
-      "away": "Inverness",
-      "date": "2026-12-23",
-      "home": "Arbroath",
-      "kickoff": "19:30",
-      "league": "Scotland - Championship"
-    },
-    {
-      "away": "Kalamata",
-      "date": "2026-12-23",
-      "home": "Kifisia",
-      "kickoff": "15:00",
-      "league": "Greece - Greek Cup"
-    },
-    {
-      "away": "Forfar Athletic",
-      "date": "2026-12-23",
-      "home": "Elgin City",
-      "kickoff": "19:45",
-      "league": "Scotland - League Two"
-    },
-    {
-      "away": "LARISA",
-      "date": "2026-12-23",
-      "home": "PAOK",
-      "kickoff": "17:00",
-      "league": "GRC"
-    },
-    {
-      "away": "Moghreb T\u00e9touan",
-      "date": "2026-12-23",
-      "home": "Maghreb F\u00e8s",
-      "kickoff": "2026-12-23T18:00:00Z",
-      "league": "Botola Pro"
-    },
-    {
-      "away": "Buriram United",
-      "date": "2026-12-23",
-      "home": "Uthai Thani",
-      "kickoff": "2026-12-23T12:00:00Z",
-      "league": "Thai Premier League"
-    },
-    {
-      "away": "Al Wasl",
-      "date": "2026-12-23",
-      "home": "Ajman",
-      "kickoff": "15:35",
-      "league": "United Arab Emirates - UAE League"
-    },
-    {
-      "away": "Chippa United",
-      "date": "2026-12-23",
-      "home": "Durban City",
-      "kickoff": "2026-12-23T17:30:00Z",
-      "league": "Premier League"
-    },
-    {
-      "away": "Inverness CT",
-      "date": "2026-12-23",
-      "home": "Arbroath",
-      "kickoff": "2026-12-23T19:30:00Z",
-      "league": "Championship"
-    },
-    {
-      "away": "Kuching FA",
-      "date": "2026-12-23",
-      "home": "Terengganu",
-      "kickoff": "2026-12-23T13:00:00Z",
-      "league": "Super League"
-    },
-    {
-      "away": "Pyramids FC",
-      "date": "2026-12-23",
-      "home": "Smouha",
-      "kickoff": "2026-12-23T18:00:00Z",
-      "league": "Premier League"
-    },
-    {
-      "away": "Chippa Utd.",
-      "date": "2026-12-23",
-      "home": "Durban City",
-      "kickoff": "23:00",
-      "league": "South Africa - Betway Premiership"
-    },
-    {
-      "away": "East Fife",
-      "date": "2026-12-23",
-      "home": "Alloa Athletic",
+      "home": "Ross County",
       "kickoff": "2026-12-23T19:45:00Z",
       "league": "League One"
     }
   ],
   "candidate_fixtures": 16,
-  "captured_at": "2026-12-23T10:24:46+00:00",
+  "captured_at": "2026-12-23T13:23:23+00:00",
   "date": "2026-12-23",
   "due_reasons": {
-    "first_at": 15
+    "first_at": 1
   },
   "errors": [
     "KeysExhausted"
@@ -132,10 +34,24 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 1
+    "retry_cooldown": 15
   },
   "skipped": [
-    "Ross County|Montrose (retry cooldown (6h after failed attempt))"
+    "Aris|Niki Volos (retry cooldown (6h after failed attempt))",
+    "Terengganu|Kuching City FC (retry cooldown (6h after failed attempt))",
+    "Arbroath|Inverness (retry cooldown (6h after failed attempt))",
+    "Kifisia|Kalamata (retry cooldown (6h after failed attempt))",
+    "Elgin City|Forfar Athletic (retry cooldown (6h after failed attempt))",
+    "PAOK|LARISA (retry cooldown (6h after failed attempt))",
+    "Maghreb F\u00e8s|Moghreb T\u00e9touan (retry cooldown (6h after failed attempt))",
+    "Uthai Thani|Buriram United (retry cooldown (6h after failed attempt))",
+    "Durban City|Chippa United (retry cooldown (6h after failed attempt))",
+    "Arbroath|Inverness CT (retry cooldown (6h after failed attempt))",
+    "Terengganu|Kuching FA (retry cooldown (6h after failed attempt))",
+    "Ajman|Al Wasl (retry cooldown (6h after failed attempt))",
+    "Smouha|Pyramids FC (retry cooldown (6h after failed attempt))",
+    "Durban City|Chippa Utd. (retry cooldown (6h after failed attempt))",
+    "Alloa Athletic|East Fife (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
   "status": "error",

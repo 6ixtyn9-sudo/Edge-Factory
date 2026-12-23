@@ -36,7 +36,7 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 4,
+      "be_matched": 3,
       "be_raw": 9,
       "be_usable": 9,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
@@ -45,9 +45,10 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 3,
+      "join_matched_rows": 2,
       "join_miss_counts": {
-        "no_pick_for_fixture": 6
+        "fixture_key_miss": 3,
+        "no_pick_for_fixture": 4
       },
       "reason": null,
       "status": "cache_only"
@@ -154,15 +155,15 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 551,
+      "join_matched_rows": 218,
       "join_miss_counts": {
-        "fixture_key_miss": 8436,
-        "market_unsupported": 4358,
-        "no_pick_for_fixture": 7864
+        "fixture_key_miss": 16851,
+        "market_unsupported": 6183,
+        "no_pick_for_fixture": 5061
       },
-      "op_matched": 5,
-      "op_raw": 21209,
-      "op_usable": 21209,
+      "op_matched": 1,
+      "op_raw": 28313,
+      "op_usable": 28313,
       "reason": null,
       "status": "cache_only"
     },
@@ -181,12 +182,12 @@
       "coherence_withheld_fixtures": 4,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 16,
+      "join_matched_rows": 13,
       "join_miss_counts": {
-        "fixture_key_miss": 7294,
-        "no_pick_for_fixture": 193
+        "fixture_key_miss": 7328,
+        "no_pick_for_fixture": 162
       },
-      "pa_matched": 37,
+      "pa_matched": 30,
       "pa_raw": 7503,
       "pa_scored": 7503,
       "reason": null,
@@ -270,7 +271,7 @@
           "unknown_market:halftime_fulltime": 9,
           "unsupported_market:correct_score": 36
         },
-        "card_fixture_count": 23,
+        "card_fixture_count": 22,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
           "live_price": 4
