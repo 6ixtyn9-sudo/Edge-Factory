@@ -2,7 +2,86 @@
   "base_pct": 100.0,
   "bank": 151.62756399999995,
   "cycle_base": 456.154568,
-  "open_slips": [],
+  "open_slips": [
+    {
+      "date": "2026-12-23",
+      "accas": [
+        {
+          "legs": [
+            {
+              "match": "Kifisia vs Kalamata",
+              "pick": "HOME",
+              "prob": 0.87,
+              "odds": 2.2,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-23",
+                "Kifisia",
+                "Kalamata"
+              ]
+            },
+            {
+              "match": "Maghreb F\u00e8s vs Moghreb T\u00e9touan",
+              "pick": "HOME",
+              "prob": 0.7053027588677893,
+              "odds": 1.3195,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-23",
+                "Maghreb F\u00e8s",
+                "Moghreb T\u00e9touan"
+              ]
+            }
+          ],
+          "odds": 2.9,
+          "stake_pct": 18.9534
+        },
+        {
+          "legs": [
+            {
+              "match": "Arbroath vs Inverness",
+              "pick": "AWAY",
+              "prob": 0.87,
+              "odds": 1.75,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-23",
+                "Arbroath",
+                "Inverness"
+              ]
+            },
+            {
+              "match": "Elgin City vs Forfar Athletic",
+              "pick": "HOME",
+              "prob": 0.84,
+              "odds": 1.5525,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-23",
+                "Elgin City",
+                "Forfar Athletic"
+              ]
+            }
+          ],
+          "odds": 2.72,
+          "stake_pct": 18.9534
+        }
+      ],
+      "staked_pct": 37.9068
+    }
+  ],
   "history": [
     {
       "date": "2026-08-28",

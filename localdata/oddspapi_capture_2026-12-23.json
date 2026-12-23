@@ -1,89 +1,40 @@
 {
-  "added": 587,
-  "attempted": 1,
-  "attempted_fixtures": [
-    {
-      "away": "PFC Kerala U21",
-      "fixture_id": "id1005413278015766",
-      "home": "South United FC U21"
-    }
-  ],
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
   "budget": {
     "day": "2026-12-23",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 543,
-    "remaining_today": 10,
-    "spent_today": 14
+    "month_spent": 545,
+    "remaining_today": 8,
+    "spent_today": 16
   },
-  "captured_at": "2026-12-23T01:21:43+00:00",
+  "budget_deferred": 20,
+  "captured_at": "2026-12-23T04:23:11+00:00",
   "coverage_floor": 9,
   "date": "2026-12-23",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
   "excluded_srl_fixtures": 9,
   "excluded_wrong_sport_fixtures": 0,
-  "fixtures": 117,
+  "fixtures": 114,
   "future_slate_fixtures": 7,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 78,
-  "markets": {
-    "1x2": 141,
-    "btts": 22,
-    "dc": 104,
-    "dnb": 24,
-    "ou_1.5": 12,
-    "ou_2.5": 18,
-    "ou_3": 16,
-    "ou_3.5": 90,
-    "ou_3.75": 4,
-    "ou_4": 38,
-    "ou_4.25": 10,
-    "ou_4.5": 32,
-    "ou_4.75": 4,
-    "ou_5": 20,
-    "ou_5.5": 12,
-    "tt_away_1.5": 20,
-    "tt_home_2.5": 20
-  },
+  "market_census_distinct": 0,
+  "markets": {},
   "markets_source": "cache",
-  "matched": 1,
+  "matched": 0,
   "odds_vocabulary": "unchanged",
-  "parse_skips": {
-    "market_unsupported_correct_score": 24,
-    "market_unsupported_early_payout": 6,
-    "market_unsupported_handicap": 50,
-    "market_unsupported_market_type": 45,
-    "market_unsupported_non_goal": 8,
-    "market_unsupported_odd_even": 37,
-    "market_unsupported_period": 364,
-    "outcome_inactive": 90
-  },
   "parse_skips_classified": {
-    "expected": {
-      "outcome_inactive": 90
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_correct_score": 24,
-      "market_unsupported_early_payout": 6,
-      "market_unsupported_handicap": 50,
-      "market_unsupported_market_type": 45,
-      "market_unsupported_non_goal": 8,
-      "market_unsupported_odd_even": 37,
-      "market_unsupported_period": 364
-    }
+    "expected": {},
+    "loss_or_diagnosis": {}
   },
-  "pending_fixtures": 1,
-  "quoted_fixtures": [
-    {
-      "away": "PFC Kerala U21",
-      "fixture_id": "id1005413278015766",
-      "home": "South United FC U21"
-    }
-  ],
+  "pending_fixtures": 20,
+  "quoted_fixtures": [],
   "reserved_requests": 7,
-  "rows": 587,
+  "rows": 0,
   "schema": 1,
   "slate_candidate_fixtures": 16,
   "slate_match_mode": "exact_normalized_pair",
@@ -146,5 +97,6 @@
       "normalized_pair": "chippa utd.|durban city"
     }
   ],
-  "source": "oddspapi_odds"
+  "source": "oddspapi_odds",
+  "status": "reserved"
 }
