@@ -1,13 +1,7 @@
 {
-  "added": 7104,
-  "attempted": 1,
-  "attempted_fixtures": [
-    {
-      "away": "Al Wasl FC",
-      "fixture_id": "id1000097175174790",
-      "home": "Ajman Club"
-    }
-  ],
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
   "budget": {
     "day": "2026-12-23",
     "keys": 3,
@@ -16,174 +10,16 @@
     "remaining_today": 0,
     "spent_today": 24
   },
-  "budget_deferred": 30,
-  "captured_at": "2026-12-23T13:20:28+00:00",
-  "coverage_floor": 5,
+  "captured_at": "2026-12-23T16:28:02+00:00",
   "date": "2026-12-23",
   "errors": [],
-  "excluded_nonprematch_fixtures": 0,
-  "excluded_srl_fixtures": 0,
-  "excluded_wrong_sport_fixtures": 0,
-  "fixtures": 46,
-  "future_slate_fixtures": 3,
+  "fixtures": 0,
   "keys": 3,
-  "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 502,
-  "markets": {
-    "1x2": 654,
-    "btts": 390,
-    "dc": 600,
-    "dnb": 337,
-    "ou_0.5": 76,
-    "ou_0.75": 8,
-    "ou_1": 25,
-    "ou_1.25": 16,
-    "ou_1.5": 295,
-    "ou_1.75": 40,
-    "ou_2": 96,
-    "ou_2.25": 40,
-    "ou_2.5": 343,
-    "ou_2.75": 86,
-    "ou_3": 148,
-    "ou_3.25": 184,
-    "ou_3.5": 433,
-    "ou_3.75": 178,
-    "ou_4": 146,
-    "ou_4.25": 78,
-    "ou_4.5": 347,
-    "ou_4.75": 42,
-    "ou_5": 96,
-    "ou_5.25": 40,
-    "ou_5.5": 290,
-    "ou_5.75": 22,
-    "ou_6": 42,
-    "ou_6.25": 8,
-    "ou_6.5": 79,
-    "ou_6.75": 8,
-    "ou_7": 8,
-    "ou_7.25": 8,
-    "ou_7.5": 60,
-    "ou_7.75": 8,
-    "ou_8": 8,
-    "ou_8.25": 8,
-    "ou_8.5": 32,
-    "tt_away_0.5": 141,
-    "tt_away_1": 16,
-    "tt_away_1.5": 186,
-    "tt_away_1.75": 16,
-    "tt_away_2": 28,
-    "tt_away_2.25": 16,
-    "tt_away_2.5": 228,
-    "tt_away_2.75": 16,
-    "tt_away_3": 22,
-    "tt_away_3.25": 16,
-    "tt_away_3.5": 178,
-    "tt_away_4": 22,
-    "tt_away_4.5": 128,
-    "tt_away_5.5": 30,
-    "tt_away_6.5": 6,
-    "tt_home_0.5": 222,
-    "tt_home_0.75": 16,
-    "tt_home_1": 22,
-    "tt_home_1.25": 22,
-    "tt_home_1.5": 194,
-    "tt_home_1.75": 16,
-    "tt_home_2": 22,
-    "tt_home_2.5": 175,
-    "tt_home_3.5": 74,
-    "tt_home_4.5": 13
-  },
-  "markets_source": "cache",
-  "matched": 1,
-  "odds_vocabulary": "unchanged",
-  "parse_skips": {
-    "market_inactive": 9,
-    "market_unsupported_cards": 120,
-    "market_unsupported_clean_sheet": 72,
-    "market_unsupported_corners": 818,
-    "market_unsupported_correct_score": 348,
-    "market_unsupported_early_payout": 11,
-    "market_unsupported_handicap": 1734,
-    "market_unsupported_market_type": 1076,
-    "market_unsupported_non_goal": 53,
-    "market_unsupported_odd_even": 272,
-    "market_unsupported_period": 5841,
-    "market_unsupported_win_to_nil": 160,
-    "outcome_inactive": 257
-  },
-  "parse_skips_classified": {
-    "expected": {
-      "market_inactive": 9,
-      "outcome_inactive": 257
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_cards": 120,
-      "market_unsupported_clean_sheet": 72,
-      "market_unsupported_corners": 818,
-      "market_unsupported_correct_score": 348,
-      "market_unsupported_early_payout": 11,
-      "market_unsupported_handicap": 1734,
-      "market_unsupported_market_type": 1076,
-      "market_unsupported_non_goal": 53,
-      "market_unsupported_odd_even": 272,
-      "market_unsupported_period": 5841,
-      "market_unsupported_win_to_nil": 160
-    }
-  },
-  "pending_fixtures": 31,
-  "quoted_fixtures": [
-    {
-      "away": "Al Wasl FC",
-      "fixture_id": "id1000097175174790",
-      "home": "Ajman Club"
-    }
-  ],
-  "reserved_requests": 2,
-  "rows": 7104,
+  "markets": {},
+  "matched": 0,
+  "quoted_fixtures": [],
+  "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 11,
-  "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 2,
-  "slate_provider_overlap_fixtures": 5,
-  "slate_state": "readable",
-  "slate_unmatched_fixtures": [
-    {
-      "away": "Inverness",
-      "home": "Arbroath",
-      "league": "Scotland - Championship",
-      "normalized_pair": "arbroath|inverness"
-    },
-    {
-      "away": "LARISA",
-      "home": "PAOK",
-      "league": "GRC",
-      "normalized_pair": "larisa|paok"
-    },
-    {
-      "away": "Moghreb T\u00e9touan",
-      "home": "Maghreb F\u00e8s",
-      "league": "Botola Pro",
-      "normalized_pair": "maghreb fes|moghreb tetouan"
-    },
-    {
-      "away": "Chippa United",
-      "home": "Durban City",
-      "league": "Premier League",
-      "normalized_pair": "chippa united|durban city"
-    },
-    {
-      "away": "Inverness CT",
-      "home": "Arbroath",
-      "league": "Championship",
-      "normalized_pair": "arbroath|inverness ct"
-    },
-    {
-      "away": "Chippa Utd.",
-      "home": "Durban City",
-      "league": "South Africa - Betway Premiership",
-      "normalized_pair": "chippa utd.|durban city"
-    }
-  ],
   "source": "oddspapi_odds",
   "status": "budget"
 }
