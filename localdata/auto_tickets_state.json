@@ -1,97 +1,8 @@
 {
   "base_pct": 100.0,
-  "bank": 151.62756399999995,
+  "bank": 113.72076399999996,
   "cycle_base": 456.154568,
-  "open_slips": [
-    {
-      "date": "2026-12-23",
-      "accas": [
-        {
-          "legs": [
-            {
-              "match": "Terengganu vs Kuching City FC",
-              "pick": "AWAY",
-              "prob": 0.89,
-              "odds": 2.083,
-              "result": null,
-              "market": "1x2",
-              "price_book": "kalshi",
-              "price_source": "oddspapi_odds",
-              "fixture_key": [
-                "2026-12-23",
-                "Terengganu",
-                "Kuching City FC"
-              ]
-            },
-            {
-              "match": "Elgin City vs Forfar Athletic",
-              "pick": "HOME",
-              "prob": 0.84,
-              "odds": 1.5525,
-              "result": null,
-              "market": "1x2",
-              "price_book": "Pinnacle",
-              "price_source": "pinnapi_odds",
-              "fixture_key": [
-                "2026-12-23",
-                "Elgin City",
-                "Forfar Athletic"
-              ]
-            }
-          ],
-          "odds": 3.23,
-          "stake_pct": 18.9534,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        },
-        {
-          "legs": [
-            {
-              "match": "Kifisia vs Kalamata",
-              "pick": "HOME",
-              "prob": 0.87,
-              "odds": 2.2,
-              "result": null,
-              "market": "1x2",
-              "price_book": "betexplorer_best",
-              "price_source": "betexplorer_odds",
-              "fixture_key": [
-                "2026-12-23",
-                "Kifisia",
-                "Kalamata"
-              ]
-            },
-            {
-              "match": "Arbroath vs Inverness",
-              "pick": "AWAY",
-              "prob": 0.87,
-              "odds": 1.75,
-              "result": null,
-              "market": "1x2",
-              "price_book": "betexplorer_best",
-              "price_source": "betexplorer_odds",
-              "fixture_key": [
-                "2026-12-23",
-                "Arbroath",
-                "Inverness"
-              ]
-            }
-          ],
-          "odds": 3.85,
-          "stake_pct": 18.9534,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        }
-      ],
-      "staked_pct": 37.9068
-    }
-  ],
+  "open_slips": [],
   "history": [
     {
       "date": "2026-08-28",
@@ -5011,6 +4922,87 @@
       ],
       "bank_pct": 151.6276,
       "close_pct": 151.6276
+    },
+    {
+      "date": "2026-12-23",
+      "staked_pct": 37.9068,
+      "returned_pct": 0.0,
+      "accas": [
+        {
+          "odds": 3.23,
+          "won": false,
+          "stake_pct": 18.9534,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Terengganu vs Kuching City FC",
+              "pick": "AWAY",
+              "odds": 2.083,
+              "result": null,
+              "market": "1x2",
+              "price_book": "kalshi",
+              "price_source": "oddspapi_odds",
+              "fixture_key": [
+                "2026-12-23",
+                "Terengganu",
+                "Kuching City FC"
+              ]
+            },
+            {
+              "match": "Elgin City vs Forfar Athletic",
+              "pick": "HOME",
+              "odds": 1.5525,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-23",
+                "Elgin City",
+                "Forfar Athletic"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 3.85,
+          "won": false,
+          "stake_pct": 18.9534,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Kifisia vs Kalamata",
+              "pick": "HOME",
+              "odds": 2.2,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-23",
+                "Kifisia",
+                "Kalamata"
+              ]
+            },
+            {
+              "match": "Arbroath vs Inverness",
+              "pick": "AWAY",
+              "odds": 1.75,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-23",
+                "Arbroath",
+                "Inverness"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 113.7208,
+      "close_pct": 113.7208
     }
   ],
   "events": [
