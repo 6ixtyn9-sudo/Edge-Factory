@@ -1,0 +1,76 @@
+{
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
+  "budget": {
+    "day": "2026-12-25",
+    "keys": 3,
+    "month_budget": 750,
+    "month_spent": 579,
+    "remaining_today": 22,
+    "spent_today": 2
+  },
+  "captured_at": "2026-12-24T22:29:41+00:00",
+  "date": "2026-12-25",
+  "errors": [],
+  "excluded_nonprematch_fixtures": 0,
+  "excluded_srl_fixtures": 12,
+  "excluded_wrong_sport_fixtures": 0,
+  "fixtures": 90,
+  "keys": 3,
+  "markets": {},
+  "matched": 0,
+  "pending_fixtures": 0,
+  "quoted_fixtures": [],
+  "rows": 0,
+  "schema": 1,
+  "slate_candidate_fixtures": 11,
+  "slate_match_mode": "exact_normalized_pair",
+  "slate_provider_overlap_fixtures": 4,
+  "slate_unmatched_fixtures": [
+    {
+      "away": "Police Tero",
+      "home": "Chainat",
+      "league": "Thailand - Thai League 2",
+      "normalized_pair": "chainat|police tero"
+    },
+    {
+      "away": "Al Ittihad",
+      "home": "Assabah",
+      "league": "Libya - Premier League",
+      "normalized_pair": "al ittihad|assabah"
+    },
+    {
+      "away": "Sahdag Qusar",
+      "home": "Zaqatala",
+      "league": "Azerbaijan - I Liqa",
+      "normalized_pair": "sahdag qusar|zaqatala"
+    },
+    {
+      "away": "Maccabi Petah Tikva",
+      "home": "MS Kafr Qasim",
+      "league": "Israel - State Cup",
+      "normalized_pair": "maccabi petah tikva|ms kafr qasim"
+    },
+    {
+      "away": "Al Dhafra",
+      "home": "Al Jazira",
+      "league": "UAE Pro League",
+      "normalized_pair": "al dhafra|al jazira"
+    },
+    {
+      "away": "CHADORMALU",
+      "home": "PERSEPOLIS",
+      "league": "IR1",
+      "normalized_pair": "chadormalu|persepolis"
+    },
+    {
+      "away": "GOL GOHAR",
+      "home": "FOOLAD",
+      "league": "IR1",
+      "normalized_pair": "foolad|gol gohar"
+    }
+  ],
+  "source": "oddspapi_odds",
+  "status": "nothing_pending"
+}

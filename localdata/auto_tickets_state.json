@@ -1,97 +1,8 @@
 {
   "base_pct": 100.0,
-  "bank": 113.72076399999996,
+  "bank": 123.95563599999997,
   "cycle_base": 456.154568,
-  "open_slips": [
-    {
-      "date": "2026-12-24",
-      "accas": [
-        {
-          "legs": [
-            {
-              "match": "Al Nasr vs Khorfakkan Club",
-              "pick": "HOME",
-              "prob": 0.5657327892122073,
-              "odds": 1.5,
-              "result": null,
-              "market": "1x2",
-              "price_book": "scoutingstats_odds",
-              "price_source": "scoutingstats_odds",
-              "fixture_key": [
-                "2026-12-24",
-                "Al Nasr",
-                "Khorfakkan Club"
-              ]
-            },
-            {
-              "match": "Olympique B\u00e9ja vs CS Sfaxien",
-              "pick": "AWAY",
-              "prob": 0.454022502250225,
-              "odds": 1.813,
-              "result": null,
-              "market": "1x2",
-              "price_book": "Pinnacle",
-              "price_source": "pinnapi_odds",
-              "fixture_key": [
-                "2026-12-24",
-                "Olympique B\u00e9ja",
-                "CS Sfaxien"
-              ]
-            }
-          ],
-          "odds": 2.72,
-          "stake_pct": 14.2151,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        },
-        {
-          "legs": [
-            {
-              "match": "Al Sharjah vs Al Ain",
-              "pick": "AWAY",
-              "prob": 0.5902032157213042,
-              "odds": 1.75,
-              "result": null,
-              "market": "1x2",
-              "price_book": "scoutingstats_odds",
-              "price_source": "scoutingstats_odds",
-              "fixture_key": [
-                "2026-12-24",
-                "Al Sharjah",
-                "Al Ain"
-              ]
-            },
-            {
-              "match": "FAJR SEPASI vs SHAMS AZAR QAZVIN",
-              "pick": "HOME",
-              "prob": 0.5249999999999999,
-              "odds": 1.55,
-              "result": null,
-              "market": "1x2",
-              "price_book": "198bet",
-              "price_source": "oddspapi_odds",
-              "fixture_key": [
-                "2026-12-24",
-                "FAJR SEPASI",
-                "SHAMS AZAR QAZVIN"
-              ]
-            }
-          ],
-          "odds": 2.71,
-          "stake_pct": 14.2151,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        }
-      ],
-      "staked_pct": 28.4302
-    }
-  ],
+  "open_slips": [],
   "history": [
     {
       "date": "2026-08-28",
@@ -5092,6 +5003,87 @@
       ],
       "bank_pct": 113.7208,
       "close_pct": 113.7208
+    },
+    {
+      "date": "2026-12-24",
+      "staked_pct": 28.4302,
+      "returned_pct": 38.6651,
+      "accas": [
+        {
+          "odds": 2.72,
+          "won": true,
+          "stake_pct": 14.2151,
+          "returned_pct": 38.6651,
+          "legs": [
+            {
+              "match": "Al Nasr vs Khorfakkan Club",
+              "pick": "HOME",
+              "odds": 1.5,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-24",
+                "Al Nasr",
+                "Khorfakkan Club"
+              ]
+            },
+            {
+              "match": "Olympique B\u00e9ja vs CS Sfaxien",
+              "pick": "AWAY",
+              "odds": 1.813,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-24",
+                "Olympique B\u00e9ja",
+                "CS Sfaxien"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 2.71,
+          "won": false,
+          "stake_pct": 14.2151,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Al Sharjah vs Al Ain",
+              "pick": "AWAY",
+              "odds": 1.75,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-24",
+                "Al Sharjah",
+                "Al Ain"
+              ]
+            },
+            {
+              "match": "FAJR SEPASI vs SHAMS AZAR QAZVIN",
+              "pick": "HOME",
+              "odds": 1.55,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "198bet",
+              "price_source": "oddspapi_odds",
+              "fixture_key": [
+                "2026-12-24",
+                "FAJR SEPASI",
+                "SHAMS AZAR QAZVIN"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 123.9556,
+      "close_pct": 123.9557
     }
   ],
   "events": [
