@@ -1,24 +1,12 @@
 {
   "added": 0,
-  "attempted": 1,
-  "attempted_fixtures": [
-    {
-      "away": "ESKISEHIRSPOR",
-      "date": "2026-12-24",
-      "home": "BESIKTAS",
-      "kickoff": "17:30",
-      "league": "TRC"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 12,
-  "captured_at": "2026-12-23T22:33:48+00:00",
+  "captured_at": "2026-12-24T01:26:01+00:00",
   "date": "2026-12-24",
-  "due_reasons": {
-    "first_at": 1
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -34,11 +22,12 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 11
+    "retry_cooldown": 12
   },
   "skipped": [
     "Racing United|Mount Pleasant (retry cooldown (6h after failed attempt))",
     "Be\u015fikta\u015f JK|Eski\u015fehirspor (retry cooldown (6h after failed attempt))",
+    "BESIKTAS|ESKISEHIRSPOR (retry cooldown (6h after failed attempt))",
     "Pattani|Chonburi FC (retry cooldown (6h after failed attempt))",
     "Gaziantep FK|Bal\u0131kesirspor (retry cooldown (6h after failed attempt))",
     "Raja Casablanca|Wydad Casablanca (retry cooldown (6h after failed attempt))",
@@ -50,6 +39,6 @@
     "DINAMO TIRANA|SK TIRANA (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }

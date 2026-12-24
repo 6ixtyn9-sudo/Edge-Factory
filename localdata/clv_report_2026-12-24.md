@@ -8,7 +8,7 @@
 - average implied-probability delta: 0.000298
 - beat-later-price rate: 0.016129
 - beat-later-price sample: 496
-- unmatched picks: 69
+- unmatched picks: 68
 - picks with fewer than two snapshots: 12
 
 ## By rule
@@ -57,7 +57,7 @@
 - `CAUTION`: n=230, two_prices=225, avg_raw=-0.001171, avg_ip=0.000488, beat_rate=0.017778
 - `CERTIFIED_CLEAN`: n=14, two_prices=14, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `SKIPPED_VETO`: n=206, two_prices=199, avg_raw=-0.000411, avg_ip=0.000219, beat_rate=0.015075
-- `WATCHLIST_NO_ODDS`: n=50, two_prices=0, avg_raw=None, avg_ip=None, beat_rate=None
+- `WATCHLIST_NO_ODDS`: n=49, two_prices=0, avg_raw=None, avg_ip=None, beat_rate=None
 - `WATCHLIST_SUSPECT_PRICE`: n=31, two_prices=13, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `WATCHLIST_UNCORROBORATED_PRICE`: n=14, two_prices=14, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
-- `WATCHLIST_UNKNOWN_CTX`: n=32, two_prices=31, avg_raw=0.000206, avg_ip=-0.000185, beat_rate=0.032258
+- `WATCHLIST_UNKNOWN_CTX`: n=33, two_prices=31, avg_raw=0.000206, avg_ip=-0.000185, beat_rate=0.032258

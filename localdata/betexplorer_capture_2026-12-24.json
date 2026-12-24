@@ -1,5 +1,5 @@
 {
-  "attempted": 2,
+  "attempted": 4,
   "attempted_fixtures": [
     {
       "avg_p": 99.0,
@@ -20,36 +20,56 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6106
+    },
+    {
+      "avg_p": 70.0,
+      "away": "ESKISEHIRSPOR",
+      "date": "2026-12-24",
+      "home": "BESIKTAS",
+      "league": "TRC",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.584
+    },
+    {
+      "avg_p": 69.0,
+      "away": "Eskisehirspor",
+      "date": "2026-12-24",
+      "home": "Besiktas",
+      "league": "Turkey,Cup Knockout Stage",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7214
     }
   ],
   "be_429": 2,
-  "be_cached": 0,
+  "be_cached": 3,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 0,
+  "cache_only": 3,
   "candidate_fixtures": 11,
-  "captured_at": "2026-12-23T22:30:22.433095+00:00",
+  "captured_at": "2026-12-24T01:22:38.350731+00:00",
   "date": "2026-12-24",
-  "deferred_fixtures": 9,
+  "deferred_fixtures": 7,
   "errors": [],
-  "fixtures_with_rows": 1,
+  "fixtures_with_rows": 3,
   "market_budget_stop": false,
-  "market_requests": 1,
+  "market_requests": 4,
   "match_detail": {
-    "bookmakers": 1,
+    "bookmakers": 5,
     "challenge_pages": 0,
-    "fixtures": 1,
-    "market_rows": 1,
-    "markets": 1,
-    "named_rows": 1,
+    "fixtures": 2,
+    "market_rows": 23,
+    "markets": 5,
+    "named_rows": 23,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 2,
+  "network_attempted": 1,
   "quoted_fixtures": [
     {
       "avg_p": 75.03333333333333,
@@ -60,10 +80,30 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6106
+    },
+    {
+      "avg_p": 70.0,
+      "away": "ESKISEHIRSPOR",
+      "date": "2026-12-24",
+      "home": "BESIKTAS",
+      "league": "TRC",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.584
+    },
+    {
+      "avg_p": 69.0,
+      "away": "Eskisehirspor",
+      "date": "2026-12-24",
+      "home": "Besiktas",
+      "league": "Turkey,Cup Knockout Stage",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7214
     }
   ],
-  "requests": 8,
-  "rows": 3,
+  "requests": 9,
+  "rows": 9,
   "schema": 1,
   "status": "ok"
 }
