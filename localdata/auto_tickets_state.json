@@ -2,7 +2,50 @@
   "base_pct": 100.0,
   "bank": 113.72076399999996,
   "cycle_base": 456.154568,
-  "open_slips": [],
+  "open_slips": [
+    {
+      "date": "2026-12-24",
+      "accas": [
+        {
+          "legs": [
+            {
+              "match": "Al Nasr vs Khorfakkan Club",
+              "pick": "HOME",
+              "prob": 0.5657327892122073,
+              "odds": 1.5,
+              "result": null,
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-24",
+                "Al Nasr",
+                "Khorfakkan Club"
+              ]
+            },
+            {
+              "match": "Al Sharjah vs Al Ain",
+              "pick": "AWAY",
+              "prob": 0.5902032157213042,
+              "odds": 1.75,
+              "result": null,
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-24",
+                "Al Sharjah",
+                "Al Ain"
+              ]
+            }
+          ],
+          "odds": 2.62,
+          "stake_pct": 14.2151
+        }
+      ],
+      "staked_pct": 14.2151
+    }
+  ],
   "history": [
     {
       "date": "2026-08-28",

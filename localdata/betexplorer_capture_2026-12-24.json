@@ -1,5 +1,5 @@
 {
-  "attempted": 4,
+  "attempted": 11,
   "attempted_fixtures": [
     {
       "avg_p": 99.0,
@@ -40,36 +40,106 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.7214
+    },
+    {
+      "avg_p": 66.64999999999999,
+      "away": "Bal\u0131kesirspor",
+      "date": "2026-12-24",
+      "home": "Gaziantep FK",
+      "league": "Ziraat Turkiye Kupasi",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5936
+    },
+    {
+      "avg_p": 60.85,
+      "away": "\u00c7orum FK",
+      "date": "2026-12-24",
+      "home": "G\u00f6ztepe",
+      "league": "Ziraat Turkiye Kupasi",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5936
+    },
+    {
+      "avg_p": 59.02032157213042,
+      "away": "Al Ain",
+      "date": "2026-12-24",
+      "home": "Al Sharjah",
+      "league": "United Arab Emirates - UAE League",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 56.57327892122073,
+      "away": "Khorfakkan Club",
+      "date": "2026-12-24",
+      "home": "Al Nasr",
+      "league": "UAE Pro League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6628
+    },
+    {
+      "avg_p": 52.49999999999999,
+      "away": "SHAMS AZAR QAZVIN",
+      "date": "2026-12-24",
+      "home": "FAJR SEPASI",
+      "league": "IR1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.584
+    },
+    {
+      "avg_p": 45.4022502250225,
+      "away": "CS Sfaxien",
+      "date": "2026-12-24",
+      "home": "Olympique B\u00e9ja",
+      "league": "Tunisian Ligue Professionnelle 1",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.5911
+    },
+    {
+      "avg_p": 41.5,
+      "away": "SK TIRANA",
+      "date": "2026-12-24",
+      "home": "DINAMO TIRANA",
+      "league": "AL1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
     }
   ],
-  "be_429": 2,
-  "be_cached": 3,
-  "be_cooling_down": true,
+  "be_429": 1,
+  "be_cached": 4,
+  "be_cooling_down": false,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 3,
+  "cache_only": 4,
   "candidate_fixtures": 11,
-  "captured_at": "2026-12-24T01:22:38.350731+00:00",
+  "captured_at": "2026-12-24T04:23:52.083431+00:00",
   "date": "2026-12-24",
-  "deferred_fixtures": 7,
+  "deferred_fixtures": 0,
   "errors": [],
-  "fixtures_with_rows": 3,
+  "fixtures_with_rows": 5,
   "market_budget_stop": false,
-  "market_requests": 4,
+  "market_requests": 10,
   "match_detail": {
-    "bookmakers": 5,
+    "bookmakers": 17,
     "challenge_pages": 0,
-    "fixtures": 2,
-    "market_rows": 23,
-    "markets": 5,
-    "named_rows": 23,
+    "fixtures": 4,
+    "market_rows": 71,
+    "markets": 17,
+    "named_rows": 71,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 1,
+  "network_attempted": 7,
   "quoted_fixtures": [
     {
       "avg_p": 75.03333333333333,
@@ -100,10 +170,30 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.7214
+    },
+    {
+      "avg_p": 66.64999999999999,
+      "away": "Bal\u0131kesirspor",
+      "date": "2026-12-24",
+      "home": "Gaziantep FK",
+      "league": "Ziraat Turkiye Kupasi",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5936
+    },
+    {
+      "avg_p": 60.85,
+      "away": "\u00c7orum FK",
+      "date": "2026-12-24",
+      "home": "G\u00f6ztepe",
+      "league": "Ziraat Turkiye Kupasi",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5936
     }
   ],
-  "requests": 9,
-  "rows": 9,
+  "requests": 26,
+  "rows": 15,
   "schema": 1,
   "status": "ok"
 }
