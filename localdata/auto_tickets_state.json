@@ -24,6 +24,32 @@
               ]
             },
             {
+              "match": "Olympique B\u00e9ja vs CS Sfaxien",
+              "pick": "AWAY",
+              "prob": 0.454022502250225,
+              "odds": 1.813,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-24",
+                "Olympique B\u00e9ja",
+                "CS Sfaxien"
+              ]
+            }
+          ],
+          "odds": 2.72,
+          "stake_pct": 14.2151,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
+        },
+        {
+          "legs": [
+            {
               "match": "Al Sharjah vs Al Ain",
               "pick": "AWAY",
               "prob": 0.5902032157213042,
@@ -37,13 +63,33 @@
                 "Al Sharjah",
                 "Al Ain"
               ]
+            },
+            {
+              "match": "FAJR SEPASI vs SHAMS AZAR QAZVIN",
+              "pick": "HOME",
+              "prob": 0.5249999999999999,
+              "odds": 1.55,
+              "result": null,
+              "market": "1x2",
+              "price_book": "198bet",
+              "price_source": "oddspapi_odds",
+              "fixture_key": [
+                "2026-12-24",
+                "FAJR SEPASI",
+                "SHAMS AZAR QAZVIN"
+              ]
             }
           ],
-          "odds": 2.62,
-          "stake_pct": 14.2151
+          "odds": 2.71,
+          "stake_pct": 14.2151,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         }
       ],
-      "staked_pct": 14.2151
+      "staked_pct": 28.4302
     }
   ],
   "history": [
@@ -5362,6 +5408,11 @@
     },
     "2026-12-23": {
       "frozen_at": "2026-12-23T09:26:13+02:00",
+      "final": true,
+      "lock_source": "state"
+    },
+    "2026-12-24": {
+      "frozen_at": "2026-12-24T09:35:16+02:00",
       "final": true,
       "lock_source": "state"
     }

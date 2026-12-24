@@ -1,6 +1,87 @@
 [
   {
     "date": "2026-12-24",
+    "kickoff": "11:30",
+    "home": "FAJR SEPASI",
+    "away": "SHAMS AZAR QAZVIN",
+    "league": "IR1",
+    "market": "1x2",
+    "pick": "home",
+    "rule_name": "pfc_68b634f28f5ef3e8beb682ba",
+    "match_method": "fallback",
+    "home_key": "fajrsepasi",
+    "away_key": "shamsazarqazvin",
+    "nearby_bzzoiro_candidates": [],
+    "nearby_scoutingstats_candidates": [
+      {
+        "home": "Borneo",
+        "away": "Arema",
+        "league": "Liga 1",
+        "kickoff": "2026-12-24T08:30:00Z",
+        "market": "1x2",
+        "selection": "home",
+        "odds": 1.55,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "borneo",
+        "away_key": "arema",
+        "kickoff_delta_minutes": 60
+      },
+      {
+        "home": "Pattani",
+        "away": "Chonburi FC",
+        "league": "Thai Premier League",
+        "kickoff": "2026-12-24T11:00:00Z",
+        "market": "1x2",
+        "selection": "home",
+        "odds": 3.5,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "pattani",
+        "away_key": "chonburifc",
+        "kickoff_delta_minutes": 90
+      },
+      {
+        "home": "Al Taraji",
+        "away": "Al-Rayyan",
+        "league": "Division 2",
+        "kickoff": "2026-12-24T11:55:00Z",
+        "market": "1x2",
+        "selection": "home",
+        "odds": 2.15,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "altaraji",
+        "away_key": "alrayyan",
+        "kickoff_delta_minutes": 145
+      },
+      {
+        "home": "Lamphun Warrior",
+        "away": "Ratchaburi Mitrphol FC",
+        "league": "Thai Premier League",
+        "kickoff": "2026-12-24T12:00:00Z",
+        "market": "1x2",
+        "selection": "home",
+        "odds": 3.6,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "lamphunwarrior",
+        "away_key": "ratchaburimitrpholfc",
+        "kickoff_delta_minutes": 150
+      },
+      {
+        "home": "Al Nasr",
+        "away": "Khorfakkan Club",
+        "league": "UAE Pro League",
+        "kickoff": "2026-12-24T12:50:00Z",
+        "market": "1x2",
+        "selection": "home",
+        "odds": 1.5,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "alnasr",
+        "away_key": "khorfakkanclub",
+        "kickoff_delta_minutes": 200
+      }
+    ]
+  },
+  {
+    "date": "2026-12-24",
     "kickoff": "20:00",
     "home": "Racing United",
     "away": "Mount Pleasant",
@@ -77,87 +158,6 @@
         "home_key": "olympiquebeja",
         "away_key": "cssfaxien",
         "kickoff_delta_minutes": 300
-      }
-    ]
-  },
-  {
-    "date": "2026-12-24",
-    "kickoff": "11:30",
-    "home": "FAJR SEPASI",
-    "away": "SHAMS AZAR QAZVIN",
-    "league": "IR1",
-    "market": "1x2",
-    "pick": "home",
-    "rule_name": "pfc_68b634f28f5ef3e8beb682ba",
-    "match_method": "none",
-    "home_key": "fajrsepasi",
-    "away_key": "shamsazarqazvin",
-    "nearby_bzzoiro_candidates": [],
-    "nearby_scoutingstats_candidates": [
-      {
-        "home": "Borneo",
-        "away": "Arema",
-        "league": "Liga 1",
-        "kickoff": "2026-12-24T08:30:00Z",
-        "market": "1x2",
-        "selection": "home",
-        "odds": 1.55,
-        "bookmaker": "scoutingstats_odds",
-        "home_key": "borneo",
-        "away_key": "arema",
-        "kickoff_delta_minutes": 60
-      },
-      {
-        "home": "Pattani",
-        "away": "Chonburi FC",
-        "league": "Thai Premier League",
-        "kickoff": "2026-12-24T11:00:00Z",
-        "market": "1x2",
-        "selection": "home",
-        "odds": 3.5,
-        "bookmaker": "scoutingstats_odds",
-        "home_key": "pattani",
-        "away_key": "chonburifc",
-        "kickoff_delta_minutes": 90
-      },
-      {
-        "home": "Al Taraji",
-        "away": "Al-Rayyan",
-        "league": "Division 2",
-        "kickoff": "2026-12-24T11:55:00Z",
-        "market": "1x2",
-        "selection": "home",
-        "odds": 2.15,
-        "bookmaker": "scoutingstats_odds",
-        "home_key": "altaraji",
-        "away_key": "alrayyan",
-        "kickoff_delta_minutes": 145
-      },
-      {
-        "home": "Lamphun Warrior",
-        "away": "Ratchaburi Mitrphol FC",
-        "league": "Thai Premier League",
-        "kickoff": "2026-12-24T12:00:00Z",
-        "market": "1x2",
-        "selection": "home",
-        "odds": 3.6,
-        "bookmaker": "scoutingstats_odds",
-        "home_key": "lamphunwarrior",
-        "away_key": "ratchaburimitrpholfc",
-        "kickoff_delta_minutes": 150
-      },
-      {
-        "home": "Al Nasr",
-        "away": "Khorfakkan Club",
-        "league": "UAE Pro League",
-        "kickoff": "2026-12-24T12:50:00Z",
-        "market": "1x2",
-        "selection": "home",
-        "odds": 1.5,
-        "bookmaker": "scoutingstats_odds",
-        "home_key": "alnasr",
-        "away_key": "khorfakkanclub",
-        "kickoff_delta_minutes": 200
       }
     ]
   },
