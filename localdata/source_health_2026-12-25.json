@@ -155,14 +155,15 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 0,
+      "join_matched_rows": 450,
       "join_miss_counts": {
         "fixture_key_miss": 13521,
-        "market_unsupported": 2402
+        "market_unsupported": 4835,
+        "no_pick_for_fixture": 7449
       },
-      "op_matched": 0,
-      "op_raw": 15923,
-      "op_usable": 15923,
+      "op_matched": 7,
+      "op_raw": 26255,
+      "op_usable": 26255,
       "reason": null,
       "status": "cache_only"
     },
