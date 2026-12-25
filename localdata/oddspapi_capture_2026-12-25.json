@@ -1,18 +1,7 @@
 {
-  "added": 10332,
-  "attempted": 2,
-  "attempted_fixtures": [
-    {
-      "away": "Bac Ninh",
-      "fixture_id": "id1000062674090518",
-      "home": "Cong An Ha Noi FC"
-    },
-    {
-      "away": "Hapoel Kfar Saba FC",
-      "fixture_id": "id1000037076189658",
-      "home": "Maccabi Netanya FC"
-    }
-  ],
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
   "budget": {
     "day": "2026-12-25",
     "keys": 3,
@@ -21,184 +10,16 @@
     "remaining_today": 0,
     "spent_today": 24
   },
-  "budget_deferred": 39,
-  "captured_at": "2026-12-25T07:24:56+00:00",
-  "coverage_floor": 3,
+  "captured_at": "2026-12-25T10:24:29+00:00",
   "date": "2026-12-25",
   "errors": [],
-  "excluded_nonprematch_fixtures": 0,
-  "excluded_srl_fixtures": 12,
-  "excluded_wrong_sport_fixtures": 0,
-  "fixtures": 93,
-  "future_slate_fixtures": 1,
+  "fixtures": 0,
   "keys": 3,
-  "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 325,
-  "markets": {
-    "1x2": 993,
-    "btts": 578,
-    "dc": 894,
-    "dnb": 452,
-    "ou_0.5": 170,
-    "ou_0.75": 16,
-    "ou_1": 52,
-    "ou_1.25": 32,
-    "ou_1.5": 344,
-    "ou_1.75": 78,
-    "ou_2": 168,
-    "ou_2.25": 123,
-    "ou_2.5": 490,
-    "ou_2.75": 184,
-    "ou_3": 224,
-    "ou_3.25": 316,
-    "ou_3.5": 640,
-    "ou_3.75": 282,
-    "ou_4": 198,
-    "ou_4.25": 124,
-    "ou_4.5": 481,
-    "ou_4.75": 80,
-    "ou_5": 168,
-    "ou_5.25": 78,
-    "ou_5.5": 327,
-    "ou_5.75": 32,
-    "ou_6": 56,
-    "ou_6.25": 16,
-    "ou_6.5": 95,
-    "ou_6.75": 16,
-    "ou_7": 16,
-    "ou_7.25": 16,
-    "ou_7.5": 68,
-    "ou_7.75": 12,
-    "ou_8": 12,
-    "ou_8.25": 12,
-    "ou_8.5": 56,
-    "tt_away_0.5": 374,
-    "tt_away_0.75": 32,
-    "tt_away_1": 32,
-    "tt_away_1.25": 32,
-    "tt_away_1.5": 250,
-    "tt_away_1.75": 16,
-    "tt_away_2.5": 149,
-    "tt_away_3.5": 33,
-    "tt_away_4.5": 6,
-    "tt_away_5.5": 6,
-    "tt_home_0.5": 193,
-    "tt_home_1": 32,
-    "tt_home_1.5": 254,
-    "tt_home_1.75": 16,
-    "tt_home_2": 32,
-    "tt_home_2.25": 36,
-    "tt_home_2.5": 369,
-    "tt_home_2.75": 32,
-    "tt_home_3": 32,
-    "tt_home_3.25": 16,
-    "tt_home_3.5": 237,
-    "tt_home_4": 32,
-    "tt_home_4.5": 166,
-    "tt_home_5.5": 38,
-    "tt_home_6.5": 12,
-    "tt_home_7.5": 6
-  },
-  "markets_source": "cache",
-  "matched": 2,
-  "odds_vocabulary": "unchanged",
-  "parse_skips": {
-    "market_inactive": 17,
-    "market_unsupported_clean_sheet": 88,
-    "market_unsupported_corners": 96,
-    "market_unsupported_correct_score": 467,
-    "market_unsupported_early_payout": 15,
-    "market_unsupported_handicap": 2408,
-    "market_unsupported_market_type": 1468,
-    "market_unsupported_non_goal": 47,
-    "market_unsupported_odd_even": 419,
-    "market_unsupported_period": 6672,
-    "market_unsupported_win_to_nil": 218,
-    "outcome_inactive": 735
-  },
-  "parse_skips_classified": {
-    "expected": {
-      "market_inactive": 17,
-      "outcome_inactive": 735
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_clean_sheet": 88,
-      "market_unsupported_corners": 96,
-      "market_unsupported_correct_score": 467,
-      "market_unsupported_early_payout": 15,
-      "market_unsupported_handicap": 2408,
-      "market_unsupported_market_type": 1468,
-      "market_unsupported_non_goal": 47,
-      "market_unsupported_odd_even": 419,
-      "market_unsupported_period": 6672,
-      "market_unsupported_win_to_nil": 218
-    }
-  },
-  "pending_fixtures": 41,
-  "quoted_fixtures": [
-    {
-      "away": "Bac Ninh",
-      "fixture_id": "id1000062674090518",
-      "home": "Cong An Ha Noi FC"
-    },
-    {
-      "away": "Hapoel Kfar Saba FC",
-      "fixture_id": "id1000037076189658",
-      "home": "Maccabi Netanya FC"
-    }
-  ],
-  "reserved_requests": 1,
-  "rows": 10332,
+  "markets": {},
+  "matched": 0,
+  "quoted_fixtures": [],
+  "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 11,
-  "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 3,
-  "slate_provider_overlap_fixtures": 4,
-  "slate_state": "readable",
-  "slate_unmatched_fixtures": [
-    {
-      "away": "Police Tero",
-      "home": "Chainat",
-      "league": "Thailand - Thai League 2",
-      "normalized_pair": "chainat|police tero"
-    },
-    {
-      "away": "Al Ittihad",
-      "home": "Assabah",
-      "league": "Libya - Premier League",
-      "normalized_pair": "al ittihad|assabah"
-    },
-    {
-      "away": "Sahdag Qusar",
-      "home": "Zaqatala",
-      "league": "Azerbaijan - I Liqa",
-      "normalized_pair": "sahdag qusar|zaqatala"
-    },
-    {
-      "away": "Maccabi Petah Tikva",
-      "home": "MS Kafr Qasim",
-      "league": "Israel - State Cup",
-      "normalized_pair": "maccabi petah tikva|ms kafr qasim"
-    },
-    {
-      "away": "Al Dhafra",
-      "home": "Al Jazira",
-      "league": "UAE Pro League",
-      "normalized_pair": "al dhafra|al jazira"
-    },
-    {
-      "away": "CHADORMALU",
-      "home": "PERSEPOLIS",
-      "league": "IR1",
-      "normalized_pair": "chadormalu|persepolis"
-    },
-    {
-      "away": "GOL GOHAR",
-      "home": "FOOLAD",
-      "league": "IR1",
-      "normalized_pair": "foolad|gol gohar"
-    }
-  ],
   "source": "oddspapi_odds",
-  "status": "reserved"
+  "status": "budget"
 }
