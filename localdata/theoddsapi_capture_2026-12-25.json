@@ -1,94 +1,12 @@
 {
   "added": 0,
-  "attempted": 11,
-  "attempted_fixtures": [
-    {
-      "away": "Police Tero",
-      "date": "2026-12-25",
-      "home": "Chainat",
-      "kickoff": "12:00",
-      "league": "Thailand - Thai League 2"
-    },
-    {
-      "away": "Al Ittihad",
-      "date": "2026-12-25",
-      "home": "Assabah",
-      "kickoff": "15:00",
-      "league": "Libya - Premier League"
-    },
-    {
-      "away": "Sahdag Qusar",
-      "date": "2026-12-25",
-      "home": "Zaqatala",
-      "kickoff": "10:00",
-      "league": "Azerbaijan - I Liqa"
-    },
-    {
-      "away": "Maccabi Petah Tikva",
-      "date": "2026-12-25",
-      "home": "MS Kafr Qasim",
-      "kickoff": "12:00",
-      "league": "Israel - State Cup"
-    },
-    {
-      "away": "Al Dhafra",
-      "date": "2026-12-25",
-      "home": "Al Jazira",
-      "kickoff": "2026-12-25T12:50:00Z",
-      "league": "UAE Pro League"
-    },
-    {
-      "away": "CHADORMALU",
-      "date": "2026-12-25",
-      "home": "PERSEPOLIS",
-      "kickoff": "12:45",
-      "league": "IR1"
-    },
-    {
-      "away": "Bac Ninh",
-      "date": "2026-12-25",
-      "home": "C\u00f4ng an H\u00e0 N\u1ed9i",
-      "kickoff": "2026-12-25T12:15:00Z",
-      "league": "V-League"
-    },
-    {
-      "away": "MC Alger",
-      "date": "2026-12-25",
-      "home": "USM Alger",
-      "kickoff": "2026-12-25T17:00:00Z",
-      "league": "Ligue 1"
-    },
-    {
-      "away": "HAPOEL KFAR SABA",
-      "date": "2026-12-25",
-      "home": "MACCABI NETANYA",
-      "kickoff": "12:00",
-      "league": "ILC"
-    },
-    {
-      "away": "JS Omrane",
-      "date": "2026-12-25",
-      "home": "Stade Tunisien",
-      "kickoff": "2026-12-25T13:00:00Z",
-      "league": "Tunisian Ligue Professionnelle 1"
-    },
-    {
-      "away": "GOL GOHAR",
-      "date": "2026-12-25",
-      "home": "FOOLAD",
-      "kickoff": "13:30",
-      "league": "IR1"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 11,
-  "captured_at": "2026-12-25T13:25:11+00:00",
+  "captured_at": "2026-12-25T16:26:09+00:00",
   "date": "2026-12-25",
-  "due_reasons": {
-    "first_at": 11
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -103,9 +21,23 @@
   ],
   "rows": 0,
   "schema": 1,
-  "skip_reasons": {},
-  "skipped": [],
+  "skip_reasons": {
+    "retry_cooldown": 11
+  },
+  "skipped": [
+    "Chainat|Police Tero (retry cooldown (6h after failed attempt))",
+    "Assabah|Al Ittihad (retry cooldown (6h after failed attempt))",
+    "Zaqatala|Sahdag Qusar (retry cooldown (6h after failed attempt))",
+    "MS Kafr Qasim|Maccabi Petah Tikva (retry cooldown (6h after failed attempt))",
+    "Al Jazira|Al Dhafra (retry cooldown (6h after failed attempt))",
+    "PERSEPOLIS|CHADORMALU (retry cooldown (6h after failed attempt))",
+    "C\u00f4ng an H\u00e0 N\u1ed9i|Bac Ninh (retry cooldown (6h after failed attempt))",
+    "USM Alger|MC Alger (retry cooldown (6h after failed attempt))",
+    "MACCABI NETANYA|HAPOEL KFAR SABA (retry cooldown (6h after failed attempt))",
+    "Stade Tunisien|JS Omrane (retry cooldown (6h after failed attempt))",
+    "FOOLAD|GOL GOHAR (retry cooldown (6h after failed attempt))"
+  ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }
