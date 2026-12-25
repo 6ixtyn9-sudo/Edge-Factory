@@ -2,7 +2,50 @@
   "base_pct": 100.0,
   "bank": 123.95563599999997,
   "cycle_base": 456.154568,
-  "open_slips": [],
+  "open_slips": [
+    {
+      "date": "2026-12-25",
+      "accas": [
+        {
+          "legs": [
+            {
+              "match": "MS Kafr Qasim vs Maccabi Petah Tikva",
+              "pick": "AWAY",
+              "prob": 0.83,
+              "odds": 1.53,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-25",
+                "MS Kafr Qasim",
+                "Maccabi Petah Tikva"
+              ]
+            },
+            {
+              "match": "Stade Tunisien vs JS Omrane",
+              "pick": "HOME",
+              "prob": 0.610950143472023,
+              "odds": 1.48,
+              "result": null,
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-25",
+                "Stade Tunisien",
+                "JS Omrane"
+              ]
+            }
+          ],
+          "odds": 2.26,
+          "stake_pct": 15.4945
+        }
+      ],
+      "staked_pct": 15.4945
+    }
+  ],
   "history": [
     {
       "date": "2026-08-28",

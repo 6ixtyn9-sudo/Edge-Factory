@@ -1,22 +1,48 @@
 {
-  "added": 2592,
-  "attempted": 1,
+  "added": 13331,
+  "attempted": 6,
   "attempted_fixtures": [
     {
-      "away": "Eastern SC",
-      "fixture_id": "id1004861776061514",
-      "home": "Tai Po FC"
+      "away": "Bashundhara Kings",
+      "fixture_id": "id1002782175395172",
+      "home": "Pwd SC"
+    },
+    {
+      "away": "Bangladesh Police FC",
+      "fixture_id": "id1002782175395174",
+      "home": "Dhaka Wanderers Club"
+    },
+    {
+      "away": "Chattogram City Football Club",
+      "fixture_id": "id1002782175395182",
+      "home": "Mohammedan SC Dhaka"
+    },
+    {
+      "away": "Beitar Naharia",
+      "fixture_id": "id1000197074401782",
+      "home": "Maccabi Kiryat Ata-Bialik"
+    },
+    {
+      "away": "Shahdag Qusar FK",
+      "fixture_id": "id1000073673927296",
+      "home": "Zaqatala FK"
+    },
+    {
+      "away": "FC Jerusalem",
+      "fixture_id": "id1000197074402182",
+      "home": "Hapoel Marmorek FC"
     }
   ],
   "budget": {
     "day": "2026-12-25",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 583,
-    "remaining_today": 18,
-    "spent_today": 6
+    "month_spent": 595,
+    "remaining_today": 6,
+    "spent_today": 18
   },
-  "captured_at": "2026-12-25T01:28:16+00:00",
+  "budget_deferred": 1,
+  "captured_at": "2026-12-25T04:21:00+00:00",
   "coverage_floor": 6,
   "date": "2026-12-25",
   "errors": [],
@@ -27,107 +53,138 @@
   "future_slate_fixtures": 4,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 274,
+  "market_census_distinct": 340,
   "markets": {
-    "1x2": 366,
-    "btts": 102,
-    "dc": 348,
-    "dnb": 157,
-    "ou_0.5": 54,
-    "ou_0.75": 16,
-    "ou_1": 18,
-    "ou_1.25": 16,
-    "ou_1.5": 74,
-    "ou_1.75": 33,
-    "ou_2": 37,
-    "ou_2.25": 36,
-    "ou_2.5": 121,
-    "ou_2.75": 50,
-    "ou_3": 62,
-    "ou_3.25": 80,
-    "ou_3.5": 223,
-    "ou_3.75": 42,
-    "ou_4": 44,
-    "ou_4.25": 36,
-    "ou_4.5": 95,
-    "ou_4.75": 17,
-    "ou_5": 35,
-    "ou_5.25": 17,
-    "ou_5.5": 62,
-    "ou_5.75": 16,
-    "ou_6": 17,
-    "ou_6.25": 8,
-    "ou_6.5": 13,
+    "1x2": 2088,
+    "btts": 578,
+    "dc": 1834,
+    "dnb": 656,
+    "ou_0.5": 171,
+    "ou_0.75": 24,
+    "ou_1": 62,
+    "ou_1.25": 42,
+    "ou_1.5": 404,
+    "ou_1.75": 86,
+    "ou_2": 171,
+    "ou_2.25": 135,
+    "ou_2.5": 998,
+    "ou_2.75": 230,
+    "ou_3": 236,
+    "ou_3.25": 214,
+    "ou_3.5": 1145,
+    "ou_3.75": 198,
+    "ou_4": 246,
+    "ou_4.25": 140,
+    "ou_4.5": 679,
+    "ou_4.75": 102,
+    "ou_5": 123,
+    "ou_5.25": 85,
+    "ou_5.5": 397,
+    "ou_5.75": 33,
+    "ou_6": 77,
+    "ou_6.25": 24,
+    "ou_6.5": 39,
     "ou_6.75": 8,
     "ou_7": 8,
     "ou_7.25": 8,
-    "ou_7.5": 10,
+    "ou_7.5": 16,
     "ou_7.75": 4,
     "ou_8": 4,
     "ou_8.25": 4,
-    "ou_8.5": 4,
-    "tt_away_0.5": 40,
-    "tt_away_1": 16,
-    "tt_away_1.5": 50,
-    "tt_away_2": 16,
-    "tt_away_2.5": 21,
-    "tt_away_3.5": 17,
-    "tt_away_4.5": 13,
-    "tt_away_5.5": 3,
-    "tt_home_0.5": 40,
-    "tt_home_1": 16,
-    "tt_home_1.5": 50,
-    "tt_home_2": 16,
-    "tt_home_2.5": 21,
-    "tt_home_3.5": 17,
-    "tt_home_4.5": 8,
-    "tt_home_5.5": 3
+    "ou_8.5": 7,
+    "tt_away_0.5": 175,
+    "tt_away_1": 48,
+    "tt_away_1.5": 233,
+    "tt_away_2": 64,
+    "tt_away_2.5": 209,
+    "tt_away_3": 48,
+    "tt_away_3.5": 160,
+    "tt_away_4": 16,
+    "tt_away_4.5": 85,
+    "tt_away_5.5": 52,
+    "tt_home_0.5": 229,
+    "tt_home_1": 64,
+    "tt_home_1.5": 243,
+    "tt_home_2": 48,
+    "tt_home_2.5": 174,
+    "tt_home_3": 16,
+    "tt_home_3.5": 77,
+    "tt_home_4": 16,
+    "tt_home_4.5": 59,
+    "tt_home_5.5": 39
   },
-  "markets_source": "fetch",
-  "matched": 1,
+  "markets_source": "cache",
+  "matched": 6,
   "odds_vocabulary": "unchanged",
   "parse_skips": {
-    "market_inactive": 20,
-    "market_unsupported_clean_sheet": 6,
-    "market_unsupported_corners": 72,
-    "market_unsupported_correct_score": 140,
-    "market_unsupported_early_payout": 10,
-    "market_unsupported_handicap": 586,
-    "market_unsupported_market_type": 329,
-    "market_unsupported_non_goal": 18,
-    "market_unsupported_odd_even": 109,
-    "market_unsupported_period": 1674,
-    "market_unsupported_win_to_nil": 44,
-    "outcome_inactive": 297
+    "alt_line_skipped": 1,
+    "market_inactive": 28,
+    "market_unsupported_clean_sheet": 44,
+    "market_unsupported_corners": 176,
+    "market_unsupported_correct_score": 769,
+    "market_unsupported_early_payout": 32,
+    "market_unsupported_handicap": 2504,
+    "market_unsupported_market_type": 1565,
+    "market_unsupported_non_goal": 81,
+    "market_unsupported_odd_even": 634,
+    "market_unsupported_period": 7010,
+    "market_unsupported_win_to_nil": 80,
+    "outcome_inactive": 1943
   },
   "parse_skips_classified": {
     "expected": {
-      "market_inactive": 20,
-      "outcome_inactive": 297
+      "alt_line_skipped": 1,
+      "market_inactive": 28,
+      "outcome_inactive": 1943
     },
     "loss_or_diagnosis": {
-      "market_unsupported_clean_sheet": 6,
-      "market_unsupported_corners": 72,
-      "market_unsupported_correct_score": 140,
-      "market_unsupported_early_payout": 10,
-      "market_unsupported_handicap": 586,
-      "market_unsupported_market_type": 329,
-      "market_unsupported_non_goal": 18,
-      "market_unsupported_odd_even": 109,
-      "market_unsupported_period": 1674,
-      "market_unsupported_win_to_nil": 44
+      "market_unsupported_clean_sheet": 44,
+      "market_unsupported_corners": 176,
+      "market_unsupported_correct_score": 769,
+      "market_unsupported_early_payout": 32,
+      "market_unsupported_handicap": 2504,
+      "market_unsupported_market_type": 1565,
+      "market_unsupported_non_goal": 81,
+      "market_unsupported_odd_even": 634,
+      "market_unsupported_period": 7010,
+      "market_unsupported_win_to_nil": 80
     }
   },
-  "pending_fixtures": 1,
+  "pending_fixtures": 7,
   "quoted_fixtures": [
     {
-      "away": "Eastern SC",
-      "fixture_id": "id1004861776061514",
-      "home": "Tai Po FC"
+      "away": "Bashundhara Kings",
+      "fixture_id": "id1002782175395172",
+      "home": "Pwd SC"
+    },
+    {
+      "away": "Bangladesh Police FC",
+      "fixture_id": "id1002782175395174",
+      "home": "Dhaka Wanderers Club"
+    },
+    {
+      "away": "Chattogram City Football Club",
+      "fixture_id": "id1002782175395182",
+      "home": "Mohammedan SC Dhaka"
+    },
+    {
+      "away": "Beitar Naharia",
+      "fixture_id": "id1000197074401782",
+      "home": "Maccabi Kiryat Ata-Bialik"
+    },
+    {
+      "away": "Shahdag Qusar FK",
+      "fixture_id": "id1000073673927296",
+      "home": "Zaqatala FK"
+    },
+    {
+      "away": "FC Jerusalem",
+      "fixture_id": "id1000197074402182",
+      "home": "Hapoel Marmorek FC"
     }
   ],
   "reserved_requests": 4,
-  "rows": 2592,
+  "rows": 13331,
   "schema": 1,
   "slate_candidate_fixtures": 11,
   "slate_match_mode": "exact_normalized_pair",
@@ -178,5 +235,6 @@
       "normalized_pair": "foolad|gol gohar"
     }
   ],
-  "source": "oddspapi_odds"
+  "source": "oddspapi_odds",
+  "status": "reserved"
 }
