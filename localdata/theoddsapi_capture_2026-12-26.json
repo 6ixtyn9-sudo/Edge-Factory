@@ -1,24 +1,12 @@
 {
   "added": 0,
-  "attempted": 1,
-  "attempted_fixtures": [
-    {
-      "away": "Liverpool FC",
-      "date": "2026-12-26",
-      "home": "Hull City",
-      "kickoff": "2026-12-26T17:30:00Z",
-      "league": "Premier League"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 82,
-  "captured_at": "2026-12-25T22:30:37+00:00",
+  "captured_at": "2026-12-26T01:25:31+00:00",
   "date": "2026-12-26",
-  "due_reasons": {
-    "first_at": 1
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -34,7 +22,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 81
+    "retry_cooldown": 82
   },
   "skipped": [
     "Burton|Sheffield Wed (retry cooldown (6h after failed attempt))",
@@ -61,6 +49,7 @@
     "BOREHAM WOOD|WEALDSTONE (retry cooldown (6h after failed attempt))",
     "Dundee FC|St. Mirren (retry cooldown (6h after failed attempt))",
     "Falkirk|Dundee United (retry cooldown (6h after failed attempt))",
+    "Hull City|Liverpool FC (retry cooldown (6h after failed attempt))",
     "Barnet|Colchester United (retry cooldown (6h after failed attempt))",
     "Wolverhampton|Swansea City (retry cooldown (6h after failed attempt))",
     "Hebburn Town|South Shields (retry cooldown (6h after failed attempt))",
@@ -120,6 +109,6 @@
     "FC DUNDEE|ST MIRREN (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }
