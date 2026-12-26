@@ -10,16 +10,16 @@
     "remaining_today": 4,
     "spent_today": 20
   },
-  "budget_deferred": 81,
-  "captured_at": "2026-12-26T07:32:39+00:00",
-  "coverage_floor": 50,
+  "budget_deferred": 200,
+  "captured_at": "2026-12-26T10:27:44+00:00",
+  "coverage_floor": 6,
   "date": "2026-12-26",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
   "excluded_srl_fixtures": 21,
   "excluded_wrong_sport_fixtures": 0,
   "fixtures": 302,
-  "future_slate_fixtures": 48,
+  "future_slate_fixtures": 4,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
   "market_census_distinct": 0,
@@ -31,15 +31,15 @@
     "expected": {},
     "loss_or_diagnosis": {}
   },
-  "pending_fixtures": 81,
+  "pending_fixtures": 238,
   "quoted_fixtures": [],
   "reserved_requests": 4,
   "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 82,
+  "slate_candidate_fixtures": 77,
   "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 0,
-  "slate_provider_overlap_fixtures": 55,
+  "slate_priority_fixtures": 44,
+  "slate_provider_overlap_fixtures": 53,
   "slate_state": "readable",
   "slate_unmatched_fixtures": [
     {
@@ -71,12 +71,6 @@
       "home": "Kilmarnock",
       "league": "Premiership",
       "normalized_pair": "kilmarnock|rangers"
-    },
-    {
-      "away": "CHARLEROI",
-      "home": "CLUB BRUGGE",
-      "league": "BE1",
-      "normalized_pair": "brugge|charleroi"
     },
     {
       "away": "Southampton",
@@ -163,22 +157,10 @@
       "normalized_pair": "leyton orient|milton keynes dons"
     },
     {
-      "away": "Newcastle Jets",
-      "home": "Western Sydney Wanderers",
-      "league": "A-League Men",
-      "normalized_pair": "newcastle jets|western sydney wanderers"
-    },
-    {
       "away": "BRENTFORD",
       "home": "IPSWICH",
       "league": "ENP",
       "normalized_pair": "brentford|ipswich"
-    },
-    {
-      "away": "LEEDS",
-      "home": "ASTON VILLA",
-      "league": "ENP",
-      "normalized_pair": "aston villa|leeds"
     },
     {
       "away": "ASHDOD",

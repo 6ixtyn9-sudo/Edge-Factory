@@ -1,5 +1,5 @@
 {
-  "attempted": 21,
+  "attempted": 22,
   "attempted_fixtures": [
     {
       "avg_p": 89.0,
@@ -90,16 +90,6 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.7918
-    },
-    {
-      "avg_p": 70.0,
-      "away": "CHARLEROI",
-      "date": "2026-12-26",
-      "home": "CLUB BRUGGE",
-      "league": "BE1",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.5523
     },
     {
       "avg_p": 68.78876404494382,
@@ -202,6 +192,26 @@
       "w_score": 0.7021
     },
     {
+      "avg_p": 62.82475312092417,
+      "away": "Colchester United",
+      "date": "2026-12-26",
+      "home": "Barnet",
+      "league": "League Two",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7021
+    },
+    {
+      "avg_p": 61.72944896115629,
+      "away": "South Shields",
+      "date": "2026-12-26",
+      "home": "Hebburn Town",
+      "league": "Enterprise National League North",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.706
+    },
+    {
       "avg_p": 53.49999999999999,
       "away": "SOUTHAMPTON",
       "date": "2026-12-26",
@@ -213,33 +223,33 @@
     }
   ],
   "be_429": 2,
-  "be_cached": 11,
+  "be_cached": 20,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 11,
-  "candidate_fixtures": 80,
-  "captured_at": "2026-12-26T07:32:39.918350+00:00",
+  "cache_only": 20,
+  "candidate_fixtures": 75,
+  "captured_at": "2026-12-26T10:27:44.171392+00:00",
   "date": "2026-12-26",
-  "deferred_fixtures": 59,
+  "deferred_fixtures": 53,
   "errors": [],
-  "fixtures_with_rows": 13,
+  "fixtures_with_rows": 14,
   "market_budget_stop": false,
-  "market_requests": 20,
+  "market_requests": 5,
   "match_detail": {
-    "bookmakers": 144,
+    "bookmakers": 156,
     "challenge_pages": 0,
-    "fixtures": 14,
-    "market_rows": 424,
-    "markets": 77,
-    "named_rows": 424,
+    "fixtures": 15,
+    "market_rows": 459,
+    "markets": 83,
+    "named_rows": 459,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 10,
+  "network_attempted": 2,
   "quoted_fixtures": [
     {
       "avg_p": 89.0,
@@ -362,6 +372,16 @@
       "w_score": 0.5523
     },
     {
+      "avg_p": 62.82475312092417,
+      "away": "Colchester United",
+      "date": "2026-12-26",
+      "home": "Barnet",
+      "league": "League Two",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7021
+    },
+    {
       "avg_p": 53.49999999999999,
       "away": "SOUTHAMPTON",
       "date": "2026-12-26",
@@ -372,8 +392,8 @@
       "w_score": 0.5523
     }
   ],
-  "requests": 40,
-  "rows": 39,
+  "requests": 12,
+  "rows": 42,
   "schema": 1,
   "status": "ok"
 }
