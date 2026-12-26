@@ -36,18 +36,18 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 105,
-      "be_raw": 45,
-      "be_usable": 45,
+      "be_matched": 102,
+      "be_raw": 51,
+      "be_usable": 51,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 15,
+      "join_matched_rows": 17,
       "join_miss_counts": {
-        "fixture_key_miss": 2,
+        "fixture_key_miss": 6,
         "no_pick_for_fixture": 28
       },
       "reason": null,
@@ -155,13 +155,12 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 1601,
+      "join_matched_rows": 0,
       "join_miss_counts": {
-        "fixture_key_miss": 8667,
-        "market_unsupported": 13895,
-        "no_pick_for_fixture": 26107
+        "fixture_key_miss": 36375,
+        "market_unsupported": 13895
       },
-      "op_matched": 20,
+      "op_matched": 0,
       "op_raw": 50270,
       "op_usable": 50270,
       "reason": null,
@@ -182,12 +181,12 @@
       "coherence_withheld_fixtures": 6,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 92,
+      "join_matched_rows": 79,
       "join_miss_counts": {
-        "fixture_key_miss": 7960,
-        "no_pick_for_fixture": 1120
+        "fixture_key_miss": 8145,
+        "no_pick_for_fixture": 948
       },
-      "pa_matched": 257,
+      "pa_matched": 204,
       "pa_raw": 9172,
       "pa_scored": 9172,
       "reason": null,
@@ -268,7 +267,7 @@
           "unsupported_market:asian_handicap": 12,
           "unsupported_market:correct_score": 29
         },
-        "card_fixture_count": 99,
+        "card_fixture_count": 95,
         "league_filter_requested": false,
         "requested_limit": 1000
       },
