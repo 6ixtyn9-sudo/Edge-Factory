@@ -1,23 +1,18 @@
 {
-  "generated_at": "2026-12-26T21:36:18",
+  "generated_at": "2026-12-27T00:40:44",
   "lane": "main",
   "unit": "percent_of_capital",
   "base_pct": 100.0,
-  "bank_pct": 143.47870599999996,
-  "multiple": 1.4347870599999997,
+  "bank_pct": 107.60910599999997,
+  "multiple": 1.0760910599999998,
   "cycle_base_pct": 456.154568,
   "next_take_profit_pct": 912.31,
-  "bet_days": 98,
+  "bet_days": 99,
   "accas": {
     "wins": 108,
-    "losses": 107
+    "losses": 109
   },
-  "open_slips": [
-    {
-      "date": "2026-12-26",
-      "staked_pct": 35.8696
-    }
-  ],
+  "open_slips": [],
   "events": [
     {
       "date": "2026-10-11",
@@ -5160,6 +5155,87 @@
       ],
       "bank_pct": 143.4787,
       "close_pct": 143.4788
+    },
+    {
+      "date": "2026-12-26",
+      "staked_pct": 35.8696,
+      "returned_pct": 0.0,
+      "accas": [
+        {
+          "odds": 2.6,
+          "won": false,
+          "stake_pct": 17.9348,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Burton vs Sheffield Wed",
+              "pick": "AWAY",
+              "odds": 2.0,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-26",
+                "Burton",
+                "Sheffield Wed"
+              ]
+            },
+            {
+              "match": "Leicester City vs AFC Wimbledon",
+              "pick": "HOME",
+              "odds": 1.3,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-26",
+                "Leicester City",
+                "AFC Wimbledon"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 1.78,
+          "won": false,
+          "stake_pct": 17.9348,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "HUDDERSFIELD vs BLACKPOOL",
+              "pick": "HOME",
+              "odds": 1.31,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-26",
+                "HUDDERSFIELD",
+                "BLACKPOOL"
+              ]
+            },
+            {
+              "match": "Coleraine vs Ballymena United",
+              "pick": "HOME",
+              "odds": 1.36,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-26",
+                "Coleraine",
+                "Ballymena United"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 107.6091,
+      "close_pct": 107.6092
     }
   ]
 }

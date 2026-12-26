@@ -1,0 +1,309 @@
+{
+  "added": 20162,
+  "attempted": 4,
+  "attempted_fixtures": [
+    {
+      "away": "Uzbekistan",
+      "fixture_id": "id1000085578121396",
+      "home": "Japan"
+    },
+    {
+      "away": "Liga Deportiva Alajuelense",
+      "fixture_id": "id1002709278100638",
+      "home": "CS Cartagines"
+    },
+    {
+      "away": "Gamba Osaka",
+      "fixture_id": "id1000032378146312",
+      "home": "Kashiwa Reysol"
+    },
+    {
+      "away": "Sydney FC",
+      "fixture_id": "id1000189473928216",
+      "home": "Melbourne City FC"
+    }
+  ],
+  "budget": {
+    "day": "2026-12-27",
+    "keys": 3,
+    "month_budget": 750,
+    "month_spent": 637,
+    "remaining_today": 13,
+    "spent_today": 12
+  },
+  "captured_at": "2026-12-26T22:31:40+00:00",
+  "coverage_floor": 10,
+  "date": "2026-12-27",
+  "errors": [],
+  "excluded_nonprematch_fixtures": 0,
+  "excluded_srl_fixtures": 3,
+  "excluded_wrong_sport_fixtures": 0,
+  "fixtures": 115,
+  "future_slate_fixtures": 8,
+  "keys": 3,
+  "market_census": "oddspapi_market_census_2026-12.json",
+  "market_census_distinct": 513,
+  "markets": {
+    "1x2": 1857,
+    "btts": 1052,
+    "dc": 1744,
+    "dnb": 958,
+    "ou_0.5": 638,
+    "ou_0.75": 90,
+    "ou_1": 174,
+    "ou_1.25": 200,
+    "ou_1.5": 942,
+    "ou_1.75": 292,
+    "ou_2": 516,
+    "ou_2.25": 442,
+    "ou_2.5": 1110,
+    "ou_2.75": 400,
+    "ou_3": 504,
+    "ou_3.25": 352,
+    "ou_3.5": 1088,
+    "ou_3.75": 252,
+    "ou_4": 288,
+    "ou_4.25": 138,
+    "ou_4.5": 739,
+    "ou_4.75": 88,
+    "ou_5": 133,
+    "ou_5.25": 40,
+    "ou_5.5": 387,
+    "ou_5.75": 28,
+    "ou_6": 48,
+    "ou_6.25": 20,
+    "ou_6.5": 153,
+    "ou_6.75": 16,
+    "ou_7": 16,
+    "ou_7.25": 20,
+    "ou_7.5": 50,
+    "ou_7.75": 12,
+    "ou_8": 12,
+    "ou_8.25": 12,
+    "ou_8.5": 12,
+    "tt_away_0.5": 845,
+    "tt_away_0.75": 46,
+    "tt_away_1": 52,
+    "tt_away_1.25": 46,
+    "tt_away_1.5": 700,
+    "tt_away_1.75": 30,
+    "tt_away_2": 52,
+    "tt_away_2.25": 16,
+    "tt_away_2.5": 484,
+    "tt_away_2.75": 16,
+    "tt_away_3.5": 139,
+    "tt_away_4.5": 16,
+    "tt_away_5.5": 3,
+    "tt_home_0.5": 609,
+    "tt_home_0.75": 30,
+    "tt_home_1": 36,
+    "tt_home_1.25": 30,
+    "tt_home_1.5": 794,
+    "tt_home_1.75": 46,
+    "tt_home_2": 22,
+    "tt_home_2.25": 32,
+    "tt_home_2.5": 697,
+    "tt_home_2.75": 14,
+    "tt_home_3.5": 415,
+    "tt_home_4.5": 137,
+    "tt_home_5.5": 26,
+    "tt_home_6.5": 6
+  },
+  "markets_source": "fetch",
+  "matched": 4,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "market_inactive": 96,
+    "market_unsupported_cards": 122,
+    "market_unsupported_clean_sheet": 258,
+    "market_unsupported_corners": 1849,
+    "market_unsupported_correct_score": 906,
+    "market_unsupported_early_payout": 44,
+    "market_unsupported_handicap": 4333,
+    "market_unsupported_market_type": 3363,
+    "market_unsupported_non_goal": 152,
+    "market_unsupported_odd_even": 814,
+    "market_unsupported_period": 15072,
+    "market_unsupported_win_to_nil": 538,
+    "outcome_inactive": 1073
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "market_inactive": 96,
+      "outcome_inactive": 1073
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_cards": 122,
+      "market_unsupported_clean_sheet": 258,
+      "market_unsupported_corners": 1849,
+      "market_unsupported_correct_score": 906,
+      "market_unsupported_early_payout": 44,
+      "market_unsupported_handicap": 4333,
+      "market_unsupported_market_type": 3363,
+      "market_unsupported_non_goal": 152,
+      "market_unsupported_odd_even": 814,
+      "market_unsupported_period": 15072,
+      "market_unsupported_win_to_nil": 538
+    }
+  },
+  "pending_fixtures": 4,
+  "quoted_fixtures": [
+    {
+      "away": "Uzbekistan",
+      "fixture_id": "id1000085578121396",
+      "home": "Japan"
+    },
+    {
+      "away": "Liga Deportiva Alajuelense",
+      "fixture_id": "id1002709278100638",
+      "home": "CS Cartagines"
+    },
+    {
+      "away": "Gamba Osaka",
+      "fixture_id": "id1000032378146312",
+      "home": "Kashiwa Reysol"
+    },
+    {
+      "away": "Sydney FC",
+      "fixture_id": "id1000189473928216",
+      "home": "Melbourne City FC"
+    }
+  ],
+  "reserved_requests": 8,
+  "rows": 20162,
+  "schema": 1,
+  "slate_candidate_fixtures": 28,
+  "slate_match_mode": "exact_normalized_pair",
+  "slate_priority_fixtures": 0,
+  "slate_provider_overlap_fixtures": 7,
+  "slate_state": "readable",
+  "slate_unmatched_fixtures": [
+    {
+      "away": "Nottingham",
+      "home": "Manchester Utd",
+      "league": "England - Premier League",
+      "normalized_pair": "manchester utd|nottingham"
+    },
+    {
+      "away": "Rasi Salai United",
+      "home": "Ratchaburi Mitrphol FC",
+      "league": "Thai Premier League",
+      "normalized_pair": "rasi salai united|ratchaburi mitrphol"
+    },
+    {
+      "away": "Antwerp",
+      "home": "Gent",
+      "league": "Belgium - Jupiler Pro League",
+      "normalized_pair": "antwerp|gent"
+    },
+    {
+      "away": "PADOVA",
+      "home": "MANTOVA",
+      "league": "IT2",
+      "normalized_pair": "mantova|padova"
+    },
+    {
+      "away": "Olympique B\u00e9ja",
+      "home": "US Monastir",
+      "league": "Tunisian Ligue Professionnelle 1",
+      "normalized_pair": "olympique beja|us monastir"
+    },
+    {
+      "away": "Ascoli",
+      "home": "Cremonese",
+      "league": "Serie B",
+      "normalized_pair": "ascoli|cremonese"
+    },
+    {
+      "away": "Lommel SK",
+      "home": "Genk",
+      "league": "Belgium - Jupiler Pro League",
+      "normalized_pair": "genk|lommel"
+    },
+    {
+      "away": "Empoli",
+      "home": "Catanzaro",
+      "league": "Serie B",
+      "normalized_pair": "catanzaro|empoli"
+    },
+    {
+      "away": "PORTIMONENSE",
+      "home": "FARENSE",
+      "league": "PT2",
+      "normalized_pair": "farense|portimonense"
+    },
+    {
+      "away": "Carrarese",
+      "home": "S\u00fcdtirol",
+      "league": "Serie B",
+      "normalized_pair": "carrarese|sudtirol"
+    },
+    {
+      "away": "Hibernian",
+      "home": "Hearts",
+      "league": "Premiership",
+      "normalized_pair": "hearts|hibernian"
+    },
+    {
+      "away": "Lamphun Warrior",
+      "home": "BG Pathum United",
+      "league": "Thai Premier League",
+      "normalized_pair": "bg pathum united|lamphun warrior"
+    },
+    {
+      "away": "ST TRUIDEN",
+      "home": "ANDERLECHT",
+      "league": "BE1",
+      "normalized_pair": "anderlecht|st truiden"
+    },
+    {
+      "away": "Benevento",
+      "home": "Virtus Entella",
+      "league": "Serie B",
+      "normalized_pair": "benevento|virtus entella"
+    },
+    {
+      "away": "CHELSEA",
+      "home": "COVENTRY",
+      "league": "ENP",
+      "normalized_pair": "chelsea|coventry"
+    },
+    {
+      "away": "Persik Kediri",
+      "home": "Bhayangkara",
+      "league": "Liga 1",
+      "normalized_pair": "bhayangkara|persik kediri"
+    },
+    {
+      "away": "ESTRELA",
+      "home": "SANTA CLARA",
+      "league": "PT1",
+      "normalized_pair": "estrela|santa clara"
+    },
+    {
+      "away": "Torreense",
+      "home": "Chaves",
+      "league": "Liga Portugal 2",
+      "normalized_pair": "chaves|torreense"
+    },
+    {
+      "away": "Raja Casablanca",
+      "home": "Amal Tiznit",
+      "league": "Botola Pro",
+      "normalized_pair": "amal tiznit|raja casablanca"
+    },
+    {
+      "away": "CF Estrela Amadora",
+      "home": "Santa Clara",
+      "league": "Liga Portugal Betclic",
+      "normalized_pair": "estrela amadora|santa clara"
+    },
+    {
+      "away": "HELLAS VERONA",
+      "home": "SAMPDORIA",
+      "league": "IT2",
+      "normalized_pair": "hellas verona|sampdoria"
+    }
+  ],
+  "source": "oddspapi_odds"
+}
