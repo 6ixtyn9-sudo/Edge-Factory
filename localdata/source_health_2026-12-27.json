@@ -161,13 +161,8 @@
       "status": "empty"
     },
     "pinnapi_odds": {
-      "auth_attempts": [
-        {
-          "auth": "header",
-          "status": 200
-        }
-      ],
-      "auth_mechanism": "header",
+      "auth_attempts": [],
+      "auth_mechanism": null,
       "blocker": null,
       "can_fetch_today": true,
       "can_price": true,
@@ -179,19 +174,19 @@
       },
       "coherence_withheld_fixtures": 6,
       "event_type": "prematch",
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 5,
       "join_miss_counts": {
         "fixture_key_miss": 9915,
         "no_pick_for_fixture": 88
       },
       "pa_matched": 5,
-      "pa_raw": 530,
+      "pa_raw": 10008,
       "pa_scored": 10008,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
-      "status": "ok",
+      "status": "cache_only",
       "zero_row_kind": null
     },
     "predictiq": {
@@ -303,7 +298,7 @@
       "status": null
     },
     "sportytrader_odds": {
-      "blocker": "sportytrader: Cloudflare/challenge response",
+      "blocker": "sportytrader: Cloudflare/challenge markers detected",
       "can_fetch_today": false,
       "can_price": false,
       "can_vote": false,

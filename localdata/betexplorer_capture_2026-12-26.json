@@ -1,5 +1,5 @@
 {
-  "attempted": 2,
+  "attempted": 10,
   "attempted_fixtures": [
     {
       "avg_p": 89.0,
@@ -20,36 +20,116 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.8189
+    },
+    {
+      "avg_p": 77.0,
+      "away": "WIMBLEDON",
+      "date": "2026-12-26",
+      "home": "LEICESTER",
+      "league": "EN1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
+    },
+    {
+      "avg_p": 74.62686567164178,
+      "away": "Bromley",
+      "date": "2026-12-26",
+      "home": "Luton Town",
+      "league": "League One",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 74.0,
+      "away": "BLACKPOOL",
+      "date": "2026-12-26",
+      "home": "HUDDERSFIELD",
+      "league": "EN1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
+    },
+    {
+      "avg_p": 73.63220658118892,
+      "away": "Ballymena United",
+      "date": "2026-12-26",
+      "home": "Coleraine",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 73.24235294117646,
+      "away": "Rangers",
+      "date": "2026-12-26",
+      "home": "Kilmarnock",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 72.37853976296029,
+      "away": "Queen's Park",
+      "date": "2026-12-26",
+      "home": "Partick Thistle",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 70.91361666820319,
+      "away": "Blackpool",
+      "date": "2026-12-26",
+      "home": "Huddersfield Town",
+      "league": "League One",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 70.0,
+      "away": "CHARLEROI",
+      "date": "2026-12-26",
+      "home": "CLUB BRUGGE",
+      "league": "BE1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
     }
   ],
   "be_429": 2,
-  "be_cached": 1,
+  "be_cached": 2,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 1,
+  "cache_only": 2,
   "candidate_fixtures": 79,
-  "captured_at": "2026-12-26T01:21:00.647531+00:00",
+  "captured_at": "2026-12-26T04:23:17.719286+00:00",
   "date": "2026-12-26",
-  "deferred_fixtures": 77,
+  "deferred_fixtures": 69,
   "errors": [],
-  "fixtures_with_rows": 2,
+  "fixtures_with_rows": 9,
   "market_budget_stop": false,
-  "market_requests": 3,
+  "market_requests": 35,
   "match_detail": {
-    "bookmakers": 27,
+    "bookmakers": 104,
     "challenge_pages": 0,
-    "fixtures": 3,
-    "market_rows": 95,
-    "markets": 13,
-    "named_rows": 95,
+    "fixtures": 10,
+    "market_rows": 311,
+    "markets": 54,
+    "named_rows": 311,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 1,
+  "network_attempted": 8,
   "quoted_fixtures": [
     {
       "avg_p": 89.0,
@@ -70,10 +150,80 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.8189
+    },
+    {
+      "avg_p": 77.0,
+      "away": "WIMBLEDON",
+      "date": "2026-12-26",
+      "home": "LEICESTER",
+      "league": "EN1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
+    },
+    {
+      "avg_p": 74.62686567164178,
+      "away": "Bromley",
+      "date": "2026-12-26",
+      "home": "Luton Town",
+      "league": "League One",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 74.0,
+      "away": "BLACKPOOL",
+      "date": "2026-12-26",
+      "home": "HUDDERSFIELD",
+      "league": "EN1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
+    },
+    {
+      "avg_p": 73.63220658118892,
+      "away": "Ballymena United",
+      "date": "2026-12-26",
+      "home": "Coleraine",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 73.24235294117646,
+      "away": "Rangers",
+      "date": "2026-12-26",
+      "home": "Kilmarnock",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 72.37853976296029,
+      "away": "Queen's Park",
+      "date": "2026-12-26",
+      "home": "Partick Thistle",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 70.91361666820319,
+      "away": "Blackpool",
+      "date": "2026-12-26",
+      "home": "Huddersfield Town",
+      "league": "League One",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
     }
   ],
-  "requests": 8,
-  "rows": 6,
+  "requests": 54,
+  "rows": 27,
   "schema": 1,
   "status": "ok"
 }
