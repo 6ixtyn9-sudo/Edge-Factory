@@ -4577,6 +4577,55 @@ def _heal_one_history_leg(leg, day, entries_by_date, scores):
 IDENTITY_GRADES: list[dict] = []
 
 
+def _same_club_leg_result(day, row, entries_by_date):
+    """win / loss / "conflict" from the day's donor entries by club identity.
+
+    The last tier of the identity path, for a leg every key space misses
+    twice over. 2026-12-25, acca @2.26: 'MS Kafr Qasim vs Maccabi Petah
+    Tikva' AWAY, frozen against the odds-board spelling. The donor filed
+    the fixture as 'Kafr Qasim vs Maccabi Petah Ti' (1-3) -- in
+    ``settled_results.json`` the whole time. The exact tiers compare
+    width-limited keys ('MS' eats the nine-character budget:
+    'mskafrqas' vs donor 'kafrqasim'), and the fuzzy fallback demands a
+    SequenceMatcher ratio of 0.8 on BOTH sides, scoring 0.778 / 0.783
+    here, so ``pick_result`` returned None and the leg held open --
+    a winning acca five days from voiding on the timer.
+
+    ``_same_club_names`` is the deterministic test settlement already
+    trusts for void dispositions and regulation-period holds: curated
+    aliases, the width-24 source key, structural containment and one
+    abbreviated token, with ``markers_conflict`` refusing every
+    senior/youth/women's crossover internally. It carries no similarity
+    score. Grade only when every same-club donor spelling that day
+    agrees on the outcome: disagreement is "conflict" (held), no
+    candidate is None (not known yet -- the void timer keeps working).
+    Orientation is fixed: a donor row filed home/away-swapped never
+    matches, and fails closed to None rather than flipping an outcome.
+    """
+    home = str(row.get("home") or "")
+    away = str(row.get("away") or "")
+    if not home or not away:
+        return None
+    outcomes: set[str] = set()
+    for entry in (entries_by_date or {}).get(str(day)[:10], []):
+        e_home = str(entry.get("home") or "")
+        e_away = str(entry.get("away") or "")
+        if not e_home or not e_away:
+            continue
+        if not (_same_club_names(home, e_home)
+                and _same_club_names(away, e_away)):
+            continue
+        outcome = str(entry.get("outcome") or "")
+        if outcome in ("home", "away", "draw"):
+            outcomes.add(outcome)
+    if len(outcomes) > 1:
+        return "conflict"
+    if not outcomes:
+        return None
+    sel = str(row.get("pick") or "").lower()
+    return "win" if outcomes.pop() == sel else "loss"
+
+
 def _identity_graded_leg_result(slip_date, leg, settled, entries_by_date):
     """win / loss / void / "conflict" for a leg the archive index cannot name.
 
@@ -4602,7 +4651,11 @@ def _identity_graded_leg_result(slip_date, leg, settled, entries_by_date):
     part that cannot move. Every guard of the row path still applies: market
     legs are excluded (their market, not 1X2, is the bet), donor spellings
     that disagree hold as "conflict", and a fixture with no donor row stays
-    None so the void timer keeps working.
+    None so the void timer keeps working. The final tier
+    (``_same_club_leg_result``) reads the result from the day's donor
+    entries under the deterministic ``_same_club_names`` test when even
+    the fuzzy key fallback misses on both sides (2026-12-25: 'MS Kafr
+    Qasim' vs donor 'Kafr Qasim', ratios 0.778/0.783 under the 0.8 bar).
     """
     if market_graded_selection(leg):
         return None
@@ -4617,6 +4670,8 @@ def _identity_graded_leg_result(slip_date, leg, settled, entries_by_date):
     r = pick_result(row, settled)
     if r is None:
         r = _rescheduled_leg_result(day, row, settled)
+    if r is None:
+        r = _same_club_leg_result(day, row, entries_by_date)
     return r
 
 
