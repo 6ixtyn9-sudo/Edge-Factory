@@ -1,55 +1,8 @@
 {
   "base_pct": 100.0,
-  "bank": 123.95563599999997,
+  "bank": 143.47870599999996,
   "cycle_base": 456.154568,
   "open_slips": [
-    {
-      "date": "2026-12-25",
-      "accas": [
-        {
-          "legs": [
-            {
-              "match": "MS Kafr Qasim vs Maccabi Petah Tikva",
-              "pick": "AWAY",
-              "prob": 0.83,
-              "odds": 1.53,
-              "result": null,
-              "market": "1x2",
-              "price_book": "betexplorer_best",
-              "price_source": "betexplorer_odds",
-              "fixture_key": [
-                "2026-12-25",
-                "MS Kafr Qasim",
-                "Maccabi Petah Tikva"
-              ]
-            },
-            {
-              "match": "Stade Tunisien vs JS Omrane",
-              "pick": "HOME",
-              "prob": 0.610950143472023,
-              "odds": 1.48,
-              "result": null,
-              "market": "1x2",
-              "price_book": "scoutingstats_odds",
-              "price_source": "scoutingstats_odds",
-              "fixture_key": [
-                "2026-12-25",
-                "Stade Tunisien",
-                "JS Omrane"
-              ]
-            }
-          ],
-          "odds": 2.26,
-          "stake_pct": 15.4945,
-          "results": [
-            null,
-            "win"
-          ],
-          "won": null
-        }
-      ],
-      "staked_pct": 15.4945
-    },
     {
       "date": "2026-12-26",
       "accas": [
@@ -71,9 +24,9 @@
               ]
             },
             {
-              "match": "Kilmarnock vs Rangers",
-              "pick": "AWAY",
-              "prob": 0.7324235294117646,
+              "match": "Leicester City vs AFC Wimbledon",
+              "pick": "HOME",
+              "prob": 0.726542806460648,
               "odds": 1.3,
               "result": null,
               "market": "1x2",
@@ -81,13 +34,18 @@
               "price_source": "betexplorer_odds",
               "fixture_key": [
                 "2026-12-26",
-                "Kilmarnock",
-                "Rangers"
+                "Leicester City",
+                "AFC Wimbledon"
               ]
             }
           ],
           "odds": 2.6,
-          "stake_pct": 13.5576
+          "stake_pct": 17.9348,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         },
         {
           "legs": [
@@ -123,10 +81,15 @@
             }
           ],
           "odds": 1.78,
-          "stake_pct": 13.5576
+          "stake_pct": 17.9348,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         }
       ],
-      "staked_pct": 27.1152
+      "staked_pct": 35.8696
     }
   ],
   "history": [
@@ -5210,6 +5173,51 @@
       ],
       "bank_pct": 123.9556,
       "close_pct": 123.9557
+    },
+    {
+      "date": "2026-12-25",
+      "staked_pct": 15.4945,
+      "returned_pct": 35.0176,
+      "accas": [
+        {
+          "odds": 2.26,
+          "won": true,
+          "stake_pct": 15.4945,
+          "returned_pct": 35.0176,
+          "legs": [
+            {
+              "match": "MS Kafr Qasim vs Maccabi Petah Tikva",
+              "pick": "AWAY",
+              "odds": 1.53,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-25",
+                "MS Kafr Qasim",
+                "Maccabi Petah Tikva"
+              ]
+            },
+            {
+              "match": "Stade Tunisien vs JS Omrane",
+              "pick": "HOME",
+              "odds": 1.48,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-25",
+                "Stade Tunisien",
+                "JS Omrane"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 143.4787,
+      "close_pct": 143.4788
     }
   ],
   "events": [
@@ -5536,6 +5544,11 @@
     },
     "2026-12-25": {
       "frozen_at": "2026-12-25T09:30:10+02:00",
+      "final": true,
+      "lock_source": "state"
+    },
+    "2026-12-26": {
+      "frozen_at": "2026-12-26T09:00:19+02:00",
       "final": true,
       "lock_source": "state"
     }

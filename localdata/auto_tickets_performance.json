@@ -1,25 +1,21 @@
 {
-  "generated_at": "2026-12-26T06:34:30",
+  "generated_at": "2026-12-26T09:01:38",
   "lane": "main",
   "unit": "percent_of_capital",
   "base_pct": 100.0,
-  "bank_pct": 123.95563599999997,
-  "multiple": 1.2395563599999997,
+  "bank_pct": 143.47870599999996,
+  "multiple": 1.4347870599999997,
   "cycle_base_pct": 456.154568,
   "next_take_profit_pct": 912.31,
-  "bet_days": 97,
+  "bet_days": 98,
   "accas": {
-    "wins": 107,
+    "wins": 108,
     "losses": 107
   },
   "open_slips": [
     {
-      "date": "2026-12-25",
-      "staked_pct": 15.4945
-    },
-    {
       "date": "2026-12-26",
-      "staked_pct": 27.1152
+      "staked_pct": 35.8696
     }
   ],
   "events": [
@@ -5119,6 +5115,51 @@
       ],
       "bank_pct": 123.9556,
       "close_pct": 123.9557
+    },
+    {
+      "date": "2026-12-25",
+      "staked_pct": 15.4945,
+      "returned_pct": 35.0176,
+      "accas": [
+        {
+          "odds": 2.26,
+          "won": true,
+          "stake_pct": 15.4945,
+          "returned_pct": 35.0176,
+          "legs": [
+            {
+              "match": "MS Kafr Qasim vs Maccabi Petah Tikva",
+              "pick": "AWAY",
+              "odds": 1.53,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-25",
+                "MS Kafr Qasim",
+                "Maccabi Petah Tikva"
+              ]
+            },
+            {
+              "match": "Stade Tunisien vs JS Omrane",
+              "pick": "HOME",
+              "odds": 1.48,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-25",
+                "Stade Tunisien",
+                "JS Omrane"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 143.4787,
+      "close_pct": 143.4788
     }
   ]
 }
