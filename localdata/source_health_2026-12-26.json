@@ -36,19 +36,19 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 77,
-      "be_raw": 30,
-      "be_usable": 30,
+      "be_matched": 101,
+      "be_raw": 42,
+      "be_usable": 42,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 10,
+      "join_matched_rows": 14,
       "join_miss_counts": {
         "fixture_key_miss": 2,
-        "no_pick_for_fixture": 18
+        "no_pick_for_fixture": 26
       },
       "reason": null,
       "status": "cache_only"
@@ -307,7 +307,7 @@
       "status": null
     },
     "sportytrader_odds": {
-      "blocker": "sportytrader: Cloudflare/challenge markers detected",
+      "blocker": "sportytrader: Cloudflare/challenge response",
       "can_fetch_today": false,
       "can_price": false,
       "can_vote": false,
