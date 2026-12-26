@@ -1,53 +1,154 @@
 {
-  "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "added": 10612,
+  "attempted": 1,
+  "attempted_fixtures": [
+    {
+      "away": "Liverpool FC",
+      "fixture_id": "id1000001772221526",
+      "home": "Hull City"
+    }
+  ],
   "budget": {
     "day": "2026-12-26",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 623,
-    "remaining_today": 2,
-    "spent_today": 22
+    "month_spent": 625,
+    "remaining_today": 0,
+    "spent_today": 24
   },
-  "budget_deferred": 187,
-  "captured_at": "2026-12-26T13:19:42+00:00",
-  "coverage_floor": 4,
+  "budget_deferred": 20,
+  "captured_at": "2026-12-26T16:24:10+00:00",
+  "coverage_floor": 2,
   "date": "2026-12-26",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
   "excluded_srl_fixtures": 0,
   "excluded_wrong_sport_fixtures": 0,
   "fixtures": 201,
-  "future_slate_fixtures": 2,
+  "future_slate_fixtures": 0,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 0,
-  "markets": {},
-  "markets_source": "cache",
-  "matched": 0,
-  "odds_vocabulary": "unchanged",
-  "parse_skips_classified": {
-    "expected": {},
-    "loss_or_diagnosis": {}
+  "market_census_distinct": 787,
+  "markets": {
+    "1x2": 662,
+    "btts": 422,
+    "dc": 640,
+    "dnb": 375,
+    "ou_0.5": 281,
+    "ou_0.75": 8,
+    "ou_1": 46,
+    "ou_1.25": 34,
+    "ou_1.5": 408,
+    "ou_1.75": 108,
+    "ou_2": 162,
+    "ou_2.25": 172,
+    "ou_2.5": 430,
+    "ou_2.75": 268,
+    "ou_3": 298,
+    "ou_3.25": 272,
+    "ou_3.5": 434,
+    "ou_3.75": 246,
+    "ou_4": 238,
+    "ou_4.25": 182,
+    "ou_4.5": 406,
+    "ou_4.75": 108,
+    "ou_5": 146,
+    "ou_5.25": 94,
+    "ou_5.5": 388,
+    "ou_5.75": 26,
+    "ou_6": 20,
+    "ou_6.25": 8,
+    "ou_6.5": 220,
+    "ou_6.75": 8,
+    "ou_7": 8,
+    "ou_7.25": 8,
+    "ou_7.5": 122,
+    "ou_7.75": 4,
+    "ou_8": 4,
+    "ou_8.25": 4,
+    "ou_8.5": 46,
+    "tt_away_0.5": 305,
+    "tt_away_1": 8,
+    "tt_away_1.25": 16,
+    "tt_away_1.5": 392,
+    "tt_away_1.75": 22,
+    "tt_away_2": 30,
+    "tt_away_2.25": 16,
+    "tt_away_2.5": 392,
+    "tt_away_2.75": 16,
+    "tt_away_3": 8,
+    "tt_away_3.5": 368,
+    "tt_away_4.5": 190,
+    "tt_away_5.5": 90,
+    "tt_away_6.5": 10,
+    "tt_home_0.5": 396,
+    "tt_home_0.75": 22,
+    "tt_home_1": 30,
+    "tt_home_1.25": 16,
+    "tt_home_1.5": 388,
+    "tt_home_1.75": 16,
+    "tt_home_2": 16,
+    "tt_home_2.25": 16,
+    "tt_home_2.5": 364,
+    "tt_home_2.75": 16,
+    "tt_home_3.5": 148,
+    "tt_home_4.5": 13,
+    "tt_home_5.5": 2
   },
-  "pending_fixtures": 187,
-  "quoted_fixtures": [],
-  "reserved_requests": 2,
-  "rows": 0,
+  "markets_source": "cache",
+  "matched": 1,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "market_inactive": 132,
+    "market_unsupported_cards": 2359,
+    "market_unsupported_clean_sheet": 182,
+    "market_unsupported_corners": 3930,
+    "market_unsupported_correct_score": 510,
+    "market_unsupported_early_payout": 68,
+    "market_unsupported_handicap": 3632,
+    "market_unsupported_market_type": 2080,
+    "market_unsupported_non_goal": 3448,
+    "market_unsupported_odd_even": 610,
+    "market_unsupported_period": 14846,
+    "market_unsupported_win_to_nil": 350,
+    "outcome_inactive": 1356
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "market_inactive": 132,
+      "outcome_inactive": 1356
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_cards": 2359,
+      "market_unsupported_clean_sheet": 182,
+      "market_unsupported_corners": 3930,
+      "market_unsupported_correct_score": 510,
+      "market_unsupported_early_payout": 68,
+      "market_unsupported_handicap": 3632,
+      "market_unsupported_market_type": 2080,
+      "market_unsupported_non_goal": 3448,
+      "market_unsupported_odd_even": 610,
+      "market_unsupported_period": 14846,
+      "market_unsupported_win_to_nil": 350
+    }
+  },
+  "pending_fixtures": 21,
+  "quoted_fixtures": [
+    {
+      "away": "Liverpool FC",
+      "fixture_id": "id1000001772221526",
+      "home": "Hull City"
+    }
+  ],
+  "reserved_requests": 0,
+  "rows": 10612,
   "schema": 1,
-  "slate_candidate_fixtures": 58,
+  "slate_candidate_fixtures": 6,
   "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 46,
-  "slate_provider_overlap_fixtures": 48,
+  "slate_priority_fixtures": 4,
+  "slate_provider_overlap_fixtures": 4,
   "slate_state": "readable",
   "slate_unmatched_fixtures": [
-    {
-      "away": "Motherwell",
-      "home": "Celtic",
-      "league": "Premiership",
-      "normalized_pair": "celtic|motherwell"
-    },
     {
       "away": "Rangers",
       "home": "Kilmarnock",
@@ -55,54 +156,12 @@
       "normalized_pair": "kilmarnock|rangers"
     },
     {
-      "away": "The New Saints",
-      "home": "GAP Connah S Quay FC",
-      "league": "Wales: Premier League",
-      "normalized_pair": "gap connah s quay|new saints"
-    },
-    {
-      "away": "St. Mirren",
-      "home": "Dundee FC",
-      "league": "Scottish Premiership",
-      "normalized_pair": "dundee|st. mirren"
-    },
-    {
-      "away": "Swansea City",
-      "home": "Wolverhampton",
-      "league": "Championship",
-      "normalized_pair": "swansea city|wolverhampton"
-    },
-    {
       "away": "FAR Rabat",
       "home": "Moghreb T\u00e9touan",
       "league": "Botola Pro",
       "normalized_pair": "far rabat|moghreb tetouan"
-    },
-    {
-      "away": "Airbus UK",
-      "home": "Caernarfon Town",
-      "league": "Premier League",
-      "normalized_pair": "airbus uk|caernarfon town"
-    },
-    {
-      "away": "Flint Town United",
-      "home": "Holywell",
-      "league": "Premier League",
-      "normalized_pair": "flint town united|holywell"
-    },
-    {
-      "away": "Leyton Orient",
-      "home": "Milton Keynes Dons",
-      "league": "League One",
-      "normalized_pair": "leyton orient|milton keynes dons"
-    },
-    {
-      "away": "ASHDOD",
-      "home": "BEITAR JERUSALEM",
-      "league": "ILC",
-      "normalized_pair": "ashdod|beitar jerusalem"
     }
   ],
   "source": "oddspapi_odds",
-  "status": "reserved"
+  "status": "budget"
 }

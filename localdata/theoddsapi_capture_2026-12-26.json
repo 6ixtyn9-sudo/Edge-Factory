@@ -1,31 +1,12 @@
 {
   "added": 0,
-  "attempted": 2,
-  "attempted_fixtures": [
-    {
-      "away": "Southampton",
-      "date": "2026-12-26",
-      "home": "Charlton Athletic",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "league": "Championship"
-    },
-    {
-      "away": "Reading",
-      "date": "2026-12-26",
-      "home": "Stevenage",
-      "kickoff": "2026-12-26T15:00:00Z",
-      "league": "League One"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 85,
-  "captured_at": "2026-12-26T13:24:18+00:00",
+  "captured_at": "2026-12-26T16:28:51+00:00",
   "date": "2026-12-26",
-  "due_reasons": {
-    "first_at": 2
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -41,7 +22,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 83
+    "retry_cooldown": 85
   },
   "skipped": [
     "Burton|Sheffield Wed (retry cooldown (6h after failed attempt))",
@@ -109,6 +90,7 @@
     "Solihull Moors|Tamworth (retry cooldown (6h after failed attempt))",
     "Sheffield United|Middlesbrough (retry cooldown (6h after failed attempt))",
     "COVE RANGERS|PETERHEAD (retry cooldown (6h after failed attempt))",
+    "Charlton Athletic|Southampton (retry cooldown (6h after failed attempt))",
     "Cheltenham Town|Port Vale (retry cooldown (6h after failed attempt))",
     "Fleetwood Town|Crewe Alexandra (retry cooldown (6h after failed attempt))",
     "Newcastle United|Manchester City (retry cooldown (6h after failed attempt))",
@@ -126,9 +108,10 @@
     "Harrogate Town|FC Halifax Town (retry cooldown (6h after failed attempt))",
     "Burton Albion|Sheffield Wednesday (retry cooldown (6h after failed attempt))",
     "FULHAM|BRIGHTON (retry cooldown (6h after failed attempt))",
+    "Stevenage|Reading (retry cooldown (6h after failed attempt))",
     "BLACKBURN|BIRMINGHAM (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }
