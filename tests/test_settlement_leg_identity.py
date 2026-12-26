@@ -262,3 +262,105 @@ def test_a_market_leg_is_never_graded_from_a_1x2_identity(tmp_path):
     assert at.IDENTITY_GRADES == []
     booked = st["history"][-1]["accas"][0]
     assert [leg["result"] for leg in booked["legs"]] == ["loss"]
+
+
+# --- 2026-12-25: every key space misses, the donors agree ------------------
+#
+# The 2026-12-26 run held the frozen 2026-12-25 acca @2.26 open:
+#
+#     MS Kafr Qasim vs Maccabi Petah Tikva   AWAY @1.53
+#     Stade Tunisien vs JS Omrane            HOME @1.48
+#
+# Both results were in settled_results.json from the start (Kafr Qasim
+# 1-3 Maccabi Petah Ti; Stade Tunisien 1-0 Js Omrane -- two wins). The
+# Tunisien leg graded; the Kafr Qasim leg did not: the exact tiers
+# compare width-limited keys ('MS' eats the nine-character budget,
+# 'mskafrqas' vs donor 'kafrqasim') and the fuzzy fallback needs a
+# SequenceMatcher ratio of 0.8 on both sides (0.778 / 0.783 here). With
+# no archive row for the day either, the identity path was the only
+# route and it returned None -- a winning acca five days from voiding.
+
+DAY25 = "2026-12-25"
+DONORS25 = [
+    {"date": DAY25, "home": "Kafr Qasim", "away": "Maccabi Petah Ti",
+     "hs": 1, "gs": 3, "outcome": "away"},
+    {"date": DAY25, "home": "Stade Tunisien", "away": "Js Omrane",
+     "hs": 1, "gs": 0, "outcome": "home"},
+]
+LEG25_KAFR = {"match": "MS Kafr Qasim vs Maccabi Petah Tikva", "pick": "AWAY",
+              "prob": 0.83, "odds": 1.53, "result": None, "market": "1x2",
+              "fixture_key": [DAY25, "MS Kafr Qasim", "Maccabi Petah Tikva"]}
+LEG25_TUNIS = {"match": "Stade Tunisien vs JS Omrane", "pick": "HOME",
+               "prob": 0.611, "odds": 1.48, "result": None, "market": "1x2",
+               "fixture_key": [DAY25, "Stade Tunisien", "JS Omrane"]}
+ODDS25 = round(1.53 * 1.48, 2)
+FROZEN25_AT = datetime(2026, 12, 25, 9, 30, tzinfo=at.TZ)
+ROW25_KAFR = {"date": DAY25, "home": "MS Kafr Qasim",
+              "away": "Maccabi Petah Tikva", "pick": "AWAY", "market": "1x2"}
+
+
+def _state25(legs=None, *, stake=10.0):
+    legs = list(legs if legs is not None else [dict(LEG25_KAFR), dict(LEG25_TUNIS)])
+    st = {"bank": 100.0, "base_pct": 10.0, "cycle_base": 100.0,
+          "history": [], "events": [],
+          "open_slips": [{"date": DAY25, "staked_pct": stake, "accas": [
+              {"odds": ODDS25, "stake_pct": stake, "results": [None] * len(legs),
+               "won": None, "legs": legs}]}]}
+    at.record_freeze(st, DAY25, FROZEN25_AT)
+    return st
+
+
+def test_the_2026_12_25_leg_the_key_spaces_miss_still_settles(tmp_path, _clock):
+    """The real slip: settled as the WIN it was, bank moved, not voided."""
+    _clock.instant = datetime(2026, 12, 26, 12, tzinfo=at.TZ)
+    _donors(tmp_path, DONORS25)
+    facts = at.load_settled()
+    # the mechanism pin: exact tiers and the fuzzy fallback both miss
+    assert at.pick_result(dict(ROW25_KAFR), facts) is None
+
+    st = _state25()
+    lines = at.settle_open_slips(st, facts, archives=[])
+
+    assert st["open_slips"] == [], f"leg still stranded: {lines}"
+    booked = st["history"][-1]["accas"][0]
+    assert booked["won"] is True
+    assert [leg["result"] for leg in booked["legs"]] == ["win", "win"]
+    assert st["bank"] == pytest.approx(100.0 + 10.0 * (ODDS25 - 1.0))
+    assert any("MS Kafr Qasim vs Maccabi Petah Tikva" in line
+               and line.startswith("graded ") for line in lines)
+
+
+def test_the_same_club_tier_holds_when_donor_spellings_disagree():
+    """Same-club grading is not first-winner: disagreement holds."""
+    entries = {DAY25: [
+        {"home": "Kafr Qasim", "away": "Maccabi Petah Ti", "outcome": "away"},
+        {"home": "MS Kafr Qasim", "away": "Maccabi Petah Tikva",
+         "outcome": "home"},
+    ]}
+    assert at._same_club_leg_result(DAY25, dict(ROW25_KAFR), entries) == "conflict"
+
+
+@pytest.mark.parametrize("home", ["Kafr Qasim U21", "Kafr Qasim W"])
+def test_the_same_club_tier_never_grades_a_squad_side_from_the_senior_row(home):
+    """markers_conflict inside _same_club_names refuses the crossover."""
+    entries = {DAY25: [
+        {"home": "Kafr Qasim", "away": "Maccabi Petah Ti", "outcome": "away"},
+    ]}
+    row = {**ROW25_KAFR, "home": home}
+    assert at._same_club_leg_result(DAY25, row, entries) is None
+
+
+def test_the_same_club_tier_needs_both_sides_and_grades_a_loss_as_a_loss():
+    """One matching club is a neighbour fixture, not this bet."""
+    entries = {DAY25: [
+        {"home": "Kafr Qasim", "away": "Hapoel Afula", "outcome": "home"},
+    ]}
+    assert at._same_club_leg_result(DAY25, dict(ROW25_KAFR), entries) is None
+
+    agreeing = {DAY25: [
+        {"home": "Kafr Qasim", "away": "Maccabi Petah Ti", "outcome": "away"},
+    ]}
+    away_row = dict(ROW25_KAFR)
+    home_row = {**ROW25_KAFR, "pick": "HOME"}
+    assert at._same_club_leg_result(DAY25, away_row, agreeing) == "win"
+    assert at._same_club_leg_result(DAY25, home_row, agreeing) == "loss"

@@ -253,6 +253,15 @@ def _same_club_by_words(a: str, b: str) -> bool:
     return len(a) >= 4 and len(b) >= 4 and (a.startswith(b) or b.startswith(a))
 
 
+def _has_utd_spelling(name: str) -> bool:
+    """A 'Utd' token, with or without the trailing full stop some feeds add
+    ('Chippa Utd.'). The fold strips the punctuation
+    (``team_identity_words``), so the gate must count the spelling the
+    fold actually joins; the bare ``"utd" in name.split()`` test missed
+    every 'Utd.' group (36 counted where 39 hold the spelling)."""
+    return "utd" in {t.strip(".,") for t in name.lower().split()}
+
+
 def test_every_group_the_abbreviation_fold_touches_is_one_club():
     """The gate for the fold: every key group holding a United/Utd spelling
     is one club, once word breaks, club-structure tokens and the United
@@ -263,7 +272,20 @@ def test_every_group_the_abbreviation_fold_touches_is_one_club():
     must not slip a wrong group in behind them. Full group list:
     handoff/round5_form_h2h_2026-10-12/a_identity_checks.txt.
     """
-    # measured 2026-10-12: 70 such groups, 0 wrong by the club-string test
+    # measured 2026-10-12: 70 such groups, 0 wrong by the club-string test.
+    # measured 2026-12-26: 39 such groups ('Utd.' spellings counted too),
+    # 0 wrong. The drop is corpus, not fold: the committed betexplorer
+    # monthlies now run 2026-01-01..2026-08-31 plus 2026-09-01 only (no
+    # 2026-10 file -- both as committed in the 2026-11-14 lean baseline),
+    # so the dual-spelling rows the October measurement counted are no
+    # longer in the tree, and settled_results.json (2026-09-27 onwards)
+    # usually carries one spelling per club: 44 plain-'Utd' groups now
+    # stand alone without their 'United' counterpart and fail the
+    # len>1 condition. The floor is a tripwire against the corpus
+    # silently unloading -- which would make the wrong-merge assertion
+    # below vacuous -- set under the measured count with headroom for
+    # ordinary corpus churn, to be re-measured (not just raised) when
+    # the archive layout next changes.
     names = _corpus_names()
     if not names:
         pytest.skip("committed monthly archive not present")
@@ -272,8 +294,8 @@ def test_every_group_the_abbreviation_fold_touches_is_one_club():
     for name in names:
         groups[key(name)].add(name)
     utd_groups = {k: sorted(m) for k, m in groups.items()
-                  if len(m) > 1 and any("utd" in n.lower().split() for n in m)}
-    assert len(utd_groups) >= 40, f"only {len(utd_groups)} groups hold a Utd spelling"
+                  if len(m) > 1 and any(_has_utd_spelling(n) for n in m)}
+    assert len(utd_groups) >= 30, f"only {len(utd_groups)} groups hold a Utd spelling"
     wrong = {}
     for key, members in utd_groups.items():
         strings = [_club_string(m) for m in members]
