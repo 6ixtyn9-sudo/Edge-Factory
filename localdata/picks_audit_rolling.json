@@ -106,7 +106,7 @@
   },
   "by_event_disposition": {
     "CANCELLED": 1,
-    "POSTPONED": 5
+    "POSTPONED": 6
   },
   "by_odds_match_method": {
     "alias_fuzzy": {
@@ -509,7 +509,7 @@
     "settled_picks": 495,
     "wins": 308
   },
-  "pending_result_picks": 12,
+  "pending_result_picks": 11,
   "population_definitions": {
     "hit_rate": "wins / all settled picks, including unpriced",
     "roi": "priced-leg P&L / valid priced picks",
@@ -41583,27 +41583,9 @@
       "pick": "away",
       "reason": "pending_or_unmatched_result",
       "rule": "pfc_1fcfc18366bc4ef0fecb48e8"
-    },
-    {
-      "away": "Airbus UK",
-      "away_key_candidates": [
-        "airbusuk"
-      ],
-      "bucket": "CAUTION",
-      "date": "2026-12-26",
-      "home": "Caernarfon Town",
-      "home_key_candidates": [
-        "caernarfo"
-      ],
-      "league": "Premier League",
-      "match": "Caernarfon Town vs Airbus UK",
-      "odds": 1.5,
-      "pick": "home",
-      "reason": "pending_or_unmatched_result",
-      "rule": "pfc_923a18ea5d5bae05913c3df3"
     }
   ],
-  "unmatched_result_picks": 12,
+  "unmatched_result_picks": 11,
   "unsafe_regular_ledger_dates": [
     "2026-11-28",
     "2026-11-29",
@@ -42410,7 +42392,27 @@
       "pick": "under",
       "reason": "void_event",
       "rule": "pfc_ee214d4f2f00846fa78f56e3"
+    },
+    {
+      "away": "Airbus UK",
+      "away_key_candidates": [
+        "airbusuk"
+      ],
+      "bucket": "CAUTION",
+      "date": "2026-12-26",
+      "disposition": "POSTPONED",
+      "home": "Caernarfon Town",
+      "home_key_candidates": [
+        "caernarfo"
+      ],
+      "league": "Premier League",
+      "match": "Caernarfon Town vs Airbus UK",
+      "odds": 1.5,
+      "origin": "source_status:scoutingstats",
+      "pick": "home",
+      "reason": "void_event",
+      "rule": "pfc_923a18ea5d5bae05913c3df3"
     }
   ],
-  "voided_event_picks": 6
+  "voided_event_picks": 7
 }
