@@ -1,46 +1,14 @@
 {
   "by_bucket": {
     "CAUTION": {
-      "avg_implied_prob_delta": 0.001055,
-      "avg_raw_odds_delta": -0.002708,
-      "beat_later_price_n": 333,
-      "beat_later_price_rate": 0.069069,
-      "total_picks": 339,
-      "with_two_prices": 333
+      "avg_implied_prob_delta": 0.001039,
+      "avg_raw_odds_delta": -0.002668,
+      "beat_later_price_n": 338,
+      "beat_later_price_rate": 0.068047,
+      "total_picks": 344,
+      "with_two_prices": 338
     },
     "CERTIFIED_CLEAN": {
-      "avg_implied_prob_delta": 0.0,
-      "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 13,
-      "beat_later_price_rate": 0.0,
-      "total_picks": 13,
-      "with_two_prices": 13
-    },
-    "SKIPPED_VETO": {
-      "avg_implied_prob_delta": 0.000252,
-      "avg_raw_odds_delta": -0.000472,
-      "beat_later_price_n": 173,
-      "beat_later_price_rate": 0.017341,
-      "total_picks": 178,
-      "with_two_prices": 173
-    },
-    "WATCHLIST_NO_ODDS": {
-      "avg_implied_prob_delta": 0.0,
-      "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 1,
-      "beat_later_price_rate": 0.0,
-      "total_picks": 64,
-      "with_two_prices": 1
-    },
-    "WATCHLIST_SUSPECT_PRICE": {
-      "avg_implied_prob_delta": 0.0,
-      "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 9,
-      "beat_later_price_rate": 0.0,
-      "total_picks": 28,
-      "with_two_prices": 9
-    },
-    "WATCHLIST_UNCORROBORATED_PRICE": {
       "avg_implied_prob_delta": 0.0,
       "avg_raw_odds_delta": 0.0,
       "beat_later_price_n": 12,
@@ -48,13 +16,45 @@
       "total_picks": 12,
       "with_two_prices": 12
     },
+    "SKIPPED_VETO": {
+      "avg_implied_prob_delta": 0.000269,
+      "avg_raw_odds_delta": -0.000504,
+      "beat_later_price_n": 162,
+      "beat_later_price_rate": 0.018519,
+      "total_picks": 167,
+      "with_two_prices": 162
+    },
+    "WATCHLIST_NO_ODDS": {
+      "avg_implied_prob_delta": 0.0,
+      "avg_raw_odds_delta": 0.0,
+      "beat_later_price_n": 1,
+      "beat_later_price_rate": 0.0,
+      "total_picks": 70,
+      "with_two_prices": 1
+    },
+    "WATCHLIST_SUSPECT_PRICE": {
+      "avg_implied_prob_delta": 0.0,
+      "avg_raw_odds_delta": 0.0,
+      "beat_later_price_n": 9,
+      "beat_later_price_rate": 0.0,
+      "total_picks": 30,
+      "with_two_prices": 9
+    },
+    "WATCHLIST_UNCORROBORATED_PRICE": {
+      "avg_implied_prob_delta": 0.0,
+      "avg_raw_odds_delta": 0.0,
+      "beat_later_price_n": 11,
+      "beat_later_price_rate": 0.0,
+      "total_picks": 11,
+      "with_two_prices": 11
+    },
     "WATCHLIST_UNKNOWN_CTX": {
-      "avg_implied_prob_delta": 0.001042,
-      "avg_raw_odds_delta": -0.001563,
-      "beat_later_price_n": 32,
-      "beat_later_price_rate": 0.03125,
-      "total_picks": 32,
-      "with_two_prices": 32
+      "avg_implied_prob_delta": 0.00101,
+      "avg_raw_odds_delta": -0.001515,
+      "beat_later_price_n": 33,
+      "beat_later_price_rate": 0.030303,
+      "total_picks": 33,
+      "with_two_prices": 33
     }
   },
   "by_rule": {
@@ -91,68 +91,52 @@
       "with_two_prices": 20
     },
     "pfc_1607fec83282d02c5254c2bf": {
-      "avg_implied_prob_delta": 0.007081,
-      "avg_raw_odds_delta": -0.017133,
-      "beat_later_price_n": 3,
-      "beat_later_price_rate": 0.333333,
-      "total_picks": 9,
-      "with_two_prices": 3
-    },
-    "pfc_1c8a3f09b0a9d1af3f2fc6e9": {
-      "avg_implied_prob_delta": 0.0,
-      "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 1,
-      "beat_later_price_rate": 0.0,
-      "total_picks": 1,
-      "with_two_prices": 1
+      "avg_implied_prob_delta": 0.010622,
+      "avg_raw_odds_delta": -0.0257,
+      "beat_later_price_n": 2,
+      "beat_later_price_rate": 0.5,
+      "total_picks": 8,
+      "with_two_prices": 2
     },
     "pfc_1fcfc18366bc4ef0fecb48e8": {
       "avg_implied_prob_delta": 0.000687,
       "avg_raw_odds_delta": -0.00645,
       "beat_later_price_n": 14,
       "beat_later_price_rate": 0.071429,
-      "total_picks": 31,
+      "total_picks": 35,
       "with_two_prices": 14
     },
     "pfc_26f7315efeea3f75f7feac53": {
-      "avg_implied_prob_delta": 0.000386,
-      "avg_raw_odds_delta": -0.0005,
-      "beat_later_price_n": 40,
-      "beat_later_price_rate": 0.1,
-      "total_picks": 41,
-      "with_two_prices": 40
+      "avg_implied_prob_delta": 0.000359,
+      "avg_raw_odds_delta": -0.000465,
+      "beat_later_price_n": 43,
+      "beat_later_price_rate": 0.093023,
+      "total_picks": 44,
+      "with_two_prices": 43
     },
     "pfc_31a651bb4038b2a2acf7a954": {
       "avg_implied_prob_delta": 0.0,
       "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 70,
+      "beat_later_price_n": 67,
       "beat_later_price_rate": 0.0,
-      "total_picks": 73,
-      "with_two_prices": 70
+      "total_picks": 70,
+      "with_two_prices": 67
     },
     "pfc_36393ea9c9cad8508e33ea28": {
       "avg_implied_prob_delta": 0.0,
       "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 14,
+      "beat_later_price_n": 12,
       "beat_later_price_rate": 0.0,
-      "total_picks": 16,
-      "with_two_prices": 14
-    },
-    "pfc_47d09e6b9e90b635331d6cc6": {
-      "avg_implied_prob_delta": 0.0,
-      "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 4,
-      "beat_later_price_rate": 0.0,
-      "total_picks": 4,
-      "with_two_prices": 4
+      "total_picks": 14,
+      "with_two_prices": 12
     },
     "pfc_4e8ef1faa47bce63a119fb43": {
-      "avg_implied_prob_delta": 0.000613,
-      "avg_raw_odds_delta": -0.001765,
-      "beat_later_price_n": 17,
-      "beat_later_price_rate": 0.058824,
-      "total_picks": 17,
-      "with_two_prices": 17
+      "avg_implied_prob_delta": 0.000579,
+      "avg_raw_odds_delta": -0.001667,
+      "beat_later_price_n": 18,
+      "beat_later_price_rate": 0.055556,
+      "total_picks": 18,
+      "with_two_prices": 18
     },
     "pfc_525dc2c472f6720942b435dc": {
       "avg_implied_prob_delta": 0.0,
@@ -179,12 +163,12 @@
       "with_two_prices": 1
     },
     "pfc_68b634f28f5ef3e8beb682ba": {
-      "avg_implied_prob_delta": 0.000232,
-      "avg_raw_odds_delta": -0.000541,
-      "beat_later_price_n": 22,
-      "beat_later_price_rate": 0.045455,
-      "total_picks": 39,
-      "with_two_prices": 22
+      "avg_implied_prob_delta": 0.000269,
+      "avg_raw_odds_delta": -0.000626,
+      "beat_later_price_n": 19,
+      "beat_later_price_rate": 0.052632,
+      "total_picks": 36,
+      "with_two_prices": 19
     },
     "pfc_69dd4c8623d4d22d840da318": {
       "avg_implied_prob_delta": 0.0,
@@ -197,10 +181,10 @@
     "pfc_6e307ecea6710c78870d27d2": {
       "avg_implied_prob_delta": 0.0,
       "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 14,
+      "beat_later_price_n": 17,
       "beat_later_price_rate": 0.0,
-      "total_picks": 32,
-      "with_two_prices": 14
+      "total_picks": 37,
+      "with_two_prices": 17
     },
     "pfc_73b036a8ee8dd5a4dea48134": {
       "avg_implied_prob_delta": 0.0,
@@ -213,10 +197,10 @@
     "pfc_7704c7ac148d467552a4c66a": {
       "avg_implied_prob_delta": 0.0,
       "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 6,
+      "beat_later_price_n": 5,
       "beat_later_price_rate": 0.0,
-      "total_picks": 6,
-      "with_two_prices": 6
+      "total_picks": 5,
+      "with_two_prices": 5
     },
     "pfc_78d1c74ac26cc5ca48b2e952": {
       "avg_implied_prob_delta": 0.001635,
@@ -235,12 +219,12 @@
       "with_two_prices": 0
     },
     "pfc_825c29fe41b13b2e5a30ccf9": {
-      "avg_implied_prob_delta": 0.003524,
-      "avg_raw_odds_delta": -0.01,
-      "beat_later_price_n": 7,
-      "beat_later_price_rate": 0.285714,
-      "total_picks": 7,
-      "with_two_prices": 7
+      "avg_implied_prob_delta": 0.003083,
+      "avg_raw_odds_delta": -0.00875,
+      "beat_later_price_n": 8,
+      "beat_later_price_rate": 0.25,
+      "total_picks": 9,
+      "with_two_prices": 8
     },
     "pfc_83891b880d06174983915d75": {
       "avg_implied_prob_delta": 0.0,
@@ -269,26 +253,26 @@
     "pfc_9220d6950011a519f66bec7b": {
       "avg_implied_prob_delta": 0.0,
       "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 55,
+      "beat_later_price_n": 56,
       "beat_later_price_rate": 0.0,
-      "total_picks": 59,
-      "with_two_prices": 55
+      "total_picks": 60,
+      "with_two_prices": 56
     },
     "pfc_923a18ea5d5bae05913c3df3": {
-      "avg_implied_prob_delta": 0.00199,
-      "avg_raw_odds_delta": -0.005476,
-      "beat_later_price_n": 42,
-      "beat_later_price_rate": 0.095238,
-      "total_picks": 43,
-      "with_two_prices": 42
+      "avg_implied_prob_delta": 0.001944,
+      "avg_raw_odds_delta": -0.005349,
+      "beat_later_price_n": 43,
+      "beat_later_price_rate": 0.093023,
+      "total_picks": 44,
+      "with_two_prices": 43
     },
     "pfc_a670e3bcb87153df654009e5": {
-      "avg_implied_prob_delta": 0.001002,
-      "avg_raw_odds_delta": -0.001667,
-      "beat_later_price_n": 12,
-      "beat_later_price_rate": 0.083333,
-      "total_picks": 12,
-      "with_two_prices": 12
+      "avg_implied_prob_delta": 0.000925,
+      "avg_raw_odds_delta": -0.001538,
+      "beat_later_price_n": 13,
+      "beat_later_price_rate": 0.076923,
+      "total_picks": 13,
+      "with_two_prices": 13
     },
     "pfc_ba85936207b4b393ab7ffecb": {
       "avg_implied_prob_delta": 0.0,
@@ -306,21 +290,13 @@
       "total_picks": 5,
       "with_two_prices": 5
     },
-    "pfc_bdce95a736d6cc8667f7ac31": {
-      "avg_implied_prob_delta": 0.0,
-      "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 6,
-      "beat_later_price_rate": 0.0,
-      "total_picks": 6,
-      "with_two_prices": 6
-    },
     "pfc_cd84fb2c3ed889c0ae9eb89e": {
       "avg_implied_prob_delta": 0.0,
       "avg_raw_odds_delta": 0.0,
-      "beat_later_price_n": 14,
+      "beat_later_price_n": 15,
       "beat_later_price_rate": 0.0,
-      "total_picks": 14,
-      "with_two_prices": 14
+      "total_picks": 15,
+      "with_two_prices": 15
     },
     "pfc_d9f4bf06d53fa964eab206c1": {
       "avg_implied_prob_delta": 0.0,
@@ -343,7 +319,7 @@
       "avg_raw_odds_delta": 0.0,
       "beat_later_price_n": 5,
       "beat_later_price_rate": 0.0,
-      "total_picks": 5,
+      "total_picks": 6,
       "with_two_prices": 5
     },
     "pfc_ee214d4f2f00846fa78f56e3": {
@@ -363,26 +339,26 @@
       "with_two_prices": 2
     },
     "pfc_f3616afc7fd184444cfa14d7": {
-      "avg_implied_prob_delta": 0.000853,
-      "avg_raw_odds_delta": -0.003,
-      "beat_later_price_n": 40,
-      "beat_later_price_rate": 0.1,
-      "total_picks": 44,
-      "with_two_prices": 40
+      "avg_implied_prob_delta": 0.000813,
+      "avg_raw_odds_delta": -0.002857,
+      "beat_later_price_n": 42,
+      "beat_later_price_rate": 0.095238,
+      "total_picks": 46,
+      "with_two_prices": 42
     }
   },
-  "end": "2026-12-27",
+  "end": "2026-12-28",
   "meta": {
     "insufficient_snapshots": 11,
-    "unmatched_picks": 83
+    "unmatched_picks": 91
   },
   "overall": {
-    "avg_implied_prob_delta": 0.000747,
-    "avg_raw_odds_delta": -0.001804,
-    "beat_later_price_n": 573,
-    "beat_later_price_rate": 0.04712,
-    "total_picks": 666,
-    "with_two_prices": 573
+    "avg_implied_prob_delta": 0.000757,
+    "avg_raw_odds_delta": -0.001826,
+    "beat_later_price_n": 566,
+    "beat_later_price_rate": 0.047703,
+    "total_picks": 667,
+    "with_two_prices": 566
   },
-  "start": "2026-11-27"
+  "start": "2026-11-28"
 }

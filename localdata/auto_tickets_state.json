@@ -1,97 +1,8 @@
 {
   "base_pct": 100.0,
-  "bank": 107.60910599999997,
+  "bank": 114.06563399999997,
   "cycle_base": 456.154568,
-  "open_slips": [
-    {
-      "date": "2026-12-27",
-      "accas": [
-        {
-          "legs": [
-            {
-              "match": "Gent vs Antwerp",
-              "pick": "HOME",
-              "prob": 0.7750566246202006,
-              "odds": 1.63,
-              "result": null,
-              "market": "1x2",
-              "price_book": "betexplorer_best",
-              "price_source": "betexplorer_odds",
-              "fixture_key": [
-                "2026-12-27",
-                "Gent",
-                "Antwerp"
-              ]
-            },
-            {
-              "match": "MANTOVA vs PADOVA",
-              "pick": "HOME",
-              "prob": 0.6599999999999998,
-              "odds": 1.52,
-              "result": null,
-              "market": "1x2",
-              "price_book": "betexplorer_best",
-              "price_source": "betexplorer_odds",
-              "fixture_key": [
-                "2026-12-27",
-                "MANTOVA",
-                "PADOVA"
-              ]
-            }
-          ],
-          "odds": 2.48,
-          "stake_pct": 13.4511,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        },
-        {
-          "legs": [
-            {
-              "match": "Manchester Utd vs Nottingham",
-              "pick": "HOME",
-              "prob": 0.88,
-              "odds": 2.1,
-              "result": null,
-              "market": "1x2",
-              "price_book": "betexplorer_best",
-              "price_source": "betexplorer_odds",
-              "fixture_key": [
-                "2026-12-27",
-                "Manchester Utd",
-                "Nottingham"
-              ]
-            },
-            {
-              "match": "CS Sfaxien vs ES M\u00e9tlaoui",
-              "pick": "HOME",
-              "prob": 0.7019111720787983,
-              "odds": 1.33,
-              "result": null,
-              "market": "1x2",
-              "price_book": "scoutingstats_odds",
-              "price_source": "scoutingstats_odds",
-              "fixture_key": [
-                "2026-12-27",
-                "CS Sfaxien",
-                "ES M\u00e9tlaoui"
-              ]
-            }
-          ],
-          "odds": 2.79,
-          "stake_pct": 13.4511,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        }
-      ],
-      "staked_pct": 26.9022
-    }
-  ],
+  "open_slips": [],
   "history": [
     {
       "date": "2026-08-28",
@@ -5299,6 +5210,87 @@
       ],
       "bank_pct": 107.6091,
       "close_pct": 107.6092
+    },
+    {
+      "date": "2026-12-27",
+      "staked_pct": 26.9022,
+      "returned_pct": 33.3587,
+      "accas": [
+        {
+          "odds": 2.48,
+          "won": true,
+          "stake_pct": 13.4511,
+          "returned_pct": 33.3587,
+          "legs": [
+            {
+              "match": "Gent vs Antwerp",
+              "pick": "HOME",
+              "odds": 1.63,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-27",
+                "Gent",
+                "Antwerp"
+              ]
+            },
+            {
+              "match": "MANTOVA vs PADOVA",
+              "pick": "HOME",
+              "odds": 1.52,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-27",
+                "MANTOVA",
+                "PADOVA"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 2.79,
+          "won": false,
+          "stake_pct": 13.4511,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Manchester Utd vs Nottingham",
+              "pick": "HOME",
+              "odds": 2.1,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-27",
+                "Manchester Utd",
+                "Nottingham"
+              ]
+            },
+            {
+              "match": "CS Sfaxien vs ES M\u00e9tlaoui",
+              "pick": "HOME",
+              "odds": 1.33,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-27",
+                "CS Sfaxien",
+                "ES M\u00e9tlaoui"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 114.0656,
+      "close_pct": 114.0657
     }
   ],
   "events": [

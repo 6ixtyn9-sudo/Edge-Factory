@@ -1,0 +1,71 @@
+{
+  "added": 0,
+  "attempted": 2,
+  "attempted_fixtures": [
+    {
+      "away": "Nacional",
+      "date": "2026-12-28",
+      "home": "FC Porto",
+      "kickoff": "20:45",
+      "league": "Portugal - Liga Portugal"
+    },
+    {
+      "away": "FC Arouca",
+      "date": "2026-12-28",
+      "home": "Gil Vicente",
+      "kickoff": "2026-12-28T18:45:00Z",
+      "league": "Liga Portugal Betclic"
+    }
+  ],
+  "candidate_fixtures": 22,
+  "captured_at": "2026-12-27T22:27:16+00:00",
+  "date": "2026-12-28",
+  "due_reasons": {
+    "first_at": 2
+  },
+  "errors": [
+    "KeysExhausted"
+  ],
+  "fixtures_with_rows": 0,
+  "kickoff_mismatch_detail": {},
+  "quoted_fixtures": [],
+  "requested_markets": [
+    "h2h",
+    "totals",
+    "team_totals"
+  ],
+  "requested_scope": "6a09969a791b6e0d",
+  "requested_total_points": [
+    "2.5"
+  ],
+  "rows": 0,
+  "schema": 1,
+  "skip_reasons": {
+    "retry_cooldown": 20
+  },
+  "skipped": [
+    "Cray Wanderers|Whyteleafe (retry cooldown (6h after failed attempt))",
+    "Cheshunt|Enfield Town (retry cooldown (6h after failed attempt))",
+    "Whitehawk|Eastbourne Boro (retry cooldown (6h after failed attempt))",
+    "Maccabi Yavne|Hapoel Mahane Yehuda (retry cooldown (6h after failed attempt))",
+    "CS Mar\u00edtimo|Sporting Braga (retry cooldown (6h after failed attempt))",
+    "Porto|Nacional (retry cooldown (6h after failed attempt))",
+    "Al-Jandal|Al Ula (retry cooldown (6h after failed attempt))",
+    "AFC Hornchurch|Boreham Wood (retry cooldown (6h after failed attempt))",
+    "Al Ahly|Al Ittihad (retry cooldown (6h after failed attempt))",
+    "Halifax Town|Scunthorpe United (retry cooldown (6h after failed attempt))",
+    "Southport|Chester (retry cooldown (6h after failed attempt))",
+    "Worthing FC|Aldershot Town (retry cooldown (6h after failed attempt))",
+    "MARITIMO|BRAGA (retry cooldown (6h after failed attempt))",
+    "CARLISLE|HARTLEPOOL (retry cooldown (6h after failed attempt))",
+    "OXFORD CITY|HEREFORD (retry cooldown (6h after failed attempt))",
+    "Sydney FC|Macarthur FC (retry cooldown (6h after failed attempt))",
+    "Sutton United|Southend United (retry cooldown (6h after failed attempt))",
+    "ALTRINCHAM|BARROW (retry cooldown (6h after failed attempt))",
+    "KANO PILLARS|RIVERS UNITED (retry cooldown (6h after failed attempt))",
+    "TAMWORTH|KIDDERMINSTER (retry cooldown (6h after failed attempt))"
+  ],
+  "source": "theoddsapi",
+  "status": "error",
+  "unmatched_reasons": {}
+}
