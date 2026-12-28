@@ -1,97 +1,8 @@
 {
   "base_pct": 100.0,
-  "bank": 114.06563399999997,
+  "bank": 116.63210999999998,
   "cycle_base": 456.154568,
-  "open_slips": [
-    {
-      "date": "2026-12-28",
-      "accas": [
-        {
-          "legs": [
-            {
-              "match": "Al-Jandal vs Al Ula",
-              "pick": "AWAY",
-              "prob": 0.7086033117350611,
-              "odds": 1.27,
-              "result": null,
-              "market": "1x2",
-              "price_book": "scoutingstats_odds",
-              "price_source": "scoutingstats_odds",
-              "fixture_key": [
-                "2026-12-28",
-                "Al-Jandal",
-                "Al Ula"
-              ]
-            },
-            {
-              "match": "Halifax Town vs Scunthorpe United",
-              "pick": "HOME",
-              "prob": 0.6161478387213948,
-              "odds": 1.5848,
-              "result": null,
-              "market": "1x2",
-              "price_book": "Pinnacle",
-              "price_source": "pinnapi_odds",
-              "fixture_key": [
-                "2026-12-28",
-                "Halifax Town",
-                "Scunthorpe United"
-              ]
-            }
-          ],
-          "odds": 2.01,
-          "stake_pct": 14.2582,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        },
-        {
-          "legs": [
-            {
-              "match": "AFC Hornchurch vs Boreham Wood",
-              "pick": "AWAY",
-              "prob": 0.6536359513876293,
-              "odds": 1.57,
-              "result": null,
-              "market": "1x2",
-              "price_book": "scoutingstats_odds",
-              "price_source": "scoutingstats_odds",
-              "fixture_key": [
-                "2026-12-28",
-                "AFC Hornchurch",
-                "Boreham Wood"
-              ]
-            },
-            {
-              "match": "Al Ahly vs Al Ittihad",
-              "pick": "HOME",
-              "prob": 0.6340756683280471,
-              "odds": 1.3906,
-              "result": null,
-              "market": "1x2",
-              "price_book": "Pinnacle",
-              "price_source": "pinnapi_odds",
-              "fixture_key": [
-                "2026-12-28",
-                "Al Ahly",
-                "Al Ittihad"
-              ]
-            }
-          ],
-          "odds": 2.18,
-          "stake_pct": 14.2582,
-          "results": [
-            null,
-            null
-          ],
-          "won": null
-        }
-      ],
-      "staked_pct": 28.5164
-    }
-  ],
+  "open_slips": [],
   "history": [
     {
       "date": "2026-08-28",
@@ -5380,6 +5291,87 @@
       ],
       "bank_pct": 114.0656,
       "close_pct": 114.0657
+    },
+    {
+      "date": "2026-12-28",
+      "staked_pct": 28.5164,
+      "returned_pct": 31.0829,
+      "accas": [
+        {
+          "odds": 2.01,
+          "won": false,
+          "stake_pct": 14.2582,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Al-Jandal vs Al Ula",
+              "pick": "AWAY",
+              "odds": 1.27,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-28",
+                "Al-Jandal",
+                "Al Ula"
+              ]
+            },
+            {
+              "match": "Halifax Town vs Scunthorpe United",
+              "pick": "HOME",
+              "odds": 1.5848,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-28",
+                "Halifax Town",
+                "Scunthorpe United"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 2.18,
+          "won": true,
+          "stake_pct": 14.2582,
+          "returned_pct": 31.0829,
+          "legs": [
+            {
+              "match": "AFC Hornchurch vs Boreham Wood",
+              "pick": "AWAY",
+              "odds": 1.57,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "scoutingstats_odds",
+              "price_source": "scoutingstats_odds",
+              "fixture_key": [
+                "2026-12-28",
+                "AFC Hornchurch",
+                "Boreham Wood"
+              ]
+            },
+            {
+              "match": "Al Ahly vs Al Ittihad",
+              "pick": "HOME",
+              "odds": 1.3906,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-28",
+                "Al Ahly",
+                "Al Ittihad"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 116.6321,
+      "close_pct": 116.6322
     }
   ],
   "events": [
