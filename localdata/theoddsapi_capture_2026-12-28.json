@@ -1,157 +1,12 @@
 {
   "added": 0,
-  "attempted": 20,
-  "attempted_fixtures": [
-    {
-      "away": "Whyteleafe",
-      "date": "2026-12-28",
-      "home": "Cray Wanderers",
-      "kickoff": "15:00",
-      "league": "England - Isthmian League Premier Division"
-    },
-    {
-      "away": "Enfield Town",
-      "date": "2026-12-28",
-      "home": "Cheshunt",
-      "kickoff": "15:00",
-      "league": "England - Isthmian League Premier Division"
-    },
-    {
-      "away": "Eastbourne Boro",
-      "date": "2026-12-28",
-      "home": "Whitehawk",
-      "kickoff": "15:00",
-      "league": "England - Isthmian League Premier Division"
-    },
-    {
-      "away": "Hapoel Mahane Yehuda",
-      "date": "2026-12-28",
-      "home": "Maccabi Yavne",
-      "kickoff": "18:40",
-      "league": "Israel - Liga Alef South"
-    },
-    {
-      "away": "Sporting Braga",
-      "date": "2026-12-28",
-      "home": "CS Mar\u00edtimo",
-      "kickoff": "2026-12-28T18:00:00Z",
-      "league": "Liga Portugal Betclic"
-    },
-    {
-      "away": "Nacional",
-      "date": "2026-12-28",
-      "home": "Porto",
-      "kickoff": "2026-12-28T20:45:00Z",
-      "league": "Liga Portugal"
-    },
-    {
-      "away": "Al Ula",
-      "date": "2026-12-28",
-      "home": "Al-Jandal",
-      "kickoff": "2026-12-28T12:30:00Z",
-      "league": "Division 1"
-    },
-    {
-      "away": "Boreham Wood",
-      "date": "2026-12-28",
-      "home": "AFC Hornchurch",
-      "kickoff": "2026-12-28T15:00:00Z",
-      "league": "Enterprise National League"
-    },
-    {
-      "away": "Al Ittihad",
-      "date": "2026-12-28",
-      "home": "Al Ahly",
-      "kickoff": "2026-12-28T18:00:00Z",
-      "league": "Premier League"
-    },
-    {
-      "away": "Scunthorpe United",
-      "date": "2026-12-28",
-      "home": "Halifax Town",
-      "kickoff": "2026-12-28T15:00:00Z",
-      "league": "Enterprise National League"
-    },
-    {
-      "away": "Chester",
-      "date": "2026-12-28",
-      "home": "Southport",
-      "kickoff": "2026-12-28T15:00:00Z",
-      "league": "Enterprise National League North"
-    },
-    {
-      "away": "Aldershot Town",
-      "date": "2026-12-28",
-      "home": "Worthing FC",
-      "kickoff": "2026-12-28T15:00:00Z",
-      "league": "National League"
-    },
-    {
-      "away": "BRAGA",
-      "date": "2026-12-28",
-      "home": "MARITIMO",
-      "kickoff": "18:00",
-      "league": "PT1"
-    },
-    {
-      "away": "HARTLEPOOL",
-      "date": "2026-12-28",
-      "home": "CARLISLE",
-      "kickoff": "15:00",
-      "league": "ENB"
-    },
-    {
-      "away": "HEREFORD",
-      "date": "2026-12-28",
-      "home": "OXFORD CITY",
-      "kickoff": "15:00",
-      "league": "ENB"
-    },
-    {
-      "away": "Macarthur FC",
-      "date": "2026-12-28",
-      "home": "Sydney FC",
-      "kickoff": "2026-12-28T08:00:00Z",
-      "league": "A-League Men"
-    },
-    {
-      "away": "Southend United",
-      "date": "2026-12-28",
-      "home": "Sutton United",
-      "kickoff": "2026-12-28T15:00:00Z",
-      "league": "National League"
-    },
-    {
-      "away": "BARROW",
-      "date": "2026-12-28",
-      "home": "ALTRINCHAM",
-      "kickoff": "15:00",
-      "league": "ENB"
-    },
-    {
-      "away": "RIVERS UNITED",
-      "date": "2026-12-28",
-      "home": "KANO PILLARS",
-      "kickoff": "15:00",
-      "league": "NG1"
-    },
-    {
-      "away": "KIDDERMINSTER",
-      "date": "2026-12-28",
-      "home": "TAMWORTH",
-      "kickoff": "15:00",
-      "league": "ENB"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 22,
-  "captured_at": "2026-12-28T04:23:25+00:00",
+  "captured_at": "2026-12-28T07:21:49+00:00",
   "date": "2026-12-28",
-  "due_reasons": {
-    "first_at": 20
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -167,13 +22,33 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 2
+    "retry_cooldown": 22
   },
   "skipped": [
     "FC Porto|Nacional (retry cooldown (6h after failed attempt))",
-    "Gil Vicente|FC Arouca (retry cooldown (6h after failed attempt))"
+    "Cray Wanderers|Whyteleafe (retry cooldown (6h after failed attempt))",
+    "Cheshunt|Enfield Town (retry cooldown (6h after failed attempt))",
+    "Whitehawk|Eastbourne Boro (retry cooldown (6h after failed attempt))",
+    "Maccabi Yavne|Hapoel Mahane Yehuda (retry cooldown (6h after failed attempt))",
+    "CS Mar\u00edtimo|Sporting Braga (retry cooldown (6h after failed attempt))",
+    "Porto|Nacional (retry cooldown (6h after failed attempt))",
+    "Al-Jandal|Al Ula (retry cooldown (6h after failed attempt))",
+    "AFC Hornchurch|Boreham Wood (retry cooldown (6h after failed attempt))",
+    "Al Ahly|Al Ittihad (retry cooldown (6h after failed attempt))",
+    "Halifax Town|Scunthorpe United (retry cooldown (6h after failed attempt))",
+    "Southport|Chester (retry cooldown (6h after failed attempt))",
+    "Worthing FC|Aldershot Town (retry cooldown (6h after failed attempt))",
+    "MARITIMO|BRAGA (retry cooldown (6h after failed attempt))",
+    "CARLISLE|HARTLEPOOL (retry cooldown (6h after failed attempt))",
+    "OXFORD CITY|HEREFORD (retry cooldown (6h after failed attempt))",
+    "Sydney FC|Macarthur FC (retry cooldown (6h after failed attempt))",
+    "Sutton United|Southend United (retry cooldown (6h after failed attempt))",
+    "ALTRINCHAM|BARROW (retry cooldown (6h after failed attempt))",
+    "KANO PILLARS|RIVERS UNITED (retry cooldown (6h after failed attempt))",
+    "Gil Vicente|FC Arouca (retry cooldown (6h after failed attempt))",
+    "TAMWORTH|KIDDERMINSTER (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }
