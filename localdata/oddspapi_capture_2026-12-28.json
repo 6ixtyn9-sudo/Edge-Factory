@@ -1,45 +1,186 @@
 {
-  "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "added": 21880,
+  "attempted": 4,
+  "attempted_fixtures": [
+    {
+      "away": "AFC Whyteleafe",
+      "fixture_id": "id1000113173026230",
+      "home": "Cray Wanderers"
+    },
+    {
+      "away": "Enfield Town",
+      "fixture_id": "id1000113173026228",
+      "home": "Cheshunt FC"
+    },
+    {
+      "away": "Boreham Wood FC",
+      "fixture_id": "id1000017372740994",
+      "home": "Hornchurch FC"
+    },
+    {
+      "away": "Scunthorpe United",
+      "fixture_id": "id1000017372740990",
+      "home": "FC Halifax Town"
+    }
+  ],
   "budget": {
     "day": "2026-12-28",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 667,
-    "remaining_today": 8,
-    "spent_today": 16
+    "month_spent": 675,
+    "remaining_today": 0,
+    "spent_today": 24
   },
-  "budget_deferred": 17,
-  "captured_at": "2026-12-28T07:20:07+00:00",
-  "coverage_floor": 11,
+  "budget_deferred": 73,
+  "captured_at": "2026-12-28T10:28:52+00:00",
+  "coverage_floor": 2,
   "date": "2026-12-28",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
   "excluded_srl_fixtures": 0,
   "excluded_wrong_sport_fixtures": 0,
   "fixtures": 92,
-  "future_slate_fixtures": 9,
+  "future_slate_fixtures": 0,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
-  "market_census_distinct": 0,
-  "markets": {},
-  "markets_source": "cache",
-  "matched": 0,
-  "odds_vocabulary": "unchanged",
-  "parse_skips_classified": {
-    "expected": {},
-    "loss_or_diagnosis": {}
+  "market_census_distinct": 518,
+  "markets": {
+    "1x2": 2039,
+    "btts": 1008,
+    "dc": 1890,
+    "dnb": 986,
+    "ou_0.5": 348,
+    "ou_0.75": 16,
+    "ou_1": 96,
+    "ou_1.25": 80,
+    "ou_1.5": 874,
+    "ou_1.75": 193,
+    "ou_2": 380,
+    "ou_2.25": 243,
+    "ou_2.5": 1144,
+    "ou_2.75": 372,
+    "ou_3": 528,
+    "ou_3.25": 446,
+    "ou_3.5": 1260,
+    "ou_3.75": 382,
+    "ou_4": 416,
+    "ou_4.25": 246,
+    "ou_4.5": 1106,
+    "ou_4.75": 191,
+    "ou_5": 323,
+    "ou_5.25": 120,
+    "ou_5.5": 624,
+    "ou_5.75": 17,
+    "ou_6": 74,
+    "ou_6.25": 16,
+    "ou_6.5": 261,
+    "ou_6.75": 16,
+    "ou_7": 16,
+    "ou_7.25": 16,
+    "ou_7.5": 78,
+    "ou_7.75": 8,
+    "ou_8": 8,
+    "ou_8.25": 8,
+    "ou_8.5": 33,
+    "tt_away_0.5": 575,
+    "tt_away_0.75": 16,
+    "tt_away_1": 76,
+    "tt_away_1.25": 48,
+    "tt_away_1.5": 798,
+    "tt_away_1.75": 48,
+    "tt_away_2": 76,
+    "tt_away_2.25": 32,
+    "tt_away_2.5": 691,
+    "tt_away_2.75": 48,
+    "tt_away_3": 38,
+    "tt_away_3.5": 376,
+    "tt_away_4": 16,
+    "tt_away_4.5": 164,
+    "tt_away_5.5": 31,
+    "tt_home_0.5": 693,
+    "tt_home_0.75": 32,
+    "tt_home_1": 76,
+    "tt_home_1.25": 48,
+    "tt_home_1.5": 668,
+    "tt_home_1.75": 32,
+    "tt_home_2": 70,
+    "tt_home_2.25": 32,
+    "tt_home_2.5": 681,
+    "tt_home_2.75": 32,
+    "tt_home_3": 38,
+    "tt_home_3.5": 352,
+    "tt_home_4": 16,
+    "tt_home_4.5": 164,
+    "tt_home_5.5": 45,
+    "tt_home_6.5": 6
   },
-  "pending_fixtures": 17,
-  "quoted_fixtures": [],
-  "reserved_requests": 8,
-  "rows": 0,
+  "markets_source": "cache",
+  "matched": 4,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "alt_line_skipped": 2,
+    "market_inactive": 25,
+    "market_unsupported_clean_sheet": 276,
+    "market_unsupported_corners": 2008,
+    "market_unsupported_correct_score": 1024,
+    "market_unsupported_early_payout": 49,
+    "market_unsupported_handicap": 4301,
+    "market_unsupported_market_type": 3286,
+    "market_unsupported_non_goal": 188,
+    "market_unsupported_odd_even": 1007,
+    "market_unsupported_period": 15633,
+    "market_unsupported_win_to_nil": 466,
+    "outcome_inactive": 723
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "alt_line_skipped": 2,
+      "market_inactive": 25,
+      "outcome_inactive": 723
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_clean_sheet": 276,
+      "market_unsupported_corners": 2008,
+      "market_unsupported_correct_score": 1024,
+      "market_unsupported_early_payout": 49,
+      "market_unsupported_handicap": 4301,
+      "market_unsupported_market_type": 3286,
+      "market_unsupported_non_goal": 188,
+      "market_unsupported_odd_even": 1007,
+      "market_unsupported_period": 15633,
+      "market_unsupported_win_to_nil": 466
+    }
+  },
+  "pending_fixtures": 77,
+  "quoted_fixtures": [
+    {
+      "away": "AFC Whyteleafe",
+      "fixture_id": "id1000113173026230",
+      "home": "Cray Wanderers"
+    },
+    {
+      "away": "Enfield Town",
+      "fixture_id": "id1000113173026228",
+      "home": "Cheshunt FC"
+    },
+    {
+      "away": "Boreham Wood FC",
+      "fixture_id": "id1000017372740994",
+      "home": "Hornchurch FC"
+    },
+    {
+      "away": "Scunthorpe United",
+      "fixture_id": "id1000017372740990",
+      "home": "FC Halifax Town"
+    }
+  ],
+  "reserved_requests": 0,
+  "rows": 21880,
   "schema": 1,
-  "slate_candidate_fixtures": 21,
+  "slate_candidate_fixtures": 20,
   "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 0,
-  "slate_provider_overlap_fixtures": 10,
+  "slate_priority_fixtures": 9,
+  "slate_provider_overlap_fixtures": 9,
   "slate_state": "readable",
   "slate_unmatched_fixtures": [
     {
@@ -110,5 +251,5 @@
     }
   ],
   "source": "oddspapi_odds",
-  "status": "reserved"
+  "status": "budget"
 }
