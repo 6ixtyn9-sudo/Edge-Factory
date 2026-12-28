@@ -1,31 +1,12 @@
 {
   "added": 0,
-  "attempted": 2,
-  "attempted_fixtures": [
-    {
-      "away": "Nacional",
-      "date": "2026-12-28",
-      "home": "FC Porto",
-      "kickoff": "20:45",
-      "league": "Portugal - Liga Portugal"
-    },
-    {
-      "away": "FC Arouca",
-      "date": "2026-12-28",
-      "home": "Gil Vicente",
-      "kickoff": "2026-12-28T18:45:00Z",
-      "league": "Liga Portugal Betclic"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 22,
-  "captured_at": "2026-12-27T22:27:16+00:00",
+  "captured_at": "2026-12-28T01:25:57+00:00",
   "date": "2026-12-28",
-  "due_reasons": {
-    "first_at": 2
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -41,9 +22,10 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 20
+    "retry_cooldown": 22
   },
   "skipped": [
+    "FC Porto|Nacional (retry cooldown (6h after failed attempt))",
     "Cray Wanderers|Whyteleafe (retry cooldown (6h after failed attempt))",
     "Cheshunt|Enfield Town (retry cooldown (6h after failed attempt))",
     "Whitehawk|Eastbourne Boro (retry cooldown (6h after failed attempt))",
@@ -63,9 +45,10 @@
     "Sutton United|Southend United (retry cooldown (6h after failed attempt))",
     "ALTRINCHAM|BARROW (retry cooldown (6h after failed attempt))",
     "KANO PILLARS|RIVERS UNITED (retry cooldown (6h after failed attempt))",
+    "Gil Vicente|FC Arouca (retry cooldown (6h after failed attempt))",
     "TAMWORTH|KIDDERMINSTER (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }
