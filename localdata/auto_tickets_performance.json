@@ -1,23 +1,18 @@
 {
-  "generated_at": "2026-12-29T21:33:21",
+  "generated_at": "2026-12-30T00:32:20",
   "lane": "main",
   "unit": "percent_of_capital",
   "base_pct": 100.0,
-  "bank_pct": 116.63210999999998,
-  "multiple": 1.1663210999999998,
+  "bank_pct": 113.71630999999998,
+  "multiple": 1.1371630999999998,
   "cycle_base_pct": 456.154568,
   "next_take_profit_pct": 912.31,
-  "bet_days": 101,
+  "bet_days": 102,
   "accas": {
-    "wins": 110,
-    "losses": 111
+    "wins": 111,
+    "losses": 112
   },
-  "open_slips": [
-    {
-      "date": "2026-12-29",
-      "staked_pct": 29.158
-    }
-  ],
+  "open_slips": [],
   "events": [
     {
       "date": "2026-10-11",
@@ -5403,6 +5398,87 @@
       ],
       "bank_pct": 116.6321,
       "close_pct": 116.6322
+    },
+    {
+      "date": "2026-12-29",
+      "staked_pct": 29.158,
+      "returned_pct": 26.2422,
+      "accas": [
+        {
+          "odds": 1.9,
+          "won": false,
+          "stake_pct": 14.579,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Portadown vs Larne",
+              "pick": "AWAY",
+              "odds": 1.36,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-29",
+                "Portadown",
+                "Larne"
+              ]
+            },
+            {
+              "match": "Middlesbrough FC vs Bolton",
+              "pick": "HOME",
+              "odds": 1.4,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-29",
+                "Middlesbrough FC",
+                "Bolton"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 1.8,
+          "won": true,
+          "stake_pct": 14.579,
+          "returned_pct": 26.2422,
+          "legs": [
+            {
+              "match": "Al Ain vs Ajman",
+              "pick": "HOME",
+              "odds": 1.3145,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-29",
+                "Al Ain",
+                "Ajman"
+              ]
+            },
+            {
+              "match": "Middlesbrough vs Bolton Wanderers",
+              "pick": "HOME",
+              "odds": 1.3704,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-29",
+                "Middlesbrough",
+                "Bolton Wanderers"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 113.7163,
+      "close_pct": 113.7164
     }
   ]
 }
