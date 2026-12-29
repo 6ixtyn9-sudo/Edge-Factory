@@ -1,5 +1,5 @@
 {
-  "attempted": 16,
+  "attempted": 18,
   "attempted_fixtures": [
     {
       "avg_p": 71.97015258320693,
@@ -152,6 +152,26 @@
       "w_score": 0.7021
     },
     {
+      "avg_p": 59.603995670605215,
+      "away": "JS Saoura",
+      "date": "2026-12-29",
+      "home": "MC Alger",
+      "league": "Ligue 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6628
+    },
+    {
+      "avg_p": 59.181239426587126,
+      "away": "Bnei Sakhnin",
+      "date": "2026-12-29",
+      "home": "Beitar Jerusalem",
+      "league": "Ligat ha'Al",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6628
+    },
+    {
       "avg_p": 57.785735494981886,
       "away": "MACCABI HAIFA",
       "date": "2026-12-29",
@@ -163,33 +183,33 @@
     }
   ],
   "be_429": 2,
-  "be_cached": 11,
+  "be_cached": 16,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 11,
+  "cache_only": 16,
   "candidate_fixtures": 47,
-  "captured_at": "2026-12-29T10:21:25.403530+00:00",
+  "captured_at": "2026-12-29T13:24:55.298514+00:00",
   "date": "2026-12-29",
-  "deferred_fixtures": 31,
+  "deferred_fixtures": 29,
   "errors": [],
-  "fixtures_with_rows": 13,
+  "fixtures_with_rows": 14,
   "market_budget_stop": false,
-  "market_requests": 21,
+  "market_requests": 5,
   "match_detail": {
-    "bookmakers": 114,
+    "bookmakers": 119,
     "challenge_pages": 0,
-    "fixtures": 12,
-    "market_rows": 342,
-    "markets": 59,
-    "named_rows": 342,
+    "fixtures": 13,
+    "market_rows": 352,
+    "markets": 64,
+    "named_rows": 352,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 5,
+  "network_attempted": 2,
   "quoted_fixtures": [
     {
       "avg_p": 71.97015258320693,
@@ -312,6 +332,16 @@
       "w_score": 0.7021
     },
     {
+      "avg_p": 59.603995670605215,
+      "away": "JS Saoura",
+      "date": "2026-12-29",
+      "home": "MC Alger",
+      "league": "Ligue 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6628
+    },
+    {
       "avg_p": 57.785735494981886,
       "away": "MACCABI HAIFA",
       "date": "2026-12-29",
@@ -322,8 +352,8 @@
       "w_score": 0.5917
     }
   ],
-  "requests": 34,
-  "rows": 39,
+  "requests": 11,
+  "rows": 42,
   "schema": 1,
   "status": "ok"
 }

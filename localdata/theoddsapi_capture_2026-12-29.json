@@ -1,24 +1,12 @@
 {
   "added": 0,
-  "attempted": 1,
-  "attempted_fixtures": [
-    {
-      "away": "MACCABI HAIFA",
-      "date": "2026-12-29",
-      "home": "HAPOEL PETAH TIKVA",
-      "kickoff": "17:45",
-      "league": "IL1"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 47,
-  "captured_at": "2026-12-29T10:26:03+00:00",
+  "captured_at": "2026-12-29T13:28:07+00:00",
   "date": "2026-12-29",
-  "due_reasons": {
-    "first_at": 1
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -34,7 +22,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 46
+    "retry_cooldown": 47
   },
   "skipped": [
     "Portadown|Larne (retry cooldown (6h after failed attempt))",
@@ -55,6 +43,7 @@
     "Ironi Tiberias|Maccabi Petah Tikva (retry cooldown (6h after failed attempt))",
     "MC Alger|JS Saoura (retry cooldown (6h after failed attempt))",
     "Beitar Jerusalem|Bnei Sakhnin (retry cooldown (6h after failed attempt))",
+    "HAPOEL PETAH TIKVA|MACCABI HAIFA (retry cooldown (6h after failed attempt))",
     "Bromley|Oxford United (retry cooldown (6h after failed attempt))",
     "Forest Green Rovers|Solihull Moors (retry cooldown (6h after failed attempt))",
     "Grimsby Town|Oldham Athletic (retry cooldown (6h after failed attempt))",
@@ -85,6 +74,6 @@
     "Casa Pia|Famalic\u00e3o (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }
