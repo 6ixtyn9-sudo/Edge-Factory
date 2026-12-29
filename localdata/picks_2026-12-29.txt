@@ -1,6 +1,6 @@
 Edge Factory Picks — 2026-12-29
 ============================================================
-Generated at: 2026-12-29 00:30:01
+Generated at: 2026-12-29 03:33:53
 
 
 CERTIFIED CLEAN PICKS
@@ -9,7 +9,7 @@ CERTIFIED CLEAN PICKS
 
 CAUTION PICKS
 ============================================================
-  [1x2 unanimous[scoutingstats+vitibet] avg_p>=60] Portadown vs Larne                         KO 2026-12-29 21:45 SAST -> AWAY   avg 72%  w=0.71 @1.35
+  [1x2 unanimous[scoutingstats+vitibet] avg_p>=60] Portadown vs Larne                         KO 2026-12-29 21:45 SAST -> AWAY   avg 72%  w=0.71 @1.36
      bucket=CAUTION  league=scotland premiership:UNKNOWN  odds_band=1.35-1.50:UNKNOWN
      Rule pfc_26f7315efeea3f75f7feac53 | status=candidate | audit through 2026-12-29
      Historical validation (NOT live): ROI +0.4%; hit 75.5%; settled/priced 327/326; window [2026-11-01, 2026-11-29)
@@ -32,6 +32,14 @@ CAUTION PICKS
      Historical price basis: retrospective_same_side_donor; live prices require existing evidence gates
      Since activation (2026-12-11..2026-12-29): ROI -10.3%; hit 69.6%; settled/priced 23/17; archives 18/18
      Last 30d (2026-11-30..2026-12-29): ROI -3.6%; hit 71.0%; settled/priced 31/24; archives 29/29
+     Recorded pick rows incl. skipped/watchlist, NOT ticket returns; priced ROI may include quarantined/fallback quotes.
+  [1x2 unanimous[vitibet+zulubet] avg_p>=65] Middlesbrough FC vs Bolton                 KO 2026-12-29 21:45 SAST -> HOME   avg 67%  w=0.70 @1.39
+     bucket=CAUTION  league=england championship:UNKNOWN  odds_band=1.35-1.50:UNKNOWN
+     Rule pfc_7b4d4cee689124a74c7333c5 | status=candidate | audit through 2026-12-29
+     Historical validation (NOT live): ROI +0.8%; hit 76.0%; settled/priced 225/225; window [2026-10-23, 2026-11-20)
+     Historical price basis: retrospective_same_side_donor; live prices require existing evidence gates
+     Since activation (2026-11-20..2026-12-29): ROI unavailable; hit 100.0%; settled/priced 2/0; archives 39/39
+     Last 30d (2026-11-30..2026-12-29): ROI unavailable; hit 100.0%; settled/priced 2/0; archives 29/29
      Recorded pick rows incl. skipped/watchlist, NOT ticket returns; priced ROI may include quarantined/fallback quotes.
   [1x2 unanimous[bzzoiro+scoutingstats] avg_p>=65] West Bromwich Albion vs Preston North End  KO 2026-12-29 21:45 SAST -> HOME   avg 67%  w=0.72 @1.38
      bucket=CAUTION  league=england championship:UNKNOWN  odds_band=1.35-1.50:UNKNOWN
@@ -371,14 +379,7 @@ WATCHLIST — UNCORROBORATED SCOUTINGSTATS PRICE
 
 WATCHLIST — SUSPECT FUZZY PRICE MATCH
 ============================================================
-  [1x2 unanimous[vitibet+zulubet] avg_p>=65] Middlesbrough FC vs Bolton                 KO 2026-12-29 21:45 SAST -> HOME   avg 67%  w=0.70 @n/a
-     bucket=WATCHLIST_SUSPECT_PRICE  league=england championship:UNKNOWN  odds_band=NO_ODDS:UNKNOWN
-     Rule pfc_7b4d4cee689124a74c7333c5 | status=candidate | audit through 2026-12-29
-     Historical validation (NOT live): ROI +0.8%; hit 76.0%; settled/priced 225/225; window [2026-10-23, 2026-11-20)
-     Historical price basis: retrospective_same_side_donor; live prices require existing evidence gates
-     Since activation (2026-11-20..2026-12-29): ROI unavailable; hit 100.0%; settled/priced 2/0; archives 39/39
-     Last 30d (2026-11-30..2026-12-29): ROI unavailable; hit 100.0%; settled/priced 2/0; archives 29/29
-     Recorded pick rows incl. skipped/watchlist, NOT ticket returns; priced ROI may include quarantined/fallback quotes.
+  (none)
 
 WATCHLIST — UNKNOWN CONTEXT
 ============================================================
@@ -386,7 +387,7 @@ WATCHLIST — UNKNOWN CONTEXT
 
 SKIPPED — VETO CONTEXT
 ============================================================
-  [1x2 unanimous[feedinco+scoutingstats] avg_p>=50] Everton vs Manchester City                 KO 2026-12-29 22:15 SAST -> AWAY   avg 69%  w=0.67 @1.57
+  [1x2 unanimous[feedinco+scoutingstats] avg_p>=50] Everton vs Manchester City                 KO 2026-12-29 22:15 SAST -> AWAY   avg 69%  w=0.67 @1.61
      bucket=SKIPPED_VETO  league=england premier league:UNKNOWN  odds_band=1.50-1.75:VETO
      Rule pfc_9220d6950011a519f66bec7b | status=candidate | audit through 2026-12-29
      Historical validation (NOT live): ROI +8.4%; hit 75.0%; settled/priced 120/120; window [2026-11-15, 2026-12-13)

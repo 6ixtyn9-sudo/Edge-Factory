@@ -1,5 +1,5 @@
 {
-  "attempted": 1,
+  "attempted": 5,
   "attempted_fixtures": [
     {
       "avg_p": 71.97015258320693,
@@ -10,36 +10,76 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.706
+    },
+    {
+      "avg_p": 69.08322093336929,
+      "away": "Ajman",
+      "date": "2026-12-29",
+      "home": "Al Ain",
+      "league": "UAE Pro League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 68.88144329896907,
+      "away": "Bolton Wanderers",
+      "date": "2026-12-29",
+      "home": "Middlesbrough",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 68.81823292420125,
+      "away": "Manchester City",
+      "date": "2026-12-29",
+      "home": "Everton",
+      "league": "England - Premier League",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 67.96140086612691,
+      "away": "Wolves",
+      "date": "2026-12-29",
+      "home": "Watford",
+      "league": "England - Championship",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6656
     }
   ],
   "be_429": 2,
-  "be_cached": 0,
+  "be_cached": 1,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 0,
+  "cache_only": 1,
   "candidate_fixtures": 41,
-  "captured_at": "2026-12-28T22:25:37.681038+00:00",
+  "captured_at": "2026-12-29T01:28:06.460590+00:00",
   "date": "2026-12-29",
-  "deferred_fixtures": 40,
+  "deferred_fixtures": 36,
   "errors": [],
-  "fixtures_with_rows": 1,
+  "fixtures_with_rows": 3,
   "market_budget_stop": false,
-  "market_requests": 2,
+  "market_requests": 10,
   "match_detail": {
-    "bookmakers": 2,
+    "bookmakers": 27,
     "challenge_pages": 0,
-    "fixtures": 1,
-    "market_rows": 9,
-    "markets": 2,
-    "named_rows": 9,
+    "fixtures": 3,
+    "market_rows": 78,
+    "markets": 14,
+    "named_rows": 78,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 1,
+  "network_attempted": 4,
   "quoted_fixtures": [
     {
       "avg_p": 71.97015258320693,
@@ -50,10 +90,30 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.706
+    },
+    {
+      "avg_p": 68.88144329896907,
+      "away": "Bolton Wanderers",
+      "date": "2026-12-29",
+      "home": "Middlesbrough",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
+    },
+    {
+      "avg_p": 68.81823292420125,
+      "away": "Manchester City",
+      "date": "2026-12-29",
+      "home": "Everton",
+      "league": "England - Premier League",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6656
     }
   ],
-  "requests": 7,
-  "rows": 3,
+  "requests": 20,
+  "rows": 9,
   "schema": 1,
   "status": "ok"
 }
