@@ -1,5 +1,5 @@
 {
-  "attempted": 5,
+  "attempted": 7,
   "attempted_fixtures": [
     {
       "avg_p": 71.97015258320693,
@@ -50,36 +50,56 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 67.0,
+      "away": "Bolton",
+      "date": "2026-12-29",
+      "home": "Middlesbrough FC",
+      "league": "England: Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7001
+    },
+    {
+      "avg_p": 66.80545941294578,
+      "away": "Preston North End",
+      "date": "2026-12-29",
+      "home": "West Bromwich Albion",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
     }
   ],
   "be_429": 2,
-  "be_cached": 1,
+  "be_cached": 5,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 1,
+  "cache_only": 5,
   "candidate_fixtures": 41,
-  "captured_at": "2026-12-29T01:28:06.460590+00:00",
+  "captured_at": "2026-12-29T04:23:31.966477+00:00",
   "date": "2026-12-29",
-  "deferred_fixtures": 36,
+  "deferred_fixtures": 34,
   "errors": [],
-  "fixtures_with_rows": 3,
+  "fixtures_with_rows": 5,
   "market_budget_stop": false,
-  "market_requests": 10,
+  "market_requests": 8,
   "match_detail": {
-    "bookmakers": 27,
+    "bookmakers": 45,
     "challenge_pages": 0,
-    "fixtures": 3,
-    "market_rows": 78,
-    "markets": 14,
-    "named_rows": 78,
+    "fixtures": 5,
+    "market_rows": 140,
+    "markets": 23,
+    "named_rows": 140,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 4,
+  "network_attempted": 2,
   "quoted_fixtures": [
     {
       "avg_p": 71.97015258320693,
@@ -110,10 +130,30 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 67.0,
+      "away": "Bolton",
+      "date": "2026-12-29",
+      "home": "Middlesbrough FC",
+      "league": "England: Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7001
+    },
+    {
+      "avg_p": 66.80545941294578,
+      "away": "Preston North End",
+      "date": "2026-12-29",
+      "home": "West Bromwich Albion",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7162
     }
   ],
-  "requests": 20,
-  "rows": 9,
+  "requests": 15,
+  "rows": 15,
   "schema": 1,
   "status": "ok"
 }

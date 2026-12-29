@@ -10,23 +10,37 @@
     "remaining_today": 21,
     "spent_today": 4
   },
-  "captured_at": "2026-12-29T01:28:06+00:00",
+  "budget_deferred": 3,
+  "captured_at": "2026-12-29T04:23:31+00:00",
+  "coverage_floor": 37,
   "date": "2026-12-29",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
   "excluded_srl_fixtures": 11,
   "excluded_wrong_sport_fixtures": 0,
   "fixtures": 113,
+  "future_slate_fixtures": 35,
   "keys": 3,
+  "market_census": "oddspapi_market_census_2026-12.json",
+  "market_census_distinct": 0,
   "markets": {},
+  "markets_source": "cache",
   "matched": 0,
-  "pending_fixtures": 0,
+  "odds_vocabulary": "unchanged",
+  "parse_skips_classified": {
+    "expected": {},
+    "loss_or_diagnosis": {}
+  },
+  "pending_fixtures": 3,
   "quoted_fixtures": [],
+  "reserved_requests": 21,
   "rows": 0,
   "schema": 1,
   "slate_candidate_fixtures": 42,
   "slate_match_mode": "exact_normalized_pair",
+  "slate_priority_fixtures": 0,
   "slate_provider_overlap_fixtures": 35,
+  "slate_state": "readable",
   "slate_unmatched_fixtures": [
     {
       "away": "Wolves",
@@ -72,5 +86,5 @@
     }
   ],
   "source": "oddspapi_odds",
-  "status": "nothing_pending"
+  "status": "reserved"
 }
