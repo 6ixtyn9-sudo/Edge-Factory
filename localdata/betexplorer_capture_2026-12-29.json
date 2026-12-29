@@ -1,5 +1,5 @@
 {
-  "attempted": 7,
+  "attempted": 10,
   "attempted_fixtures": [
     {
       "avg_p": 71.97015258320693,
@@ -70,36 +70,66 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.7162
+    },
+    {
+      "avg_p": 66.5,
+      "away": "Darlington 1883",
+      "date": "2026-12-29",
+      "home": "South Shields",
+      "league": "England: National League - North",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7001
+    },
+    {
+      "avg_p": 65.5,
+      "away": "Preston",
+      "date": "2026-12-29",
+      "home": "West Brom",
+      "league": "England: Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7001
+    },
+    {
+      "avg_p": 64.17860324247283,
+      "away": "Maccabi Haifa",
+      "date": "2026-12-29",
+      "home": "Hapoel Petah Tikva",
+      "league": "Ligat ha'Al",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.706
     }
   ],
   "be_429": 2,
-  "be_cached": 5,
+  "be_cached": 7,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 5,
+  "cache_only": 7,
   "candidate_fixtures": 41,
-  "captured_at": "2026-12-29T04:23:31.966477+00:00",
+  "captured_at": "2026-12-29T07:25:57.788833+00:00",
   "date": "2026-12-29",
-  "deferred_fixtures": 34,
+  "deferred_fixtures": 31,
   "errors": [],
-  "fixtures_with_rows": 5,
+  "fixtures_with_rows": 7,
   "market_budget_stop": false,
-  "market_requests": 8,
+  "market_requests": 10,
   "match_detail": {
-    "bookmakers": 45,
+    "bookmakers": 66,
     "challenge_pages": 0,
-    "fixtures": 5,
-    "market_rows": 140,
-    "markets": 23,
-    "named_rows": 140,
+    "fixtures": 7,
+    "market_rows": 205,
+    "markets": 34,
+    "named_rows": 205,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 2,
+  "network_attempted": 3,
   "quoted_fixtures": [
     {
       "avg_p": 71.97015258320693,
@@ -150,10 +180,30 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.7162
+    },
+    {
+      "avg_p": 65.5,
+      "away": "Preston",
+      "date": "2026-12-29",
+      "home": "West Brom",
+      "league": "England: Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7001
+    },
+    {
+      "avg_p": 64.17860324247283,
+      "away": "Maccabi Haifa",
+      "date": "2026-12-29",
+      "home": "Hapoel Petah Tikva",
+      "league": "Ligat ha'Al",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.706
     }
   ],
-  "requests": 15,
-  "rows": 15,
+  "requests": 19,
+  "rows": 21,
   "schema": 1,
   "status": "ok"
 }

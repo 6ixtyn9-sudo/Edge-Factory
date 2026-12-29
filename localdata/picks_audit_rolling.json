@@ -69,11 +69,11 @@
       "wins": 50
     },
     "WATCHLIST_NO_ODDS": {
-      "hit_rate": 0.6,
+      "hit_rate": 0.607843,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 50,
-      "wins": 30
+      "settled_picks": 51,
+      "wins": 31
     },
     "WATCHLIST_SUSPECT_PRICE": {
       "hit_rate": 0.625,
@@ -124,20 +124,20 @@
       "wins": 223
     },
     "none": {
-      "hit_rate": 0.6,
+      "hit_rate": 0.607843,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 50,
-      "wins": 30
+      "settled_picks": 51,
+      "wins": 31
     }
   },
   "by_odds_source": {
     "UNKNOWN": {
-      "hit_rate": 0.606061,
+      "hit_rate": 0.61194,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 66,
-      "wins": 40
+      "settled_picks": 67,
+      "wins": 41
     },
     "betexplorer_odds": {
       "hit_rate": 0.655172,
@@ -198,22 +198,22 @@
       "wins": 10
     },
     "UNMATCHED": {
-      "hit_rate": 0.6,
+      "hit_rate": 0.607843,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 50,
-      "wins": 30
+      "settled_picks": 51,
+      "wins": 31
     }
   },
   "by_price_quarantine_reason": {
     "NONE": {
       "avg_suspect_price": null,
-      "hit_rate": 0.612821,
+      "hit_rate": 0.613811,
       "priced_picks": 341,
       "roi": -0.029635,
-      "settled_picks": 390,
+      "settled_picks": 391,
       "suspect_price_captures": 0,
-      "wins": 239
+      "wins": 240
     },
     "alias_fuzzy": {
       "avg_suspect_price": 1.679225,
@@ -280,11 +280,11 @@
       "wins": 1
     },
     "pfc_1fcfc18366bc4ef0fecb48e8": {
-      "hit_rate": 0.5625,
+      "hit_rate": 0.575758,
       "priced_picks": 14,
       "roi": -0.017136,
-      "settled_picks": 32,
-      "wins": 18
+      "settled_picks": 33,
+      "wins": 19
     },
     "pfc_26f7315efeea3f75f7feac53": {
       "hit_rate": 0.692308,
@@ -480,13 +480,13 @@
   "late_additions_on_rewritten_ledgers": 4,
   "morning_baseline_rows": 535,
   "overall": {
-    "hit_rate": 0.624113,
+    "hit_rate": 0.625,
     "priced_picks": 357,
     "roi": -0.023013,
-    "settled_picks": 423,
-    "wins": 264
+    "settled_picks": 424,
+    "wins": 265
   },
-  "pending_result_picks": 9,
+  "pending_result_picks": 8,
   "population_definitions": {
     "hit_rate": "wins / all settled picks, including unpriced",
     "roi": "priced-leg P&L / valid priced picks",
@@ -4753,33 +4753,33 @@
               "wins": 9
             },
             "UNMATCHED": {
-              "hit_rate": 0.5,
+              "hit_rate": 0.526316,
               "priced_picks": 0,
               "roi": null,
-              "settled_picks": 18,
-              "wins": 9
+              "settled_picks": 19,
+              "wins": 10
             }
           },
           "by_price_quarantine_reason": {
             "NONE": {
-              "hit_rate": 0.5625,
+              "hit_rate": 0.575758,
               "priced_picks": 14,
               "roi": -0.017136,
-              "settled_picks": 32,
-              "wins": 18
+              "settled_picks": 33,
+              "wins": 19
             }
           },
           "end": "2026-12-29",
           "first_observed_pick": "2026-12-15",
-          "hit_rate": 0.5625,
+          "hit_rate": 0.575758,
           "last_observed_pick": "2026-12-28",
           "missing_archive_dates": [],
           "priced_picks": 14,
-          "pricing_coverage": 0.4375,
+          "pricing_coverage": 0.42424242424242425,
           "roi": -0.017136,
-          "settled_picks": 32,
+          "settled_picks": 33,
           "start": "2026-11-30",
-          "wins": 18
+          "wins": 19
         },
         "registry_status": "candidate",
         "since_activation": {
@@ -4811,33 +4811,33 @@
               "wins": 6
             },
             "UNMATCHED": {
-              "hit_rate": 0.5,
+              "hit_rate": 0.529412,
               "priced_picks": 0,
               "roi": null,
-              "settled_picks": 16,
-              "wins": 8
+              "settled_picks": 17,
+              "wins": 9
             }
           },
           "by_price_quarantine_reason": {
             "NONE": {
-              "hit_rate": 0.518519,
+              "hit_rate": 0.535714,
               "priced_picks": 11,
               "roi": -0.124536,
-              "settled_picks": 27,
-              "wins": 14
+              "settled_picks": 28,
+              "wins": 15
             }
           },
           "end": "2026-12-29",
           "first_observed_pick": "2026-12-18",
-          "hit_rate": 0.518519,
+          "hit_rate": 0.535714,
           "last_observed_pick": "2026-12-28",
           "missing_archive_dates": [],
           "priced_picks": 11,
-          "pricing_coverage": 0.4074074074074074,
+          "pricing_coverage": 0.39285714285714285,
           "roi": -0.124536,
-          "settled_picks": 27,
+          "settled_picks": 28,
           "start": "2026-12-18",
-          "wins": 14
+          "wins": 15
         },
         "since_activation_unavailable_reason": null
       },
@@ -26937,12 +26937,12 @@
   "same_day_cutoff": "2026-12-29",
   "same_day_excluded": 46,
   "secondary_stats": {
-    "btts_total": 361,
+    "btts_total": 362,
     "btts_wins": 192,
-    "over25_total": 361,
+    "over25_total": 362,
     "over25_wins": 222,
-    "team_o15_total": 361,
-    "team_o15_wins": 231
+    "team_o15_total": 362,
+    "team_o15_wins": 232
   },
   "settled_ledger": [
     {
@@ -39097,6 +39097,35 @@
       "won": false
     },
     {
+      "avg_p": 83.0,
+      "date": "2026-12-28",
+      "gs": 0,
+      "hs": 2,
+      "market": "1x2",
+      "match": "Maccabi Yavne vs Hapoel Mahane Yehuda",
+      "notes_audit": [],
+      "odds": null,
+      "odds_match_method": "none",
+      "odds_source": "UNKNOWN",
+      "outcome": "home",
+      "parsed_stats": {
+        "away_o15_expected": null,
+        "away_o15_hit": null,
+        "btts_expected": null,
+        "btts_hit": null,
+        "home_o15_expected": null,
+        "home_o15_hit": null,
+        "over25_expected": null,
+        "over25_hit": null,
+        "top_scores": []
+      },
+      "price_evidence": "UNMATCHED",
+      "price_quarantine_reason": "NONE",
+      "selection": "home",
+      "suspect_price": null,
+      "won": true
+    },
+    {
       "avg_p": 55.50000000000001,
       "date": "2026-12-28",
       "gs": 2,
@@ -39470,27 +39499,9 @@
       "pick": "away",
       "reason": "pending_or_unmatched_result",
       "rule": "pfc_1fcfc18366bc4ef0fecb48e8"
-    },
-    {
-      "away": "Hapoel Mahane Yehuda",
-      "away_key_candidates": [
-        "hapoelmah"
-      ],
-      "bucket": "WATCHLIST_NO_ODDS",
-      "date": "2026-12-28",
-      "home": "Maccabi Yavne",
-      "home_key_candidates": [
-        "maccabiya"
-      ],
-      "league": "Israel - Liga Alef South",
-      "match": "Maccabi Yavne vs Hapoel Mahane Yehuda",
-      "odds": null,
-      "pick": "home",
-      "reason": "pending_or_unmatched_result",
-      "rule": "pfc_1fcfc18366bc4ef0fecb48e8"
     }
   ],
-  "unmatched_result_picks": 9,
+  "unmatched_result_picks": 8,
   "unsafe_regular_ledger_dates": [
     "2026-11-30",
     "2026-12-01",
@@ -39641,12 +39652,12 @@
         "z_vs_implied": 0.699
       },
       "WATCHLIST_NO_ODDS|unpriced|UNMATCHED": {
-        "hit_rate": 0.6,
+        "hit_rate": 0.607843,
         "implied_hit_rate": null,
         "priced_picks": 0,
         "roi": null,
-        "settled_picks": 50,
-        "wins": 30,
+        "settled_picks": 51,
+        "wins": 31,
         "z_vs_implied": null
       },
       "WATCHLIST_SUSPECT_PRICE|unpriced|SUSPECT_ALIAS_FUZZY": {
