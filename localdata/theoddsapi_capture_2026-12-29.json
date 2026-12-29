@@ -1,12 +1,24 @@
 {
   "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
-  "candidate_fixtures": 43,
-  "captured_at": "2026-12-29T07:29:21+00:00",
+  "attempted": 1,
+  "attempted_fixtures": [
+    {
+      "away": "MACCABI HAIFA",
+      "date": "2026-12-29",
+      "home": "HAPOEL PETAH TIKVA",
+      "kickoff": "17:45",
+      "league": "IL1"
+    }
+  ],
+  "candidate_fixtures": 47,
+  "captured_at": "2026-12-29T10:26:03+00:00",
   "date": "2026-12-29",
-  "due_reasons": {},
-  "errors": [],
+  "due_reasons": {
+    "first_at": 1
+  },
+  "errors": [
+    "KeysExhausted"
+  ],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -22,23 +34,24 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 43
+    "retry_cooldown": 46
   },
   "skipped": [
     "Portadown|Larne (retry cooldown (6h after failed attempt))",
     "Al Ain|Ajman (retry cooldown (6h after failed attempt))",
     "Middlesbrough|Bolton Wanderers (retry cooldown (6h after failed attempt))",
     "Everton|Manchester City (retry cooldown (6h after failed attempt))",
+    "GRIMSBY|OLDHAM (retry cooldown (6h after failed attempt))",
+    "READING|PETERBOROUGH (retry cooldown (6h after failed attempt))",
     "Watford|Wolves (retry cooldown (6h after failed attempt))",
     "Middlesbrough FC|Bolton (retry cooldown (6h after failed attempt))",
     "West Bromwich Albion|Preston North End (retry cooldown (6h after failed attempt))",
     "South Shields|Darlington 1883 (retry cooldown (6h after failed attempt))",
     "West Brom|Preston (retry cooldown (6h after failed attempt))",
-    "Hapoel Petah Tikva|Maccabi Haifa (retry cooldown (6h after failed attempt))",
     "Norwich City|Charlton Athletic (retry cooldown (6h after failed attempt))",
-    "Reading|Peterborough United (retry cooldown (6h after failed attempt))",
     "Benfica|Sporting CP (retry cooldown (6h after failed attempt))",
     "AFC Wimbledon|Luton Town (retry cooldown (6h after failed attempt))",
+    "Hapoel Petah Tikva|Maccabi Haifa (retry cooldown (6h after failed attempt))",
     "Ironi Tiberias|Maccabi Petah Tikva (retry cooldown (6h after failed attempt))",
     "MC Alger|JS Saoura (retry cooldown (6h after failed attempt))",
     "Beitar Jerusalem|Bnei Sakhnin (retry cooldown (6h after failed attempt))",
@@ -54,6 +67,7 @@
     "Hull City|Leeds United (retry cooldown (6h after failed attempt))",
     "Boston United|Harrogate Town (retry cooldown (6h after failed attempt))",
     "Colchester United|Crawley Town (retry cooldown (6h after failed attempt))",
+    "WYCOMBE|STEVENAGE (retry cooldown (6h after failed attempt))",
     "Wycombe Wanderers|Stevenage (retry cooldown (6h after failed attempt))",
     "Leyton Orient|Leicester City (retry cooldown (6h after failed attempt))",
     "Rochdale|Salford City (retry cooldown (6h after failed attempt))",
@@ -66,10 +80,11 @@
     "Cambridge United|Doncaster Rovers (retry cooldown (6h after failed attempt))",
     "Stockport County|Huddersfield Town (retry cooldown (6h after failed attempt))",
     "York City|Fleetwood Town (retry cooldown (6h after failed attempt))",
+    "CREWE|TRANMERE (retry cooldown (6h after failed attempt))",
     "Penafiel|Amarante FC (retry cooldown (6h after failed attempt))",
     "Casa Pia|Famalic\u00e3o (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "not_due",
+  "status": "error",
   "unmatched_reasons": {}
 }

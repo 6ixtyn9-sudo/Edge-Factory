@@ -1,5 +1,5 @@
 {
-  "attempted": 10,
+  "attempted": 16,
   "attempted_fixtures": [
     {
       "avg_p": 71.97015258320693,
@@ -40,6 +40,26 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 68.0,
+      "away": "OLDHAM",
+      "date": "2026-12-29",
+      "home": "GRIMSBY",
+      "league": "EN2",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
+    },
+    {
+      "avg_p": 68.0,
+      "away": "PETERBOROUGH",
+      "date": "2026-12-29",
+      "home": "READING",
+      "league": "EN1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
     },
     {
       "avg_p": 67.96140086612691,
@@ -100,36 +120,76 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.706
+    },
+    {
+      "avg_p": 62.7739992482616,
+      "away": "Charlton Athletic",
+      "date": "2026-12-29",
+      "home": "Norwich City",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7021
+    },
+    {
+      "avg_p": 62.11349635990293,
+      "away": "Peterborough United",
+      "date": "2026-12-29",
+      "home": "Reading",
+      "league": "League One",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7021
+    },
+    {
+      "avg_p": 60.60570525924549,
+      "away": "Luton Town",
+      "date": "2026-12-29",
+      "home": "AFC Wimbledon",
+      "league": "League One",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.7021
+    },
+    {
+      "avg_p": 57.785735494981886,
+      "away": "MACCABI HAIFA",
+      "date": "2026-12-29",
+      "home": "HAPOEL PETAH TIKVA",
+      "league": "IL1",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.5917
     }
   ],
   "be_429": 2,
-  "be_cached": 7,
+  "be_cached": 11,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 7,
-  "candidate_fixtures": 41,
-  "captured_at": "2026-12-29T07:25:57.788833+00:00",
+  "cache_only": 11,
+  "candidate_fixtures": 47,
+  "captured_at": "2026-12-29T10:21:25.403530+00:00",
   "date": "2026-12-29",
   "deferred_fixtures": 31,
   "errors": [],
-  "fixtures_with_rows": 7,
+  "fixtures_with_rows": 13,
   "market_budget_stop": false,
-  "market_requests": 10,
+  "market_requests": 21,
   "match_detail": {
-    "bookmakers": 66,
+    "bookmakers": 114,
     "challenge_pages": 0,
-    "fixtures": 7,
-    "market_rows": 205,
-    "markets": 34,
-    "named_rows": 205,
+    "fixtures": 12,
+    "market_rows": 342,
+    "markets": 59,
+    "named_rows": 342,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 3,
+  "network_attempted": 5,
   "quoted_fixtures": [
     {
       "avg_p": 71.97015258320693,
@@ -160,6 +220,26 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6656
+    },
+    {
+      "avg_p": 68.0,
+      "away": "OLDHAM",
+      "date": "2026-12-29",
+      "home": "GRIMSBY",
+      "league": "EN2",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
+    },
+    {
+      "avg_p": 68.0,
+      "away": "PETERBOROUGH",
+      "date": "2026-12-29",
+      "home": "READING",
+      "league": "EN1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
     },
     {
       "avg_p": 67.0,
@@ -200,10 +280,50 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.706
+    },
+    {
+      "avg_p": 62.7739992482616,
+      "away": "Charlton Athletic",
+      "date": "2026-12-29",
+      "home": "Norwich City",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7021
+    },
+    {
+      "avg_p": 62.11349635990293,
+      "away": "Peterborough United",
+      "date": "2026-12-29",
+      "home": "Reading",
+      "league": "League One",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7021
+    },
+    {
+      "avg_p": 60.60570525924549,
+      "away": "Luton Town",
+      "date": "2026-12-29",
+      "home": "AFC Wimbledon",
+      "league": "League One",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.7021
+    },
+    {
+      "avg_p": 57.785735494981886,
+      "away": "MACCABI HAIFA",
+      "date": "2026-12-29",
+      "home": "HAPOEL PETAH TIKVA",
+      "league": "IL1",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.5917
     }
   ],
-  "requests": 19,
-  "rows": 21,
+  "requests": 34,
+  "rows": 39,
   "schema": 1,
   "status": "ok"
 }

@@ -52,7 +52,7 @@
     "2026-12-28",
     "2026-12-29"
   ],
-  "archived_pick_rows": 539,
+  "archived_pick_rows": 540,
   "by_bucket": {
     "CAUTION": {
       "hit_rate": 0.566406,
@@ -477,7 +477,7 @@
     "unscorable": {}
   },
   "include_same_day": false,
-  "late_additions_on_rewritten_ledgers": 4,
+  "late_additions_on_rewritten_ledgers": 5,
   "morning_baseline_rows": 535,
   "overall": {
     "hit_rate": 0.625,
@@ -498,9 +498,9 @@
   "rule_performance_windows": {
     "archive_receipt": {
       "empty_regular_ledger_dates": [],
-      "late_additions_on_rewritten_ledgers": 37,
+      "late_additions_on_rewritten_ledgers": 38,
       "morning_baseline_rows": 1672,
-      "name_variant_duplicates_skipped": 4,
+      "name_variant_duplicates_skipped": 6,
       "regular_only_rows": 0,
       "unsafe_regular_ledger_dates": [
         "2026-11-01",
@@ -560,7 +560,7 @@
         "2026-12-28",
         "2026-12-29"
       ],
-      "verified_late_additions": 37
+      "verified_late_additions": 38
     },
     "end": "2026-12-29",
     "history_start": "2026-10-20",
@@ -26935,7 +26935,7 @@
     "same_day_cutoff": "2026-12-29"
   },
   "same_day_cutoff": "2026-12-29",
-  "same_day_excluded": 46,
+  "same_day_excluded": 47,
   "secondary_stats": {
     "btts_total": 362,
     "btts_wins": 192,
@@ -39531,7 +39531,7 @@
     "2026-12-28",
     "2026-12-29"
   ],
-  "verified_late_additions": 4,
+  "verified_late_additions": 5,
   "veto_deep_dive": {
     "all_buckets_band_evidence": {
       "CAUTION|1.50-2.00|APPROVED_DONOR_PRICE": {

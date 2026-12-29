@@ -175,9 +175,12 @@
       "coherence_withheld_fixtures": 3,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 0,
-      "join_miss_counts": {},
-      "pa_matched": 0,
+      "join_matched_rows": 9,
+      "join_miss_counts": {
+        "fixture_key_miss": 7380,
+        "no_pick_for_fixture": 166
+      },
+      "pa_matched": 7,
       "pa_raw": 7555,
       "pa_scored": 7555,
       "reason": null,
@@ -261,7 +264,7 @@
           "unknown_market:asian_total_goals": 4,
           "unsupported_market:correct_score": 29
         },
-        "card_fixture_count": 0,
+        "card_fixture_count": 10,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
           "live_price": 118
@@ -274,7 +277,9 @@
       "canonicalization_dropped": 0,
       "freshness_h": null,
       "join_matched_rows": 0,
-      "join_miss_counts": {},
+      "join_miss_counts": {
+        "fixture_key_miss": 4
+      },
       "reason": "cache_rows_pending_join",
       "sa_matched": 0,
       "sa_raw": 4,
