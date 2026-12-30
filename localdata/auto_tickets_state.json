@@ -2,7 +2,86 @@
   "base_pct": 100.0,
   "bank": 113.71630999999998,
   "cycle_base": 456.154568,
-  "open_slips": [],
+  "open_slips": [
+    {
+      "date": "2026-12-30",
+      "accas": [
+        {
+          "legs": [
+            {
+              "match": "Hap. Ramat Gan vs Hapoel Tel Aviv",
+              "pick": "AWAY",
+              "prob": 0.94,
+              "odds": 1.47,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-30",
+                "Hap. Ramat Gan",
+                "Hapoel Tel Aviv"
+              ]
+            },
+            {
+              "match": "Shabab Al Ahli Dubai vs Al-Ittihad Kalba",
+              "pick": "HOME",
+              "prob": 0.715,
+              "odds": 1.5181,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-30",
+                "Shabab Al Ahli Dubai",
+                "Al-Ittihad Kalba"
+              ]
+            }
+          ],
+          "odds": 2.23,
+          "stake_pct": 14.2145
+        },
+        {
+          "legs": [
+            {
+              "match": "Maccabi Tel Aviv vs H. Beer Sheva",
+              "pick": "HOME",
+              "prob": 0.83,
+              "odds": 1.8,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-30",
+                "Maccabi Tel Aviv",
+                "H. Beer Sheva"
+              ]
+            },
+            {
+              "match": "Al Wahda vs Hatta",
+              "pick": "HOME",
+              "prob": 0.7637400290065266,
+              "odds": 1.3704,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-30",
+                "Al Wahda",
+                "Hatta"
+              ]
+            }
+          ],
+          "odds": 2.47,
+          "stake_pct": 14.2145
+        }
+      ],
+      "staked_pct": 28.429
+    }
+  ],
   "history": [
     {
       "date": "2026-08-28",

@@ -1,5 +1,5 @@
 {
-  "attempted": 2,
+  "attempted": 12,
   "attempted_fixtures": [
     {
       "avg_p": 94.0,
@@ -20,36 +20,136 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6052
+    },
+    {
+      "avg_p": 83.0,
+      "away": "Ittihad Kalba",
+      "date": "2026-12-30",
+      "home": "Shabab Al Ahli Dubai",
+      "league": "United Arab Emirates - UAE League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6052
+    },
+    {
+      "avg_p": 82.00973965162017,
+      "away": "Dundee",
+      "date": "2026-12-30",
+      "home": "Rangers",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.8189
+    },
+    {
+      "avg_p": 76.69458738326664,
+      "away": "Arsenal",
+      "date": "2026-12-30",
+      "home": "Fulham",
+      "league": "England - Premier League",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 76.37400290065266,
+      "away": "Hatta",
+      "date": "2026-12-30",
+      "home": "Al Wahda",
+      "league": "United Arab Emirates - UAE League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 71.5,
+      "away": "Al-Ittihad Kalba",
+      "date": "2026-12-30",
+      "home": "Shabab Al Ahli Dubai",
+      "league": "United-Arab-Emirates: Pro League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7001
+    },
+    {
+      "avg_p": 70.83552568868554,
+      "away": "Sunderland",
+      "date": "2026-12-30",
+      "home": "Manchester Utd",
+      "league": "England - Premier League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 67.91500904159132,
+      "away": "BG Pathum United",
+      "date": "2026-12-30",
+      "home": "Buriram United",
+      "league": "Thai Premier League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 66.92058165548099,
+      "away": "Bani Yas",
+      "date": "2026-12-30",
+      "home": "Al Jazira",
+      "league": "UAE Pro League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 65.72131684930224,
+      "away": "Celtic",
+      "date": "2026-12-30",
+      "home": "Dundee United",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 56.00000000000001,
+      "away": "ARSENAL",
+      "date": "2026-12-30",
+      "home": "FULHAM",
+      "league": "ENP",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.5523
     }
   ],
   "be_429": 2,
-  "be_cached": 1,
+  "be_cached": 3,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 1,
+  "cache_only": 3,
   "candidate_fixtures": 30,
-  "captured_at": "2026-12-30T01:28:59.275927+00:00",
+  "captured_at": "2026-12-30T04:29:18.136850+00:00",
   "date": "2026-12-30",
-  "deferred_fixtures": 28,
+  "deferred_fixtures": 18,
   "errors": [],
-  "fixtures_with_rows": 2,
+  "fixtures_with_rows": 6,
   "market_budget_stop": false,
-  "market_requests": 1,
+  "market_requests": 15,
   "match_detail": {
-    "bookmakers": 4,
+    "bookmakers": 41,
     "challenge_pages": 0,
-    "fixtures": 2,
-    "market_rows": 4,
-    "markets": 2,
-    "named_rows": 4,
+    "fixtures": 5,
+    "market_rows": 108,
+    "markets": 20,
+    "named_rows": 108,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 1,
+  "network_attempted": 9,
   "quoted_fixtures": [
     {
       "avg_p": 94.0,
@@ -70,10 +170,50 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6052
+    },
+    {
+      "avg_p": 82.00973965162017,
+      "away": "Dundee",
+      "date": "2026-12-30",
+      "home": "Rangers",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.8189
+    },
+    {
+      "avg_p": 76.69458738326664,
+      "away": "Arsenal",
+      "date": "2026-12-30",
+      "home": "Fulham",
+      "league": "England - Premier League",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 70.83552568868554,
+      "away": "Sunderland",
+      "date": "2026-12-30",
+      "home": "Manchester Utd",
+      "league": "England - Premier League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6656
+    },
+    {
+      "avg_p": 56.00000000000001,
+      "away": "ARSENAL",
+      "date": "2026-12-30",
+      "home": "FULHAM",
+      "league": "ENP",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.5523
     }
   ],
-  "requests": 6,
-  "rows": 6,
+  "requests": 35,
+  "rows": 18,
   "schema": 1,
   "status": "ok"
 }
