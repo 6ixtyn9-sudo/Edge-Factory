@@ -1,26 +1,6 @@
 {
-  "attempted": 21,
+  "attempted": 19,
   "attempted_fixtures": [
-    {
-      "avg_p": 94.0,
-      "away": "Hapoel Tel Aviv",
-      "date": "2026-12-30",
-      "home": "Hap. Ramat Gan",
-      "league": "Israel - Ligat ha'Al",
-      "market": "1x2",
-      "pick": "away",
-      "w_score": 0.6052
-    },
-    {
-      "avg_p": 83.0,
-      "away": "H. Beer Sheva",
-      "date": "2026-12-30",
-      "home": "Maccabi Tel Aviv",
-      "league": "Israel - Ligat ha'Al",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.6052
-    },
     {
       "avg_p": 82.00973965162017,
       "away": "Dundee",
@@ -50,16 +30,6 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6656
-    },
-    {
-      "avg_p": 66.92058165548099,
-      "away": "Bani Yas",
-      "date": "2026-12-30",
-      "home": "Al Jazira",
-      "league": "UAE Pro League",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.706
     },
     {
       "avg_p": 65.72131684930224,
@@ -110,16 +80,6 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.6656
-    },
-    {
-      "avg_p": 58.39151253965404,
-      "away": "HAPOEL TEL AVIV",
-      "date": "2026-12-30",
-      "home": "HAPOEL RAMAT GAN",
-      "league": "IL1",
-      "market": "1x2",
-      "pick": "away",
-      "w_score": 0.5917
     },
     {
       "avg_p": 58.37654065001446,
@@ -210,29 +170,49 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.5911
+    },
+    {
+      "avg_p": 45.17338822868907,
+      "away": "MOTHERWELL",
+      "date": "2026-12-30",
+      "home": "ABERDEEN",
+      "league": "SCP",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 43.68454179254783,
+      "away": "Nottingham Forest",
+      "date": "2026-12-30",
+      "home": "Newcastle United",
+      "league": "Premier League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6123
     }
   ],
-  "be_429": 2,
-  "be_cached": 19,
-  "be_cooling_down": true,
+  "be_429": 0,
+  "be_cached": 17,
+  "be_cooling_down": false,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 19,
-  "candidate_fixtures": 24,
-  "captured_at": "2026-12-30T13:22:36.989350+00:00",
+  "cache_only": 17,
+  "candidate_fixtures": 19,
+  "captured_at": "2026-12-30T16:21:54.440022+00:00",
   "date": "2026-12-30",
-  "deferred_fixtures": 3,
+  "deferred_fixtures": 0,
   "errors": [],
   "fixtures_with_rows": 16,
   "market_budget_stop": false,
-  "market_requests": 9,
+  "market_requests": 10,
   "match_detail": {
-    "bookmakers": 146,
+    "bookmakers": 170,
     "challenge_pages": 0,
-    "fixtures": 15,
-    "market_rows": 412,
-    "markets": 71,
-    "named_rows": 412,
+    "fixtures": 17,
+    "market_rows": 480,
+    "markets": 83,
+    "named_rows": 480,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
@@ -241,26 +221,6 @@
   "max_fixtures": 12,
   "network_attempted": 2,
   "quoted_fixtures": [
-    {
-      "avg_p": 94.0,
-      "away": "Hapoel Tel Aviv",
-      "date": "2026-12-30",
-      "home": "Hap. Ramat Gan",
-      "league": "Israel - Ligat ha'Al",
-      "market": "1x2",
-      "pick": "away",
-      "w_score": 0.6052
-    },
-    {
-      "avg_p": 83.0,
-      "away": "H. Beer Sheva",
-      "date": "2026-12-30",
-      "home": "Maccabi Tel Aviv",
-      "league": "Israel - Ligat ha'Al",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.6052
-    },
     {
       "avg_p": 82.00973965162017,
       "away": "Dundee",
@@ -400,6 +360,26 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.5911
+    },
+    {
+      "avg_p": 45.17338822868907,
+      "away": "MOTHERWELL",
+      "date": "2026-12-30",
+      "home": "ABERDEEN",
+      "league": "SCP",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 43.68454179254783,
+      "away": "Nottingham Forest",
+      "date": "2026-12-30",
+      "home": "Newcastle United",
+      "league": "Premier League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6123
     }
   ],
   "requests": 16,

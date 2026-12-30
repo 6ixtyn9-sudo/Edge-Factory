@@ -36,19 +36,19 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 132,
-      "be_raw": 45,
-      "be_usable": 45,
+      "be_matched": 131,
+      "be_raw": 51,
+      "be_usable": 48,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 15,
+      "join_matched_rows": 16,
       "join_miss_counts": {
-        "fixture_key_miss": 2,
-        "no_pick_for_fixture": 28
+        "fixture_key_miss": 6,
+        "no_pick_for_fixture": 26
       },
       "reason": null,
       "status": "cache_only"
@@ -155,15 +155,15 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 493,
+      "join_matched_rows": 540,
       "join_miss_counts": {
-        "fixture_key_miss": 21826,
-        "market_unsupported": 10109,
-        "no_pick_for_fixture": 7610
+        "fixture_key_miss": 25717,
+        "market_unsupported": 12895,
+        "no_pick_for_fixture": 10565
       },
-      "op_matched": 7,
-      "op_raw": 40038,
-      "op_usable": 40038,
+      "op_matched": 23,
+      "op_raw": 49717,
+      "op_usable": 49717,
       "reason": null,
       "status": "cache_only"
     },
@@ -182,12 +182,12 @@
       "coherence_withheld_fixtures": 3,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 26,
+      "join_matched_rows": 24,
       "join_miss_counts": {
-        "fixture_key_miss": 7241,
-        "no_pick_for_fixture": 288
+        "fixture_key_miss": 7279,
+        "no_pick_for_fixture": 252
       },
-      "pa_matched": 174,
+      "pa_matched": 163,
       "pa_raw": 7555,
       "pa_scored": 7555,
       "reason": null,
@@ -271,7 +271,7 @@
           "unknown_market:asian_total_goals": 4,
           "unsupported_market:correct_score": 29
         },
-        "card_fixture_count": 33,
+        "card_fixture_count": 32,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
           "live_price": 118
@@ -314,7 +314,7 @@
       "status": null
     },
     "sportytrader_odds": {
-      "blocker": "sportytrader: Cloudflare/challenge response",
+      "blocker": "sportytrader: Cloudflare/challenge markers detected",
       "can_fetch_today": false,
       "can_price": false,
       "can_vote": false,
