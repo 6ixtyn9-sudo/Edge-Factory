@@ -1,24 +1,12 @@
 {
   "added": 0,
-  "attempted": 1,
-  "attempted_fixtures": [
-    {
-      "away": "Hapoel Tel Aviv",
-      "date": "2026-12-30",
-      "home": "Hapoel Ramat Gan",
-      "kickoff": "2026-12-30T18:00:00Z",
-      "league": "Ligat ha'Al"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 29,
-  "captured_at": "2026-12-30T16:24:55+00:00",
+  "captured_at": "2026-12-30T19:26:43+00:00",
   "date": "2026-12-30",
-  "due_reasons": {
-    "first_at": 1
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -34,7 +22,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 28
+    "retry_cooldown": 29
   },
   "skipped": [
     "Hap. Ramat Gan|Hapoel Tel Aviv (retry cooldown (6h after failed attempt))",
@@ -52,6 +40,7 @@
     "Hibernian|St. Mirren (retry cooldown (6h after failed attempt))",
     "MANCHESTER UNITED|SUNDERLAND (retry cooldown (6h after failed attempt))",
     "St. Johnstone|Hearts (retry cooldown (6h after failed attempt))",
+    "Hapoel Ramat Gan|Hapoel Tel Aviv (retry cooldown (6h after failed attempt))",
     "Al Wahda|Hatta (retry cooldown (6h after failed attempt))",
     "Ipswich Town|Chelsea (retry cooldown (6h after failed attempt))",
     "COVENTRY|BRENTFORD (retry cooldown (6h after failed attempt))",
@@ -67,6 +56,6 @@
     "HAPOEL HAIFA|MACCABI NETANYA (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }
