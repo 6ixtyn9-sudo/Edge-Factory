@@ -1,5 +1,5 @@
 {
-  "attempted": 12,
+  "attempted": 13,
   "attempted_fixtures": [
     {
       "avg_p": 94.0,
@@ -112,6 +112,16 @@
       "w_score": 0.706
     },
     {
+      "avg_p": 63.65159694107063,
+      "away": "CS Constantine",
+      "date": "2026-12-30",
+      "home": "CR Belouizdad",
+      "league": "Ligue 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
       "avg_p": 56.00000000000001,
       "away": "ARSENAL",
       "date": "2026-12-30",
@@ -123,33 +133,33 @@
     }
   ],
   "be_429": 2,
-  "be_cached": 3,
+  "be_cached": 12,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 3,
-  "candidate_fixtures": 30,
-  "captured_at": "2026-12-30T04:29:18.136850+00:00",
+  "cache_only": 12,
+  "candidate_fixtures": 29,
+  "captured_at": "2026-12-30T07:23:58.979784+00:00",
   "date": "2026-12-30",
-  "deferred_fixtures": 18,
+  "deferred_fixtures": 16,
   "errors": [],
-  "fixtures_with_rows": 6,
+  "fixtures_with_rows": 7,
   "market_budget_stop": false,
-  "market_requests": 15,
+  "market_requests": 1,
   "match_detail": {
-    "bookmakers": 41,
+    "bookmakers": 42,
     "challenge_pages": 0,
-    "fixtures": 5,
-    "market_rows": 108,
-    "markets": 20,
-    "named_rows": 108,
+    "fixtures": 6,
+    "market_rows": 109,
+    "markets": 21,
+    "named_rows": 109,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 9,
+  "network_attempted": 1,
   "quoted_fixtures": [
     {
       "avg_p": 94.0,
@@ -202,6 +212,16 @@
       "w_score": 0.6656
     },
     {
+      "avg_p": 63.65159694107063,
+      "away": "CS Constantine",
+      "date": "2026-12-30",
+      "home": "CR Belouizdad",
+      "league": "Ligue 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
       "avg_p": 56.00000000000001,
       "away": "ARSENAL",
       "date": "2026-12-30",
@@ -212,8 +232,8 @@
       "w_score": 0.5523
     }
   ],
-  "requests": 35,
-  "rows": 18,
+  "requests": 6,
+  "rows": 21,
   "schema": 1,
   "status": "ok"
 }

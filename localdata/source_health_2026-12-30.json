@@ -37,7 +37,7 @@
     },
     "betexplorer": {
       "be_matched": 97,
-      "be_raw": 15,
+      "be_raw": 18,
       "be_usable": 15,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
@@ -99,14 +99,14 @@
       "status": "ok"
     },
     "bzzoiro_odds": {
-      "blocker": "bzz status=unavailable; quota_hint=auth_or_quota",
-      "can_fetch_today": false,
-      "can_price": false,
+      "blocker": null,
+      "can_fetch_today": true,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": null,
-      "reason": "http_403_unavailable",
-      "status": "unavailable"
+      "freshness_h": 0.0,
+      "reason": null,
+      "status": "ok"
     },
     "feedinco": {
       "blocker": null,
@@ -154,15 +154,15 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 363,
+      "join_matched_rows": 766,
       "join_miss_counts": {
         "fixture_key_miss": 2683,
-        "market_unsupported": 4142,
-        "no_pick_for_fixture": 9613
+        "market_unsupported": 7081,
+        "no_pick_for_fixture": 18377
       },
-      "op_matched": 2,
-      "op_raw": 16801,
-      "op_usable": 16801,
+      "op_matched": 6,
+      "op_raw": 28907,
+      "op_usable": 28907,
       "reason": null,
       "status": "cache_only"
     },

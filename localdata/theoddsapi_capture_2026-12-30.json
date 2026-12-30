@@ -1,12 +1,24 @@
 {
   "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "attempted": 1,
+  "attempted_fixtures": [
+    {
+      "away": "Perth Glory",
+      "date": "2026-12-30",
+      "home": "Brisbane Roar",
+      "kickoff": "2026-12-30T08:40:00Z",
+      "league": "A-League Men"
+    }
+  ],
   "candidate_fixtures": 29,
-  "captured_at": "2026-12-30T04:34:19+00:00",
+  "captured_at": "2026-12-30T07:26:35+00:00",
   "date": "2026-12-30",
-  "due_reasons": {},
-  "errors": [],
+  "due_reasons": {
+    "first_at": 1
+  },
+  "errors": [
+    "KeysExhausted"
+  ],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -22,7 +34,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 29
+    "retry_cooldown": 28
   },
   "skipped": [
     "Hap. Ramat Gan|Hapoel Tel Aviv (retry cooldown (6h after failed attempt))",
@@ -50,12 +62,11 @@
     "KILMARNOCK|FALKIRK (retry cooldown (6h after failed attempt))",
     "ST JOHNSTONE|HEARTS (retry cooldown (6h after failed attempt))",
     "Feirense|Tondela (retry cooldown (6h after failed attempt))",
-    "BRISBANE ROAR|PERTH GLORY (retry cooldown (6h after failed attempt))",
     "ABERDEEN|MOTHERWELL (retry cooldown (6h after failed attempt))",
     "Newcastle United|Nottingham Forest (retry cooldown (6h after failed attempt))",
     "HAPOEL HAIFA|MACCABI NETANYA (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "not_due",
+  "status": "error",
   "unmatched_reasons": {}
 }

@@ -24,23 +24,28 @@
               ]
             },
             {
-              "match": "Shabab Al Ahli Dubai vs Al-Ittihad Kalba",
+              "match": "Al Wahda vs Hatta",
               "pick": "HOME",
-              "prob": 0.715,
-              "odds": 1.5181,
+              "prob": 0.7637400290065266,
+              "odds": 1.3704,
               "result": null,
               "market": "1x2",
               "price_book": "Pinnacle",
               "price_source": "pinnapi_odds",
               "fixture_key": [
                 "2026-12-30",
-                "Shabab Al Ahli Dubai",
-                "Al-Ittihad Kalba"
+                "Al Wahda",
+                "Hatta"
               ]
             }
           ],
-          "odds": 2.23,
-          "stake_pct": 14.2145
+          "odds": 2.01,
+          "stake_pct": 14.2145,
+          "results": [
+            null,
+            "void"
+          ],
+          "won": null
         },
         {
           "legs": [
@@ -60,23 +65,28 @@
               ]
             },
             {
-              "match": "Al Wahda vs Hatta",
+              "match": "Shabab Al Ahli Dubai vs Ittihad Kalba",
               "pick": "HOME",
-              "prob": 0.7637400290065266,
-              "odds": 1.3704,
+              "prob": 0.83,
+              "odds": 1.59,
               "result": null,
               "market": "1x2",
-              "price_book": "Pinnacle",
-              "price_source": "pinnapi_odds",
+              "price_book": "casapariurilor.ro",
+              "price_source": "oddspapi_odds",
               "fixture_key": [
                 "2026-12-30",
-                "Al Wahda",
-                "Hatta"
+                "Shabab Al Ahli Dubai",
+                "Ittihad Kalba"
               ]
             }
           ],
-          "odds": 2.47,
-          "stake_pct": 14.2145
+          "odds": 2.86,
+          "stake_pct": 14.2145,
+          "results": [
+            null,
+            "void"
+          ],
+          "won": null
         }
       ],
       "staked_pct": 28.429
@@ -5878,6 +5888,11 @@
     },
     "2026-12-29": {
       "frozen_at": "2026-12-29T09:32:39+02:00",
+      "final": true,
+      "lock_source": "state"
+    },
+    "2026-12-30": {
+      "frozen_at": "2026-12-30T09:29:22+02:00",
       "final": true,
       "lock_source": "state"
     }

@@ -69,10 +69,10 @@
       "wins": 47
     },
     "WATCHLIST_NO_ODDS": {
-      "hit_rate": 0.603774,
+      "hit_rate": 0.592593,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 53,
+      "settled_picks": 54,
       "wins": 32
     },
     "WATCHLIST_SUSPECT_PRICE": {
@@ -124,19 +124,19 @@
       "wins": 240
     },
     "none": {
-      "hit_rate": 0.603774,
+      "hit_rate": 0.592593,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 53,
+      "settled_picks": 54,
       "wins": 32
     }
   },
   "by_odds_source": {
     "UNKNOWN": {
-      "hit_rate": 0.614286,
+      "hit_rate": 0.605634,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 70,
+      "settled_picks": 71,
       "wins": 43
     },
     "betexplorer_odds": {
@@ -198,20 +198,20 @@
       "wins": 11
     },
     "UNMATCHED": {
-      "hit_rate": 0.603774,
+      "hit_rate": 0.592593,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 53,
+      "settled_picks": 54,
       "wins": 32
     }
   },
   "by_price_quarantine_reason": {
     "NONE": {
       "avg_suspect_price": null,
-      "hit_rate": 0.606061,
+      "hit_rate": 0.604651,
       "priced_picks": 377,
       "roi": -0.032977,
-      "settled_picks": 429,
+      "settled_picks": 430,
       "suspect_price_captures": 0,
       "wins": 260
     },
@@ -364,10 +364,10 @@
       "wins": 23
     },
     "pfc_7b4d4cee689124a74c7333c5": {
-      "hit_rate": 1.0,
+      "hit_rate": 0.8,
       "priced_picks": 1,
       "roi": 0.431,
-      "settled_picks": 4,
+      "settled_picks": 5,
       "wins": 4
     },
     "pfc_825c29fe41b13b2e5a30ccf9": {
@@ -480,13 +480,13 @@
   "late_additions_on_rewritten_ledgers": 5,
   "morning_baseline_rows": 561,
   "overall": {
-    "hit_rate": 0.616052,
+    "hit_rate": 0.614719,
     "priced_picks": 391,
     "roi": -0.028139,
-    "settled_picks": 461,
+    "settled_picks": 462,
     "wins": 284
   },
-  "pending_result_picks": 11,
+  "pending_result_picks": 10,
   "population_definitions": {
     "hit_rate": "wins / all settled picks, including unpriced",
     "roi": "priced-leg P&L / valid priced picks",
@@ -15026,14 +15026,21 @@
               "roi": null,
               "settled_picks": 3,
               "wins": 3
+            },
+            "UNMATCHED": {
+              "hit_rate": 0.0,
+              "priced_picks": 0,
+              "roi": null,
+              "settled_picks": 1,
+              "wins": 0
             }
           },
           "by_price_quarantine_reason": {
             "NONE": {
-              "hit_rate": 1.0,
+              "hit_rate": 0.5,
               "priced_picks": 1,
               "roi": 0.431,
-              "settled_picks": 1,
+              "settled_picks": 2,
               "wins": 1
             },
             "alias_fuzzy": {
@@ -15046,13 +15053,13 @@
           },
           "end": "2026-12-30",
           "first_observed_pick": "2026-12-20",
-          "hit_rate": 1.0,
+          "hit_rate": 0.8,
           "last_observed_pick": "2026-12-29",
           "missing_archive_dates": [],
           "priced_picks": 1,
-          "pricing_coverage": 0.25,
+          "pricing_coverage": 0.2,
           "roi": 0.431,
-          "settled_picks": 4,
+          "settled_picks": 5,
           "start": "2026-12-01",
           "wins": 4
         },
@@ -15117,14 +15124,21 @@
               "roi": null,
               "settled_picks": 3,
               "wins": 3
+            },
+            "UNMATCHED": {
+              "hit_rate": 0.0,
+              "priced_picks": 0,
+              "roi": null,
+              "settled_picks": 1,
+              "wins": 0
             }
           },
           "by_price_quarantine_reason": {
             "NONE": {
-              "hit_rate": 1.0,
+              "hit_rate": 0.5,
               "priced_picks": 1,
               "roi": 0.431,
-              "settled_picks": 1,
+              "settled_picks": 2,
               "wins": 1
             },
             "alias_fuzzy": {
@@ -15137,13 +15151,13 @@
           },
           "end": "2026-12-30",
           "first_observed_pick": "2026-12-20",
-          "hit_rate": 1.0,
+          "hit_rate": 0.8,
           "last_observed_pick": "2026-12-29",
           "missing_archive_dates": [],
           "priced_picks": 1,
-          "pricing_coverage": 0.25,
+          "pricing_coverage": 0.2,
           "roi": 0.431,
-          "settled_picks": 4,
+          "settled_picks": 5,
           "start": "2026-11-20",
           "wins": 4
         },
@@ -27119,11 +27133,11 @@
   "same_day_cutoff": "2026-12-30",
   "same_day_excluded": 32,
   "secondary_stats": {
-    "btts_total": 396,
+    "btts_total": 397,
     "btts_wins": 210,
-    "over25_total": 396,
-    "over25_wins": 242,
-    "team_o15_total": 396,
+    "over25_total": 397,
+    "over25_wins": 243,
+    "team_o15_total": 397,
     "team_o15_wins": 248
   },
   "settled_ledger": [
@@ -40410,6 +40424,35 @@
       "won": false
     },
     {
+      "avg_p": 65.5,
+      "date": "2026-12-29",
+      "gs": 6,
+      "hs": 0,
+      "market": "1x2",
+      "match": "West Brom vs Preston",
+      "notes_audit": [],
+      "odds": null,
+      "odds_match_method": "none",
+      "odds_source": "UNKNOWN",
+      "outcome": "away",
+      "parsed_stats": {
+        "away_o15_expected": null,
+        "away_o15_hit": null,
+        "btts_expected": null,
+        "btts_hit": null,
+        "home_o15_expected": null,
+        "home_o15_hit": null,
+        "over25_expected": null,
+        "over25_hit": null,
+        "top_scores": []
+      },
+      "price_evidence": "UNMATCHED",
+      "price_quarantine_reason": "NONE",
+      "selection": "home",
+      "suspect_price": null,
+      "won": false
+    },
+    {
       "avg_p": 67.96140086612691,
       "date": "2026-12-29",
       "gs": 0,
@@ -40689,27 +40732,9 @@
       "pick": "over",
       "reason": "pending_or_unmatched_result",
       "rule": "pfc_ee214d4f2f00846fa78f56e3"
-    },
-    {
-      "away": "Preston",
-      "away_key_candidates": [
-        "preston"
-      ],
-      "bucket": "WATCHLIST_NO_ODDS",
-      "date": "2026-12-29",
-      "home": "West Brom",
-      "home_key_candidates": [
-        "westbrom"
-      ],
-      "league": "England: Championship",
-      "match": "West Brom vs Preston",
-      "odds": null,
-      "pick": "home",
-      "reason": "pending_or_unmatched_result",
-      "rule": "pfc_7b4d4cee689124a74c7333c5"
     }
   ],
-  "unmatched_result_picks": 11,
+  "unmatched_result_picks": 10,
   "unsafe_regular_ledger_dates": [
     "2026-12-01",
     "2026-12-02",
@@ -40860,11 +40885,11 @@
         "z_vs_implied": 0.555
       },
       "WATCHLIST_NO_ODDS|unpriced|UNMATCHED": {
-        "hit_rate": 0.603774,
+        "hit_rate": 0.592593,
         "implied_hit_rate": null,
         "priced_picks": 0,
         "roi": null,
-        "settled_picks": 53,
+        "settled_picks": 54,
         "wins": 32,
         "z_vs_implied": null
       },
