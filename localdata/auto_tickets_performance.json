@@ -1,23 +1,18 @@
 {
-  "generated_at": "2026-12-30T21:30:51",
+  "generated_at": "2026-12-31T00:39:54",
   "lane": "main",
   "unit": "percent_of_capital",
   "base_pct": 100.0,
-  "bank_pct": 113.71630999999998,
-  "multiple": 1.1371630999999998,
+  "bank_pct": 85.28730999999998,
+  "multiple": 0.8528730999999997,
   "cycle_base_pct": 456.154568,
   "next_take_profit_pct": 912.31,
-  "bet_days": 102,
+  "bet_days": 103,
   "accas": {
     "wins": 111,
-    "losses": 112
+    "losses": 114
   },
-  "open_slips": [
-    {
-      "date": "2026-12-30",
-      "staked_pct": 28.429
-    }
-  ],
+  "open_slips": [],
   "events": [
     {
       "date": "2026-10-11",
@@ -5484,6 +5479,87 @@
       ],
       "bank_pct": 113.7163,
       "close_pct": 113.7164
+    },
+    {
+      "date": "2026-12-30",
+      "staked_pct": 28.429,
+      "returned_pct": 0.0,
+      "accas": [
+        {
+          "odds": 2.01,
+          "won": false,
+          "stake_pct": 14.2145,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Hap. Ramat Gan vs Hapoel Tel Aviv",
+              "pick": "AWAY",
+              "odds": 1.47,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-30",
+                "Hap. Ramat Gan",
+                "Hapoel Tel Aviv"
+              ]
+            },
+            {
+              "match": "Al Wahda vs Hatta",
+              "pick": "HOME",
+              "odds": 1.3704,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-30",
+                "Al Wahda",
+                "Hatta"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 2.86,
+          "won": false,
+          "stake_pct": 14.2145,
+          "returned_pct": 0.0,
+          "legs": [
+            {
+              "match": "Maccabi Tel Aviv vs H. Beer Sheva",
+              "pick": "HOME",
+              "odds": 1.8,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-30",
+                "Maccabi Tel Aviv",
+                "H. Beer Sheva"
+              ]
+            },
+            {
+              "match": "Shabab Al Ahli Dubai vs Ittihad Kalba",
+              "pick": "HOME",
+              "odds": 1.59,
+              "result": "loss",
+              "market": "1x2",
+              "price_book": "casapariurilor.ro",
+              "price_source": "oddspapi_odds",
+              "fixture_key": [
+                "2026-12-30",
+                "Shabab Al Ahli Dubai",
+                "Ittihad Kalba"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 85.2873,
+      "close_pct": 85.2874
     }
   ]
 }
