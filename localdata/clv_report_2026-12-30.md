@@ -2,12 +2,12 @@
 
 ## Overall
 
-- total unique picks: 605
-- picks with at least two prices: 512
-- average raw odds delta: -0.001918
-- average implied-probability delta: 0.000795
-- beat-later-price rate: 0.050781
-- beat-later-price sample: 512
+- total unique picks: 606
+- picks with at least two prices: 513
+- average raw odds delta: -0.001915
+- average implied-probability delta: 0.000793
+- beat-later-price rate: 0.050682
+- beat-later-price sample: 513
 - unmatched picks: 82
 - picks with fewer than two snapshots: 11
 
@@ -37,7 +37,7 @@
 - `pfc_8ba4e1b2ebef040445b6d36b`: n=1, two_prices=1, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_8d2384fbe7633c2bfbeab6ec`: n=2, two_prices=1, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_9220d6950011a519f66bec7b`: n=64, two_prices=59, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
-- `pfc_923a18ea5d5bae05913c3df3`: n=28, two_prices=26, avg_raw=-0.008846, avg_ip=0.003215, beat_rate=0.153846
+- `pfc_923a18ea5d5bae05913c3df3`: n=29, two_prices=26, avg_raw=-0.008846, avg_ip=0.003215, beat_rate=0.153846
 - `pfc_a670e3bcb87153df654009e5`: n=13, two_prices=13, avg_raw=-0.001538, avg_ip=0.000925, beat_rate=0.076923
 - `pfc_ba85936207b4b393ab7ffecb`: n=34, two_prices=31, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_cd84fb2c3ed889c0ae9eb89e`: n=16, two_prices=16, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
@@ -46,13 +46,13 @@
 - `pfc_e77bf223b29de6d117f3d8f5`: n=6, two_prices=5, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_ee214d4f2f00846fa78f56e3`: n=31, two_prices=31, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_f07b70126d8a8ae61a91b45c`: n=2, two_prices=2, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
-- `pfc_f3616afc7fd184444cfa14d7`: n=70, two_prices=65, avg_raw=-0.001846, avg_ip=0.000525, beat_rate=0.061538
+- `pfc_f3616afc7fd184444cfa14d7`: n=70, two_prices=66, avg_raw=-0.001818, avg_ip=0.000517, beat_rate=0.060606
 
 ## By bucket
 
-- `CAUTION`: n=387, two_prices=379, avg_raw=-0.00238, avg_ip=0.000927, beat_rate=0.060686
+- `CAUTION`: n=388, two_prices=379, avg_raw=-0.00238, avg_ip=0.000927, beat_rate=0.060686
 - `SKIPPED_VETO`: n=93, two_prices=92, avg_raw=-0.000329, avg_ip=0.000243, beat_rate=0.021739
 - `WATCHLIST_NO_ODDS`: n=65, two_prices=1, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
-- `WATCHLIST_SUSPECT_PRICE`: n=24, two_prices=5, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
+- `WATCHLIST_SUSPECT_PRICE`: n=24, two_prices=6, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `WATCHLIST_UNCORROBORATED_PRICE`: n=7, two_prices=7, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `WATCHLIST_UNKNOWN_CTX`: n=29, two_prices=28, avg_raw=-0.001786, avg_ip=0.00119, beat_rate=0.035714
