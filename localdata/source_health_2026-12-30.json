@@ -36,22 +36,24 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 0,
-      "be_raw": 3,
-      "be_usable": 0,
-      "blocker": "no pre-build BetExplorer rows",
+      "be_matched": 10,
+      "be_raw": 6,
+      "be_usable": 6,
+      "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
-      "can_price": false,
+      "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 0,
-      "join_miss_counts": {},
+      "join_matched_rows": 2,
+      "join_miss_counts": {
+        "no_pick_for_fixture": 4
+      },
       "reason": null,
-      "status": "empty"
+      "status": "cache_only"
     },
     "betminer": {
-      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
+      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2026-12-30\\/2026-12-30' does not exist\"}",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -152,14 +154,15 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 0,
+      "join_matched_rows": 139,
       "join_miss_counts": {
         "fixture_key_miss": 2683,
-        "market_unsupported": 349
+        "market_unsupported": 1097,
+        "no_pick_for_fixture": 3115
       },
-      "op_matched": 0,
-      "op_raw": 3032,
-      "op_usable": 3032,
+      "op_matched": 2,
+      "op_raw": 7034,
+      "op_usable": 7034,
       "reason": null,
       "status": "cache_only"
     },

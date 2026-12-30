@@ -1,5 +1,5 @@
 {
-  "attempted": 1,
+  "attempted": 2,
   "attempted_fixtures": [
     {
       "avg_p": 94.0,
@@ -10,29 +10,39 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6052
+    },
+    {
+      "avg_p": 83.0,
+      "away": "H. Beer Sheva",
+      "date": "2026-12-30",
+      "home": "Maccabi Tel Aviv",
+      "league": "Israel - Ligat ha'Al",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6052
     }
   ],
   "be_429": 2,
-  "be_cached": 0,
+  "be_cached": 1,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 0,
+  "cache_only": 1,
   "candidate_fixtures": 30,
-  "captured_at": "2026-12-29T22:25:33.450956+00:00",
+  "captured_at": "2026-12-30T01:28:59.275927+00:00",
   "date": "2026-12-30",
-  "deferred_fixtures": 29,
+  "deferred_fixtures": 28,
   "errors": [],
-  "fixtures_with_rows": 1,
+  "fixtures_with_rows": 2,
   "market_budget_stop": false,
   "market_requests": 1,
   "match_detail": {
-    "bookmakers": 2,
+    "bookmakers": 4,
     "challenge_pages": 0,
-    "fixtures": 1,
-    "market_rows": 2,
-    "markets": 1,
-    "named_rows": 2,
+    "fixtures": 2,
+    "market_rows": 4,
+    "markets": 2,
+    "named_rows": 4,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
@@ -50,10 +60,20 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.6052
+    },
+    {
+      "avg_p": 83.0,
+      "away": "H. Beer Sheva",
+      "date": "2026-12-30",
+      "home": "Maccabi Tel Aviv",
+      "league": "Israel - Ligat ha'Al",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6052
     }
   ],
   "requests": 6,
-  "rows": 3,
+  "rows": 6,
   "schema": 1,
   "status": "ok"
 }
