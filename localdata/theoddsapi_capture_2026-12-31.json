@@ -1,66 +1,12 @@
 {
   "added": 0,
-  "attempted": 7,
-  "attempted_fixtures": [
-    {
-      "away": "Holywell",
-      "date": "2026-12-31",
-      "home": "The New Saints",
-      "kickoff": "2026-12-31T12:30:00Z",
-      "league": "Premier League"
-    },
-    {
-      "away": "Mount Pleasant",
-      "date": "2026-12-31",
-      "home": "Cavalier",
-      "kickoff": "20:00",
-      "league": "Jamaica - Premier League"
-    },
-    {
-      "away": "Al Hazem",
-      "date": "2026-12-31",
-      "home": "Al Kholood",
-      "kickoff": "15:10",
-      "league": "Saudi Arabia - Saudi Professional League"
-    },
-    {
-      "away": "Melbourne City",
-      "date": "2026-12-31",
-      "home": "Central Coast Mariners",
-      "kickoff": "08:00",
-      "league": "Australia - A-League"
-    },
-    {
-      "away": "Al-Taawoun",
-      "date": "2026-12-31",
-      "home": "Al-Ittihad",
-      "kickoff": "2026-12-31T17:00:00Z",
-      "league": "Saudi Pro League"
-    },
-    {
-      "away": "Al-Fayha",
-      "date": "2026-12-31",
-      "home": "Al-Ettifaq",
-      "kickoff": "2026-12-31T13:10:00Z",
-      "league": "Saudi Pro League"
-    },
-    {
-      "away": "MELBOURNE CITY",
-      "date": "2026-12-31",
-      "home": "C.C. MARINERS",
-      "kickoff": "08:00",
-      "league": "AU1"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 7,
-  "captured_at": "2026-12-31T04:31:38+00:00",
+  "captured_at": "2026-12-31T07:22:44+00:00",
   "date": "2026-12-31",
-  "due_reasons": {
-    "first_at": 7
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -75,9 +21,19 @@
   ],
   "rows": 0,
   "schema": 1,
-  "skip_reasons": {},
-  "skipped": [],
+  "skip_reasons": {
+    "retry_cooldown": 7
+  },
+  "skipped": [
+    "The New Saints|Holywell (retry cooldown (6h after failed attempt))",
+    "Cavalier|Mount Pleasant (retry cooldown (6h after failed attempt))",
+    "Al Kholood|Al Hazem (retry cooldown (6h after failed attempt))",
+    "Al-Ittihad|Al-Taawoun (retry cooldown (6h after failed attempt))",
+    "Central Coast Mariners|Melbourne City (retry cooldown (6h after failed attempt))",
+    "Al-Ettifaq|Al-Fayha (retry cooldown (6h after failed attempt))",
+    "C.C. MARINERS|MELBOURNE CITY (retry cooldown (6h after failed attempt))"
+  ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }

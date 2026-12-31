@@ -40,25 +40,15 @@
             }
           ],
           "odds": 3.88,
-          "stake_pct": 10.6609
+          "stake_pct": 10.6609,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         },
         {
           "legs": [
-            {
-              "match": "Central Coast Mariners vs Melbourne City",
-              "pick": "AWAY",
-              "prob": 0.6545622895622896,
-              "odds": 1.63,
-              "result": null,
-              "market": "1x2",
-              "price_book": "betexplorer_best",
-              "price_source": "betexplorer_odds",
-              "fixture_key": [
-                "2026-12-31",
-                "Central Coast Mariners",
-                "Melbourne City"
-              ]
-            },
             {
               "match": "Al-Ittihad vs Al-Taawoun",
               "pick": "HOME",
@@ -73,10 +63,30 @@
                 "Al-Ittihad",
                 "Al-Taawoun"
               ]
+            },
+            {
+              "match": "Central Coast Mariners vs Melbourne City",
+              "pick": "AWAY",
+              "prob": 0.5715622895622896,
+              "odds": 1.63,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-31",
+                "Central Coast Mariners",
+                "Melbourne City"
+              ]
             }
           ],
           "odds": 2.43,
-          "stake_pct": 10.6609
+          "stake_pct": 10.6609,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         }
       ],
       "staked_pct": 21.3218
@@ -5964,6 +5974,11 @@
     },
     "2026-12-30": {
       "frozen_at": "2026-12-30T09:29:22+02:00",
+      "final": true,
+      "lock_source": "state"
+    },
+    "2026-12-31": {
+      "frozen_at": "2026-12-31T09:24:58+02:00",
       "final": true,
       "lock_source": "state"
     }
