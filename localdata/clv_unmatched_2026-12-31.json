@@ -1,6 +1,87 @@
 [
   {
     "date": "2026-12-31",
+    "kickoff": "20:00",
+    "home": "Cavalier",
+    "away": "Mount Pleasant",
+    "league": "Jamaica - Premier League",
+    "market": "1x2",
+    "pick": "away",
+    "rule_name": "pfc_1fcfc18366bc4ef0fecb48e8",
+    "match_method": "fallback",
+    "home_key": "cavalier",
+    "away_key": "mountpleasant",
+    "nearby_bzzoiro_candidates": [],
+    "nearby_scoutingstats_candidates": [
+      {
+        "home": "Al Ittihad",
+        "away": "Al Taawoun",
+        "league": "Pro League",
+        "kickoff": "2026-12-31T17:00:00Z",
+        "market": "1x2",
+        "selection": "away",
+        "odds": 5.0,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "alittihad",
+        "away_key": "altaawoun",
+        "kickoff_delta_minutes": 60
+      },
+      {
+        "home": "Al Kholood",
+        "away": "Al Hazm",
+        "league": "Pro League",
+        "kickoff": "2026-12-31T15:10:00Z",
+        "market": "1x2",
+        "selection": "away",
+        "odds": 3.2,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "alkholood",
+        "away_key": "alhazm",
+        "kickoff_delta_minutes": 170
+      },
+      {
+        "home": "Ammanford",
+        "away": "Trefelin",
+        "league": "Premier League",
+        "kickoff": "2026-12-31T14:30:00Z",
+        "market": "1x2",
+        "selection": "away",
+        "odds": 2.15,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "ammanford",
+        "away_key": "trefelin",
+        "kickoff_delta_minutes": 210
+      },
+      {
+        "home": "Al Ettifaq",
+        "away": "Al-Fayha",
+        "league": "Pro League",
+        "kickoff": "2026-12-31T13:10:00Z",
+        "market": "1x2",
+        "selection": "away",
+        "odds": 3.5,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "alettifaq",
+        "away_key": "alfayha",
+        "kickoff_delta_minutes": 290
+      },
+      {
+        "home": "The New Saints",
+        "away": "Holywell",
+        "league": "Premier League",
+        "kickoff": "2026-12-31T12:30:00Z",
+        "market": "1x2",
+        "selection": "away",
+        "odds": 41.0,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "thenewsaints",
+        "away_key": "holywell",
+        "kickoff_delta_minutes": 330
+      }
+    ]
+  },
+  {
+    "date": "2026-12-31",
     "kickoff": "15:10",
     "home": "Al Kholood",
     "away": "Al Hazem",
@@ -77,87 +158,6 @@
         "home_key": "alkholood",
         "away_key": "alhazm",
         "kickoff_delta_minutes": 120
-      }
-    ]
-  },
-  {
-    "date": "2026-12-31",
-    "kickoff": "20:00",
-    "home": "Cavalier",
-    "away": "Mount Pleasant",
-    "league": "Jamaica - Premier League",
-    "market": "1x2",
-    "pick": "away",
-    "rule_name": "pfc_1fcfc18366bc4ef0fecb48e8",
-    "match_method": "none",
-    "home_key": "cavalier",
-    "away_key": "mountpleasant",
-    "nearby_bzzoiro_candidates": [],
-    "nearby_scoutingstats_candidates": [
-      {
-        "home": "Al Ittihad",
-        "away": "Al Taawoun",
-        "league": "Pro League",
-        "kickoff": "2026-12-31T17:00:00Z",
-        "market": "1x2",
-        "selection": "away",
-        "odds": 5.0,
-        "bookmaker": "scoutingstats_odds",
-        "home_key": "alittihad",
-        "away_key": "altaawoun",
-        "kickoff_delta_minutes": 60
-      },
-      {
-        "home": "Al Kholood",
-        "away": "Al Hazm",
-        "league": "Pro League",
-        "kickoff": "2026-12-31T15:10:00Z",
-        "market": "1x2",
-        "selection": "away",
-        "odds": 3.2,
-        "bookmaker": "scoutingstats_odds",
-        "home_key": "alkholood",
-        "away_key": "alhazm",
-        "kickoff_delta_minutes": 170
-      },
-      {
-        "home": "Ammanford",
-        "away": "Trefelin",
-        "league": "Premier League",
-        "kickoff": "2026-12-31T14:30:00Z",
-        "market": "1x2",
-        "selection": "away",
-        "odds": 2.15,
-        "bookmaker": "scoutingstats_odds",
-        "home_key": "ammanford",
-        "away_key": "trefelin",
-        "kickoff_delta_minutes": 210
-      },
-      {
-        "home": "Al Ettifaq",
-        "away": "Al-Fayha",
-        "league": "Pro League",
-        "kickoff": "2026-12-31T13:10:00Z",
-        "market": "1x2",
-        "selection": "away",
-        "odds": 3.5,
-        "bookmaker": "scoutingstats_odds",
-        "home_key": "alettifaq",
-        "away_key": "alfayha",
-        "kickoff_delta_minutes": 290
-      },
-      {
-        "home": "The New Saints",
-        "away": "Holywell",
-        "league": "Premier League",
-        "kickoff": "2026-12-31T12:30:00Z",
-        "market": "1x2",
-        "selection": "away",
-        "odds": 41.0,
-        "bookmaker": "scoutingstats_odds",
-        "home_key": "thenewsaints",
-        "away_key": "holywell",
-        "kickoff_delta_minutes": 330
       }
     ]
   }
