@@ -6,20 +6,20 @@
     "day": "2026-12-31",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 747,
-    "remaining_today": 3,
-    "spent_today": 22
+    "month_spent": 749,
+    "remaining_today": 1,
+    "spent_today": 24
   },
-  "budget_deferred": 34,
-  "captured_at": "2026-12-31T10:21:25+00:00",
-  "coverage_floor": 4,
+  "budget_deferred": 20,
+  "captured_at": "2026-12-31T13:23:56+00:00",
+  "coverage_floor": 3,
   "date": "2026-12-31",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
-  "excluded_srl_fixtures": 8,
+  "excluded_srl_fixtures": 0,
   "excluded_wrong_sport_fixtures": 0,
-  "fixtures": 55,
-  "future_slate_fixtures": 2,
+  "fixtures": 25,
+  "future_slate_fixtures": 1,
   "keys": 3,
   "market_census": "oddspapi_market_census_2026-12.json",
   "market_census_distinct": 0,
@@ -31,36 +31,17 @@
     "expected": {},
     "loss_or_diagnosis": {}
   },
-  "pending_fixtures": 34,
+  "pending_fixtures": 20,
   "quoted_fixtures": [],
-  "reserved_requests": 2,
+  "reserved_requests": 1,
   "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 5,
+  "slate_candidate_fixtures": 2,
   "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 0,
+  "slate_priority_fixtures": 1,
   "slate_provider_overlap_fixtures": 2,
   "slate_state": "readable",
-  "slate_unmatched_fixtures": [
-    {
-      "away": "Holywell",
-      "home": "The New Saints",
-      "league": "Premier League",
-      "normalized_pair": "holywell|new saints"
-    },
-    {
-      "away": "Al Hazem",
-      "home": "Al Kholood",
-      "league": "Saudi Arabia - Saudi Professional League",
-      "normalized_pair": "al hazem|al kholood"
-    },
-    {
-      "away": "Al-Fayha",
-      "home": "Al-Ettifaq",
-      "league": "Saudi Pro League",
-      "normalized_pair": "al-ettifaq|al-fayha"
-    }
-  ],
+  "slate_unmatched_fixtures": [],
   "source": "oddspapi_odds",
   "status": "reserved"
 }
