@@ -51,7 +51,7 @@
       "status": "absent"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2027-01-01\\/2027-01-01' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -182,12 +182,12 @@
       "freshness_h": 0.0,
       "join_matched_rows": 5,
       "join_miss_counts": {
-        "fixture_key_miss": 7795,
+        "fixture_key_miss": 7812,
         "no_pick_for_fixture": 84
       },
       "pa_matched": 5,
-      "pa_raw": 408,
-      "pa_scored": 7884,
+      "pa_raw": 409,
+      "pa_scored": 7901,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
@@ -268,9 +268,6 @@
           "unsupported_market:team_total_exact": 11
         },
         "card_fixture_count": 15,
-        "card_fixtures_on_board": 0,
-        "card_fixtures_reversed": 0,
-        "card_priced_rows": 0,
         "league_filter_requested": false,
         "requested_limit": 1000
       },
@@ -278,16 +275,16 @@
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 0,
       "join_miss_counts": {
         "fixture_key_miss": 22
       },
-      "reason": null,
+      "reason": "cache_rows_pending_join",
       "sa_matched": 0,
-      "sa_raw": 2,
+      "sa_raw": 22,
       "sa_scored": 22,
-      "status": "ok"
+      "status": "cache_only"
     },
     "soccerpredictions": {
       "blocker": "not reliably fetched/observed today",
