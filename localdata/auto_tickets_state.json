@@ -2,7 +2,86 @@
   "base_pct": 100.0,
   "bank": 85.28730999999998,
   "cycle_base": 456.154568,
-  "open_slips": [],
+  "open_slips": [
+    {
+      "date": "2026-12-31",
+      "accas": [
+        {
+          "legs": [
+            {
+              "match": "Al Kholood vs Al Hazem",
+              "pick": "HOME",
+              "prob": 0.89,
+              "odds": 2.04,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-31",
+                "Al Kholood",
+                "Al Hazem"
+              ]
+            },
+            {
+              "match": "Al-Ettifaq vs Al-Fayha",
+              "pick": "HOME",
+              "prob": 0.48705243277273136,
+              "odds": 1.9009,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-31",
+                "Al-Ettifaq",
+                "Al-Fayha"
+              ]
+            }
+          ],
+          "odds": 3.88,
+          "stake_pct": 10.6609
+        },
+        {
+          "legs": [
+            {
+              "match": "Central Coast Mariners vs Melbourne City",
+              "pick": "AWAY",
+              "prob": 0.6545622895622896,
+              "odds": 1.63,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2026-12-31",
+                "Central Coast Mariners",
+                "Melbourne City"
+              ]
+            },
+            {
+              "match": "Al-Ittihad vs Al-Taawoun",
+              "pick": "HOME",
+              "prob": 0.6050134772096356,
+              "odds": 1.4902,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2026-12-31",
+                "Al-Ittihad",
+                "Al-Taawoun"
+              ]
+            }
+          ],
+          "odds": 2.43,
+          "stake_pct": 10.6609
+        }
+      ],
+      "staked_pct": 21.3218
+    }
+  ],
   "history": [
     {
       "date": "2026-08-28",
