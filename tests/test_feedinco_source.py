@@ -20,6 +20,16 @@ DAY_SHA256 = "e4bdcbd3bf90a47c994e7a209572b4cf85ade6475bda2c1441f9c4030d9e4e7f"
 GAP_SHA256 = "86e3e15d9a66599511af4bab658c1808676d3484005b194733488437865def41"
 
 
+def _pin_source_today(monkeypatch, day: date) -> None:
+    """Keep the adapter and its 2026 fixtures on the same reviewed clock."""
+    class FixedDate(date):
+        @classmethod
+        def today(cls):
+            return cls(day.year, day.month, day.day)
+
+    monkeypatch.setattr(source, "_date", FixedDate)
+
+
 def _fixture_rows(path: Path, day: str) -> list[dict]:
     return source.parse_page(path.read_text(encoding="utf-8"), day)
 
@@ -126,7 +136,9 @@ def test_malformed_or_partial_cards_fail_closed():
 
 def test_fetch_day_uses_one_page_archives_raw_and_marks_410_empty(monkeypatch, tmp_path):
     seen = []
-    monkeypatch.setattr(source, "ROBOTS_REVIEWED_YEAR", date.today().year)
+    pinned_today = date(2026, 12, 10)
+    _pin_source_today(monkeypatch, pinned_today)
+    monkeypatch.setattr(source, "ROBOTS_REVIEWED_YEAR", pinned_today.year)
     monkeypatch.setattr(source, "LAST_REQUEST_MONOTONIC", None)
     monkeypatch.setattr(source, "RAW_DIR", tmp_path / "raw_feedinco")
     monkeypatch.setattr(source, "_get", lambda url: seen.append(url) or (200, DAY_PAGE.read_text()))
@@ -140,13 +152,14 @@ def test_fetch_day_uses_one_page_archives_raw_and_marks_410_empty(monkeypatch, t
     assert source.diagnostics()["status"] == "ok"
 
     monkeypatch.setattr(source, "_get", lambda url: seen.append(url) or (410, ""))
-    assert source.fetch_day(date.today().isoformat()) == []
-    assert seen[-1] == source.ARCHIVE.format(date.today().isoformat())
+    assert source.fetch_day(pinned_today.isoformat()) == []
+    assert seen[-1] == source.ARCHIVE.format(pinned_today.isoformat())
     assert source.diagnostics()["status"] == "empty"
 
 
 def test_past_year_outside_window_and_unreviewed_year_make_no_request(monkeypatch):
-    today = date.today()
+    today = date(2026, 12, 10)
+    _pin_source_today(monkeypatch, today)
     seen = []
     monkeypatch.setattr(source, "_get", lambda url: seen.append(url) or (200, ""))
     monkeypatch.setattr(source, "ROBOTS_REVIEWED_YEAR", today.year - 1)

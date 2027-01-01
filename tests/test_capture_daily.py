@@ -105,6 +105,10 @@ def test_feed_inco_daily_job_resumes_authorized_gap_and_keeps_completed_days_clo
     from types import SimpleNamespace
 
     calls, resets = [], []
+    # JOBS is built at import time. Pin the reviewed 2026 window explicitly so
+    # a runner in a later calendar year does not turn this into a today-only test.
+    expected_start, expected_end = capture_daily.feedinco_capture_window("2026-12-10")
+    monkeypatch.setattr(capture_daily, "JOBS", [("feedinco", expected_start, expected_end)])
     monkeypatch.setattr(capture_daily.sys, "argv", [
         "capture_daily.py", "--sources", "feedinco", "--skip-build"])
     monkeypatch.setattr(capture_daily, "reset_recent_state",
@@ -115,10 +119,9 @@ def test_feed_inco_daily_job_resumes_authorized_gap_and_keeps_completed_days_clo
     capture_daily.main()
 
     assert len(calls) == 1
-    expected_start, expected_end = capture_daily.feedinco_capture_window(capture_daily.TODAY)
     assert calls[0][2:5] == ["feedinco", expected_start, expected_end]
     assert expected_start == capture_daily.FEEDINCO_APPROVED_BACKFILL_START
-    assert expected_end == capture_daily.TODAY
+    assert expected_end == "2026-12-10"
     assert resets == []
 
 
