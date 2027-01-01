@@ -69,10 +69,10 @@
       "wins": 46
     },
     "WATCHLIST_NO_ODDS": {
-      "hit_rate": 0.586207,
+      "hit_rate": 0.576271,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 58,
+      "settled_picks": 59,
       "wins": 34
     },
     "WATCHLIST_SUSPECT_PRICE": {
@@ -131,19 +131,19 @@
       "wins": 246
     },
     "none": {
-      "hit_rate": 0.586207,
+      "hit_rate": 0.576271,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 58,
+      "settled_picks": 59,
       "wins": 34
     }
   },
   "by_odds_source": {
     "UNKNOWN": {
-      "hit_rate": 0.608108,
+      "hit_rate": 0.6,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 74,
+      "settled_picks": 75,
       "wins": 45
     },
     "betexplorer_odds": {
@@ -205,20 +205,20 @@
       "wins": 11
     },
     "UNMATCHED": {
-      "hit_rate": 0.586207,
+      "hit_rate": 0.576271,
       "priced_picks": 0,
       "roi": null,
-      "settled_picks": 58,
+      "settled_picks": 59,
       "wins": 34
     }
   },
   "by_price_quarantine_reason": {
     "NONE": {
       "avg_suspect_price": null,
-      "hit_rate": 0.600437,
+      "hit_rate": 0.599129,
       "priced_picks": 401,
       "roi": -0.03459,
-      "settled_picks": 458,
+      "settled_picks": 459,
       "suspect_price_captures": 0,
       "wins": 275
     },
@@ -280,10 +280,10 @@
       "wins": 13
     },
     "pfc_1fcfc18366bc4ef0fecb48e8": {
-      "hit_rate": 0.540541,
+      "hit_rate": 0.526316,
       "priced_picks": 15,
       "roi": -0.08266,
-      "settled_picks": 37,
+      "settled_picks": 38,
       "wins": 20
     },
     "pfc_26f7315efeea3f75f7feac53": {
@@ -480,13 +480,13 @@
   "late_additions_on_rewritten_ledgers": 5,
   "morning_baseline_rows": 589,
   "overall": {
-    "hit_rate": 0.605809,
+    "hit_rate": 0.604555,
     "priced_picks": 408,
     "roi": -0.033163,
-    "settled_picks": 482,
+    "settled_picks": 483,
     "wins": 292
   },
-  "pending_result_picks": 10,
+  "pending_result_picks": 9,
   "population_definitions": {
     "hit_rate": "wins / all settled picks, including unpriced",
     "roi": "priced-leg P&L / valid priced picks",
@@ -500,7 +500,7 @@
       "empty_regular_ledger_dates": [],
       "late_additions_on_rewritten_ledgers": 38,
       "morning_baseline_rows": 1754,
-      "name_variant_duplicates_skipped": 6,
+      "name_variant_duplicates_skipped": 7,
       "regular_only_rows": 0,
       "unsafe_regular_ledger_dates": [
         "2026-11-01",
@@ -4818,31 +4818,31 @@
               "wins": 9
             },
             "UNMATCHED": {
-              "hit_rate": 0.5,
+              "hit_rate": 0.478261,
               "priced_picks": 0,
               "roi": null,
-              "settled_picks": 22,
+              "settled_picks": 23,
               "wins": 11
             }
           },
           "by_price_quarantine_reason": {
             "NONE": {
-              "hit_rate": 0.540541,
+              "hit_rate": 0.526316,
               "priced_picks": 15,
               "roi": -0.08266,
-              "settled_picks": 37,
+              "settled_picks": 38,
               "wins": 20
             }
           },
           "end": "2027-01-01",
           "first_observed_pick": "2026-12-15",
-          "hit_rate": 0.540541,
+          "hit_rate": 0.526316,
           "last_observed_pick": "2026-12-31",
           "missing_archive_dates": [],
           "priced_picks": 15,
-          "pricing_coverage": 0.40540540540540543,
+          "pricing_coverage": 0.39473684210526316,
           "roi": -0.08266,
-          "settled_picks": 37,
+          "settled_picks": 38,
           "start": "2026-12-03",
           "wins": 20
         },
@@ -4879,31 +4879,31 @@
               "wins": 6
             },
             "UNMATCHED": {
-              "hit_rate": 0.5,
+              "hit_rate": 0.47619,
               "priced_picks": 0,
               "roi": null,
-              "settled_picks": 20,
+              "settled_picks": 21,
               "wins": 10
             }
           },
           "by_price_quarantine_reason": {
             "NONE": {
-              "hit_rate": 0.5,
+              "hit_rate": 0.484848,
               "priced_picks": 12,
               "roi": -0.197492,
-              "settled_picks": 32,
+              "settled_picks": 33,
               "wins": 16
             }
           },
           "end": "2027-01-01",
           "first_observed_pick": "2026-12-18",
-          "hit_rate": 0.5,
+          "hit_rate": 0.484848,
           "last_observed_pick": "2026-12-31",
           "missing_archive_dates": [],
           "priced_picks": 12,
-          "pricing_coverage": 0.375,
+          "pricing_coverage": 0.36363636363636365,
           "roi": -0.197492,
-          "settled_picks": 32,
+          "settled_picks": 33,
           "start": "2026-12-18",
           "wins": 16
         },
@@ -27425,11 +27425,11 @@
   "same_day_cutoff": "2027-01-01",
   "same_day_excluded": 43,
   "secondary_stats": {
-    "btts_total": 414,
+    "btts_total": 415,
     "btts_wins": 225,
-    "over25_total": 414,
+    "over25_total": 415,
     "over25_wins": 253,
-    "team_o15_total": 414,
+    "team_o15_total": 415,
     "team_o15_wins": 258
   },
   "settled_ledger": [
@@ -41383,6 +41383,35 @@
       "won": true
     },
     {
+      "avg_p": 93.0,
+      "date": "2026-12-31",
+      "gs": 0,
+      "hs": 0,
+      "market": "1x2",
+      "match": "Cavalier vs Mount Pleasant",
+      "notes_audit": [],
+      "odds": null,
+      "odds_match_method": "none",
+      "odds_source": "UNKNOWN",
+      "outcome": "draw",
+      "parsed_stats": {
+        "away_o15_expected": null,
+        "away_o15_hit": null,
+        "btts_expected": null,
+        "btts_hit": null,
+        "home_o15_expected": null,
+        "home_o15_hit": null,
+        "over25_expected": null,
+        "over25_hit": null,
+        "top_scores": []
+      },
+      "price_evidence": "UNMATCHED",
+      "price_quarantine_reason": "NONE",
+      "selection": "away",
+      "suspect_price": null,
+      "won": false
+    },
+    {
       "avg_p": 94.38512869399428,
       "date": "2026-12-31",
       "gs": 1,
@@ -41570,24 +41599,6 @@
       "rule": "pfc_ee214d4f2f00846fa78f56e3"
     },
     {
-      "away": "Mount Pleasant",
-      "away_key_candidates": [
-        "mountplea"
-      ],
-      "bucket": "WATCHLIST_NO_ODDS",
-      "date": "2026-12-31",
-      "home": "Cavalier",
-      "home_key_candidates": [
-        "cavalier"
-      ],
-      "league": "Jamaica - Premier League",
-      "match": "Cavalier vs Mount Pleasant",
-      "odds": null,
-      "pick": "away",
-      "reason": "pending_or_unmatched_result",
-      "rule": "pfc_1fcfc18366bc4ef0fecb48e8"
-    },
-    {
       "away": "MELBOURNE CITY",
       "away_key_candidates": [
         "melbourne"
@@ -41606,7 +41617,7 @@
       "rule": "pfc_6e307ecea6710c78870d27d2"
     }
   ],
-  "unmatched_result_picks": 10,
+  "unmatched_result_picks": 9,
   "unsafe_regular_ledger_dates": [
     "2026-12-03",
     "2026-12-04",
@@ -41757,11 +41768,11 @@
         "z_vs_implied": 0.3
       },
       "WATCHLIST_NO_ODDS|unpriced|UNMATCHED": {
-        "hit_rate": 0.586207,
+        "hit_rate": 0.576271,
         "implied_hit_rate": null,
         "priced_picks": 0,
         "roi": null,
-        "settled_picks": 58,
+        "settled_picks": 59,
         "wins": 34,
         "z_vs_implied": null
       },

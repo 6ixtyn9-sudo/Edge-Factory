@@ -1,5 +1,5 @@
 {
-  "attempted": 8,
+  "attempted": 17,
   "attempted_fixtures": [
     {
       "avg_p": 74.5,
@@ -72,6 +72,86 @@
       "w_score": 0.5523
     },
     {
+      "avg_p": 61.5,
+      "away": "Cheltenham",
+      "date": "2027-01-01",
+      "home": "Walsall",
+      "league": "England,League Two",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6689
+    },
+    {
+      "avg_p": 60.52845995701337,
+      "away": "Charlton Athletic",
+      "date": "2027-01-01",
+      "home": "Swansea City",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7021
+    },
+    {
+      "avg_p": 60.5,
+      "away": "Everton",
+      "date": "2027-01-01",
+      "home": "Leeds",
+      "league": "England,Premier League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6689
+    },
+    {
+      "avg_p": 60.24283851741479,
+      "away": "Cheltenham Town",
+      "date": "2027-01-01",
+      "home": "Walsall",
+      "league": "League Two",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7021
+    },
+    {
+      "avg_p": 59.5,
+      "away": "TRANMERE",
+      "date": "2027-01-01",
+      "home": "GRIMSBY",
+      "league": "EN2",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.584
+    },
+    {
+      "avg_p": 58.5,
+      "away": "WEST HAM",
+      "date": "2027-01-01",
+      "home": "BRISTOL CITY",
+      "league": "ENC",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.584
+    },
+    {
+      "avg_p": 57.0,
+      "away": "West Ham",
+      "date": "2027-01-01",
+      "home": "Bristol City",
+      "league": "England,Championship",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.5734
+    },
+    {
+      "avg_p": 55.666666666666664,
+      "away": "Tranmere",
+      "date": "2027-01-01",
+      "home": "Grimsby",
+      "league": "England,League Two",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5734
+    },
+    {
       "avg_p": 55.666666666666664,
       "away": "Lincoln",
       "date": "2027-01-01",
@@ -80,36 +160,46 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.5734
+    },
+    {
+      "avg_p": 54.27457691576345,
+      "away": "EVERTON",
+      "date": "2027-01-01",
+      "home": "LEEDS",
+      "league": "ENP",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
     }
   ],
   "be_429": 2,
-  "be_cached": 6,
+  "be_cached": 11,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 6,
-  "candidate_fixtures": 39,
-  "captured_at": "2027-01-01T01:21:25.985865+00:00",
+  "cache_only": 11,
+  "candidate_fixtures": 38,
+  "captured_at": "2027-01-01T04:27:25.185823+00:00",
   "date": "2027-01-01",
-  "deferred_fixtures": 31,
+  "deferred_fixtures": 21,
   "errors": [],
-  "fixtures_with_rows": 7,
+  "fixtures_with_rows": 14,
   "market_budget_stop": false,
-  "market_requests": 10,
+  "market_requests": 25,
   "match_detail": {
-    "bookmakers": 61,
+    "bookmakers": 122,
     "challenge_pages": 0,
-    "fixtures": 6,
-    "market_rows": 184,
-    "markets": 31,
-    "named_rows": 184,
+    "fixtures": 11,
+    "market_rows": 358,
+    "markets": 61,
+    "named_rows": 358,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 2,
+  "network_attempted": 6,
   "quoted_fixtures": [
     {
       "avg_p": 74.5,
@@ -172,6 +262,66 @@
       "w_score": 0.5523
     },
     {
+      "avg_p": 61.5,
+      "away": "Cheltenham",
+      "date": "2027-01-01",
+      "home": "Walsall",
+      "league": "England,League Two",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6689
+    },
+    {
+      "avg_p": 60.52845995701337,
+      "away": "Charlton Athletic",
+      "date": "2027-01-01",
+      "home": "Swansea City",
+      "league": "Championship",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7021
+    },
+    {
+      "avg_p": 60.5,
+      "away": "Everton",
+      "date": "2027-01-01",
+      "home": "Leeds",
+      "league": "England,Premier League",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6689
+    },
+    {
+      "avg_p": 60.24283851741479,
+      "away": "Cheltenham Town",
+      "date": "2027-01-01",
+      "home": "Walsall",
+      "league": "League Two",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7021
+    },
+    {
+      "avg_p": 59.5,
+      "away": "TRANMERE",
+      "date": "2027-01-01",
+      "home": "GRIMSBY",
+      "league": "EN2",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.584
+    },
+    {
+      "avg_p": 55.666666666666664,
+      "away": "Tranmere",
+      "date": "2027-01-01",
+      "home": "Grimsby",
+      "league": "England,League Two",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5734
+    },
+    {
       "avg_p": 55.666666666666664,
       "away": "Lincoln",
       "date": "2027-01-01",
@@ -180,10 +330,20 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.5734
+    },
+    {
+      "avg_p": 54.27457691576345,
+      "away": "EVERTON",
+      "date": "2027-01-01",
+      "home": "LEEDS",
+      "league": "ENP",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
     }
   ],
-  "requests": 17,
-  "rows": 21,
+  "requests": 39,
+  "rows": 42,
   "schema": 1,
   "status": "ok"
 }
