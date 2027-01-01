@@ -6,20 +6,20 @@
     "day": "2027-01-01",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 23,
-    "remaining_today": 1,
-    "spent_today": 23
+    "month_spent": 24,
+    "remaining_today": 0,
+    "spent_today": 24
   },
-  "budget_deferred": 35,
-  "captured_at": "2027-01-01T13:20:10+00:00",
-  "coverage_floor": 3,
+  "budget_deferred": 4,
+  "captured_at": "2027-01-01T16:31:01+00:00",
+  "coverage_floor": 2,
   "date": "2027-01-01",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
-  "excluded_srl_fixtures": 9,
+  "excluded_srl_fixtures": 0,
   "excluded_wrong_sport_fixtures": 0,
-  "fixtures": 103,
-  "future_slate_fixtures": 1,
+  "fixtures": 4,
+  "future_slate_fixtures": 0,
   "keys": 3,
   "market_census": "oddspapi_market_census_2027-01.json",
   "market_census_distinct": 0,
@@ -31,48 +31,24 @@
     "expected": {},
     "loss_or_diagnosis": {}
   },
-  "pending_fixtures": 35,
+  "pending_fixtures": 4,
   "quoted_fixtures": [],
-  "reserved_requests": 1,
+  "reserved_requests": 0,
   "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 21,
+  "slate_candidate_fixtures": 2,
   "slate_match_mode": "exact_normalized_pair",
   "slate_priority_fixtures": 1,
-  "slate_provider_overlap_fixtures": 16,
+  "slate_provider_overlap_fixtures": 1,
   "slate_state": "readable",
   "slate_unmatched_fixtures": [
-    {
-      "away": "Cambrian & Clydach",
-      "home": "Penybont",
-      "league": "Premier League",
-      "normalized_pair": "cambrian & clydach|penybont"
-    },
-    {
-      "away": "Oxford United",
-      "home": "Leyton Orient",
-      "league": "League One",
-      "normalized_pair": "leyton orient|oxford united"
-    },
     {
       "away": "EVERTON",
       "home": "LEEDS",
       "league": "ENP",
       "normalized_pair": "everton|leeds"
-    },
-    {
-      "away": "Al-Hilal",
-      "home": "Al-Nassr",
-      "league": "Saudi Pro League",
-      "normalized_pair": "al-hilal|al-nassr"
-    },
-    {
-      "away": "Al-Ahli",
-      "home": "Neom SC",
-      "league": "Saudi Pro League",
-      "normalized_pair": "al-ahli|neom"
     }
   ],
   "source": "oddspapi_odds",
-  "status": "reserved"
+  "status": "budget"
 }

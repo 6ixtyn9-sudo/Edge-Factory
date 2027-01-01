@@ -3,13 +3,13 @@
 ## Overall
 
 - total unique picks: 649
-- picks with at least two prices: 548
-- average raw odds delta: -0.001792
-- average implied-probability delta: 0.000743
-- beat-later-price rate: 0.047445
-- beat-later-price sample: 548
+- picks with at least two prices: 550
+- average raw odds delta: -0.001786
+- average implied-probability delta: 0.00074
+- beat-later-price rate: 0.047273
+- beat-later-price sample: 550
 - unmatched picks: 88
-- picks with fewer than two snapshots: 13
+- picks with fewer than two snapshots: 11
 
 ## By rule
 
@@ -42,17 +42,17 @@
 - `pfc_923a18ea5d5bae05913c3df3`: n=32, two_prices=30, avg_raw=-0.007667, avg_ip=0.002786, beat_rate=0.133333
 - `pfc_a670e3bcb87153df654009e5`: n=14, two_prices=14, avg_raw=-0.001429, avg_ip=0.000859, beat_rate=0.071429
 - `pfc_ba85936207b4b393ab7ffecb`: n=40, two_prices=37, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
-- `pfc_cd84fb2c3ed889c0ae9eb89e`: n=17, two_prices=16, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
+- `pfc_cd84fb2c3ed889c0ae9eb89e`: n=17, two_prices=17, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_d9f4bf06d53fa964eab206c1`: n=3, two_prices=1, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_e2712117f8fcf5b4c08235ce`: n=1, two_prices=1, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_e77bf223b29de6d117f3d8f5`: n=7, two_prices=6, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_ee214d4f2f00846fa78f56e3`: n=32, two_prices=32, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `pfc_f07b70126d8a8ae61a91b45c`: n=4, two_prices=4, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
-- `pfc_f3616afc7fd184444cfa14d7`: n=80, two_prices=75, avg_raw=-0.0016, avg_ip=0.000455, beat_rate=0.053333
+- `pfc_f3616afc7fd184444cfa14d7`: n=80, two_prices=76, avg_raw=-0.001579, avg_ip=0.000449, beat_rate=0.052632
 
 ## By bucket
 
-- `CAUTION`: n=435, two_prices=424, avg_raw=-0.002127, avg_ip=0.000828, beat_rate=0.054245
+- `CAUTION`: n=435, two_prices=426, avg_raw=-0.002117, avg_ip=0.000825, beat_rate=0.053991
 - `SKIPPED_VETO`: n=87, two_prices=86, avg_raw=-0.000352, avg_ip=0.00026, beat_rate=0.023256
 - `WATCHLIST_NO_ODDS`: n=70, two_prices=1, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
 - `WATCHLIST_SUSPECT_PRICE`: n=24, two_prices=5, avg_raw=0.0, avg_ip=0.0, beat_rate=0.0
