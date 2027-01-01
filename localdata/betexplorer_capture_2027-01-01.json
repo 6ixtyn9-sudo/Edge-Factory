@@ -112,16 +112,6 @@
       "w_score": 0.7021
     },
     {
-      "avg_p": 59.5,
-      "away": "TRANMERE",
-      "date": "2027-01-01",
-      "home": "GRIMSBY",
-      "league": "EN2",
-      "market": "1x2",
-      "pick": "home",
-      "w_score": 0.584
-    },
-    {
       "avg_p": 58.5,
       "away": "WEST HAM",
       "date": "2027-01-01",
@@ -130,6 +120,16 @@
       "market": "1x2",
       "pick": "away",
       "w_score": 0.584
+    },
+    {
+      "avg_p": 58.115670947329235,
+      "away": "Chesterfield",
+      "date": "2027-01-01",
+      "home": "Rochdale",
+      "league": "League Two",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.6628
     },
     {
       "avg_p": 57.0,
@@ -173,33 +173,33 @@
     }
   ],
   "be_429": 2,
-  "be_cached": 11,
+  "be_cached": 16,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 11,
+  "cache_only": 16,
   "candidate_fixtures": 38,
-  "captured_at": "2027-01-01T04:27:25.185823+00:00",
+  "captured_at": "2027-01-01T07:24:08.612775+00:00",
   "date": "2027-01-01",
   "deferred_fixtures": 21,
   "errors": [],
   "fixtures_with_rows": 14,
   "market_budget_stop": false,
-  "market_requests": 25,
+  "market_requests": 3,
   "match_detail": {
-    "bookmakers": 122,
+    "bookmakers": 128,
     "challenge_pages": 0,
-    "fixtures": 11,
-    "market_rows": 358,
-    "markets": 61,
-    "named_rows": 358,
+    "fixtures": 12,
+    "market_rows": 386,
+    "markets": 64,
+    "named_rows": 386,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 6,
+  "network_attempted": 1,
   "quoted_fixtures": [
     {
       "avg_p": 74.5,
@@ -302,14 +302,14 @@
       "w_score": 0.7021
     },
     {
-      "avg_p": 59.5,
-      "away": "TRANMERE",
+      "avg_p": 58.115670947329235,
+      "away": "Chesterfield",
       "date": "2027-01-01",
-      "home": "GRIMSBY",
-      "league": "EN2",
+      "home": "Rochdale",
+      "league": "League Two",
       "market": "1x2",
-      "pick": "home",
-      "w_score": 0.584
+      "pick": "away",
+      "w_score": 0.6628
     },
     {
       "avg_p": 55.666666666666664,
@@ -342,7 +342,7 @@
       "w_score": 0.5917
     }
   ],
-  "requests": 39,
+  "requests": 8,
   "rows": 42,
   "schema": 1,
   "status": "ok"
