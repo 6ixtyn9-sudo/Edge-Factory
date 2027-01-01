@@ -1,0 +1,300 @@
+{
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
+  "budget": {
+    "day": "2027-01-02",
+    "keys": 3,
+    "month_budget": 750,
+    "month_spent": 26,
+    "remaining_today": 22,
+    "spent_today": 2
+  },
+  "budget_deferred": 1,
+  "captured_at": "2027-01-01T22:30:23+00:00",
+  "coverage_floor": 52,
+  "date": "2027-01-02",
+  "errors": [],
+  "excluded_nonprematch_fixtures": 0,
+  "excluded_srl_fixtures": 29,
+  "excluded_wrong_sport_fixtures": 0,
+  "fixtures": 322,
+  "future_slate_fixtures": 50,
+  "keys": 3,
+  "market_census": "oddspapi_market_census_2027-01.json",
+  "market_census_distinct": 0,
+  "markets": {},
+  "markets_source": "fetch",
+  "matched": 0,
+  "odds_vocabulary": "unchanged",
+  "parse_skips_classified": {
+    "expected": {},
+    "loss_or_diagnosis": {}
+  },
+  "pending_fixtures": 1,
+  "quoted_fixtures": [],
+  "reserved_requests": 22,
+  "rows": 0,
+  "schema": 1,
+  "slate_candidate_fixtures": 91,
+  "slate_match_mode": "exact_normalized_pair",
+  "slate_priority_fixtures": 0,
+  "slate_provider_overlap_fixtures": 49,
+  "slate_state": "readable",
+  "slate_unmatched_fixtures": [
+    {
+      "away": "FC Barcelona",
+      "home": "Espanyol",
+      "league": "La Liga",
+      "normalized_pair": "barcelona|espanyol"
+    },
+    {
+      "away": "IPSWICH",
+      "home": "ARSENAL",
+      "league": "ENP",
+      "normalized_pair": "arsenal|ipswich"
+    },
+    {
+      "away": "SANTA CLARA",
+      "home": "SPORTING LISBON",
+      "league": "PT1",
+      "normalized_pair": "santa clara|sporting lisbon"
+    },
+    {
+      "away": "Grosseto",
+      "home": "Spezia",
+      "league": "Serie C: Girone B",
+      "normalized_pair": "grosseto|spezia"
+    },
+    {
+      "away": "COVENTRY",
+      "home": "LIVERPOOL",
+      "league": "ENP",
+      "normalized_pair": "coventry|liverpool"
+    },
+    {
+      "away": "Ayr United",
+      "home": "Queen's Park FC",
+      "league": "Scottish Championship",
+      "normalized_pair": "ayr united|queen's park"
+    },
+    {
+      "away": "Kilmarnock",
+      "home": "Hearts",
+      "league": "Premiership",
+      "normalized_pair": "hearts|kilmarnock"
+    },
+    {
+      "away": "Santa Clara",
+      "home": "Sporting CP",
+      "league": "Liga Portugal",
+      "normalized_pair": "santa clara|sporting cp"
+    },
+    {
+      "away": "Radcliffe Borough",
+      "home": "South Shields",
+      "league": "Enterprise National League North",
+      "normalized_pair": "radcliffe borough|south shields"
+    },
+    {
+      "away": "Nantes",
+      "home": "Dijon",
+      "league": "Ligue 2",
+      "normalized_pair": "dijon|nantes"
+    },
+    {
+      "away": "Guingamp",
+      "home": "Montpellier",
+      "league": "Ligue 2",
+      "normalized_pair": "guingamp|montpellier"
+    },
+    {
+      "away": "LAVAL",
+      "home": "REIMS",
+      "league": "FR2",
+      "normalized_pair": "laval|reims"
+    },
+    {
+      "away": "ANGERS",
+      "home": "TOULOUSE",
+      "league": "FR1",
+      "normalized_pair": "angers|toulouse"
+    },
+    {
+      "away": "ANORTHOSIS",
+      "home": "APOEL",
+      "league": "CY1",
+      "normalized_pair": "anorthosis|apoel"
+    },
+    {
+      "away": "FROSINONE",
+      "home": "ROMA",
+      "league": "IT1",
+      "normalized_pair": "frosinone|roma"
+    },
+    {
+      "away": "CA Bizertin",
+      "home": "ES Tunis",
+      "league": "Ligue 1",
+      "normalized_pair": "ca bizertin|es tunis"
+    },
+    {
+      "away": "HAPOEL RAMAT GAN",
+      "home": "MACCABI NETANYA",
+      "league": "IL1",
+      "normalized_pair": "hapoel ramat gan|maccabi netanya"
+    },
+    {
+      "away": "OSASUNA",
+      "home": "REAL SOCIEDAD",
+      "league": "ES1",
+      "normalized_pair": "osasuna|real sociedad"
+    },
+    {
+      "away": "Auxerre",
+      "home": "Lorient",
+      "league": "Ligue 1",
+      "normalized_pair": "auxerre|lorient"
+    },
+    {
+      "away": "Lazio",
+      "home": "Fiorentina",
+      "league": "Serie A",
+      "normalized_pair": "fiorentina|lazio"
+    },
+    {
+      "away": "BURGOS",
+      "home": "VALLADOLID",
+      "league": "ES2",
+      "normalized_pair": "burgos|valladolid"
+    },
+    {
+      "away": "Team Altamura",
+      "home": "Monopoli",
+      "league": "Serie C: Girone C",
+      "normalized_pair": "monopoli|team altamura"
+    },
+    {
+      "away": "Genoa",
+      "home": "Cagliari",
+      "league": "Serie A",
+      "normalized_pair": "cagliari|genoa"
+    },
+    {
+      "away": "Sochaux",
+      "home": "Grenoble Foot 38",
+      "league": "Ligue 2",
+      "normalized_pair": "grenoble foot 38|sochaux"
+    },
+    {
+      "away": "Club Africain",
+      "home": "Olympique B\u00e9ja",
+      "league": "Ligue 1",
+      "normalized_pair": "africain|olympique beja"
+    },
+    {
+      "away": "KING\ufffdS LYNN",
+      "home": "OXFORD CITY",
+      "league": "ENB",
+      "normalized_pair": "king\ufffds lynn|oxford city"
+    },
+    {
+      "away": "Al Nasr",
+      "home": "Al Wasl",
+      "league": "UAE Pro League",
+      "normalized_pair": "al nasr|al wasl"
+    },
+    {
+      "away": "SABADELL",
+      "home": "GIRONA",
+      "league": "ES2",
+      "normalized_pair": "girona|sabadell"
+    },
+    {
+      "away": "NANCY",
+      "home": "METZ",
+      "league": "FR2",
+      "normalized_pair": "metz|nancy"
+    },
+    {
+      "away": "SOLIHULL MOORS",
+      "home": "CARLISLE",
+      "league": "ENB",
+      "normalized_pair": "carlisle|solihull moors"
+    },
+    {
+      "away": "Valencia",
+      "home": "Levante",
+      "league": "La Liga",
+      "normalized_pair": "levante|valencia"
+    },
+    {
+      "away": "Newcastle Jets",
+      "home": "Wellington Phoenix",
+      "league": "A-League Men",
+      "normalized_pair": "newcastle jets|wellington phoenix"
+    },
+    {
+      "away": "MANCHESTER UNITED",
+      "home": "BRIGHTON",
+      "league": "ENP",
+      "normalized_pair": "brighton|manchester united"
+    },
+    {
+      "away": "Sambenedettese",
+      "home": "Forl\u00ec",
+      "league": "Serie C: Girone B",
+      "normalized_pair": "forli|sambenedettese"
+    },
+    {
+      "away": "Boulogne",
+      "home": "Dunkerque",
+      "league": "Ligue 2",
+      "normalized_pair": "boulogne|dunkerque"
+    },
+    {
+      "away": "Campobasso",
+      "home": "Pianese",
+      "league": "Serie C: Girone B",
+      "normalized_pair": "campobasso|pianese"
+    },
+    {
+      "away": "ST JOHNSTONE",
+      "home": "MOTHERWELL",
+      "league": "SCP",
+      "normalized_pair": "motherwell|st johnstone"
+    },
+    {
+      "away": "NICE",
+      "home": "MONACO",
+      "league": "FR1",
+      "normalized_pair": "monaco|nice"
+    },
+    {
+      "away": "Al-Riyadh",
+      "home": "Al Faisaly",
+      "league": "Saudi Pro League",
+      "normalized_pair": "al faisaly|al-riyadh"
+    },
+    {
+      "away": "EASTLEIGH",
+      "home": "BOSTON UTD",
+      "league": "ENB",
+      "normalized_pair": "boston utd|eastleigh"
+    },
+    {
+      "away": "BRISTOL ROVERS",
+      "home": "NORTHAMPTON",
+      "league": "EN2",
+      "normalized_pair": "bristol rovers|northampton"
+    },
+    {
+      "away": "Almer\u00eda",
+      "home": "Granada",
+      "league": "Segunda Divisi\u00f3n",
+      "normalized_pair": "almeria|granada"
+    }
+  ],
+  "source": "oddspapi_odds",
+  "status": "reserved"
+}

@@ -1,23 +1,18 @@
 {
-  "generated_at": "2027-01-01T21:27:35",
+  "generated_at": "2027-01-02T00:40:03",
   "lane": "main",
   "unit": "percent_of_capital",
   "base_pct": 100.0,
-  "bank_pct": 63.96550999999998,
-  "multiple": 0.6396550999999998,
+  "bank_pct": 91.31080399999998,
+  "multiple": 0.9131080399999998,
   "cycle_base_pct": 456.154568,
   "next_take_profit_pct": 912.31,
-  "bet_days": 104,
+  "bet_days": 105,
   "accas": {
-    "wins": 111,
+    "wins": 113,
     "losses": 116
   },
-  "open_slips": [
-    {
-      "date": "2027-01-01",
-      "staked_pct": 15.9914
-    }
-  ],
+  "open_slips": [],
   "events": [
     {
       "date": "2026-10-11",
@@ -5646,6 +5641,87 @@
       ],
       "bank_pct": 63.9655,
       "close_pct": 63.9656
+    },
+    {
+      "date": "2027-01-01",
+      "staked_pct": 15.9914,
+      "returned_pct": 43.3367,
+      "accas": [
+        {
+          "odds": 2.59,
+          "won": true,
+          "stake_pct": 7.9957,
+          "returned_pct": 20.7089,
+          "legs": [
+            {
+              "match": "MIDDLESBROUGH vs PRESTON",
+              "pick": "HOME",
+              "odds": 1.31,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2027-01-01",
+                "MIDDLESBROUGH",
+                "PRESTON"
+              ]
+            },
+            {
+              "match": "SOUTHAMPTON vs CARDIFF",
+              "pick": "HOME",
+              "odds": 1.98,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2027-01-01",
+                "SOUTHAMPTON",
+                "CARDIFF"
+              ]
+            }
+          ]
+        },
+        {
+          "odds": 2.83,
+          "won": true,
+          "stake_pct": 7.9957,
+          "returned_pct": 22.6278,
+          "legs": [
+            {
+              "match": "SWANSEA vs CHARLTON",
+              "pick": "HOME",
+              "odds": 1.57,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2027-01-01",
+                "SWANSEA",
+                "CHARLTON"
+              ]
+            },
+            {
+              "match": "BIRMINGHAM vs PORTSMOUTH",
+              "pick": "HOME",
+              "odds": 1.8,
+              "result": "win",
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2027-01-01",
+                "BIRMINGHAM",
+                "PORTSMOUTH"
+              ]
+            }
+          ]
+        }
+      ],
+      "bank_pct": 91.3108,
+      "close_pct": 91.3109
     }
   ]
 }
