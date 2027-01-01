@@ -1,5 +1,5 @@
 {
-  "attempted": 6,
+  "attempted": 8,
   "attempted_fixtures": [
     {
       "avg_p": 74.5,
@@ -52,6 +52,26 @@
       "w_score": 0.584
     },
     {
+      "avg_p": 63.0,
+      "away": "CARDIFF",
+      "date": "2027-01-01",
+      "home": "SOUTHAMPTON",
+      "league": "ENC",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
+    },
+    {
+      "avg_p": 63.0,
+      "away": "BOLTON",
+      "date": "2027-01-01",
+      "home": "WREXHAM",
+      "league": "ENC",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
+    },
+    {
       "avg_p": 55.666666666666664,
       "away": "Lincoln",
       "date": "2027-01-01",
@@ -63,33 +83,33 @@
     }
   ],
   "be_429": 2,
-  "be_cached": 1,
+  "be_cached": 6,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 1,
+  "cache_only": 6,
   "candidate_fixtures": 39,
-  "captured_at": "2026-12-31T22:30:18.487557+00:00",
+  "captured_at": "2027-01-01T01:21:25.985865+00:00",
   "date": "2027-01-01",
-  "deferred_fixtures": 33,
+  "deferred_fixtures": 31,
   "errors": [],
-  "fixtures_with_rows": 5,
+  "fixtures_with_rows": 7,
   "market_budget_stop": false,
-  "market_requests": 17,
+  "market_requests": 10,
   "match_detail": {
-    "bookmakers": 40,
+    "bookmakers": 61,
     "challenge_pages": 0,
-    "fixtures": 4,
-    "market_rows": 119,
-    "markets": 20,
-    "named_rows": 119,
+    "fixtures": 6,
+    "market_rows": 184,
+    "markets": 31,
+    "named_rows": 184,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 5,
+  "network_attempted": 2,
   "quoted_fixtures": [
     {
       "avg_p": 74.5,
@@ -132,6 +152,26 @@
       "w_score": 0.584
     },
     {
+      "avg_p": 63.0,
+      "away": "CARDIFF",
+      "date": "2027-01-01",
+      "home": "SOUTHAMPTON",
+      "league": "ENC",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
+    },
+    {
+      "avg_p": 63.0,
+      "away": "BOLTON",
+      "date": "2027-01-01",
+      "home": "WREXHAM",
+      "league": "ENC",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
+    },
+    {
       "avg_p": 55.666666666666664,
       "away": "Lincoln",
       "date": "2027-01-01",
@@ -142,8 +182,8 @@
       "w_score": 0.5734
     }
   ],
-  "requests": 29,
-  "rows": 15,
+  "requests": 17,
+  "rows": 21,
   "schema": 1,
   "status": "ok"
 }
