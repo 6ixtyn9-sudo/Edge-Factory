@@ -1,12 +1,38 @@
 {
   "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "attempted": 3,
+  "attempted_fixtures": [
+    {
+      "away": "LINCOLN",
+      "date": "2027-01-01",
+      "home": "NORWICH",
+      "kickoff": "15:00",
+      "league": "ENC"
+    },
+    {
+      "away": "WEST HAM",
+      "date": "2027-01-01",
+      "home": "BRISTOL CITY",
+      "kickoff": "15:00",
+      "league": "ENC"
+    },
+    {
+      "away": "Wolverhampton Wanderers",
+      "date": "2027-01-01",
+      "home": "Millwall",
+      "kickoff": "2027-01-01T12:30:00Z",
+      "league": "Championship"
+    }
+  ],
   "candidate_fixtures": 35,
-  "captured_at": "2027-01-01T07:26:51+00:00",
+  "captured_at": "2027-01-01T10:25:27+00:00",
   "date": "2027-01-01",
-  "due_reasons": {},
-  "errors": [],
+  "due_reasons": {
+    "first_at": 3
+  },
+  "errors": [
+    "KeysExhausted"
+  ],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -22,7 +48,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 35
+    "retry_cooldown": 32
   },
   "skipped": [
     "MIDDLESBROUGH|PRESTON (retry cooldown (6h after failed attempt))",
@@ -38,21 +64,18 @@
     "SOUTHAMPTON|CARDIFF (retry cooldown (6h after failed attempt))",
     "WREXHAM|BOLTON (retry cooldown (6h after failed attempt))",
     "Rochdale|Chesterfield (retry cooldown (6h after failed attempt))",
-    "Walsall|Cheltenham (retry cooldown (6h after failed attempt))",
     "Swansea City|Charlton Athletic (retry cooldown (6h after failed attempt))",
+    "Walsall|Cheltenham Town (retry cooldown (6h after failed attempt))",
     "Norwich City|Lincoln City (retry cooldown (6h after failed attempt))",
     "Bristol City|West Ham United (retry cooldown (6h after failed attempt))",
-    "Bristol City|West Ham (retry cooldown (6h after failed attempt))",
     "Western Sydney Wanderers|Macarthur (retry cooldown (6h after failed attempt))",
     "CREWE|OLDHAM (retry cooldown (6h after failed attempt))",
     "Grimsby|Tranmere (retry cooldown (6h after failed attempt))",
-    "Norwich|Lincoln (retry cooldown (6h after failed attempt))",
     "Leeds United|Everton (retry cooldown (6h after failed attempt))",
     "Port Vale|Fleetwood Town (retry cooldown (6h after failed attempt))",
     "Grimsby Town|Tranmere Rovers (retry cooldown (6h after failed attempt))",
     "LEEDS|EVERTON (retry cooldown (6h after failed attempt))",
     "Auckland FC|Adelaide United (retry cooldown (6h after failed attempt))",
-    "MILLWALL|WOLVERHAMPTON (retry cooldown (6h after failed attempt))",
     "Wrexham|Bolton Wanderers (retry cooldown (6h after failed attempt))",
     "WYCOMBE|LEICESTER (retry cooldown (6h after failed attempt))",
     "Southampton|Cardiff City (retry cooldown (6h after failed attempt))",
@@ -62,6 +85,6 @@
     "BROMLEY|STEVENAGE (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "not_due",
+  "status": "error",
   "unmatched_reasons": {}
 }
