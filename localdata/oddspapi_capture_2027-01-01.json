@@ -1,83 +1,7 @@
 {
-  "added": 135109,
-  "attempted": 15,
-  "attempted_fixtures": [
-    {
-      "away": "Al-Fateh SC",
-      "fixture_id": "id1000095576638990",
-      "home": "Abha Club"
-    },
-    {
-      "away": "Crawley Town",
-      "fixture_id": "id1000002572342568",
-      "home": "Swindon Town"
-    },
-    {
-      "away": "Milton Keynes Dons",
-      "fixture_id": "id1000002472341564",
-      "home": "Reading FC"
-    },
-    {
-      "away": "Notts County",
-      "fixture_id": "id1000002472341552",
-      "home": "Barnsley FC"
-    },
-    {
-      "away": "Chesterfield FC",
-      "fixture_id": "id1000002572342566",
-      "home": "Rochdale AFC"
-    },
-    {
-      "away": "Charlton Athletic",
-      "fixture_id": "id1000001872340264",
-      "home": "Swansea City"
-    },
-    {
-      "away": "Cheltenham Town",
-      "fixture_id": "id1000002572342570",
-      "home": "Walsall FC"
-    },
-    {
-      "away": "Lincoln City",
-      "fixture_id": "id1000001872340260",
-      "home": "Norwich City"
-    },
-    {
-      "away": "West Ham United",
-      "fixture_id": "id1000001872340250",
-      "home": "Bristol City"
-    },
-    {
-      "away": "Fleetwood Town",
-      "fixture_id": "id1000002572342564",
-      "home": "Port Vale"
-    },
-    {
-      "away": "Tranmere Rovers FC",
-      "fixture_id": "id1000002572342558",
-      "home": "Grimsby Town"
-    },
-    {
-      "away": "Portsmouth FC",
-      "fixture_id": "id1000001872340248",
-      "home": "Birmingham City"
-    },
-    {
-      "away": "Bolton Wanderers",
-      "fixture_id": "id1000001872340270",
-      "home": "Wrexham AFC"
-    },
-    {
-      "away": "Cardiff City",
-      "fixture_id": "id1000001872340262",
-      "home": "Southampton FC"
-    },
-    {
-      "away": "Shrewsbury Town",
-      "fixture_id": "id1000002572342550",
-      "home": "Accrington Stanley"
-    }
-  ],
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
   "budget": {
     "day": "2027-01-01",
     "keys": 3,
@@ -86,8 +10,8 @@
     "remaining_today": 1,
     "spent_today": 23
   },
-  "budget_deferred": 63,
-  "captured_at": "2027-01-01T10:21:08+00:00",
+  "budget_deferred": 35,
+  "captured_at": "2027-01-01T13:20:10+00:00",
   "coverage_floor": 3,
   "date": "2027-01-01",
   "errors": [],
@@ -98,218 +22,31 @@
   "future_slate_fixtures": 1,
   "keys": 3,
   "market_census": "oddspapi_market_census_2027-01.json",
-  "market_census_distinct": 790,
-  "markets": {
-    "1x2": 9574,
-    "btts": 5823,
-    "dc": 8921,
-    "dnb": 5392,
-    "ou_0.5": 4213,
-    "ou_0.75": 624,
-    "ou_1": 1065,
-    "ou_1.25": 1425,
-    "ou_1.5": 6000,
-    "ou_1.75": 1908,
-    "ou_2": 2643,
-    "ou_2.25": 3023,
-    "ou_2.5": 6294,
-    "ou_2.75": 3884,
-    "ou_3": 3872,
-    "ou_3.25": 3482,
-    "ou_3.5": 6024,
-    "ou_3.75": 2015,
-    "ou_4": 2281,
-    "ou_4.25": 1588,
-    "ou_4.5": 5902,
-    "ou_4.75": 1112,
-    "ou_5": 1048,
-    "ou_5.25": 348,
-    "ou_5.5": 3323,
-    "ou_5.75": 218,
-    "ou_6": 234,
-    "ou_6.25": 164,
-    "ou_6.5": 1826,
-    "ou_6.75": 90,
-    "ou_7": 90,
-    "ou_7.25": 85,
-    "ou_7.5": 546,
-    "ou_7.75": 80,
-    "ou_8": 80,
-    "ou_8.25": 80,
-    "ou_8.5": 217,
-    "ou_9.5": 8,
-    "tt_away_0.5": 5284,
-    "tt_away_0.75": 208,
-    "tt_away_1": 288,
-    "tt_away_1.25": 240,
-    "tt_away_1.5": 5300,
-    "tt_away_1.75": 240,
-    "tt_away_2": 288,
-    "tt_away_2.25": 96,
-    "tt_away_2.5": 4094,
-    "tt_away_2.75": 64,
-    "tt_away_3": 54,
-    "tt_away_3.5": 1841,
-    "tt_away_4.5": 462,
-    "tt_away_5.5": 52,
-    "tt_home_0.5": 4876,
-    "tt_home_0.75": 236,
-    "tt_home_1": 288,
-    "tt_home_1.25": 300,
-    "tt_home_1.5": 5423,
-    "tt_home_1.75": 296,
-    "tt_home_2": 272,
-    "tt_home_2.25": 260,
-    "tt_home_2.5": 4894,
-    "tt_home_2.75": 72,
-    "tt_home_3": 200,
-    "tt_home_3.25": 4,
-    "tt_home_3.5": 2723,
-    "tt_home_4.5": 1061,
-    "tt_home_5.5": 185,
-    "tt_home_6.5": 6
-  },
+  "market_census_distinct": 0,
+  "markets": {},
   "markets_source": "cache",
-  "matched": 15,
+  "matched": 0,
   "odds_vocabulary": "unchanged",
-  "parse_skips": {
-    "market_inactive": 565,
-    "market_unsupported_cards": 11358,
-    "market_unsupported_clean_sheet": 2122,
-    "market_unsupported_corners": 35186,
-    "market_unsupported_correct_score": 6412,
-    "market_unsupported_early_payout": 678,
-    "market_unsupported_handicap": 36273,
-    "market_unsupported_market_type": 26183,
-    "market_unsupported_non_goal": 10562,
-    "market_unsupported_odd_even": 8191,
-    "market_unsupported_period": 137221,
-    "market_unsupported_win_to_nil": 4355,
-    "outcome_inactive": 4848
-  },
   "parse_skips_classified": {
-    "expected": {
-      "market_inactive": 565,
-      "outcome_inactive": 4848
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_cards": 11358,
-      "market_unsupported_clean_sheet": 2122,
-      "market_unsupported_corners": 35186,
-      "market_unsupported_correct_score": 6412,
-      "market_unsupported_early_payout": 678,
-      "market_unsupported_handicap": 36273,
-      "market_unsupported_market_type": 26183,
-      "market_unsupported_non_goal": 10562,
-      "market_unsupported_odd_even": 8191,
-      "market_unsupported_period": 137221,
-      "market_unsupported_win_to_nil": 4355
-    }
+    "expected": {},
+    "loss_or_diagnosis": {}
   },
-  "pending_fixtures": 78,
-  "quoted_fixtures": [
-    {
-      "away": "Al-Fateh SC",
-      "fixture_id": "id1000095576638990",
-      "home": "Abha Club"
-    },
-    {
-      "away": "Crawley Town",
-      "fixture_id": "id1000002572342568",
-      "home": "Swindon Town"
-    },
-    {
-      "away": "Milton Keynes Dons",
-      "fixture_id": "id1000002472341564",
-      "home": "Reading FC"
-    },
-    {
-      "away": "Notts County",
-      "fixture_id": "id1000002472341552",
-      "home": "Barnsley FC"
-    },
-    {
-      "away": "Chesterfield FC",
-      "fixture_id": "id1000002572342566",
-      "home": "Rochdale AFC"
-    },
-    {
-      "away": "Charlton Athletic",
-      "fixture_id": "id1000001872340264",
-      "home": "Swansea City"
-    },
-    {
-      "away": "Cheltenham Town",
-      "fixture_id": "id1000002572342570",
-      "home": "Walsall FC"
-    },
-    {
-      "away": "Lincoln City",
-      "fixture_id": "id1000001872340260",
-      "home": "Norwich City"
-    },
-    {
-      "away": "West Ham United",
-      "fixture_id": "id1000001872340250",
-      "home": "Bristol City"
-    },
-    {
-      "away": "Fleetwood Town",
-      "fixture_id": "id1000002572342564",
-      "home": "Port Vale"
-    },
-    {
-      "away": "Tranmere Rovers FC",
-      "fixture_id": "id1000002572342558",
-      "home": "Grimsby Town"
-    },
-    {
-      "away": "Portsmouth FC",
-      "fixture_id": "id1000001872340248",
-      "home": "Birmingham City"
-    },
-    {
-      "away": "Bolton Wanderers",
-      "fixture_id": "id1000001872340270",
-      "home": "Wrexham AFC"
-    },
-    {
-      "away": "Cardiff City",
-      "fixture_id": "id1000001872340262",
-      "home": "Southampton FC"
-    },
-    {
-      "away": "Shrewsbury Town",
-      "fixture_id": "id1000002572342550",
-      "home": "Accrington Stanley"
-    }
-  ],
+  "pending_fixtures": 35,
+  "quoted_fixtures": [],
   "reserved_requests": 1,
-  "rows": 135109,
+  "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 33,
+  "slate_candidate_fixtures": 21,
   "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 17,
-  "slate_provider_overlap_fixtures": 18,
+  "slate_priority_fixtures": 1,
+  "slate_provider_overlap_fixtures": 16,
   "slate_state": "readable",
   "slate_unmatched_fixtures": [
-    {
-      "away": "PRESTON",
-      "home": "MIDDLESBROUGH",
-      "league": "ENC",
-      "normalized_pair": "middlesbrough|preston"
-    },
     {
       "away": "Cambrian & Clydach",
       "home": "Penybont",
       "league": "Premier League",
       "normalized_pair": "cambrian & clydach|penybont"
-    },
-    {
-      "away": "Wolverhampton",
-      "home": "Millwall",
-      "league": "Championship",
-      "normalized_pair": "millwall|wolverhampton"
     },
     {
       "away": "Oxford United",
@@ -318,58 +55,10 @@
       "normalized_pair": "leyton orient|oxford united"
     },
     {
-      "away": "LINCOLN",
-      "home": "NORWICH",
-      "league": "ENC",
-      "normalized_pair": "lincoln|norwich"
-    },
-    {
-      "away": "CHARLTON",
-      "home": "SWANSEA",
-      "league": "ENC",
-      "normalized_pair": "charlton|swansea"
-    },
-    {
-      "away": "PORTSMOUTH",
-      "home": "BIRMINGHAM",
-      "league": "ENC",
-      "normalized_pair": "birmingham|portsmouth"
-    },
-    {
-      "away": "CARDIFF",
-      "home": "SOUTHAMPTON",
-      "league": "ENC",
-      "normalized_pair": "cardiff|southampton"
-    },
-    {
-      "away": "BOLTON",
-      "home": "WREXHAM",
-      "league": "ENC",
-      "normalized_pair": "bolton|wrexham"
-    },
-    {
-      "away": "Everton",
-      "home": "Leeds",
-      "league": "England,Premier League",
+      "away": "EVERTON",
+      "home": "LEEDS",
+      "league": "ENP",
       "normalized_pair": "everton|leeds"
-    },
-    {
-      "away": "WEST HAM",
-      "home": "BRISTOL CITY",
-      "league": "ENC",
-      "normalized_pair": "bristol city|west ham"
-    },
-    {
-      "away": "OLDHAM",
-      "home": "CREWE",
-      "league": "EN2",
-      "normalized_pair": "crewe|oldham"
-    },
-    {
-      "away": "LEICESTER",
-      "home": "WYCOMBE",
-      "league": "EN1",
-      "normalized_pair": "leicester|wycombe"
     },
     {
       "away": "Al-Hilal",
