@@ -1,243 +1,45 @@
 {
-  "added": 72962,
-  "attempted": 9,
-  "attempted_fixtures": [
-    {
-      "away": "Ipswich Town",
-      "fixture_id": "id1000001772221556",
-      "home": "Arsenal FC"
-    },
-    {
-      "away": "Coventry City",
-      "fixture_id": "id1000001772221568",
-      "home": "Liverpool FC"
-    },
-    {
-      "away": "Ross County FC",
-      "fixture_id": "id1000020772204042",
-      "home": "Peterhead FC"
-    },
-    {
-      "away": "Burton Albion",
-      "fixture_id": "id1000002472341568",
-      "home": "Stockport County FC"
-    },
-    {
-      "away": "Carrick Rangers",
-      "fixture_id": "id1000020072346508",
-      "home": "Coleraine FC"
-    },
-    {
-      "away": "Fulham FC",
-      "fixture_id": "id1000001772221572",
-      "home": "Nottingham Forest"
-    },
-    {
-      "away": "Harrogate Town",
-      "fixture_id": "id1000017372741020",
-      "home": "Sutton United"
-    },
-    {
-      "away": "Hibernian FC",
-      "fixture_id": "id1000003672201816",
-      "home": "Falkirk FC"
-    },
-    {
-      "away": "Linfield FC",
-      "fixture_id": "id1000020072346510",
-      "home": "Crusaders FC"
-    }
-  ],
+  "added": 0,
+  "attempted": 0,
+  "attempted_fixtures": [],
   "budget": {
     "day": "2027-01-02",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 46,
-    "remaining_today": 2,
-    "spent_today": 22
+    "month_spent": 47,
+    "remaining_today": 1,
+    "spent_today": 23
   },
-  "budget_deferred": 191,
-  "captured_at": "2027-01-02T10:23:03+00:00",
-  "coverage_floor": 4,
+  "budget_deferred": 170,
+  "captured_at": "2027-01-02T13:30:03+00:00",
+  "coverage_floor": 3,
   "date": "2027-01-02",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
-  "excluded_srl_fixtures": 29,
+  "excluded_srl_fixtures": 0,
   "excluded_wrong_sport_fixtures": 0,
-  "fixtures": 321,
-  "future_slate_fixtures": 2,
+  "fixtures": 202,
+  "future_slate_fixtures": 1,
   "keys": 3,
   "market_census": "oddspapi_market_census_2027-01.json",
-  "market_census_distinct": 896,
-  "markets": {
-    "1x2": 5511,
-    "btts": 3293,
-    "dc": 5072,
-    "dnb": 3009,
-    "ou_0.5": 1990,
-    "ou_0.75": 198,
-    "ou_1": 531,
-    "ou_1.25": 502,
-    "ou_1.5": 3010,
-    "ou_1.75": 818,
-    "ou_2": 1313,
-    "ou_2.25": 1273,
-    "ou_2.5": 3477,
-    "ou_2.75": 1668,
-    "ou_3": 1991,
-    "ou_3.25": 1753,
-    "ou_3.5": 3470,
-    "ou_3.75": 1308,
-    "ou_4": 1368,
-    "ou_4.25": 816,
-    "ou_4.5": 3092,
-    "ou_4.75": 578,
-    "ou_5": 679,
-    "ou_5.25": 288,
-    "ou_5.5": 2138,
-    "ou_5.75": 156,
-    "ou_6": 162,
-    "ou_6.25": 84,
-    "ou_6.5": 1071,
-    "ou_6.75": 55,
-    "ou_7": 55,
-    "ou_7.25": 55,
-    "ou_7.5": 495,
-    "ou_7.75": 40,
-    "ou_8": 40,
-    "ou_8.25": 40,
-    "ou_8.5": 207,
-    "ou_9.5": 4,
-    "tt_away_0.5": 2702,
-    "tt_away_0.75": 112,
-    "tt_away_1": 140,
-    "tt_away_1.25": 112,
-    "tt_away_1.5": 2729,
-    "tt_away_1.75": 128,
-    "tt_away_2": 86,
-    "tt_away_2.25": 64,
-    "tt_away_2.5": 2009,
-    "tt_away_2.75": 32,
-    "tt_away_3": 32,
-    "tt_away_3.5": 924,
-    "tt_away_4": 16,
-    "tt_away_4.5": 333,
-    "tt_away_5.5": 77,
-    "tt_away_6.5": 12,
-    "tt_home_0.5": 2285,
-    "tt_home_0.75": 92,
-    "tt_home_1": 108,
-    "tt_home_1.25": 104,
-    "tt_home_1.5": 2846,
-    "tt_home_1.75": 116,
-    "tt_home_2": 76,
-    "tt_home_2.25": 96,
-    "tt_home_2.5": 2641,
-    "tt_home_2.75": 108,
-    "tt_home_3": 22,
-    "tt_home_3.25": 44,
-    "tt_home_3.5": 1847,
-    "tt_home_3.75": 8,
-    "tt_home_4": 22,
-    "tt_home_4.5": 838,
-    "tt_home_5.5": 463,
-    "tt_home_6.5": 83,
-    "tt_home_7.5": 45
-  },
+  "market_census_distinct": 0,
+  "markets": {},
   "markets_source": "cache",
-  "matched": 9,
+  "matched": 0,
   "odds_vocabulary": "unchanged",
-  "parse_skips": {
-    "alt_line_skipped": 30,
-    "market_inactive": 388,
-    "market_unsupported_cards": 8248,
-    "market_unsupported_clean_sheet": 1098,
-    "market_unsupported_corners": 18905,
-    "market_unsupported_correct_score": 3554,
-    "market_unsupported_early_payout": 364,
-    "market_unsupported_handicap": 20548,
-    "market_unsupported_market_type": 13609,
-    "market_unsupported_non_goal": 11129,
-    "market_unsupported_odd_even": 3856,
-    "market_unsupported_period": 77472,
-    "market_unsupported_win_to_nil": 2203,
-    "outcome_inactive": 4633
-  },
   "parse_skips_classified": {
-    "expected": {
-      "alt_line_skipped": 30,
-      "market_inactive": 388,
-      "outcome_inactive": 4633
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_cards": 8248,
-      "market_unsupported_clean_sheet": 1098,
-      "market_unsupported_corners": 18905,
-      "market_unsupported_correct_score": 3554,
-      "market_unsupported_early_payout": 364,
-      "market_unsupported_handicap": 20548,
-      "market_unsupported_market_type": 13609,
-      "market_unsupported_non_goal": 11129,
-      "market_unsupported_odd_even": 3856,
-      "market_unsupported_period": 77472,
-      "market_unsupported_win_to_nil": 2203
-    }
+    "expected": {},
+    "loss_or_diagnosis": {}
   },
-  "pending_fixtures": 226,
-  "quoted_fixtures": [
-    {
-      "away": "Ipswich Town",
-      "fixture_id": "id1000001772221556",
-      "home": "Arsenal FC"
-    },
-    {
-      "away": "Coventry City",
-      "fixture_id": "id1000001772221568",
-      "home": "Liverpool FC"
-    },
-    {
-      "away": "Ross County FC",
-      "fixture_id": "id1000020772204042",
-      "home": "Peterhead FC"
-    },
-    {
-      "away": "Burton Albion",
-      "fixture_id": "id1000002472341568",
-      "home": "Stockport County FC"
-    },
-    {
-      "away": "Carrick Rangers",
-      "fixture_id": "id1000020072346508",
-      "home": "Coleraine FC"
-    },
-    {
-      "away": "Fulham FC",
-      "fixture_id": "id1000001772221572",
-      "home": "Nottingham Forest"
-    },
-    {
-      "away": "Harrogate Town",
-      "fixture_id": "id1000017372741020",
-      "home": "Sutton United"
-    },
-    {
-      "away": "Hibernian FC",
-      "fixture_id": "id1000003672201816",
-      "home": "Falkirk FC"
-    },
-    {
-      "away": "Linfield FC",
-      "fixture_id": "id1000020072346510",
-      "home": "Crusaders FC"
-    }
-  ],
-  "reserved_requests": 2,
-  "rows": 72962,
+  "pending_fixtures": 170,
+  "quoted_fixtures": [],
+  "reserved_requests": 1,
+  "rows": 0,
   "schema": 1,
-  "slate_candidate_fixtures": 88,
+  "slate_candidate_fixtures": 62,
   "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 38,
-  "slate_provider_overlap_fixtures": 48,
+  "slate_priority_fixtures": 25,
+  "slate_provider_overlap_fixtures": 35,
   "slate_state": "readable",
   "slate_unmatched_fixtures": [
     {
@@ -247,28 +49,10 @@
       "normalized_pair": "barcelona|espanyol"
     },
     {
-      "away": "IPSWICH",
-      "home": "ARSENAL",
-      "league": "ENP",
-      "normalized_pair": "arsenal|ipswich"
-    },
-    {
       "away": "SANTA CLARA",
       "home": "SPORTING LISBON",
       "league": "PT1",
       "normalized_pair": "santa clara|sporting lisbon"
-    },
-    {
-      "away": "Grosseto",
-      "home": "Spezia",
-      "league": "Serie C: Girone B",
-      "normalized_pair": "grosseto|spezia"
-    },
-    {
-      "away": "COVENTRY",
-      "home": "LIVERPOOL",
-      "league": "ENP",
-      "normalized_pair": "coventry|liverpool"
     },
     {
       "away": "Ayr United",
@@ -319,10 +103,10 @@
       "normalized_pair": "angers|toulouse"
     },
     {
-      "away": "ANORTHOSIS",
-      "home": "APOEL",
-      "league": "CY1",
-      "normalized_pair": "anorthosis|apoel"
+      "away": "Darlington",
+      "home": "Buxton",
+      "league": "Enterprise National League North",
+      "normalized_pair": "buxton|darlington"
     },
     {
       "away": "FROSINONE",
@@ -331,15 +115,9 @@
       "normalized_pair": "frosinone|roma"
     },
     {
-      "away": "CA Bizertin",
-      "home": "ES Tunis",
-      "league": "Ligue 1",
-      "normalized_pair": "ca bizertin|es tunis"
-    },
-    {
-      "away": "HAPOEL RAMAT GAN",
-      "home": "MACCABI NETANYA",
-      "league": "IL1",
+      "away": "Hapoel Ramat Gan",
+      "home": "Maccabi Netanya",
+      "league": "Ligat ha'Al",
       "normalized_pair": "hapoel ramat gan|maccabi netanya"
     },
     {
@@ -373,10 +151,10 @@
       "normalized_pair": "monopoli|team altamura"
     },
     {
-      "away": "Genoa",
-      "home": "Cagliari",
-      "league": "Serie A",
-      "normalized_pair": "cagliari|genoa"
+      "away": "Beitar Jerusalem",
+      "home": "Maccabi Petah Tikva",
+      "league": "Ligat ha'Al",
+      "normalized_pair": "beitar jerusalem|maccabi petah tikva"
     },
     {
       "away": "Sochaux",
@@ -385,40 +163,16 @@
       "normalized_pair": "grenoble foot 38|sochaux"
     },
     {
-      "away": "Club Africain",
-      "home": "Olympique B\u00e9ja",
-      "league": "Ligue 1",
-      "normalized_pair": "africain|olympique beja"
-    },
-    {
-      "away": "KING\ufffdS LYNN",
-      "home": "OXFORD CITY",
-      "league": "ENB",
-      "normalized_pair": "king\ufffds lynn|oxford city"
-    },
-    {
       "away": "Al Nasr",
       "home": "Al Wasl",
       "league": "UAE Pro League",
       "normalized_pair": "al nasr|al wasl"
     },
     {
-      "away": "SABADELL",
-      "home": "GIRONA",
-      "league": "ES2",
+      "away": "Sabadell",
+      "home": "Girona",
+      "league": "La Liga 2",
       "normalized_pair": "girona|sabadell"
-    },
-    {
-      "away": "NANCY",
-      "home": "METZ",
-      "league": "FR2",
-      "normalized_pair": "metz|nancy"
-    },
-    {
-      "away": "SOLIHULL MOORS",
-      "home": "CARLISLE",
-      "league": "ENB",
-      "normalized_pair": "carlisle|solihull moors"
     },
     {
       "away": "Valencia",
@@ -427,52 +181,22 @@
       "normalized_pair": "levante|valencia"
     },
     {
-      "away": "Sambenedettese",
-      "home": "Forl\u00ec",
-      "league": "Serie C: Girone B",
-      "normalized_pair": "forli|sambenedettese"
-    },
-    {
       "away": "Boulogne",
       "home": "Dunkerque",
       "league": "Ligue 2",
       "normalized_pair": "boulogne|dunkerque"
     },
     {
-      "away": "Campobasso",
-      "home": "Pianese",
-      "league": "Serie C: Girone B",
-      "normalized_pair": "campobasso|pianese"
-    },
-    {
-      "away": "ST JOHNSTONE",
-      "home": "MOTHERWELL",
-      "league": "SCP",
-      "normalized_pair": "motherwell|st johnstone"
+      "away": "Ironi Tiberias",
+      "home": "Hapoel Jerusalem",
+      "league": "Ligat ha'Al",
+      "normalized_pair": "hapoel jerusalem|ironi tiberias"
     },
     {
       "away": "NICE",
       "home": "MONACO",
       "league": "FR1",
       "normalized_pair": "monaco|nice"
-    },
-    {
-      "away": "Al-Riyadh",
-      "home": "Al Faisaly",
-      "league": "Saudi Pro League",
-      "normalized_pair": "al faisaly|al-riyadh"
-    },
-    {
-      "away": "EASTLEIGH",
-      "home": "BOSTON UTD",
-      "league": "ENB",
-      "normalized_pair": "boston utd|eastleigh"
-    },
-    {
-      "away": "BRISTOL ROVERS",
-      "home": "NORTHAMPTON",
-      "league": "EN2",
-      "normalized_pair": "bristol rovers|northampton"
     },
     {
       "away": "Almer\u00eda",

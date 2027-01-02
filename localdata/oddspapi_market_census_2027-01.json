@@ -1,6 +1,6 @@
 {
   "catalog_size": 4814,
-  "last_run": "2027-01-02T10:23:03+00:00",
+  "last_run": "2027-01-02T13:30:03+00:00",
   "markets": {
     "101": {
       "catalog": true,
@@ -8645,24 +8645,8 @@
   },
   "month": "2027-01",
   "parse_skips": {
-    "expected": {
-      "alt_line_skipped": 30,
-      "market_inactive": 388,
-      "outcome_inactive": 4633
-    },
-    "loss_or_diagnosis": {
-      "market_unsupported_cards": 8248,
-      "market_unsupported_clean_sheet": 1098,
-      "market_unsupported_corners": 18905,
-      "market_unsupported_correct_score": 3554,
-      "market_unsupported_early_payout": 364,
-      "market_unsupported_handicap": 20548,
-      "market_unsupported_market_type": 13609,
-      "market_unsupported_non_goal": 11129,
-      "market_unsupported_odd_even": 3856,
-      "market_unsupported_period": 77472,
-      "market_unsupported_win_to_nil": 2203
-    }
+    "expected": {},
+    "loss_or_diagnosis": {}
   },
   "schema": 1,
   "source": "oddspapi",
