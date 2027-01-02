@@ -1,5 +1,5 @@
 {
-  "attempted": 21,
+  "attempted": 30,
   "attempted_fixtures": [
     {
       "avg_p": 91.6350531107739,
@@ -210,36 +210,126 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.5917
+    },
+    {
+      "avg_p": 65.1904806994287,
+      "away": "FROSINONE",
+      "date": "2027-01-02",
+      "home": "ROMA",
+      "league": "IT1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 64.81647489073232,
+      "away": "CA Bizertin",
+      "date": "2027-01-02",
+      "home": "ES Tunis",
+      "league": "Ligue 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 63.959816371549515,
+      "away": "HAPOEL RAMAT GAN",
+      "date": "2027-01-02",
+      "home": "MACCABI NETANYA",
+      "league": "IL1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 63.439724557324276,
+      "away": "Hapoel Ramat Gan",
+      "date": "2027-01-02",
+      "home": "Maccabi Netanya",
+      "league": "Ligat ha'Al",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 63.32380952380953,
+      "away": "OSASUNA",
+      "date": "2027-01-02",
+      "home": "REAL SOCIEDAD",
+      "league": "ES1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 63.2703723451524,
+      "away": "Folkestone Invicta",
+      "date": "2027-01-02",
+      "home": "Billericay Town",
+      "league": "Enterprise National League South",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 62.025699168556315,
+      "away": "Auxerre",
+      "date": "2027-01-02",
+      "home": "Lorient",
+      "league": "Ligue 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 61.547016274864376,
+      "away": "Partick Thistle",
+      "date": "2027-01-02",
+      "home": "Stenhousemuir",
+      "league": "Scottish Championship",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.7021
+    },
+    {
+      "avg_p": 57.62380952380952,
+      "away": "Osasuna",
+      "date": "2027-01-02",
+      "home": "Real Sociedad",
+      "league": "La Liga",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6557
     }
   ],
   "be_429": 2,
-  "be_cached": 13,
+  "be_cached": 23,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 13,
-  "candidate_fixtures": 80,
-  "captured_at": "2027-01-02T04:24:42.328889+00:00",
+  "cache_only": 23,
+  "candidate_fixtures": 79,
+  "captured_at": "2027-01-02T07:25:39.253437+00:00",
   "date": "2027-01-02",
-  "deferred_fixtures": 59,
+  "deferred_fixtures": 49,
   "errors": [],
-  "fixtures_with_rows": 14,
+  "fixtures_with_rows": 17,
   "market_budget_stop": false,
-  "market_requests": 21,
+  "market_requests": 10,
   "match_detail": {
-    "bookmakers": 129,
+    "bookmakers": 155,
     "challenge_pages": 0,
-    "fixtures": 14,
-    "market_rows": 372,
-    "markets": 72,
-    "named_rows": 372,
+    "fixtures": 16,
+    "market_rows": 442,
+    "markets": 84,
+    "named_rows": 442,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 8,
+  "network_attempted": 7,
   "quoted_fixtures": [
     {
       "avg_p": 83.23353293413174,
@@ -380,10 +470,40 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.5917
+    },
+    {
+      "avg_p": 63.32380952380953,
+      "away": "OSASUNA",
+      "date": "2027-01-02",
+      "home": "REAL SOCIEDAD",
+      "league": "ES1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 62.025699168556315,
+      "away": "Auxerre",
+      "date": "2027-01-02",
+      "home": "Lorient",
+      "league": "Ligue 1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 57.62380952380952,
+      "away": "Osasuna",
+      "date": "2027-01-02",
+      "home": "Real Sociedad",
+      "league": "La Liga",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.6557
     }
   ],
-  "requests": 39,
-  "rows": 42,
+  "requests": 21,
+  "rows": 51,
   "schema": 1,
   "status": "ok"
 }

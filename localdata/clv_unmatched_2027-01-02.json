@@ -1,6 +1,87 @@
 [
   {
     "date": "2027-01-02",
+    "kickoff": "2027-01-02T08:40:00Z",
+    "home": "Sydney FC",
+    "away": "Brisbane Roar",
+    "league": "A-League Men",
+    "market": "1x2",
+    "pick": "home",
+    "rule_name": "pfc_f3616afc7fd184444cfa14d7",
+    "match_method": "fallback",
+    "home_key": "sydneyfc",
+    "away_key": "brisbaneroar",
+    "nearby_bzzoiro_candidates": [],
+    "nearby_scoutingstats_candidates": [
+      {
+        "home": "Western Sydney Wanderers W",
+        "away": "Adelaide United W",
+        "league": "A-League Women",
+        "kickoff": "2027-01-02T07:00:00Z",
+        "market": "1x2",
+        "selection": "home",
+        "odds": 2.8,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "westernsydneywanderersw",
+        "away_key": "adelaideunitedw",
+        "kickoff_delta_minutes": 100
+      },
+      {
+        "home": "Canberra United W",
+        "away": "Melbourne Victory W",
+        "league": "A-League Women",
+        "kickoff": "2027-01-02T06:00:00Z",
+        "market": "1x2",
+        "selection": "home",
+        "odds": 2.5,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "canberraunitedw",
+        "away_key": "melbournevictoryw",
+        "kickoff_delta_minutes": 160
+      },
+      {
+        "home": "Sydney FC W",
+        "away": "Brisbane Roar W",
+        "league": "A-League Women",
+        "kickoff": "2027-01-02T05:50:00Z",
+        "market": "1x2",
+        "selection": "home",
+        "odds": 1.9,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "sydneyfcw",
+        "away_key": "brisbaneroarw",
+        "kickoff_delta_minutes": 170
+      },
+      {
+        "home": "Cagliari",
+        "away": "Genoa",
+        "league": "Serie A",
+        "kickoff": "2027-01-02T11:30:00Z",
+        "market": "1x2",
+        "selection": "home",
+        "odds": 2.7,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "cagliari",
+        "away_key": "genoa",
+        "kickoff_delta_minutes": 170
+      },
+      {
+        "home": "Mirand\u00e9s",
+        "away": "Cultural Leonesa",
+        "league": "Primera Division RFEF: Group 1",
+        "kickoff": "2027-01-02T12:00:00Z",
+        "market": "1x2",
+        "selection": "home",
+        "odds": 2.05,
+        "bookmaker": "scoutingstats_odds",
+        "home_key": "mirandes",
+        "away_key": "culturalleonesa",
+        "kickoff_delta_minutes": 200
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "kickoff": "20:00",
     "home": "TOULOUSE",
     "away": "ANGERS",

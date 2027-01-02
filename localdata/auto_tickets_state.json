@@ -40,7 +40,12 @@
             }
           ],
           "odds": 1.77,
-          "stake_pct": 11.4139
+          "stake_pct": 11.4139,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         },
         {
           "legs": [
@@ -76,7 +81,12 @@
             }
           ],
           "odds": 1.77,
-          "stake_pct": 11.4138
+          "stake_pct": 11.4138,
+          "results": [
+            null,
+            null
+          ],
+          "won": null
         }
       ],
       "staked_pct": 22.8277
@@ -6136,6 +6146,11 @@
     },
     "2027-01-01": {
       "frozen_at": "2027-01-01T09:29:45+02:00",
+      "final": true,
+      "lock_source": "state"
+    },
+    "2027-01-02": {
+      "frozen_at": "2027-01-02T09:32:36+02:00",
       "final": true,
       "lock_source": "state"
     }
