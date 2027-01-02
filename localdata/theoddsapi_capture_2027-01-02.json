@@ -1,31 +1,12 @@
 {
   "added": 0,
-  "attempted": 2,
-  "attempted_fixtures": [
-    {
-      "away": "Arbroath",
-      "date": "2027-01-02",
-      "home": "Raith Rovers",
-      "kickoff": "2027-01-02T15:00:00Z",
-      "league": "Championship"
-    },
-    {
-      "away": "Almer\u00eda",
-      "date": "2027-01-02",
-      "home": "Granada",
-      "kickoff": "2027-01-02T20:00:00Z",
-      "league": "Segunda Divisi\u00f3n"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 100,
-  "captured_at": "2027-01-01T22:34:56+00:00",
+  "captured_at": "2027-01-02T01:26:12+00:00",
   "date": "2027-01-02",
-  "due_reasons": {
-    "first_at": 2
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -41,7 +22,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 98
+    "retry_cooldown": 100
   },
   "skipped": [
     "Selangor|Kelantan Red Warrior (retry cooldown (6h after failed attempt))",
@@ -119,6 +100,7 @@
     "METZ|NANCY (retry cooldown (6h after failed attempt))",
     "CARLISLE|SOLIHULL MOORS (retry cooldown (6h after failed attempt))",
     "Girona|Sabadell (retry cooldown (6h after failed attempt))",
+    "Raith Rovers|Arbroath (retry cooldown (6h after failed attempt))",
     "RAYO VALLECANO|ATLETICO MADRID (retry cooldown (6h after failed attempt))",
     "Levante|Valencia (retry cooldown (6h after failed attempt))",
     "Wellington Phoenix|Newcastle Jets (retry cooldown (6h after failed attempt))",
@@ -141,9 +123,10 @@
     "BOSTON UTD|EASTLEIGH (retry cooldown (6h after failed attempt))",
     "MONTROSE|COVE RANGERS (retry cooldown (6h after failed attempt))",
     "NORTHAMPTON|BRISTOL ROVERS (retry cooldown (6h after failed attempt))",
-    "SOUTHPORT|CHORLEY (retry cooldown (6h after failed attempt))"
+    "SOUTHPORT|CHORLEY (retry cooldown (6h after failed attempt))",
+    "Granada|Almer\u00eda (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }

@@ -1,5 +1,5 @@
 {
-  "attempted": 5,
+  "attempted": 13,
   "attempted_fixtures": [
     {
       "avg_p": 91.6350531107739,
@@ -50,36 +50,116 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.584
+    },
+    {
+      "avg_p": 75.31488186838055,
+      "away": "Ross County",
+      "date": "2027-01-02",
+      "home": "Peterhead",
+      "league": "League One",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 74.458411507192,
+      "away": "SANTA CLARA",
+      "date": "2027-01-02",
+      "home": "SPORTING LISBON",
+      "league": "PT1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 73.92039053698835,
+      "away": "Burton Albion",
+      "date": "2027-01-02",
+      "home": "Stockport County",
+      "league": "League One",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 73.80050505050505,
+      "away": "Grosseto",
+      "date": "2027-01-02",
+      "home": "Spezia",
+      "league": "Serie C: Girone B",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 72.65634813817856,
+      "away": "Carrick Rangers",
+      "date": "2027-01-02",
+      "home": "Coleraine",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 72.0,
+      "away": "COVENTRY",
+      "date": "2027-01-02",
+      "home": "LIVERPOOL",
+      "league": "ENP",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.584
+    },
+    {
+      "avg_p": 70.39504550999344,
+      "away": "Kilmarnock",
+      "date": "2027-01-02",
+      "home": "Hearts",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 70.37523452157598,
+      "away": "Santa Clara",
+      "date": "2027-01-02",
+      "home": "Sporting CP",
+      "league": "Liga Portugal",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
     }
   ],
   "be_429": 2,
-  "be_cached": 0,
+  "be_cached": 5,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 0,
+  "cache_only": 5,
   "candidate_fixtures": 81,
-  "captured_at": "2027-01-01T22:30:23.772816+00:00",
+  "captured_at": "2027-01-02T01:21:02.207139+00:00",
   "date": "2027-01-02",
-  "deferred_fixtures": 76,
+  "deferred_fixtures": 68,
   "errors": [],
-  "fixtures_with_rows": 4,
+  "fixtures_with_rows": 9,
   "market_budget_stop": false,
-  "market_requests": 18,
+  "market_requests": 25,
   "match_detail": {
-    "bookmakers": 43,
+    "bookmakers": 95,
     "challenge_pages": 0,
-    "fixtures": 4,
-    "market_rows": 133,
-    "markets": 21,
-    "named_rows": 133,
+    "fixtures": 9,
+    "market_rows": 280,
+    "markets": 49,
+    "named_rows": 280,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
     "with_standings": 0
   },
   "max_fixtures": 12,
-  "network_attempted": 5,
+  "network_attempted": 8,
   "quoted_fixtures": [
     {
       "avg_p": 83.23353293413174,
@@ -120,10 +200,60 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.584
+    },
+    {
+      "avg_p": 73.92039053698835,
+      "away": "Burton Albion",
+      "date": "2027-01-02",
+      "home": "Stockport County",
+      "league": "League One",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 72.65634813817856,
+      "away": "Carrick Rangers",
+      "date": "2027-01-02",
+      "home": "Coleraine",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 72.0,
+      "away": "COVENTRY",
+      "date": "2027-01-02",
+      "home": "LIVERPOOL",
+      "league": "ENP",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.584
+    },
+    {
+      "avg_p": 70.39504550999344,
+      "away": "Kilmarnock",
+      "date": "2027-01-02",
+      "home": "Hearts",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 70.37523452157598,
+      "away": "Santa Clara",
+      "date": "2027-01-02",
+      "home": "Sporting CP",
+      "league": "Liga Portugal",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
     }
   ],
-  "requests": 31,
-  "rows": 12,
+  "requests": 43,
+  "rows": 27,
   "schema": 1,
   "status": "ok"
 }
