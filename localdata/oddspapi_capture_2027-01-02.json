@@ -1,45 +1,150 @@
 {
-  "added": 0,
-  "attempted": 0,
-  "attempted_fixtures": [],
+  "added": 10141,
+  "attempted": 1,
+  "attempted_fixtures": [
+    {
+      "away": "AC Milan",
+      "fixture_id": "id1000002371945518",
+      "home": "AC Monza"
+    }
+  ],
   "budget": {
     "day": "2027-01-02",
     "keys": 3,
     "month_budget": 750,
-    "month_spent": 47,
-    "remaining_today": 1,
-    "spent_today": 23
+    "month_spent": 48,
+    "remaining_today": 0,
+    "spent_today": 24
   },
-  "budget_deferred": 170,
-  "captured_at": "2027-01-02T13:30:03+00:00",
-  "coverage_floor": 3,
+  "budget_deferred": 44,
+  "captured_at": "2027-01-02T16:24:36+00:00",
+  "coverage_floor": 2,
   "date": "2027-01-02",
   "errors": [],
   "excluded_nonprematch_fixtures": 0,
   "excluded_srl_fixtures": 0,
   "excluded_wrong_sport_fixtures": 0,
   "fixtures": 202,
-  "future_slate_fixtures": 1,
+  "future_slate_fixtures": 0,
   "keys": 3,
   "market_census": "oddspapi_market_census_2027-01.json",
-  "market_census_distinct": 0,
-  "markets": {},
-  "markets_source": "cache",
-  "matched": 0,
-  "odds_vocabulary": "unchanged",
-  "parse_skips_classified": {
-    "expected": {},
-    "loss_or_diagnosis": {}
+  "market_census_distinct": 753,
+  "markets": {
+    "1x2": 673,
+    "btts": 426,
+    "dc": 643,
+    "dnb": 381,
+    "ou_0.5": 381,
+    "ou_0.75": 54,
+    "ou_1": 148,
+    "ou_1.25": 110,
+    "ou_1.5": 440,
+    "ou_1.75": 130,
+    "ou_2": 272,
+    "ou_2.25": 270,
+    "ou_2.5": 464,
+    "ou_2.75": 278,
+    "ou_3": 284,
+    "ou_3.25": 218,
+    "ou_3.5": 440,
+    "ou_3.75": 112,
+    "ou_4": 159,
+    "ou_4.25": 108,
+    "ou_4.5": 413,
+    "ou_4.75": 82,
+    "ou_5": 90,
+    "ou_5.25": 30,
+    "ou_5.5": 310,
+    "ou_5.75": 14,
+    "ou_6": 10,
+    "ou_6.25": 10,
+    "ou_6.5": 147,
+    "ou_6.75": 5,
+    "ou_7": 5,
+    "ou_7.25": 5,
+    "ou_7.5": 36,
+    "ou_7.75": 5,
+    "ou_8": 5,
+    "ou_8.25": 5,
+    "ou_8.5": 16,
+    "tt_away_0.5": 374,
+    "tt_away_0.75": 16,
+    "tt_away_1": 24,
+    "tt_away_1.25": 16,
+    "tt_away_1.5": 402,
+    "tt_away_1.75": 16,
+    "tt_away_2": 24,
+    "tt_away_2.25": 16,
+    "tt_away_2.5": 394,
+    "tt_away_3.5": 238,
+    "tt_away_4.5": 86,
+    "tt_away_5.5": 13,
+    "tt_home_0.5": 400,
+    "tt_home_0.75": 16,
+    "tt_home_1": 24,
+    "tt_home_1.25": 16,
+    "tt_home_1.5": 394,
+    "tt_home_1.75": 16,
+    "tt_home_2": 16,
+    "tt_home_2.25": 16,
+    "tt_home_2.5": 310,
+    "tt_home_2.75": 16,
+    "tt_home_3.5": 108,
+    "tt_home_4.5": 9,
+    "tt_home_5.5": 2
   },
-  "pending_fixtures": 170,
-  "quoted_fixtures": [],
-  "reserved_requests": 1,
-  "rows": 0,
+  "markets_source": "cache",
+  "matched": 1,
+  "odds_vocabulary": "unchanged",
+  "parse_skips": {
+    "market_inactive": 89,
+    "market_unsupported_cards": 2198,
+    "market_unsupported_clean_sheet": 172,
+    "market_unsupported_corners": 4067,
+    "market_unsupported_correct_score": 489,
+    "market_unsupported_early_payout": 68,
+    "market_unsupported_handicap": 3189,
+    "market_unsupported_market_type": 1951,
+    "market_unsupported_non_goal": 3265,
+    "market_unsupported_odd_even": 552,
+    "market_unsupported_period": 13120,
+    "market_unsupported_win_to_nil": 344,
+    "outcome_inactive": 463
+  },
+  "parse_skips_classified": {
+    "expected": {
+      "market_inactive": 89,
+      "outcome_inactive": 463
+    },
+    "loss_or_diagnosis": {
+      "market_unsupported_cards": 2198,
+      "market_unsupported_clean_sheet": 172,
+      "market_unsupported_corners": 4067,
+      "market_unsupported_correct_score": 489,
+      "market_unsupported_early_payout": 68,
+      "market_unsupported_handicap": 3189,
+      "market_unsupported_market_type": 1951,
+      "market_unsupported_non_goal": 3265,
+      "market_unsupported_odd_even": 552,
+      "market_unsupported_period": 13120,
+      "market_unsupported_win_to_nil": 344
+    }
+  },
+  "pending_fixtures": 45,
+  "quoted_fixtures": [
+    {
+      "away": "AC Milan",
+      "fixture_id": "id1000002371945518",
+      "home": "AC Monza"
+    }
+  ],
+  "reserved_requests": 0,
+  "rows": 10141,
   "schema": 1,
-  "slate_candidate_fixtures": 62,
+  "slate_candidate_fixtures": 14,
   "slate_match_mode": "exact_normalized_pair",
-  "slate_priority_fixtures": 25,
-  "slate_provider_overlap_fixtures": 35,
+  "slate_priority_fixtures": 1,
+  "slate_provider_overlap_fixtures": 1,
   "slate_state": "readable",
   "slate_unmatched_fixtures": [
     {
@@ -55,28 +160,10 @@
       "normalized_pair": "santa clara|sporting lisbon"
     },
     {
-      "away": "Ayr United",
-      "home": "Queen's Park FC",
-      "league": "Scottish Championship",
-      "normalized_pair": "ayr united|queen's park"
-    },
-    {
-      "away": "Kilmarnock",
-      "home": "Hearts",
-      "league": "Premiership",
-      "normalized_pair": "hearts|kilmarnock"
-    },
-    {
       "away": "Santa Clara",
       "home": "Sporting CP",
       "league": "Liga Portugal",
       "normalized_pair": "santa clara|sporting cp"
-    },
-    {
-      "away": "Radcliffe Borough",
-      "home": "South Shields",
-      "league": "Enterprise National League North",
-      "normalized_pair": "radcliffe borough|south shields"
     },
     {
       "away": "Nantes",
@@ -91,40 +178,10 @@
       "normalized_pair": "guingamp|montpellier"
     },
     {
-      "away": "LAVAL",
-      "home": "REIMS",
-      "league": "FR2",
-      "normalized_pair": "laval|reims"
-    },
-    {
       "away": "ANGERS",
       "home": "TOULOUSE",
       "league": "FR1",
       "normalized_pair": "angers|toulouse"
-    },
-    {
-      "away": "Darlington",
-      "home": "Buxton",
-      "league": "Enterprise National League North",
-      "normalized_pair": "buxton|darlington"
-    },
-    {
-      "away": "FROSINONE",
-      "home": "ROMA",
-      "league": "IT1",
-      "normalized_pair": "frosinone|roma"
-    },
-    {
-      "away": "Hapoel Ramat Gan",
-      "home": "Maccabi Netanya",
-      "league": "Ligat ha'Al",
-      "normalized_pair": "hapoel ramat gan|maccabi netanya"
-    },
-    {
-      "away": "OSASUNA",
-      "home": "REAL SOCIEDAD",
-      "league": "ES1",
-      "normalized_pair": "osasuna|real sociedad"
     },
     {
       "away": "Auxerre",
@@ -133,22 +190,10 @@
       "normalized_pair": "auxerre|lorient"
     },
     {
-      "away": "Lazio",
-      "home": "Fiorentina",
-      "league": "Serie A",
-      "normalized_pair": "fiorentina|lazio"
-    },
-    {
-      "away": "BURGOS",
-      "home": "VALLADOLID",
-      "league": "ES2",
-      "normalized_pair": "burgos|valladolid"
-    },
-    {
-      "away": "Team Altamura",
-      "home": "Monopoli",
-      "league": "Serie C: Girone C",
-      "normalized_pair": "monopoli|team altamura"
+      "away": "Osasuna",
+      "home": "Real Sociedad",
+      "league": "La Liga",
+      "normalized_pair": "osasuna|real sociedad"
     },
     {
       "away": "Beitar Jerusalem",
@@ -163,34 +208,10 @@
       "normalized_pair": "grenoble foot 38|sochaux"
     },
     {
-      "away": "Al Nasr",
-      "home": "Al Wasl",
-      "league": "UAE Pro League",
-      "normalized_pair": "al nasr|al wasl"
-    },
-    {
-      "away": "Sabadell",
-      "home": "Girona",
-      "league": "La Liga 2",
-      "normalized_pair": "girona|sabadell"
-    },
-    {
-      "away": "Valencia",
-      "home": "Levante",
-      "league": "La Liga",
-      "normalized_pair": "levante|valencia"
-    },
-    {
       "away": "Boulogne",
       "home": "Dunkerque",
       "league": "Ligue 2",
       "normalized_pair": "boulogne|dunkerque"
-    },
-    {
-      "away": "Ironi Tiberias",
-      "home": "Hapoel Jerusalem",
-      "league": "Ligat ha'Al",
-      "normalized_pair": "hapoel jerusalem|ironi tiberias"
     },
     {
       "away": "NICE",
