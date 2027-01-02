@@ -99,7 +99,7 @@
   },
   "by_event_disposition": {
     "CANCELLED": 1,
-    "POSTPONED": 3
+    "POSTPONED": 4
   },
   "by_odds_match_method": {
     "alias_fuzzy": {
@@ -507,7 +507,7 @@
     "settled_picks": 517,
     "wins": 315
   },
-  "pending_result_picks": 10,
+  "pending_result_picks": 9,
   "population_definitions": {
     "hit_rate": "wins / all settled picks, including unpriced",
     "roi": "priced-leg P&L / valid priced picks",
@@ -42875,27 +42875,9 @@
       "pick": "away",
       "reason": "pending_or_unmatched_result",
       "rule": "pfc_6e307ecea6710c78870d27d2"
-    },
-    {
-      "away": "Crawley Town",
-      "away_key_candidates": [
-        "crawleyto"
-      ],
-      "bucket": "CAUTION",
-      "date": "2027-01-01",
-      "home": "Swindon Town",
-      "home_key_candidates": [
-        "swindonto"
-      ],
-      "league": "League Two",
-      "match": "Swindon Town vs Crawley Town",
-      "odds": 1.9804,
-      "pick": "home",
-      "reason": "pending_or_unmatched_result",
-      "rule": "pfc_f3616afc7fd184444cfa14d7"
     }
   ],
-  "unmatched_result_picks": 10,
+  "unmatched_result_picks": 9,
   "unsafe_regular_ledger_dates": [
     "2026-12-04",
     "2026-12-06",
@@ -43470,7 +43452,27 @@
       "pick": "home",
       "reason": "void_event",
       "rule": "pfc_923a18ea5d5bae05913c3df3"
+    },
+    {
+      "away": "Crawley Town",
+      "away_key_candidates": [
+        "crawleyto"
+      ],
+      "bucket": "CAUTION",
+      "date": "2027-01-01",
+      "disposition": "POSTPONED",
+      "home": "Swindon Town",
+      "home_key_candidates": [
+        "swindonto"
+      ],
+      "league": "League Two",
+      "match": "Swindon Town vs Crawley Town",
+      "odds": 1.9804,
+      "origin": "source_status:scoutingstats",
+      "pick": "home",
+      "reason": "void_event",
+      "rule": "pfc_f3616afc7fd184444cfa14d7"
     }
   ],
-  "voided_event_picks": 4
+  "voided_event_picks": 5
 }

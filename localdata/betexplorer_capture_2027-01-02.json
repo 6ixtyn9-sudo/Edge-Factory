@@ -1,5 +1,5 @@
 {
-  "attempted": 13,
+  "attempted": 21,
   "attempted_fixtures": [
     {
       "avg_p": 91.6350531107739,
@@ -130,29 +130,109 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.7918
+    },
+    {
+      "avg_p": 70.25339043540329,
+      "away": "Radcliffe Borough",
+      "date": "2027-01-02",
+      "home": "South Shields",
+      "league": "Enterprise National League North",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 70.12714466317502,
+      "away": "Linfield",
+      "date": "2027-01-02",
+      "home": "Crusaders",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 70.01349527665317,
+      "away": "Al Ain",
+      "date": "2027-01-02",
+      "home": "Dubai United",
+      "league": "UAE Pro League",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.7918
+    },
+    {
+      "avg_p": 68.84030418250951,
+      "away": "BARCELONA",
+      "date": "2027-01-02",
+      "home": "ESPANYOL",
+      "league": "ES1",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 67.5,
+      "away": "LAVAL",
+      "date": "2027-01-02",
+      "home": "REIMS",
+      "league": "FR2",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5523
+    },
+    {
+      "avg_p": 66.60114880631843,
+      "away": "Ballymena United",
+      "date": "2027-01-02",
+      "home": "Larne",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 65.99999999999999,
+      "away": "ANGERS",
+      "date": "2027-01-02",
+      "home": "TOULOUSE",
+      "league": "FR1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.584
+    },
+    {
+      "avg_p": 65.96375476102715,
+      "away": "ANORTHOSIS",
+      "date": "2027-01-02",
+      "home": "APOEL",
+      "league": "CY1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
     }
   ],
   "be_429": 2,
-  "be_cached": 5,
+  "be_cached": 13,
   "be_cooling_down": true,
   "be_rows_rejected": 0,
   "be_rows_rejected_reasons": {},
-  "cache_only": 5,
-  "candidate_fixtures": 81,
-  "captured_at": "2027-01-02T01:21:02.207139+00:00",
+  "cache_only": 13,
+  "candidate_fixtures": 80,
+  "captured_at": "2027-01-02T04:24:42.328889+00:00",
   "date": "2027-01-02",
-  "deferred_fixtures": 68,
+  "deferred_fixtures": 59,
   "errors": [],
-  "fixtures_with_rows": 9,
+  "fixtures_with_rows": 14,
   "market_budget_stop": false,
-  "market_requests": 25,
+  "market_requests": 21,
   "match_detail": {
-    "bookmakers": 95,
+    "bookmakers": 129,
     "challenge_pages": 0,
-    "fixtures": 9,
-    "market_rows": 280,
-    "markets": 49,
-    "named_rows": 280,
+    "fixtures": 14,
+    "market_rows": 372,
+    "markets": 72,
+    "named_rows": 372,
     "standings_rows": 0,
     "with_h2h": 0,
     "with_last_results": 0,
@@ -250,10 +330,60 @@
       "market": "1x2",
       "pick": "home",
       "w_score": 0.7918
+    },
+    {
+      "avg_p": 70.12714466317502,
+      "away": "Linfield",
+      "date": "2027-01-02",
+      "home": "Crusaders",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 68.84030418250951,
+      "away": "BARCELONA",
+      "date": "2027-01-02",
+      "home": "ESPANYOL",
+      "league": "ES1",
+      "market": "1x2",
+      "pick": "away",
+      "w_score": 0.5917
+    },
+    {
+      "avg_p": 66.60114880631843,
+      "away": "Ballymena United",
+      "date": "2027-01-02",
+      "home": "Larne",
+      "league": "Premiership",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.706
+    },
+    {
+      "avg_p": 65.99999999999999,
+      "away": "ANGERS",
+      "date": "2027-01-02",
+      "home": "TOULOUSE",
+      "league": "FR1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.584
+    },
+    {
+      "avg_p": 65.96375476102715,
+      "away": "ANORTHOSIS",
+      "date": "2027-01-02",
+      "home": "APOEL",
+      "league": "CY1",
+      "market": "1x2",
+      "pick": "home",
+      "w_score": 0.5917
     }
   ],
-  "requests": 43,
-  "rows": 27,
+  "requests": 39,
+  "rows": 42,
   "schema": 1,
   "status": "ok"
 }

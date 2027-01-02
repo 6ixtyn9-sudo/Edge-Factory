@@ -97,14 +97,14 @@
       "status": "ok"
     },
     "bzzoiro_odds": {
-      "blocker": null,
-      "can_fetch_today": true,
-      "can_price": true,
+      "blocker": "bzz status=unavailable; quota_hint=auth_or_quota",
+      "can_fetch_today": false,
+      "can_price": false,
       "can_vote": false,
       "canonicalization_dropped": 0,
-      "freshness_h": 0.0,
-      "reason": null,
-      "status": "ok"
+      "freshness_h": null,
+      "reason": "http_403_unavailable",
+      "status": "unavailable"
     },
     "feedinco": {
       "blocker": "not reliably fetched/observed today",
@@ -161,13 +161,8 @@
       "status": "empty"
     },
     "pinnapi_odds": {
-      "auth_attempts": [
-        {
-          "auth": "header",
-          "status": 200
-        }
-      ],
-      "auth_mechanism": "header",
+      "auth_attempts": [],
+      "auth_mechanism": null,
       "blocker": null,
       "can_fetch_today": true,
       "can_price": true,
@@ -179,19 +174,19 @@
       },
       "coherence_withheld_fixtures": 1,
       "event_type": "prematch",
-      "freshness_h": 0.0,
+      "freshness_h": null,
       "join_matched_rows": 11,
       "join_miss_counts": {
         "fixture_key_miss": 9310,
         "no_pick_for_fixture": 212
       },
       "pa_matched": 11,
-      "pa_raw": 509,
+      "pa_raw": 9533,
       "pa_scored": 9533,
       "reason": null,
       "response_shape_summary": null,
       "sport_id": 1,
-      "status": "ok",
+      "status": "cache_only",
       "zero_row_kind": null
     },
     "predictiq": {

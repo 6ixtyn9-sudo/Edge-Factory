@@ -2,7 +2,86 @@
   "base_pct": 100.0,
   "bank": 91.31080399999998,
   "cycle_base": 456.154568,
-  "open_slips": [],
+  "open_slips": [
+    {
+      "date": "2027-01-02",
+      "accas": [
+        {
+          "legs": [
+            {
+              "match": "Peterhead vs Ross County",
+              "pick": "AWAY",
+              "prob": 0.7531488186838056,
+              "odds": 1.3115,
+              "result": null,
+              "market": "1x2",
+              "price_book": "Pinnacle",
+              "price_source": "pinnapi_odds",
+              "fixture_key": [
+                "2027-01-02",
+                "Peterhead",
+                "Ross County"
+              ]
+            },
+            {
+              "match": "Sporting CP vs Santa Clara",
+              "pick": "HOME",
+              "prob": 0.7037523452157598,
+              "odds": 1.35,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2027-01-02",
+                "Sporting CP",
+                "Santa Clara"
+              ]
+            }
+          ],
+          "odds": 1.77,
+          "stake_pct": 11.4139
+        },
+        {
+          "legs": [
+            {
+              "match": "Coleraine vs Carrick Rangers",
+              "pick": "HOME",
+              "prob": 0.7265634813817856,
+              "odds": 1.32,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2027-01-02",
+                "Coleraine",
+                "Carrick Rangers"
+              ]
+            },
+            {
+              "match": "Hearts vs Kilmarnock",
+              "pick": "HOME",
+              "prob": 0.7039504550999344,
+              "odds": 1.34,
+              "result": null,
+              "market": "1x2",
+              "price_book": "betexplorer_best",
+              "price_source": "betexplorer_odds",
+              "fixture_key": [
+                "2027-01-02",
+                "Hearts",
+                "Kilmarnock"
+              ]
+            }
+          ],
+          "odds": 1.77,
+          "stake_pct": 11.4138
+        }
+      ],
+      "staked_pct": 22.8277
+    }
+  ],
   "history": [
     {
       "date": "2026-08-28",

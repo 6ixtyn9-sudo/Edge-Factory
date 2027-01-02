@@ -36,25 +36,25 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 51,
-      "be_raw": 27,
-      "be_usable": 24,
+      "be_matched": 76,
+      "be_raw": 42,
+      "be_usable": 39,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 8,
+      "join_matched_rows": 13,
       "join_miss_counts": {
         "fixture_key_miss": 2,
-        "no_pick_for_fixture": 14
+        "no_pick_for_fixture": 24
       },
       "reason": null,
       "status": "cache_only"
     },
     "betminer": {
-      "blocker": "betminer: HTTP 404 Not Found; {\"message\":\"Endpoint '\\/value-bets\\/2027-01-02\\/2027-01-02' does not exist\"}",
+      "blocker": "betminer: persisted endpoint probe receipt; no re-probe today",
       "bm_matched": 0,
       "bm_raw": 0,
       "bm_scored": 0,
@@ -155,14 +155,14 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 147,
+      "join_matched_rows": 374,
       "join_miss_counts": {
-        "market_unsupported": 1109,
-        "no_pick_for_fixture": 3495
+        "market_unsupported": 4149,
+        "no_pick_for_fixture": 10269
       },
       "op_matched": 2,
-      "op_raw": 4751,
-      "op_usable": 4751,
+      "op_raw": 14792,
+      "op_usable": 14792,
       "reason": null,
       "status": "cache_only"
     },
@@ -181,12 +181,12 @@
       "coherence_withheld_fixtures": 2,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 121,
+      "join_matched_rows": 120,
       "join_miss_counts": {
-        "fixture_key_miss": 8008,
-        "no_pick_for_fixture": 1375
+        "fixture_key_miss": 8029,
+        "no_pick_for_fixture": 1355
       },
-      "pa_matched": 412,
+      "pa_matched": 402,
       "pa_raw": 9504,
       "pa_scored": 9504,
       "reason": null,
