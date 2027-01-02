@@ -1,24 +1,12 @@
 {
   "added": 0,
-  "attempted": 1,
-  "attempted_fixtures": [
-    {
-      "away": "Brisbane Roar",
-      "date": "2027-01-02",
-      "home": "Sydney FC",
-      "kickoff": "2027-01-02T08:40:00Z",
-      "league": "A-League Men"
-    }
-  ],
+  "attempted": 0,
+  "attempted_fixtures": [],
   "candidate_fixtures": 100,
-  "captured_at": "2027-01-02T07:29:39+00:00",
+  "captured_at": "2027-01-02T10:28:19+00:00",
   "date": "2027-01-02",
-  "due_reasons": {
-    "first_at": 1
-  },
-  "errors": [
-    "KeysExhausted"
-  ],
+  "due_reasons": {},
+  "errors": [],
   "fixtures_with_rows": 0,
   "kickoff_mismatch_detail": {},
   "quoted_fixtures": [],
@@ -34,7 +22,7 @@
   "rows": 0,
   "schema": 1,
   "skip_reasons": {
-    "retry_cooldown": 99
+    "retry_cooldown": 100
   },
   "skipped": [
     "Selangor|Kelantan Red Warrior (retry cooldown (6h after failed attempt))",
@@ -116,6 +104,7 @@
     "RAYO VALLECANO|ATLETICO MADRID (retry cooldown (6h after failed attempt))",
     "Levante|Valencia (retry cooldown (6h after failed attempt))",
     "Wellington Phoenix|Newcastle Jets (retry cooldown (6h after failed attempt))",
+    "Sydney FC|Brisbane Roar (retry cooldown (6h after failed attempt))",
     "BRENTFORD|CRYSTAL PALACE (retry cooldown (6h after failed attempt))",
     "MONZA|AC MILAN (retry cooldown (6h after failed attempt))",
     "Brighton & Hove Albion|Manchester United (retry cooldown (6h after failed attempt))",
@@ -138,6 +127,6 @@
     "Granada|Almer\u00eda (retry cooldown (6h after failed attempt))"
   ],
   "source": "theoddsapi",
-  "status": "error",
+  "status": "not_due",
   "unmatched_reasons": {}
 }

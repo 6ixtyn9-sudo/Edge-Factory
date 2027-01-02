@@ -36,19 +36,19 @@
       "status": null
     },
     "betexplorer": {
-      "be_matched": 95,
-      "be_raw": 48,
-      "be_usable": 48,
+      "be_matched": 115,
+      "be_raw": 60,
+      "be_usable": 57,
       "blocker": "cache-only pre-build snapshot; final card makes no live rescue",
       "can_fetch_today": false,
       "can_price": true,
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 16,
+      "join_matched_rows": 19,
       "join_miss_counts": {
-        "fixture_key_miss": 2,
-        "no_pick_for_fixture": 30
+        "fixture_key_miss": 4,
+        "no_pick_for_fixture": 34
       },
       "reason": null,
       "status": "cache_only"
@@ -155,14 +155,15 @@
       "can_vote": false,
       "canonicalization_dropped": 0,
       "freshness_h": null,
-      "join_matched_rows": 2769,
+      "join_matched_rows": 4755,
       "join_miss_counts": {
-        "market_unsupported": 19962,
-        "no_pick_for_fixture": 49282
+        "fixture_key_miss": 10643,
+        "market_unsupported": 41314,
+        "no_pick_for_fixture": 88263
       },
-      "op_matched": 30,
-      "op_raw": 72013,
-      "op_usable": 72013,
+      "op_matched": 75,
+      "op_raw": 144975,
+      "op_usable": 144975,
       "reason": null,
       "status": "cache_only"
     },
@@ -181,12 +182,12 @@
       "coherence_withheld_fixtures": 2,
       "event_type": "prematch",
       "freshness_h": null,
-      "join_matched_rows": 120,
+      "join_matched_rows": 118,
       "join_miss_counts": {
-        "fixture_key_miss": 8029,
-        "no_pick_for_fixture": 1355
+        "fixture_key_miss": 8085,
+        "no_pick_for_fixture": 1301
       },
-      "pa_matched": 402,
+      "pa_matched": 397,
       "pa_raw": 9504,
       "pa_scored": 9504,
       "reason": null,
@@ -264,7 +265,7 @@
           "unknown_market:2nd_half_total_corners": 10,
           "unknown_market:2nd_half_total_goals": 6
         },
-        "card_fixture_count": 110,
+        "card_fixture_count": 109,
         "league_filter_requested": false,
         "prematch_drop_reasons": {
           "player_prop": 64
